@@ -154,3 +154,5 @@ img { max-width: 100%; display: block; }
 }
 .sic svg, .fic svg { width: 55%; height: 55%; display: block; }
 .sic, .fic { display: inline-flex; align-items: center; justify-content: center; }
+.cap svg { width: 19px; height: 19px; display: block; }
+.btn.whatsapp svg { width: 17px; height: 17px; vertical-align: -3px; margin-right: 6px; }

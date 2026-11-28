@@ -35,3 +35,4 @@
 .pgroup small { display: block; color: var(--muted); margin-top: 3px; line-height: 1.5; max-width: 430px; }
 @media (max-width: 900px) { .cards { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 620px) { .cards { grid-template-columns: 1fr; } }
+.mtab svg { width: 16px; height: 16px; vertical-align: -3px; margin-right: 5px; }

@@ -33,7 +33,7 @@
       <div class="audioctl" id="audioctl">
         <button id="a-play" class="playbtn" title="Play / Pause">▶</button>
         <button id="a-back" class="seekbtn" title="Back 10 seconds">⏪ 10s</button>
-        <span class="audiostatus">🔊 <span id="a-status">Audio is ready</span></span>
+        <span class="audiostatus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.4 5.6a9.2 9.2 0 0 1 0 12.8"/></svg> <span id="a-status">Audio is ready</span></span>
         <button id="a-fwd" class="seekbtn" title="Forward 10 seconds">10s ⏩</button>
         <label class="vol">Volume <input id="a-vol" type="range" min="0" max="1" step="0.1" value="1"></label>
         <label class="vol">Speed
@@ -44,7 +44,7 @@
     </div>
     <div class="tb-right">
       <button class="finish" id="t-finish">Finish test</button>
-      <span class="tbicon" title="Connection">📶</span><span class="tbicon" title="Alerts">🔔</span><span class="tbicon" title="Menu">☰</span><span class="tbicon" title="Notes">🗒️</span>
+      <span class="tbicon" title="Connection"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-5"/><path d="M10 20v-9"/><path d="M15 20V7"/><path d="M20 20V4"/></svg></span><span class="tbicon" title="Alerts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9Z"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg></span><span class="tbicon" title="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg></span><span class="tbicon" title="Notes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6"/><path d="M9 12h6"/><path d="M9 16h4"/></svg></span>
     </div>
   </div>
   <div class="progresswrap" id="a-progresswrap" title="Drag to forward or rewind (Practice Mode)">
@@ -56,8 +56,8 @@
   <div id="test-body" class="testbody"></div>
 
   <div class="arrows">
-    <button class="arrow grey" id="t-prev" title="Previous question">⬅</button>
-    <button class="arrow black" id="t-next" title="Next question">➡</button>
+    <button class="arrow grey" id="t-prev" title="Previous question">←</button>
+    <button class="arrow black" id="t-next" title="Next question">→</button>
   </div>
   <div class="bottombar" id="bottombar"></div>
 </section>
@@ -94,7 +94,7 @@
 <div id="trapmodal" class="modal" hidden>
   <div class="modalcard">
     <button class="modalx" id="trap-close">✕</button>
-    <h3>🎯 What was the trap here?</h3>
+    <h3><span class="h3ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg></span> What was the trap here?</h3>
     <div id="trap-body"></div>
   </div>
 </div>

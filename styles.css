@@ -61,3 +61,5 @@ table.board{width:100%;background:#fff;border-collapse:collapse;border-radius:12
 .sitefoot{text-align:center;color:#7a89ad;font-size:12px;padding:18px}
 @media(max-width:900px){.hero,.split{grid-template-columns:1fr}.cards4,.library-grid{grid-template-columns:1fr 1fr}.pane{max-height:none}}
 @media(max-width:560px){.cards4,.library-grid{grid-template-columns:1fr}}
+.skillcard span svg { width: 27px; height: 27px; }
+#btn-flag svg { width: 13px; height: 13px; vertical-align: -2px; margin-right: 4px; }

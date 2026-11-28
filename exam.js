@@ -407,7 +407,7 @@ function buildReview() {
       <b>Question ${q.n}</b> · ${st}
       <p>${q.q || q.label || ""}</p>
       <p>Your answer: <b>${answerText(q, answers[q.n])}</b><br>Correct answer: <b>${correctText(q)}</b></p>
-      <button class="trapbtn" data-trap="${q.n}">🎯 What was the trap here?</button></div>`;
+      <button class="trapbtn" data-trap="${q.n}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg> What was the trap here?</button></div>`;
   }).join("");
   if (MODULE === "listening") {
     $("#rv-source").innerHTML = `<h4>Transcript</h4>` + partsOf().map(sec => `
