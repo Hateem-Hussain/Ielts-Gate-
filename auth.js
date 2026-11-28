@@ -13,7 +13,7 @@ function msg(text, ok) {
 function setSession(s) { localStorage.setItem("engnovate_session", JSON.stringify(s)); }
 function getSession() { try { return JSON.parse(localStorage.getItem("engnovate_session")); } catch { return null; } }
 function goNext() {
-  const next = new URLSearchParams(location.search).get("next") || "app.html";
+  const next = new URLSearchParams(location.search).get("next") || "tests.html";
   location.href = next;
 }
 

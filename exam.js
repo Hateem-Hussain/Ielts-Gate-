@@ -1,330 +1,453 @@
-// Engnovate exam interfaces — Listening / Reading / Writing
-// All test content below is ORIGINAL Engnovate practice material.
-// Listening audio is spoken by the device voice (British English when
-// available) in the Cambridge-style format: instructions, parts, pauses.
+// Engnovate exam engine — status screen, Listening (Section 19 segment
+// sequence), Reading, results, detailed review with highlight + traps.
 "use strict";
-const $ = (s, r) => (r || document).querySelector(s);
-const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const params = new URLSearchParams(location.search);
+let TEST_ID = params.get("test") || (location.hash === "#reading" ? "reading-1" : "listening-1");
+const PART = params.get("part") ? parseInt(params.get("part"), 10) : null;
+const TEST = TEST_ID === "reading-1" ? READING_1 : LISTENING_1;
+const MODULE = TEST_ID === "reading-1" ? "reading" : "listening";
+const CAT = CATALOGUE.find(c => c.id === TEST_ID) || {};
+const startedAt = Date.now();
+let MODE = "practice";
+let answers = {};
+let currentQ = 1, currentPart = PART || 1;
+let finished = false;
 
-function toast(msg) {
-  const t = $("#toast"); t.textContent = msg; t.hidden = false;
-  clearTimeout(t._h); t._h = setTimeout(() => (t.hidden = true), 2600);
+function toast(msg) { const t = $("#toast"); t.textContent = msg; t.hidden = false; clearTimeout(t._h); t._h = setTimeout(() => t.hidden = true, 2800); }
+function session() { try { return JSON.parse(localStorage.getItem("engnovate_session")); } catch { return null; } }
+const norm = v => String(v == null ? "" : v).toLowerCase().replace(/[£.,;:!?'"]/g, "").replace(/\s+/g, " ").trim();
+
+/* ============ STATUS SCREEN ============ */
+const MODULE_INFO = {
+  "listening-1": { name: "Listening", mins: 30, desc: "4 parts, 40 questions. The recording plays as one continuous exam: introduction, section announcements, preparation pauses, then each recording." },
+  "reading-1": { name: "Reading", mins: 60, desc: "3 passages, 40 questions. The passage is on the left and the questions on the right, each with its own scroll." }
+};
+function statusCard(id) {
+  const info = MODULE_INFO[id];
+  const active = id === TEST_ID;
+  const partNote = active && PART ? `<div class="modtiming"><b>Part Practice — Part ${PART} only</b></div>` : "";
+  return `<div class="modcard">
+    <div class="modcard-head"><div><h2>${info.name}</h2><div class="modstatus not">Not completed</div><div class="modtiming">Timing: ${info.mins} minutes</div>${partNote}</div></div>
+    ${active ? `<details class="infobox" open><summary>Test information. <b>Confirmed below.</b></summary>
+      <div class="infobody">${info.desc}<br>Answers are saved as you go. You cannot return after you press Finish test.</div>
+      <label class="confirmrow"><input type="checkbox" id="st-confirm"> I confirm I am ready to start.</label>
+      <button class="startbtn" id="st-start" disabled>→ Start ${info.name}</button></details>`
+    : `<button class="openbtn" data-open="${id}">Open ${info.name} instead</button>`}
+  </div>`;
 }
-$$("[data-soon]").forEach(el => el.addEventListener("click", () =>
-  toast("This demo shows Part 1 only — the full test has all parts.")));
-
-/* ---------------- view switching ---------------- */
-$$(".switcher .sw").forEach(btn => btn.addEventListener("click", () => {
-  $$(".switcher .sw").forEach(b => b.classList.toggle("active", b === btn));
-  ["listening", "reading", "writing"].forEach(v =>
-    $("#view-" + v).hidden = v !== btn.dataset.view);
-  startTimer(btn.dataset.view);
-}));
-
-/* ---------------- timers ---------------- */
-const timers = { listening: 30 * 60, reading: 60 * 60, writing: 60 * 60, _run: {} };
-function startTimer(view) {
-  if (timers._run[view]) return; timers._run[view] = true;
-  const el = { listening: "#l-timer", reading: "#r-timer", writing: "#w-timer" }[view];
-  setInterval(() => {
-    if (timers[view] > 0) timers[view]--;
-    const m = Math.ceil(timers[view] / 60);
-    $(el).textContent = m + (m === 1 ? " minute" : " minutes") + " remaining";
-    if (timers[view] <= 300) $(el).style.color = "#b3001b";
-  }, 1000);
+function buildStatus() {
+  $("#st-title").textContent = PART ? `${TEST.title} — Part ${PART} Practice` : TEST.title.replace(" Test 1", " Mock Test");
+  $("#st-cards").innerHTML =
+    statusCard("listening-1") + statusCard("reading-1") +
+    `<div class="modcard"><div class="modcard-head"><div><h2>Writing</h2><div class="modstatus not">Not completed</div><div class="modtiming">Timing: 60 minutes</div></div></div>
+     <div class="modtiming" style="margin-top:10px;color:#999">Coming Soon — the Writing screen is ready, tests open in the Writing phase.</div></div>`;
+  $$("[data-open]").forEach(b => b.addEventListener("click", () => {
+    location.href = `exam.html?test=${b.dataset.open}${PART ? "&part=" + PART : ""}`;
+  }));
+  const conf = $("#st-confirm"), start = $("#st-start");
+  if (conf) conf.addEventListener("change", () => start.disabled = !conf.checked);
+  if (start) start.addEventListener("click", startTest);
+  $("#modebox").style.display = PART ? "" : "";
 }
-startTimer("listening");
-// Deep links from the landing page: exam.html#reading / #writing / #listening
-(function () {
-  const v = (location.hash || "").replace("#", "");
-  if (["listening", "reading", "writing"].includes(v)) {
-    const btn = document.querySelector(`.switcher .sw[data-view="${v}"]`);
-    if (btn) btn.click();
+buildStatus();
+
+/* ============ SHARED TEST UI ============ */
+const partsOf = () => MODULE === "listening"
+  ? TEST.sections.filter(s => !PART || s.no === PART)
+  : TEST.passages.filter(p => !PART || p.no === PART);
+const allQuestions = () => partsOf().flatMap(p => p.questions);
+function partOfQ(n) { const p = partsOf().find(p => n >= p.range[0] && n <= p.range[1]); return p ? (MODULE === "listening" ? p.no : p.no) : 1; }
+
+function buildBottomBar() {
+  $("#bottombar").innerHTML = partsOf().map(p => `
+    <div class="partgroup"><span class="partlabel">Part ${p.no}</span><span class="qnums">
+    ${p.questions.map(q => `<button class="qnum" data-q="${q.n}">${q.n}</button>`).join("")}</span></div>`).join("") +
+    (PART ? "" : (MODULE === "listening" ? [1, 2, 3, 4] : [1, 2, 3]).filter(n => !partsOf().some(p => p.no === n)).map(n =>
+      `<div class="partgroup dim"><span class="partlabel">Part ${n}</span><span class="ofcount">0 of 10</span></div>`).join(""));
+  $$("#bottombar .qnum").forEach(b => b.addEventListener("click", () => gotoQ(+b.dataset.q)));
+}
+function markAnswered() {
+  $$("#bottombar .qnum").forEach(b => {
+    const n = +b.dataset.q;
+    b.classList.toggle("answered", answers[n] !== undefined && answers[n] !== "");
+    b.classList.toggle("current", n === currentQ);
+  });
+}
+function gotoQ(n) {
+  const part = partOfQ(n);
+  if (part !== currentPart) showPart(part);
+  currentQ = n;
+  $$(".qitem").forEach(el => el.classList.remove("current"));
+  const el = document.getElementById("q-" + n);
+  if (el) { el.classList.add("current"); el.scrollIntoView({ block: "center", behavior: "smooth" }); }
+  markAnswered();
+}
+function showPart(no) {
+  currentPart = no;
+  const p = partsOf().find(x => x.no === no);
+  $("#p-title").textContent = "Part " + no;
+  if (MODULE === "listening") {
+    $("#p-sub").textContent = `Listen and answer questions ${p.range[0]} – ${p.range[1]}.`;
+    $("#test-body").innerHTML = `<div class="qscroll">${renderGroups(p)}</div>`;
+  } else {
+    $("#p-sub").textContent = `Read the text below and answer questions ${p.range[0]} – ${p.range[1]}.`;
+    $("#test-body").innerHTML = `<div class="split">
+      <div class="rp-pane"><h4>${p.title}</h4>${p.paras.map((para, i) => `<p><span class="para-tag">${para.tag}</span><br>${para.text}</p>`).join("")}</div>
+      <div class="rq-pane">${renderGroups(p)}</div></div>`;
   }
-})();
-
-/* ================= LISTENING ================= */
-const L_SEGMENTS = [
-  "This is the IELTS Listening test. You will hear a number of different recordings, and you will have to answer questions on what you hear. There will be time for you to read the instructions and questions. The test is in four parts. Now turn to Part 1.",
-  "Part 1. You will hear a telephone conversation between a hotel receptionist and a man who is booking a room. First, you have some time to look at questions 1 to 10. Now listen carefully and answer questions 1 to 10.",
-  "Receptionist: Good morning, Riverside Hotel. How can I help you?",
-  "Man: Good morning. I would like to book a room for next month, please. My name is Daniel Carter. I stayed with you twice last year, and the service was excellent.",
-  "Receptionist: Thank you, Mr Carter. And where will you be travelling from?",
-  "Man: From Manchester. I am driving down on the fourteenth of March.",
-  "Receptionist: Could I take your passport number for the booking?",
-  "Man: Yes, it is five one two, four seven eight, nine zero three. No wait, let me check. It ends nine three zero, not nine zero three. So, five one two, four seven eight, nine three zero.",
-  "Receptionist: Thank you. And what kind of room would you like?",
-  "Man: A double room, please, for two nights — the Friday and the Saturday. My wife Sarah is coming with me this time.",
-  "Receptionist: Of course. What time do you expect to arrive?",
-  "Man: Our train gets in at eight fifteen, but we have to collect the car first, so we should reach the hotel at about nine thirty in the evening.",
-  "Receptionist: No problem. Will you be bringing the car into our car park?",
-  "Man: Yes. The registration is M G, four seven two one.",
-  "Receptionist: And breakfast is included. Because you are arriving late, we can bring it to your room on the first morning, if you like.",
-  "Man: That would be lovely, thank you.",
-  "Receptionist: Finally, a contact number, please.",
-  "Man: My mobile is zero seven seven four two, five five five, three one eight.",
-  "Receptionist: Perfect. That is all booked, Mr Carter. We look forward to seeing you.",
-  "That is the end of Part 1. You now have some time to check your answers."
-];
-const L_MCQ = [
-  { n: 1, q: "Mr Carter has been to the Riverside Hotel ...", opts: ["once previously.", "twice previously.", "three times previously."], a: 1 },
-  { n: 2, q: "Mr Carter is travelling from ...", opts: ["London.", "Manchester.", "Leeds."], a: 1 },
-  { n: 3, q: "Mr Carter's passport number is ...", opts: ["512478903.", "512478930.", "512748930."], a: 1 },
-  { n: 4, q: "Mr Carter wants to book ...", opts: ["a single room for 2 nights.", "a double room for 2 nights.", "a double room for 1 night."], a: 1 },
-  { n: 5, q: "Mr Carter will arrive at the hotel at ...", opts: ["8.15 p.m.", "9.30 p.m.", "10.00 p.m."], a: 1 },
-  { n: 6, q: "On the first morning, breakfast will be ...", opts: ["served in the dining room.", "brought to his room.", "not included."], a: 1 }
-];
-const L_FORM = [
-  { n: 7, label: "Guest staying with him:", hint: "first name", a: ["sarah"] },
-  { n: 8, label: "Car registration:", hint: "letters + number", a: ["mg4721"] },
-  { n: 9, label: "Arrival date:", hint: "day + month", a: ["14march", "march14"] },
-  { n: 10, label: "Contact phone:", hint: "mobile number", a: ["07742555318"] }
-];
-// build MCQs
-$("#l-mcq").innerHTML = L_MCQ.map(item => `
-  <div class="qitem" id="lq-${item.n}">
-    <div class="qtext"><span class="qnumtag">${item.n}</span>${item.q}</div>
-    ${item.opts.map((o, i) => `<label class="opt"><input type="radio" name="lq${item.n}" value="${i}"> ... ${o}</label>`).join("")}
-  </div>`).join("");
-// build form
-$("#l-form").innerHTML = `<h4>Riverside Hotel — Booking Form</h4>
-  <div class="frow"><span>Name:</span><span>Daniel Carter</span></div>
-  ${L_FORM.map(f => `<div class="frow"><span><span class="fnum">${f.n}</span>${f.label}</span><input id="lf-${f.n}" placeholder="${f.hint}"></div>`).join("")}
-  <div class="frow"><span>Room type:</span><span>Double, 2 nights</span></div>`;
-// bottom numbers
-$("#l-nums").innerHTML = Array.from({ length: 10 }, (_, i) =>
-  `<button class="qnum" data-q="${i + 1}">${i + 1}</button>`).join("");
-
-let lCurrent = 1;
-function lSetCurrent(n) {
-  lCurrent = Math.min(10, Math.max(1, n));
-  $$("#l-questions .qitem").forEach(el => el.classList.remove("current"));
-  const q = $("#lq-" + lCurrent); if (q) { q.classList.add("current"); q.scrollIntoView({ block: "center", behavior: "smooth" }); }
-  $$("#l-nums .qnum").forEach(b => b.classList.toggle("current", +b.dataset.q === lCurrent));
+  bindInputs();
+  $$(".qitem input, .qitem select").forEach(el => { const n = el.dataset.q; if (n && answers[n] !== undefined) restoreInput(el, answers[n]); });
+  markAnswered();
 }
-$$("#l-nums .qnum").forEach(b => b.addEventListener("click", () => lSetCurrent(+b.dataset.q)));
-$("#l-prev").addEventListener("click", () => lSetCurrent(lCurrent - 1));
-$("#l-next").addEventListener("click", () => lSetCurrent(lCurrent + 1));
-document.addEventListener("change", e => {
-  if (e.target.name && e.target.name.startsWith("lq"))
-    $(`#l-nums .qnum[data-q="${e.target.name.slice(2)}"]`).classList.add("answered");
-  if (e.target.id && e.target.id.startsWith("lf-"))
-    $(`#l-nums .qnum[data-q="${e.target.id.slice(3)}"]`).classList.toggle("answered", !!e.target.value.trim());
-});
-lSetCurrent(1);
+function restoreInput(el, val) {
+  if (el.type === "radio") el.checked = el.value === String(val);
+  else el.value = val;
+}
+function renderGroups(part) {
+  return part.groups.map(g => {
+    const qs = part.questions.filter(q => q.n >= g.range[0] && q.n <= g.range[1]);
+    let html = `<h3>Questions ${g.range[0]} – ${g.range[1]}</h3><p class="qinstr">${g.instr}</p>`;
+    if (g.type === "text" && g.formTitle) {
+      html += `<div class="formbox"><h4>${g.formTitle}</h4>` + qs.map(q => `
+        <div class="frow qitem" id="q-${q.n}"><span><span class="fnum">${q.n}</span>${q.label || q.q}</span>
+        <input type="text" data-q="${q.n}" autocomplete="off"></div>`).join("") + `</div>`;
+      return html;
+    }
+    if (g.type === "map") {
+      html += renderMap(part) + `<div class="qgrid">` + qs.map(q => `
+        <div class="qitem" id="q-${q.n}"><div class="qtext"><span class="qnumtag">${q.n}</span>${q.q}</div>
+        <select data-q="${q.n}"><option value="">Choose a letter...</option>${["A","B","C","D","E","F","G","H"].map(L => `<option value="${L}">${L}</option>`).join("")}</select></div>`).join("") + `</div>`;
+      return html;
+    }
+    html += `<div class="qgrid">` + qs.map(q => renderQuestion(q, g)).join("") + `</div>`;
+    return html;
+  }).join("");
+}
+function renderQuestion(q, g) {
+  const tag = `<span class="qnumtag">${q.n}</span>`;
+  if (q.type === "mcq" || q.type === "match") {
+    return `<div class="qitem" id="q-${q.n}"><div class="qtext">${tag}${q.q}</div>
+      ${q.opts.map((o, i) => `<label class="opt"><input type="radio" name="q${q.n}" data-q="${q.n}" value="${i}"> ${q.type === "match" ? String.fromCharCode(65 + i) + ". " : ""}${o}</label>`).join("")}</div>`;
+  }
+  if (q.type === "tfng" || q.type === "ynng") {
+    const opts = q.type === "tfng" ? ["TRUE", "FALSE", "NOT GIVEN"] : ["YES", "NO", "NOT GIVEN"];
+    return `<div class="qitem" id="q-${q.n}"><div class="qtext">${tag}${q.q}</div>
+      ${opts.map(o => `<label class="opt"><input type="radio" name="q${q.n}" data-q="${q.n}" value="${o}"> ${o}</label>`).join("")}</div>`;
+  }
+  if (q.type === "headings") {
+    const part = partsOf().find(p => p.questions.includes(q));
+    return `<div class="qitem" id="q-${q.n}"><div class="qtext">${tag}${q.q}</div>
+      <select data-q="${q.n}"><option value="">Choose a heading...</option>${part.headings.map((h, i) => `<option value="${i}">${h}</option>`).join("")}</select></div>`;
+  }
+  if (q.type === "matchinginfo") {
+    return `<div class="qitem" id="q-${q.n}"><div class="qtext">${tag}${q.q}</div>
+      <select data-q="${q.n}"><option value="">Choose a paragraph...</option>${["A","B","C","D","E"].map(L => `<option value="${L}">${L}</option>`).join("")}</select></div>`;
+  }
+  // text / short
+  return `<div class="qitem" id="q-${q.n}"><div class="qtext">${tag}${q.q || q.label}</div>
+    <input type="text" data-q="${q.n}" autocomplete="off"></div>`;
+}
+function renderMap(part) {
+  const boxes = part.map.places.map(pl => `
+    <g><rect x="${pl.x - 34}" y="${pl.y - 20}" width="68" height="40" rx="6" fill="#fff" stroke="#0a4a3e" stroke-width="1.5"/>
+    <text x="${pl.x}" y="${pl.y - 1}" text-anchor="middle" font-size="15" font-weight="bold" fill="#b3001b">${pl.L}</text>
+    <text x="${pl.x}" y="${pl.y + 14}" text-anchor="middle" font-size="10.5" fill="#333">${pl.label === "?" ? "" : pl.label}</text></g>`).join("");
+  return `<div class="mapwrap"><div style="font-weight:bold;margin-bottom:6px">${part.map.title}</div>
+  <svg viewBox="0 0 640 430" width="640" height="430">
+    <rect x="8" y="8" width="624" height="414" rx="10" fill="none" stroke="#c9ccd1"/>
+    <text x="320" y="34" text-anchor="middle" font-size="13" fill="#4a7a9e">~ ~ ~ sea ~ ~ ~</text>
+    <path d="M170 400 L170 130 L430 130 L520 130" stroke="#d9c27a" stroke-width="16" fill="none" opacity="0.6"/>
+    <text x="320" y="416" text-anchor="middle" font-size="12.5" fill="#555">▲ MAIN ENTRANCE ▲</text>
+    ${boxes}</svg></div>`;
+}
+function bindInputs() {
+  $$("#test-body input, #test-body select").forEach(el => {
+    el.addEventListener("change", () => { answers[el.dataset.q] = el.type === "radio" ? el.value : el.value; saveDraft(); markAnswered(); });
+    el.addEventListener("input", () => { if (el.type === "text") { answers[el.dataset.q] = el.value; saveDraft(); markAnswered(); } });
+    el.addEventListener("focus", () => { currentQ = +el.dataset.q; markAnswered(); $$(".qitem").forEach(x => x.classList.remove("current")); const qi = document.getElementById("q-" + currentQ); if (qi) qi.classList.add("current"); });
+  });
+}
+function saveDraft() { try { localStorage.setItem(`engnovate_draft_${TEST_ID}${PART ? "_p" + PART : ""}`, JSON.stringify(answers)); } catch {} }
+function loadDraft() { try { answers = JSON.parse(localStorage.getItem(`engnovate_draft_${TEST_ID}${PART ? "_p" + PART : ""}`) || "{}"); } catch { answers = {}; } }
 
-/* ---- audio player: fixed bar, play/pause, ±10s, red drag line ---- */
-const segDur = L_SEGMENTS.map(s => Math.max(2.5, s.split(/\s+/).length / 2.5));
-const totalDur = segDur.reduce((a, b) => a + b, 0);
-let segIdx = 0, intra = 0, playing = false, tickInt = null, finished = false;
-const cum = i => segDur.slice(0, i).reduce((a, b) => a + b, 0);
-const elapsed = () => Math.min(totalDur, cum(segIdx) + intra);
+/* ============ TIMER ============ */
+let timerInt = null;
+function startTimer(totalMins) {
+  let left = totalMins * 60;
+  const el = $("#t-timer");
+  const render = () => { const m = Math.ceil(left / 60); el.textContent = m + (m === 1 ? " minute" : " minutes") + " remaining"; if (left <= 300) el.style.color = "#b3001b"; };
+  render();
+  timerInt = setInterval(() => { left--; render(); if (left <= 0) { clearInterval(timerInt); finishTest(true); } }, 1000);
+}
+
+/* ============ START ============ */
+function startTest() {
+  MODE = document.querySelector('input[name="mode"]:checked').value;
+  $("#view-status").hidden = true;
+  $("#view-test").hidden = false;
+  loadDraft();
+  buildBottomBar();
+  showPart(currentPart);
+  gotoQ(partsOf()[0].range[0]);
+  $("#t-prev").addEventListener("click", () => gotoQ(Math.max(partsOf()[0].range[0], currentQ - 1)));
+  $("#t-next").addEventListener("click", () => gotoQ(Math.min(partsOf()[partsOf().length - 1].range[1], currentQ + 1)));
+  $("#t-finish").addEventListener("click", () => finishTest(false));
+  if (MODULE === "listening") {
+    $("#audioctl").style.display = "";
+    initAudio();
+    startTimer(PART ? 12 : 32);
+  } else {
+    $("#audioctl").style.display = "none";
+    $("#a-progresswrap").style.display = "none";
+    $("#a-timewrap").style.display = "none";
+    startTimer(PART ? 20 : 60);
+  }
+}
+
+/* ============ LISTENING AUDIO (segment sequence) ============ */
+let playlist = [], segIdx = 0, segElapsed = 0, playing = false, audioDone = false, tickInt = null, pauseLeft = 0;
+function buildPlaylist() {
+  playlist = [];
+  if (!PART) playlist.push({ t: "announce", text: `This is your IELTS Listening ${TEST.title.replace("Listening ", "")}. You will hear a number of different recordings, and you will have to answer questions on what you hear. The test is in four parts.`, sec: null });
+  partsOf().forEach(sec => sec.segments.forEach(sg => playlist.push({ ...sg, section: sec.no, range: sec.range })));
+  playlist.forEach(sg => { sg.dur = sg.t === "pause" ? sg.sec : Math.max(2.2, (sg.text || "").split(/\s+/).length / 2.5); });
+}
+function voiceFor(sp) {
+  const vs = speechSynthesis.getVoices().filter(v => v.lang && v.lang.startsWith("en"));
+  const gb = vs.filter(v => v.lang === "en-GB");
+  const pick = name => (gb.concat(vs)).find(v => v.name.toLowerCase().includes(name));
+  if (sp === "f") return pick("female") || gb[0] || vs[0];
+  if (sp === "f2") return pick("zira") || pick("female") || gb[0] || vs[0];
+  if (sp === "m") return pick("male") || gb[1] || vs[1] || vs[0];
+  if (sp === "m2") return pick("david") || pick("male") || gb[1] || vs[0];
+  return gb[0] || vs[0];
+}
+const PITCH = { narrator: 1, f: 1.05, f2: 1.25, m: 0.85, m2: 0.7 };
+function totalDur() { return playlist.reduce((a, s) => a + s.dur, 0); }
+function elapsedTotal() { return playlist.slice(0, segIdx).reduce((a, s) => a + s.dur, 0) + segElapsed; }
 const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
-$("#l-dur").textContent = fmt(totalDur);
-
-function gbVoice() {
-  const vs = speechSynthesis.getVoices();
-  return vs.find(v => v.lang === "en-GB") || vs.find(v => v.lang && v.lang.startsWith("en")) || null;
-}
-function speakSegment() {
-  speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(L_SEGMENTS[segIdx]);
-  const v = gbVoice(); if (v) u.voice = v;
-  u.lang = "en-GB";
-  u.rate = parseFloat($("#l-speed").value);
-  u.volume = parseFloat($("#l-vol").value);
-  u.onend = () => { if (!playing) return; if (segIdx < L_SEGMENTS.length - 1) { segIdx++; intra = 0; speakSegment(); } else { stopAudio(true); } };
-  u.onerror = () => {};
-  speechSynthesis.speak(u);
-}
 function drawProgress() {
-  const f = totalDur ? elapsed() / totalDur : 0;
-  $("#l-progress").style.width = (f * 100) + "%";
-  $("#l-knob").style.left = (f * 100) + "%";
-  $("#l-cur").textContent = fmt(elapsed());
+  const f = totalDur() ? elapsedTotal() / totalDur() : 0;
+  $("#a-progress").style.width = (f * 100) + "%";
+  $("#a-knob").style.left = (f * 100) + "%";
+  $("#a-cur").textContent = fmt(elapsedTotal());
 }
-function startTick() {
+function setSectionUI(secNo) {
+  const sec = TEST.sections.find(s => s.no === secNo);
+  if (sec) $("#a-section").textContent = `Section ${secNo} · Questions ${sec.range[0]}–${sec.range[1]}`;
+  if (secNo !== currentPart && !PART) showPart(secNo);
+  if (secNo !== currentPart && PART) { /* part practice: single section */ }
+  $$("#bottombar .qnum").forEach(b => b.classList.toggle("playing", partOfQ(+b.dataset.q) === secNo));
+}
+function playSegment() {
+  const sg = playlist[segIdx];
+  if (!sg) { stopAudio(true); return; }
+  segElapsed = 0;
+  if (sg.section) setSectionUI(sg.section);
+  if (sg.t === "pause") {
+    pauseLeft = sg.sec;
+    $("#a-status").textContent = MODE === "practice" ? "Preparation time — look at the questions" : "Preparation time";
+    $("#prepchip").hidden = MODE !== "practice";
+    $("#prep-left").textContent = pauseLeft;
+    clearInterval(tickInt);
+    tickInt = setInterval(() => {
+      if (!playing) return;
+      pauseLeft--; segElapsed++;
+      $("#prep-left").textContent = Math.max(0, pauseLeft);
+      drawProgress();
+      if (pauseLeft <= 0) { $("#prepchip").hidden = true; nextSegment(); }
+    }, 1000);
+    return;
+  }
+  $("#prepchip").hidden = true;
+  $("#a-status").textContent = "Audio is playing";
+  const u = new SpeechSynthesisUtterance(sg.text);
+  const v = voiceFor(sg.sp || "narrator"); if (v) u.voice = v;
+  u.lang = "en-GB";
+  u.pitch = PITCH[sg.sp || "narrator"] || 1;
+  u.rate = parseFloat($("#a-speed").value);
+  u.volume = parseFloat($("#a-vol").value);
+  u.onend = () => { if (playing) nextSegment(); };
+  u.onerror = () => { if (playing) nextSegment(); };
+  speechSynthesis.speak(u);
   clearInterval(tickInt);
-  tickInt = setInterval(() => {
-    intra += 0.2 * parseFloat($("#l-speed").value);
-    if (intra > segDur[segIdx]) intra = segDur[segIdx];
-    drawProgress();
-  }, 200);
+  tickInt = setInterval(() => { segElapsed += 0.2 * parseFloat($("#a-speed").value); if (segElapsed > sg.dur) segElapsed = sg.dur; drawProgress(); }, 200);
 }
-function playAudio() {
-  if (finished) { segIdx = 0; intra = 0; finished = false; }
-  playing = true; $("#l-play").textContent = "⏸";
-  $("#l-status").textContent = "Audio is playing";
-  speakSegment(); startTick();
+function nextSegment() { segIdx++; segElapsed = 0; if (segIdx >= playlist.length) { stopAudio(true); return; } playSegment(); }
+function startAudio() {
+  if (audioDone) { segIdx = 0; audioDone = false; }
+  playing = true; $("#a-play").textContent = "⏸";
+  if (speechSynthesis.paused) { speechSynthesis.resume(); if (playlist[segIdx] && playlist[segIdx].t === "pause") { /* pause timer resumes via flag */ } return; }
+  playSegment();
 }
 function pauseAudio() {
-  playing = false; $("#l-play").textContent = "▶";
-  $("#l-status").textContent = "Audio is paused";
-  speechSynthesis.pause(); clearInterval(tickInt); drawProgress();
+  playing = false; $("#a-play").textContent = "▶"; $("#a-status").textContent = "Audio is paused";
+  speechSynthesis.pause();
 }
 function stopAudio(done) {
-  playing = false; finished = !!done; clearInterval(tickInt);
-  $("#l-play").textContent = "▶";
-  $("#l-status").textContent = done ? "Audio finished — press play to listen again" : "Audio is ready";
-  if (done) { segIdx = L_SEGMENTS.length - 1; intra = segDur[segIdx]; }
+  playing = false; audioDone = done; clearInterval(tickInt);
+  $("#a-play").textContent = "▶";
+  $("#a-status").textContent = done ? "Audio finished" : "Audio is ready";
+  if (done) { segIdx = playlist.length - 1; segElapsed = playlist[segIdx].dur; }
   drawProgress();
 }
-$("#l-play").addEventListener("click", () => {
-  if (playing) { pauseAudio(); return; }
-  if (speechSynthesis.paused && !finished && (segIdx || intra)) {
-    playing = true; $("#l-play").textContent = "⏸";
-    $("#l-status").textContent = "Audio is playing";
-    speechSynthesis.resume(); startTick(); return;
-  }
-  playAudio();
-});
 function seekTo(seconds) {
-  seconds = Math.max(0, Math.min(totalDur - 0.1, seconds));
+  if (MODE === "exam") return;
+  seconds = Math.max(0, Math.min(totalDur() - 0.1, seconds));
   let acc = 0, i = 0;
-  while (i < segDur.length - 1 && acc + segDur[i] <= seconds) { acc += segDur[i]; i++; }
-  segIdx = i; intra = seconds - acc; finished = false;
-  if (playing) speakSegment(); drawProgress();
+  while (i < playlist.length - 1 && acc + playlist[i].dur <= seconds) { acc += playlist[i].dur; i++; }
+  speechSynthesis.cancel();
+  segIdx = i; segElapsed = seconds - acc; audioDone = false;
+  if (playing) playSegment(); else drawProgress();
 }
-$("#l-fwd").addEventListener("click", () => seekTo(elapsed() + 10));
-$("#l-back").addEventListener("click", () => seekTo(elapsed() - 10));
-$("#l-progresswrap").addEventListener("click", e => {
-  const r = e.currentTarget.getBoundingClientRect();
-  seekTo(((e.clientX - r.left) / r.width) * totalDur);
-});
-$("#l-speed").addEventListener("change", () => { if (playing) speakSegment(); });
-drawProgress();
-
-$("#l-finish").addEventListener("click", () => {
-  pauseAudio();
-  let score = 0, lines = [];
-  L_MCQ.forEach(item => {
-    const sel = document.querySelector(`input[name="lq${item.n}"]:checked`);
-    const ok = sel && +sel.value === item.a;
-    if (ok) score++;
-    lines.push(`<div class="${ok ? "right" : "wrong"}">Q${item.n}: ${ok ? "✓ Correct" : "✗ Correct answer: " + item.opts[item.a]}</div>`);
-  });
-  L_FORM.forEach(f => {
-    const val = ($("#lf-" + f.n).value || "").toLowerCase().replace(/[\s-]/g, "");
-    const ok = f.a.includes(val);
-    if (ok) score++;
-    lines.push(`<div class="${ok ? "right" : "wrong"}">Q${f.n}: ${ok ? "✓ Correct" : "✗ Check the spelling / number and try again"}</div>`);
-  });
-  const box = $("#l-result");
-  box.hidden = false;
-  box.innerHTML = `<h4>Listening Part 1 — Score: ${score} / 10</h4>` + lines.join("");
-  box.scrollIntoView({ behavior: "smooth" });
-});
-
-/* ================= READING ================= */
-const R_HEADINGS = ["i. A problem that nearly destroyed the lake", "ii. Volunteers take the first step", "iii. Wildlife returns to the water", "iv. A famous visitor attraction", "v. Where the dirty water came from", "vi. Rules for the future", "vii. A lake in another country", "viii. The cost of the clean-up"];
-const R_PARAS = [
-  { tag: "A", text: "Millbrook Lake, in the middle of the city park, was once so polluted that nothing could live in it. By the 1990s the water was dark and smelled badly, and local people had stopped walking near it. Council reports from the time describe the lake as effectively dead.", a: 0 },
-  { tag: "B", text: "The pollution had not come from one accident. For decades, small factories along the Mill Brook stream had washed chemicals into the water, and rain carried oil and litter from the roads into the lake after every storm.", a: 4 },
-  { tag: "C", text: "In 2005, a group of local residents decided to act. They formed the Friends of Millbrook Lake and began by removing rubbish from the banks every weekend. Their work persuaded the council to fund a proper cleaning programme.", a: 1 },
-  { tag: "D", text: "The results came slowly, but they came. Native plants were put back along the edges, and within five years frogs had returned. Today the lake is home to herons, kingfishers and more than twenty kinds of fish — a sight nobody expected to see again.", a: 2 },
-  { tag: "E", text: "To protect the lake, new rules now limit what can be built near the stream, and factories must treat their water before it leaves their land. The Friends still test the water every month, so that any new problem is found early.", a: 5 }
-];
-const R_TFNG = [
-  { n: 6, q: "In the 1990s, local people avoided walking near Millbrook Lake.", a: "TRUE" },
-  { n: 7, q: "The council paid for the very first clean-up work in 2005.", a: "FALSE" },
-  { n: 8, q: "Kingfishers were the first animals to return to the lake.", a: "NOT GIVEN" }
-];
-$("#r-passage").innerHTML = `<h4>The Return of Millbrook Lake</h4>` + R_PARAS.map(p =>
-  `<p><span class="para-tag">Paragraph ${p.tag}</span><br>${p.text}</p>`).join("");
-$("#r-match").innerHTML = R_PARAS.map((p, i) => `
-  <div class="qitem" id="rq-${i + 1}">
-    <div class="qtext"><span class="qnumtag">${i + 1}</span>Paragraph ${p.tag}</div>
-    <select id="ra-${i + 1}"><option value="">Choose a heading...</option>
-    ${R_HEADINGS.map((h, hi) => `<option value="${hi}">${h}</option>`).join("")}</select>
-  </div>`).join("");
-$("#r-tfng").innerHTML = R_TFNG.map(item => `
-  <div class="qitem" id="rq-${item.n}">
-    <div class="qtext"><span class="qnumtag">${item.n}</span>${item.q}</div>
-    ${["TRUE", "FALSE", "NOT GIVEN"].map(o => `<label class="opt"><input type="radio" name="rq${item.n}" value="${o}"> ${o}</label>`).join("")}
-  </div>`).join("");
-$("#r-nums").innerHTML = Array.from({ length: 8 }, (_, i) =>
-  `<button class="qnum" data-q="${i + 1}">${i + 1}</button>`).join("");
-let rCurrent = 1;
-function rSetCurrent(n) {
-  rCurrent = Math.min(8, Math.max(1, n));
-  $$("#r-questions .qitem").forEach(el => el.classList.remove("current"));
-  const q = $("#rq-" + rCurrent); if (q) { q.classList.add("current"); q.scrollIntoView({ block: "center", behavior: "smooth" }); }
-  $$("#r-nums .qnum").forEach(b => b.classList.toggle("current", +b.dataset.q === rCurrent));
-}
-$$("#r-nums .qnum").forEach(b => b.addEventListener("click", () => rSetCurrent(+b.dataset.q)));
-$("#r-prev").addEventListener("click", () => rSetCurrent(rCurrent - 1));
-$("#r-next").addEventListener("click", () => rSetCurrent(rCurrent + 1));
-document.addEventListener("change", e => {
-  if (e.target.id && e.target.id.startsWith("ra-"))
-    $(`#r-nums .qnum[data-q="${e.target.id.slice(3)}"]`).classList.toggle("answered", e.target.value !== "");
-  if (e.target.name && e.target.name.startsWith("rq"))
-    $(`#r-nums .qnum[data-q="${e.target.name.slice(2)}"]`).classList.add("answered");
-});
-rSetCurrent(1);
-$("#r-finish").addEventListener("click", () => {
-  let score = 0, lines = [];
-  R_PARAS.forEach((p, i) => {
-    const ok = $("#ra-" + (i + 1)).value === String(p.a);
-    if (ok) score++;
-    lines.push(`<div class="${ok ? "right" : "wrong"}">Q${i + 1}: ${ok ? "✓ Correct" : "✗ Correct heading: " + R_HEADINGS[p.a]}</div>`);
-  });
-  R_TFNG.forEach(item => {
-    const sel = document.querySelector(`input[name="rq${item.n}"]:checked`);
-    const ok = sel && sel.value === item.a;
-    if (ok) score++;
-    lines.push(`<div class="${ok ? "right" : "wrong"}">Q${item.n}: ${ok ? "✓ Correct" : "✗ Correct answer: " + item.a}</div>`);
-  });
-  const box = $("#r-result");
-  box.hidden = false;
-  box.innerHTML = `<h4>Reading Part 1 — Score: ${score} / 8</h4>` + lines.join("");
-  box.scrollIntoView({ behavior: "smooth" });
-});
-
-/* ================= WRITING ================= */
-const W_TASKS = [
-  {
-    title: "Part 1", instr: "You should spend about 20 minutes on this task. Write at least 150 words.", min: 150,
-    body: `<p><i>The table below shows how many people of different ages visited a city museum in two years.</i></p>
-    <p><b>Summarise the information by selecting and reporting the main features, and make comparisons where relevant.</b></p>
-    <table><tr><th>Age group</th><th>2019 (thousands)</th><th>2024 (thousands)</th></tr>
-    <tr><td>Under 18</td><td>42</td><td>65</td></tr>
-    <tr><td>18 – 30</td><td>58</td><td>74</td></tr>
-    <tr><td>31 – 50</td><td>66</td><td>61</td></tr>
-    <tr><td>51 – 65</td><td>39</td><td>44</td></tr>
-    <tr><td>Over 65</td><td>25</td><td>38</td></tr></table>`
-  },
-  {
-    title: "Part 2", instr: "You should spend about 40 minutes on this task. Write at least 250 words.", min: 250,
-    body: `<p><b>Some people think that university education should be free for all students.</b></p>
-    <p>To what extent do you agree or disagree?</p>
-    <p>Give reasons for your answer and include any relevant examples from your own knowledge or experience.</p>`
+function initAudio() {
+  buildPlaylist();
+  $("#a-dur").textContent = fmt(totalDur());
+  drawProgress();
+  if (MODE === "exam") {
+    ["a-play", "a-back", "a-fwd", "a-speed", "a-vol"].forEach(id => $("#" + id).disabled = true);
+    $("#a-progresswrap").classList.add("locked");
+    $("#a-status").textContent = "Exam Mode — audio plays once";
+    setTimeout(() => { playing = true; playSegment(); }, 600);
   }
-];
-let wPart = 0; const wTexts = ["", ""];
-function wShow(i) {
-  wTexts[wPart] = $("#w-text").value;
-  wPart = i;
-  $("#w-parttitle").textContent = W_TASKS[i].title;
-  $("#w-partinstr").textContent = W_TASKS[i].instr;
-  $("#w-task").innerHTML = W_TASKS[i].body;
-  $("#w-text").value = wTexts[i];
-  wCount();
-  $("#w-num1").classList.toggle("current", i === 0);
-  $("#w-num2").textContent = i === 1 ? "current" : "0 of 1";
-  $("#w-num2").style.fontWeight = i === 1 ? "bold" : "normal";
+  $("#a-play").addEventListener("click", () => { if (MODE === "exam") return; playing ? pauseAudio() : startAudio(); });
+  $("#a-fwd").addEventListener("click", () => seekTo(elapsedTotal() + 10));
+  $("#a-back").addEventListener("click", () => seekTo(elapsedTotal() - 10));
+  $("#a-progresswrap").addEventListener("click", e => { if (MODE === "exam") return; const r = e.currentTarget.getBoundingClientRect(); seekTo(((e.clientX - r.left) / r.width) * totalDur()); });
+  $("#a-speed").addEventListener("change", () => { if (playing && playlist[segIdx].t !== "pause") { speechSynthesis.cancel(); playSegment(); } });
+  $("#prep-skip").addEventListener("click", () => { if (playlist[segIdx] && playlist[segIdx].t === "pause") { $("#prepchip").hidden = true; nextSegment(); } });
 }
-function wCount() {
-  const words = $("#w-text").value.trim().split(/\s+/).filter(Boolean);
-  $("#w-count").textContent = $("#w-text").value.trim() ? words.length : 0;
+
+/* ============ FINISH / MARKING / RESULTS ============ */
+function isCorrect(q) {
+  const val = answers[q.n];
+  if (val === undefined || val === "") return null;
+  if (typeof q.a === "number") return +val === q.a;
+  if (q.type === "text" || q.type === "short") return q.a.some(x => norm(x) === norm(val));
+  return String(val) === String(q.a);
 }
-$("#w-text").addEventListener("input", wCount);
-$("#w-next").addEventListener("click", () => wShow(Math.min(1, wPart + 1)));
-$("#w-prev").addEventListener("click", () => wShow(Math.max(0, wPart - 1)));
-$("#w-num1").addEventListener("click", () => wShow(0));
-$("#w-num2").addEventListener("click", () => wShow(1));
-$("#w-finish").addEventListener("click", () => {
-  wTexts[wPart] = $("#w-text").value;
-  const counts = wTexts.map(t => (t.trim() ? t.trim().split(/\s+/).filter(Boolean).length : 0));
-  toast(`Writing saved — Part 1: ${counts[0]} words (target ${W_TASKS[0].min}+), Part 2: ${counts[1]} words (target ${W_TASKS[1].min}+). Checking comes in the Writing phase.`);
-});
-wShow(0);
+async function saveAttempt(rec) {
+  const all = JSON.parse(localStorage.getItem("engnovate_attempts") || "[]");
+  rec.attempt_number = all.filter(a => a.test_id === rec.test_id && a.user_email === rec.user_email).length + 1;
+  all.push(rec);
+  localStorage.setItem("engnovate_attempts", JSON.stringify(all));
+  const cfg = window.ENGNOVATE_CONFIG || {}, s = session();
+  if (cfg.SUPABASE_ANON_KEY && s && s.access_token && !s.demo) {
+    try {
+      await fetch(cfg.SUPABASE_URL + "/rest/v1/attempts", {
+        method: "POST",
+        headers: { "apikey": cfg.SUPABASE_ANON_KEY, "Authorization": "Bearer " + s.access_token, "Content-Type": "application/json", "Prefer": "return=minimal" },
+        body: JSON.stringify({ user_id: s.user.id, test_id: rec.test_id, provider: rec.provider, module: rec.module, part_id: rec.part_id, attempt_number: rec.attempt_number, submitted_at: new Date().toISOString(), answers: rec.answers, total_questions: rec.total, correct_count: rec.correct, incorrect_count: rec.incorrect, unanswered_count: rec.unanswered, raw_score: rec.correct, band: rec.band, time_taken_seconds: rec.time_taken_seconds, question_performance: rec.question_performance, section_performance: rec.section_performance, status: "submitted" })
+      });
+    } catch (e) { /* local copy is kept regardless */ }
+  }
+}
+let lastResult = null;
+function finishTest(auto) {
+  if (finished) return;
+  if (!auto && !confirm("Finish the test now? You cannot change answers after this.")) return;
+  finished = true;
+  clearInterval(timerInt); clearInterval(tickInt);
+  try { speechSynthesis.cancel(); } catch {}
+  const qs = allQuestions();
+  let correct = 0, blank = 0;
+  const qperf = qs.map(q => { const c = isCorrect(q); if (c === true) correct++; else if (c === null) blank++; return { n: q.n, type: q.type, correct: c }; });
+  const wrong = qs.length - correct - blank;
+  const band = PART ? null : bandFor(MODULE, correct);
+  const secs = partsOf().map(p => {
+    const pq = p.questions; const pc = pq.filter(q => isCorrect(q) === true).length;
+    return { part: p.no, correct: pc, total: pq.length };
+  });
+  const timeTaken = Math.round((Date.now() - startedAt) / 1000);
+  const s = session();
+  lastResult = { test_id: TEST_ID, provider: CAT.provider || "", module: MODULE, part_id: PART ? "part-" + PART : null, user_email: s ? s.user.email : "", answers, total: qs.length, correct, incorrect: wrong, unanswered: blank, band, time_taken_seconds: timeTaken, question_performance: qperf, section_performance: secs, submitted_at: new Date().toISOString() };
+  saveAttempt(lastResult);
+  try { localStorage.removeItem(`engnovate_draft_${TEST_ID}${PART ? "_p" + PART : ""}`); } catch {}
+  $("#view-test").hidden = true;
+  $("#view-result").hidden = false;
+  $("#r-title").textContent = `${TEST.title}${PART ? " — Part " + PART + " Practice" : ""} · Result`;
+  $("#r-score").textContent = `${correct}/${qs.length}`;
+  $("#r-band").textContent = band ? band.toFixed(1) : "—";
+  $("#r-time").textContent = `${Math.floor(timeTaken / 60)}m ${timeTaken % 60}s`;
+  $("#r-correct").textContent = `✓ ${correct} correct`;
+  $("#r-wrong").textContent = `✗ ${wrong} incorrect`;
+  $("#r-blank").textContent = `– ${blank} unanswered`;
+  $("#r-sections").innerHTML = secs.map(x => `<div class="secperf"><span>Part ${x.part} · Questions ${partsOf().find(p => p.no === x.part).range.join("–")}</span><b>${x.correct} / ${x.total}</b></div>`).join("");
+  window.scrollTo(0, 0);
+}
+$("#r-review").addEventListener("click", buildReview);
+
+/* ============ DETAILED REVIEW ============ */
+function answerText(q, val) {
+  if (val === undefined || val === "") return "Not answered";
+  if (typeof q.a === "number") return (q.type === "match" ? String.fromCharCode(65 + +val) + ". " : "") + q.opts[+val];
+  return String(val);
+}
+function correctText(q) {
+  if (typeof q.a === "number") return (q.type === "match" ? String.fromCharCode(65 + q.a) + ". " : "") + q.opts[q.a];
+  if (Array.isArray(q.a) && (q.type === "text" || q.type === "short")) return q.a[0];
+  return String(q.a);
+}
+function buildReview() {
+  $("#view-result").hidden = true;
+  $("#view-review").hidden = false;
+  const qs = allQuestions();
+  $("#rv-questions").innerHTML = qs.map(q => {
+    const c = isCorrect(q);
+    const st = c === true ? `<span class="st-ok">✓ Correct</span>` : c === null ? `<span class="st-skip">– Not answered</span>` : `<span class="st-bad">✗ Incorrect</span>`;
+    return `<div class="rv-q" data-q="${q.n}">
+      <b>Question ${q.n}</b> · ${st}
+      <p>${q.q || q.label || ""}</p>
+      <p>Your answer: <b>${answerText(q, answers[q.n])}</b><br>Correct answer: <b>${correctText(q)}</b></p>
+      <button class="trapbtn" data-trap="${q.n}">🎯 What was the trap here?</button></div>`;
+  }).join("");
+  if (MODULE === "listening") {
+    $("#rv-source").innerHTML = `<h4>Transcript</h4>` + partsOf().map(sec => `
+      <h4>Section ${sec.no} — Questions ${sec.range[0]}–${sec.range[1]}</h4>
+      ${sec.segments.map((sg, i) => sg.text ? `<div class="seg" id="seg-${sec.no}-${i}">${sg.t === "speech" ? `<b>${sg.sp === "f" || sg.sp === "f2" ? "Speaker:" : "Speaker:"}</b> ` : ""}${sg.text}</div>` : "").join("")}`).join("");
+  } else {
+    $("#rv-source").innerHTML = partsOf().map(p => `
+      <h4>Part ${p.no} — ${p.title}</h4>
+      ${p.paras.map((para, i) => `<p id="para-${p.no}-${i}"><b>${para.tag}</b> · ${para.text}</p>`).join("")}`).join("");
+  }
+  $$("#rv-questions .rv-q").forEach(el => el.addEventListener("click", e => {
+    if (e.target.dataset.trap) return;
+    selectReviewQ(+el.dataset.q);
+  }));
+  $$("[data-trap]").forEach(b => b.addEventListener("click", () => openTrap(+b.dataset.trap)));
+  selectReviewQ(qs[0].n);
+}
+function selectReviewQ(n) {
+  $$("#rv-questions .rv-q").forEach(el => el.classList.toggle("sel", +el.dataset.q === n));
+  $$("#rv-source .seg.hl, #rv-source mark").forEach(el => { if (el.tagName === "MARK") el.replaceWith(document.createTextNode(el.textContent)); else el.classList.remove("hl"); });
+  const q = allQuestions().find(x => x.n === n);
+  if (!q) return;
+  if (MODULE === "listening") {
+    const sec = partsOf().find(p => n >= p.range[0] && n <= p.range[1]);
+    const el = document.getElementById(`seg-${sec.no}-${q.anchor}`);
+    if (el) { el.classList.add("hl"); el.scrollIntoView({ block: "center", behavior: "smooth" }); }
+  } else {
+    const part = partsOf().find(p => n >= p.range[0] && n <= p.range[1]);
+    const pel = document.getElementById(`para-${part.no}-${q.anchor.p}`);
+    if (pel) {
+      if (q.anchor.quote && pel.textContent.includes(q.anchor.quote)) {
+        pel.innerHTML = pel.innerHTML.replace(q.anchor.quote, `<mark>${q.anchor.quote}</mark>`);
+      } else pel.classList.add("hl");
+      pel.scrollIntoView({ block: "center", behavior: "smooth" });
+    }
+  }
+}
+function openTrap(n) {
+  const q = allQuestions().find(x => x.n === n);
+  $("#trap-body").innerHTML = `
+    <p><b>Question ${n}:</b> ${q.q || q.label || ""}</p>
+    <p>Correct answer: <b>${correctText(q)}</b><br>Your answer: <b>${answerText(q, answers[q.n])}</b></p>
+    <p>${q.trap}</p>
+    <p style="color:#666;font-size:13.5px">Tip: read the trap, then find the exact line in the ${MODULE === "listening" ? "transcript" : "passage"} on the review screen — the answer is always there, in the speaker's or writer's own words.</p>`;
+  $("#trapmodal").hidden = false;
+}
+$("#trap-close").addEventListener("click", () => $("#trapmodal").hidden = true);
+$("#trapmodal").addEventListener("click", e => { if (e.target.id === "trapmodal") $("#trapmodal").hidden = true; });
+$("#rv-back").addEventListener("click", () => { $("#view-review").hidden = true; $("#view-result").hidden = false; });

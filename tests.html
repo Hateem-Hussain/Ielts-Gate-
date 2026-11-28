@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mock Test — Hateem IELTS Learning</title>
+<link rel="stylesheet" href="landing.css">
+<link rel="stylesheet" href="tests.css">
+<script src="guard.js"></script>
+</head>
+<body>
+<header class="nav">
+  <a class="brandmark" href="index.html"><span class="cap">🎓</span><span class="brandtext"><b>HATEEM IELTS</b><small>LEARNING</small></span></a>
+  <nav class="links">
+    <a href="index.html">Home</a>
+    <a href="tests.html" class="active">Mock Test</a>
+    <a href="blog.html">Blog</a>
+    <a href="index.html#contact">Contact</a>
+  </nav>
+  <div class="navauth"><a class="btn ghost" href="app.html">My Progress</a></div>
+</header>
+
+<main class="testwrap">
+  <h1 id="page-title">Listening Mock Tests</h1>
+  <p class="sub2">Full tests in the real exam screen. Every attempt is saved — your card always shows your latest score and your best score.</p>
+
+  <div class="moduletabs">
+    <button class="mtab" data-module="listening">🎧 Listening</button>
+    <button class="mtab" data-module="reading">📖 Reading</button>
+    <button class="mtab disabled" disabled>✍️ Writing · Coming Soon</button>
+    <button class="mtab disabled" disabled>🎤 Speaking · Coming Soon</button>
+  </div>
+
+  <div class="providertabs">
+    <button class="ptab" data-tab="cambridge">Cambridge Tests</button>
+    <button class="ptab" data-tab="other">Other Test Providers</button>
+    <button class="ptab" data-tab="personalized">Personalized for Learning</button>
+  </div>
+
+  <div class="controls">
+    <input type="search" id="f-search" placeholder="Search tests...">
+    <select id="f-book"><option value="">All books / providers</option></select>
+    <select id="f-status">
+      <option value="">All tests</option>
+      <option value="done">Completed</option>
+      <option value="not">Not attempted</option>
+    </select>
+  </div>
+
+  <div id="cards" class="cards"></div>
+  <div class="center"><button id="loadmore" class="btn outline">Load More</button></div>
+  <p id="empty" class="empty" hidden>No tests match your search.</p>
+</main>
+
+<!-- Part practice panel -->
+<div id="partpanel" class="modal" hidden>
+  <div class="modalcard wide">
+    <button class="modalx" id="pp-close">✕</button>
+    <h3 id="pp-title">Specific Part Practice</h3>
+    <p class="pp-sub">Only the parts and question types that are really in this test.</p>
+    <div id="pp-body"></div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="fbar">© 2026 Hateem IELTS Learning · Practice material is original to Engnovate · Band scores are indicative</div>
+</footer>
+<script src="data.js"></script>
+<script src="tests.js"></script>
+</body>
+</html>

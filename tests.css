@@ -1,0 +1,37 @@
+.testwrap { max-width: 1164px; margin: 0 auto; padding: 34px 30px 70px; }
+.testwrap h1 { color: var(--green); font-size: 32px; margin: 0 0 8px; }
+.sub2 { color: var(--muted); margin: 0 0 24px; font-size: 15.5px; }
+.moduletabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+.mtab { padding: 11px 20px; border-radius: 999px; border: 1.5px solid #c9cfc4; background: #fff; font-size: 15px; font-weight: 600; cursor: pointer; }
+.mtab.active { background: var(--green); color: #fff; border-color: var(--green); }
+.mtab.disabled { opacity: .55; cursor: not-allowed; }
+.providertabs { display: flex; gap: 6px; border-bottom: 2px solid var(--line); margin-bottom: 20px; flex-wrap: wrap; }
+.ptab { padding: 10px 16px; background: none; border: 0; border-bottom: 3px solid transparent; font-size: 15px; font-weight: 600; color: var(--muted); cursor: pointer; margin-bottom: -2px; }
+.ptab.active { color: var(--green); border-bottom-color: var(--green); }
+.controls { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 22px; }
+.controls input, .controls select { padding: 11px 14px; border: 1.5px solid #c9cfc4; border-radius: 10px; font-size: 14.5px; background: #fff; }
+.controls input { flex: 1; min-width: 200px; }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 24px; }
+.tcard2 { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 7px; }
+.tcard2 h3 { margin: 0; color: var(--green-dark); font-size: 18px; }
+.tcard2 .prov { color: var(--muted); font-size: 13px; }
+.tcard2 .statusline { font-size: 14px; line-height: 1.65; color: #43554c; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 9px 0; }
+.tcard2 .statusline b { color: var(--green-dark); }
+.notatt { color: #98a29a; font-style: italic; }
+.badge2 { align-self: flex-start; background: #fdf1de; color: #9a6a14; font-weight: 700; font-size: 12px; padding: 5px 11px; border-radius: 999px; }
+.cardbtns { display: flex; gap: 8px; margin-top: auto; flex-wrap: wrap; }
+.btn-main2 { background: var(--green); color: #fff; border: 0; border-radius: 999px; padding: 10px 18px; font-weight: 600; font-size: 14px; cursor: pointer; }
+.btn-line2 { background: #fff; color: var(--green); border: 1.5px solid var(--green); border-radius: 999px; padding: 9px 16px; font-weight: 600; font-size: 14px; cursor: pointer; }
+.btn-main2:disabled, .btn-line2:disabled { opacity: .45; cursor: not-allowed; }
+.empty { text-align: center; color: var(--muted); padding: 30px 0; }
+.modal { position: fixed; inset: 0; background: rgba(10,20,16,.55); display: flex; align-items: center; justify-content: center; z-index: 60; padding: 18px; }
+.modalcard { background: #fff; border-radius: 14px; max-width: 560px; width: 100%; padding: 26px 28px; position: relative; max-height: 86vh; overflow-y: auto; }
+.modalcard.wide { max-width: 680px; }
+.modalcard h3 { margin: 0 0 6px; color: var(--green-dark); }
+.modalx { position: absolute; top: 12px; right: 12px; background: none; border: 0; font-size: 17px; cursor: pointer; }
+.pp-sub { color: var(--muted); font-size: 14px; margin: 0 0 14px; }
+.pgroup { border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin-bottom: 11px; display: flex; justify-content: space-between; gap: 12px; align-items: center; flex-wrap: wrap; }
+.pgroup b { color: var(--green-dark); }
+.pgroup small { display: block; color: var(--muted); margin-top: 3px; line-height: 1.5; max-width: 430px; }
+@media (max-width: 900px) { .cards { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 620px) { .cards { grid-template-columns: 1fr; } }

@@ -16,7 +16,7 @@ if (window.ASSET_DATA) {
     if (box) {
       box.innerHTML = "";
       const go = document.createElement("a");
-      go.className = "btn solid"; go.href = "app.html";
+      go.className = "btn solid"; go.href = "tests.html";
       go.textContent = "My Tests — " + (s.user.name || s.user.email);
       const out = document.createElement("button");
       out.className = "btn ghost"; out.textContent = "Logout";

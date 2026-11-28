@@ -47,13 +47,13 @@ img { max-width: 100%; display: block; }
 .hero h1 { font-size: 52px; line-height: 1.14; color: var(--green); margin: 0 0 18px; font-weight: 800; }
 .hero h1 span { color: var(--green); }
 .hero-text p { font-size: 16.5px; line-height: 1.7; color: var(--muted); max-width: 500px; margin: 0 0 26px; }
-.stats { display: flex; gap: 14px; margin-top: 40px; background: #fff; border-radius: 16px; padding: 16px 18px; box-shadow: 0 14px 34px rgba(7,54,44,.10); flex-wrap: wrap; }
+.stats { display: flex; gap: 14px; margin-top: 40px; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; box-shadow: 0 14px 34px rgba(7,54,44,.10); flex-wrap: wrap; }
 .stat { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 120px; }
 .sic { background: var(--green); color: #fff; width: 40px; height: 40px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 17px; flex: none; }
 .stat b { display: block; font-size: 17px; color: var(--green-dark); }
 .stat small { color: var(--muted); font-size: 12.5px; }
-.hero-img { position: relative; }
-.hero-img img { width: 100%; height: auto; max-height: 520px; object-fit: contain; filter: drop-shadow(0 22px 26px rgba(7,54,44,.18)); }
+.hero-img { position: relative; background: radial-gradient(ellipse 78% 62% at 50% 42%, #dcebe2 0%, #eef3e6 55%, rgba(238,243,230,0) 72%); border-radius: 24px; padding: 18px 10px 0; }
+.hero-img img { width: 100%; height: auto; max-height: 500px; object-fit: contain; filter: drop-shadow(0 22px 26px rgba(7,54,44,.18)); }
 .floatcard { position: absolute; background: #fff; border-radius: 12px; box-shadow: 0 14px 30px rgba(7,54,44,.18); padding: 10px 14px; font-size: 13px; display: flex; flex-direction: column; }
 .floatcard b { color: var(--green-dark); }
 .floatcard span { color: var(--muted); font-size: 12px; }
@@ -61,8 +61,8 @@ img { max-width: 100%; display: block; }
 .fc2 { bottom: 26px; left: -14px; }
 
 .about { display: grid; grid-template-columns: 1fr 1fr; gap: 54px; padding: 30px 38px 70px; max-width: 1240px; margin: 0 auto; align-items: center; }
-.about-img { position: relative; }
-.about-img img { width: 100%; height: auto; max-height: 480px; object-fit: contain; filter: drop-shadow(0 18px 22px rgba(7,54,44,.15)); }
+.about-img { position: relative; background: radial-gradient(ellipse 80% 64% at 50% 40%, #f3e3cf 0%, #f8efe0 55%, rgba(248,239,224,0) 72%); border-radius: 24px; padding: 16px 8px 0; }
+.about-img img { width: 100%; height: auto; max-height: 460px; object-fit: contain; filter: drop-shadow(0 18px 22px rgba(7,54,44,.15)); }
 .ratecard { position: absolute; bottom: 18px; right: 18px; background: #fff; border-radius: 12px; box-shadow: 0 12px 26px rgba(7,54,44,.16); padding: 12px 16px; display: flex; flex-direction: column; font-size: 13px; }
 .ratecard b { color: var(--green); }
 .ratecard span { color: var(--muted); font-size: 12px; }
@@ -80,12 +80,14 @@ img { max-width: 100%; display: block; }
 .band > * { max-width: 1164px; margin-left: auto; margin-right: auto; }
 .cards4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 30px; }
 .cards3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 30px; }
-.fcard { background: #fff; border-radius: 16px; padding: 26px 22px; }
+.fcard { background: #fff; border-radius: 16px; padding: 26px 22px; display: flex; flex-direction: column; border: 1px solid rgba(228,221,203,.7); }
+.fcard a { margin-top: auto; }
 .fcard h3 { margin: 0 0 8px; color: var(--green-dark); font-size: 18px; }
 .fcard p { color: var(--muted); font-size: 14.5px; line-height: 1.65; margin: 0 0 14px; }
 .fcard a { color: var(--green); font-weight: 600; font-size: 14px; }
 
-.section { padding: 62px 38px; max-width: 1240px; margin: 0 auto; }
+.section { padding: 64px 38px; max-width: 1240px; margin: 0 auto; }
+.section.white { background: #fff; max-width: none; padding-left: max(38px, calc((100% - 1164px) / 2)); padding-right: max(38px, calc((100% - 1164px) / 2)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 30px 0 26px; }
 .tile { border-radius: 16px; padding: 24px 20px; display: flex; flex-direction: column; gap: 5px; min-height: 130px; }
 .tile b { font-size: 19px; }
