@@ -57,7 +57,7 @@ const LISTENING_1 = {
       segments: [
         { t: "announce", text: "Now turn to Section 1." },
         { t: "instruct", text: "You will hear a telephone conversation between a receptionist at a community centre and a man who wants to book a cookery class. Before you listen, you have some time to look at Questions 1 to 10." },
-        { t: "pause", sec: 30 },
+        { t: "pause", sec: 35 },
         { t: "instruct", text: "Now listen carefully and answer Questions 1 to 10." },
         { t: "speech", sp: "f", text: "Hilltop Community Centre, good morning. How can I help you?" },
         { t: "speech", sp: "m", text: "Good morning. My friend Priya told me about your cookery classes. I saw them on the website too, and in the newspaper, but Priya mentioned them first, so I thought I would call." },
@@ -76,7 +76,7 @@ const LISTENING_1 = {
         { t: "speech", sp: "f", text: "Doors open at ten. The class before finishes at ten fifteen, and your class starts at ten thirty, in Room 6. Our office is in Room 4 if you need us." },
         { t: "speech", sp: "m", text: "Room 6, ten thirty. Thank you very much." },
         { t: "announce", text: "That is the end of Section 1. You now have some time to check your answers." },
-        { t: "pause", sec: 20 }
+        { t: "pause", sec: 30 }
       ]
     },
     {
@@ -113,7 +113,7 @@ const LISTENING_1 = {
       segments: [
         { t: "announce", text: "Now turn to Section 2." },
         { t: "instruct", text: "You will hear a guide talking to visitors at a lighthouse visitor centre. Before you listen, you have some time to look at Questions 11 to 20." },
-        { t: "pause", sec: 30 },
+        { t: "pause", sec: 35 },
         { t: "instruct", text: "Now listen carefully and answer Questions 11 to 20." },
         { t: "speech", sp: "f", text: "Welcome to Seabird Lighthouse. A wooden tower was first planned here in 1820, but the stone lighthouse you see today was built in 1874. The lamp was replaced much later, in 1901." },
         { t: "speech", sp: "f", text: "The visitor centre is open every day, but please note: you can only climb to the top of the lighthouse on a guided tour. Tours leave at eleven and at two." },
@@ -125,7 +125,7 @@ const LISTENING_1 = {
         { t: "speech", sp: "f", text: "Follow the path up to the lighthouse, letter F. Just beyond it, overlooking the sea, is the café, letter E." },
         { t: "speech", sp: "f", text: "Down at the pier there is a small hut — that is the first aid point, letter G. And finally, behind the car park there is a grass field with tables: the picnic area, letter H." },
         { t: "announce", text: "That is the end of Section 2. You now have some time to check your answers." },
-        { t: "pause", sec: 20 }
+        { t: "pause", sec: 30 }
       ]
     },
     {
@@ -149,7 +149,7 @@ const LISTENING_1 = {
       segments: [
         { t: "announce", text: "Now turn to Section 3." },
         { t: "instruct", text: "You will hear two students, Aisha and Ben, talking to their tutor about a presentation on bees. Before you listen, you have some time to look at Questions 21 to 30." },
-        { t: "pause", sec: 30 },
+        { t: "pause", sec: 35 },
         { t: "instruct", text: "Now listen carefully and answer Questions 21 to 30." },
         { t: "speech", sp: "f2", text: "So, we have chosen bees. I know you suggested birds, Dr Lee, but bees link perfectly with our last project on farming. And my uncle keeps bees, so we can get real photos." },
         { t: "speech", sp: "f", text: "Good choice. Now, the presentation must last fifteen minutes. Last term it was ten, I know, and with questions you will have twenty in total, but the talk itself is fifteen." },
@@ -165,7 +165,7 @@ const LISTENING_1 = {
         { t: "speech", sp: "m2", text: "Sure. And the handouts?" },
         { t: "speech", sp: "f2", text: "I pass the print shop on my way to class, so I will print the handouts." },
         { t: "announce", text: "That is the end of Section 3. You now have some time to check your answers." },
-        { t: "pause", sec: 20 }
+        { t: "pause", sec: 30 }
       ]
     },
     {
@@ -188,7 +188,7 @@ const LISTENING_1 = {
       segments: [
         { t: "announce", text: "Now turn to Section 4." },
         { t: "instruct", text: "You will hear a lecture about the importance of trees in cities. Before you listen, you have some time to look at Questions 31 to 40." },
-        { t: "pause", sec: 30 },
+        { t: "pause", sec: 35 },
         { t: "instruct", text: "Now listen carefully and answer Questions 31 to 40." },
         { t: "speech", sp: "m", text: "Good morning. Today I want to talk about urban trees. First, temperature. On a hot day, a street with trees can be five degrees cooler, mainly because trees lower temperatures by providing shade." },
         { t: "speech", sp: "m", text: "Second, air. Trees release oxygen, of course, but more importantly, a large tree can absorb as much carbon in a year as a small car produces." },

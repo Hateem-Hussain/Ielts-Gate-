@@ -212,7 +212,20 @@ function buildPlaylist() {
   playlist = [];
   if (!PART) playlist.push({ t: "announce", text: `This is your IELTS Listening ${TEST.title.replace("Listening ", "")}. You will hear a number of different recordings, and you will have to answer questions on what you hear. The test is in four parts.`, sec: null });
   partsOf().forEach(sec => sec.segments.forEach(sg => playlist.push({ ...sg, section: sec.no, range: sec.range })));
-  playlist.forEach(sg => { sg.dur = sg.t === "pause" ? sg.sec : Math.max(2.2, (sg.text || "").split(/\s+/).length / 2.5); });
+  // Measured from the reference recording: ~1.3s silence between spoken
+  // turns, ~1.8s after announcements/instructions. Insert real gap
+  // segments so the pacing feels like the exam recording, not a robot
+  // reading lines back to back.
+  const withGaps = [];
+  playlist.forEach((sg, i) => {
+    withGaps.push(sg);
+    const next = playlist[i + 1];
+    if (next && sg.t !== "pause" && next.t !== "pause") {
+      withGaps.push({ t: "gap", sec: sg.t === "speech" ? 1.3 : 1.8, section: sg.section, range: sg.range });
+    }
+  });
+  playlist = withGaps;
+  playlist.forEach(sg => { sg.dur = (sg.t === "pause" || sg.t === "gap") ? sg.sec : Math.max(2.2, (sg.text || "").split(/\s+/).length / 2.5); });
 }
 function voiceFor(sp) {
   const vs = speechSynthesis.getVoices().filter(v => v.lang && v.lang.startsWith("en"));
@@ -246,11 +259,13 @@ function playSegment() {
   if (!sg) { stopAudio(true); return; }
   segElapsed = 0;
   if (sg.section) setSectionUI(sg.section);
-  if (sg.t === "pause") {
+  if (sg.t === "pause" || sg.t === "gap") {
     pauseLeft = sg.sec;
-    $("#a-status").textContent = MODE === "practice" ? "Preparation time — look at the questions" : "Preparation time";
-    $("#prepchip").hidden = MODE !== "practice";
-    $("#prep-left").textContent = pauseLeft;
+    if (sg.t === "pause") {
+      $("#a-status").textContent = MODE === "practice" ? "Preparation time — look at the questions" : "Preparation time";
+      $("#prepchip").hidden = MODE !== "practice";
+      $("#prep-left").textContent = pauseLeft;
+    }
     clearInterval(tickInt);
     tickInt = setInterval(() => {
       if (!playing) return;
