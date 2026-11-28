@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login / Sign Up — Engnovate</title>
+<link rel="stylesheet" href="landing.css">
+<link rel="stylesheet" href="auth.css">
+</head>
+<body>
+<header class="nav">
+  <a class="logo" href="index.html">ENG<span>NOVATE</span></a>
+  <nav class="links">
+    <a href="index.html">Home</a>
+    <a href="app.html">Mock Test</a>
+    <a href="blog.html">Blog</a>
+    <a href="index.html#contact">Contact Us</a>
+  </nav>
+</header>
+
+<main class="authwrap">
+  <div class="authcard">
+    <h1 id="auth-title">Welcome back</h1>
+    <p class="authsub" id="auth-sub">Login to continue your mock tests. Tests are only available to registered students.</p>
+    <div id="demo-note" class="demonote" hidden>Demo mode: accounts are saved in this browser only. Add the Supabase publishable key in <b>config.js</b> to switch on real accounts.</div>
+
+    <div class="authtabs">
+      <button id="tab-login" class="atab active">Login</button>
+      <button id="tab-signup" class="atab">Sign Up</button>
+      <button id="tab-forgot" class="atab">Forgot Password</button>
+    </div>
+
+    <form id="form-login" class="aform">
+      <label>Email<input type="email" id="li-email" required autocomplete="email"></label>
+      <label>Password<input type="password" id="li-pass" required autocomplete="current-password"></label>
+      <button class="btn solid big full" type="submit">Login</button>
+    </form>
+
+    <form id="form-signup" class="aform" hidden>
+      <label>Full name<input type="text" id="su-name" required autocomplete="name"></label>
+      <label>Email<input type="email" id="su-email" required autocomplete="email"></label>
+      <label>Password (min 6 characters)<input type="password" id="su-pass" required minlength="6" autocomplete="new-password"></label>
+      <button class="btn solid big full" type="submit">Create Free Account</button>
+    </form>
+
+    <form id="form-forgot" class="aform" hidden>
+      <label>Email<input type="email" id="fp-email" required autocomplete="email"></label>
+      <button class="btn solid big full" type="submit">Send Reset Link</button>
+      <p class="fineprint">We will email you a link to set a new password.</p>
+    </form>
+
+    <form id="form-reset" class="aform" hidden>
+      <label>New password (min 6 characters)<input type="password" id="rp-pass" required minlength="6" autocomplete="new-password"></label>
+      <button class="btn solid big full" type="submit">Save New Password</button>
+    </form>
+
+    <div id="auth-msg" class="authmsg" hidden></div>
+  </div>
+</main>
+
+<footer class="footer"><div class="fbar" style="border:0;margin:0">© 2026 Engnovate. All rights reserved.</div></footer>
+<script src="config.js"></script>
+<script src="auth.js"></script>
+</body>
+</html>
