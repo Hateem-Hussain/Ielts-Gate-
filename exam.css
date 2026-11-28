@@ -147,3 +147,5 @@ button { font-family: inherit; }
 .modal[hidden] { display: none !important; }
 .st-back { display: inline-block; border: 2px solid #004643; color: #004643 !important; font-weight: 700; padding: 9px 18px; border-radius: 999px; text-decoration: none; background: #fff; }
 .st-back:hover { background: #004643; color: #fff !important; }
+
+[hidden] { display: none !important; }
