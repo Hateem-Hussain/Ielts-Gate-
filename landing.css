@@ -152,3 +152,5 @@ img { max-width: 100%; display: block; }
   .fcols { grid-template-columns: 1fr 1fr; }
   .fc1 { right: 8px; } .fc2 { left: 8px; }
 }
+.sic svg, .fic svg { width: 55%; height: 55%; display: block; }
+.sic, .fic { display: inline-flex; align-items: center; justify-content: center; }
