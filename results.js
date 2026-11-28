@@ -1,0 +1,135 @@
+// Results page — a separate route. Loads one saved attempt by ID and
+// renders the summary, question-by-question analysis and detailed review.
+// Refresh-safe: everything comes from the saved attempt record + test data.
+"use strict";
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const attemptId = new URLSearchParams(location.search).get("attempt");
+const attempts = JSON.parse(localStorage.getItem("engnovate_attempts") || "[]");
+const att = attempts.find(a => a.id === attemptId);
+const TARGET_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>';
+document.querySelector(".h3ic").innerHTML = TARGET_SVG;
+
+if (!att) {
+  document.querySelector(".resultview").innerHTML = `<div class="resultcard notfound">
+    <h1>Result not found</h1>
+    <p>This result link does not match any saved attempt on this device${window.ENGNOVATE_CONFIG && window.ENGNOVATE_CONFIG.SUPABASE_ANON_KEY ? "" : ""}.<br>Your attempts are listed on the Mock Tests page.</p>
+    <a class="btn-line" href="tests.html">Go to Mock Tests</a></div>`;
+  throw new Error("attempt not found");
+}
+const CONTENT = { "listening-1": LISTENING_1, "reading-1": READING_1, "listening-pers-1": LISTENING_P1, "reading-pers-1": READING_P1 };
+const TEST = CONTENT[att.test_id];
+const CAT = CATALOGUE.find(c => c.id === att.test_id) || {};
+const MODULE = att.module;
+const answers = att.answers || {};
+const partsOf = () => MODULE === "listening"
+  ? TEST.sections.filter(s => !att.part_id || s.no === +att.part_id.replace("part-", ""))
+  : TEST.passages.filter(p => !att.part_id || p.no === +att.part_id.replace("part-", ""));
+const allQuestions = () => partsOf().flatMap(p => p.questions);
+const norm = v => String(v == null ? "" : v).toLowerCase().replace(/[£.,;:!?'"]/g, "").replace(/\s+/g, " ").trim();
+function isCorrect(q) {
+  const val = answers[q.n];
+  if (val === undefined || val === "") return null;
+  if (typeof q.a === "number") return +val === q.a;
+  if (q.type === "text" || q.type === "short") return q.a.some(x => norm(x) === norm(val));
+  return String(val) === String(q.a);
+}
+function headingText(q, idx) { const part = partsOf().find(p => p.questions.includes(q)); return part && part.headings ? part.headings[idx] : String(idx); }
+function answerText(q, val) {
+  if (val === undefined || val === "") return "Not Answered";
+  if (q.type === "headings") return headingText(q, +val);
+  if (typeof q.a === "number") return (q.type === "match" ? String.fromCharCode(65 + +val) + ". " : "") + q.opts[+val];
+  return String(val);
+}
+function correctText(q) {
+  if (q.type === "headings") return headingText(q, q.a);
+  if (typeof q.a === "number") return (q.type === "match" ? String.fromCharCode(65 + q.a) + ". " : "") + q.opts[q.a];
+  if (Array.isArray(q.a) && (q.type === "text" || q.type === "short")) return q.a[0];
+  return String(q.a);
+}
+const TYPE_NAMES = { mcq: "Multiple Choice", text: "Completion", map: "Map Labelling", match: "Matching", headings: "Matching Headings", tfng: "True / False / Not Given", ynng: "Yes / No / Not Given", matchinginfo: "Matching Information", short: "Short Answer" };
+
+/* summary */
+const qs = allQuestions();
+const d = new Date(att.submitted_at);
+$("#r-title").textContent = `${TEST.title}${att.part_id ? " — Part " + att.part_id.replace("part-", "") + " Practice" : ""} · Result`;
+$("#r-meta").innerHTML = `
+  <div>Student: <b>${att.student_name || "Student"}</b></div>
+  <div>Test: <b>${TEST.title}</b></div>
+  <div>Provider: <b>${CAT.provider || att.provider || "—"}</b></div>
+  <div>Module: <b>${MODULE === "listening" ? "Listening" : "Reading"}</b></div>
+  <div>Date: <b>${d.toLocaleDateString()} · ${d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</b></div>
+  <div>Attempt: <b>#${att.attempt_number || 1}</b></div>`;
+$("#r-score").textContent = `${att.correct}/${att.total}`;
+$("#r-band").textContent = att.band ? att.band.toFixed(1) : "—";
+$("#r-time").textContent = `${Math.floor(att.time_taken_seconds / 60)}m ${att.time_taken_seconds % 60}s`;
+$("#r-correct").textContent = `✓ ${att.correct} correct`;
+$("#r-wrong").textContent = `✗ ${att.incorrect} incorrect`;
+$("#r-blank").textContent = `– ${att.unanswered} unanswered`;
+$("#r-sections").innerHTML = (att.section_performance || []).map(x =>
+  `<div class="secperf"><span>Part ${x.part}</span><b>${x.correct} / ${x.total}</b></div>`).join("");
+$("#src-name").textContent = MODULE === "listening" ? "transcript" : "passage";
+
+/* question-by-question */
+$("#qlist").innerHTML = qs.map(q => {
+  const c = isCorrect(q);
+  const st = c === true ? `<span class="st-ok">Correct</span>` : c === null ? `<span class="st-skip">Not Answered</span>` : `<span class="st-bad">Incorrect</span>`;
+  return `<div class="qrow">
+    <b>Question ${q.n}</b> · ${TYPE_NAMES[q.type] || q.type} · ${st}
+    <p>${q.q || q.label || ""}</p>
+    <p>Your Answer: <b>${answerText(q, answers[q.n])}</b><br>Correct Answer: <b>${correctText(q)}</b></p>
+    <button class="trapbtn" data-trap="${q.n}">${TARGET_SVG} What was the trap here?</button></div>`;
+}).join("");
+
+/* detailed review */
+$("#rv-questions").innerHTML = qs.map(q => {
+  const c = isCorrect(q);
+  const st = c === true ? `<span class="st-ok">✓ Correct</span>` : c === null ? `<span class="st-skip">– Not answered</span>` : `<span class="st-bad">✗ Incorrect</span>`;
+  return `<div class="rv-q" data-q="${q.n}"><b>Question ${q.n}</b> · ${st}
+    <p>${q.q || q.label || ""}</p>
+    <p>Your answer: <b>${answerText(q, answers[q.n])}</b><br>Correct answer: <b>${correctText(q)}</b></p>
+    <button class="trapbtn" data-trap="${q.n}">${TARGET_SVG} What was the trap here?</button></div>`;
+}).join("");
+if (MODULE === "listening") {
+  $("#rv-source").innerHTML = `<h4>Transcript</h4>` + partsOf().map(sec => `
+    <h4>Section ${sec.no} — Questions ${sec.range[0]}–${sec.range[1]}</h4>
+    ${sec.segments.map((sg, i) => sg.text ? `<div class="seg" id="seg-${sec.no}-${i}">${sg.text}</div>` : "").join("")}`).join("");
+} else {
+  $("#rv-source").innerHTML = partsOf().map(p => `
+    <h4>Part ${p.no} — ${p.title}</h4>
+    ${p.paras.map((para, i) => `<p id="para-${p.no}-${i}"><b>${para.tag}</b> · ${para.text}</p>`).join("")}`).join("");
+}
+function selectReviewQ(n) {
+  $$("#rv-questions .rv-q").forEach(el => el.classList.toggle("sel", +el.dataset.q === n));
+  $$("#rv-source .seg.hl").forEach(el => el.classList.remove("hl"));
+  $$("#rv-source mark").forEach(el => el.replaceWith(document.createTextNode(el.textContent)));
+  const q = qs.find(x => x.n === n);
+  if (!q) return;
+  if (MODULE === "listening") {
+    const sec = partsOf().find(p => n >= p.range[0] && n <= p.range[1]);
+    const el = document.getElementById(`seg-${sec.no}-${q.anchor}`);
+    if (el) { el.classList.add("hl"); el.scrollIntoView({ block: "center", behavior: "smooth" }); }
+  } else {
+    const part = partsOf().find(p => n >= p.range[0] && n <= p.range[1]);
+    const pel = document.getElementById(`para-${part.no}-${q.anchor.p}`);
+    if (pel) {
+      if (q.anchor.quote && pel.textContent.includes(q.anchor.quote)) pel.innerHTML = pel.innerHTML.replace(q.anchor.quote, `<mark>${q.anchor.quote}</mark>`);
+      else pel.classList.add("hl");
+      pel.scrollIntoView({ block: "center", behavior: "smooth" });
+    }
+  }
+}
+$$("#rv-questions .rv-q").forEach(el => el.addEventListener("click", e => { if (!e.target.closest("[data-trap]")) selectReviewQ(+el.dataset.q); }));
+$$("[data-trap]").forEach(b => b.addEventListener("click", () => openTrap(+b.dataset.trap)));
+function openTrap(n) {
+  const q = qs.find(x => x.n === n);
+  $("#trap-body").innerHTML = `
+    <p><b>Question ${n}:</b> ${q.q || q.label || ""}</p>
+    <p>Correct answer: <b>${correctText(q)}</b><br>Your answer: <b>${answerText(q, answers[q.n])}</b></p>
+    <p>${q.trap}</p>
+    <p style="color:#666;font-size:13.5px">Tip: read the trap, then find the exact line in the ${MODULE === "listening" ? "transcript" : "passage"} — the answer is always there, in the speaker's or writer's own words.</p>`;
+  $("#trapmodal").hidden = false;
+}
+$("#trap-close").addEventListener("click", () => $("#trapmodal").hidden = true);
+$("#trapmodal").addEventListener("click", e => { if (e.target.id === "trapmodal") $("#trapmodal").hidden = true; });
+selectReviewQ(qs[0].n);

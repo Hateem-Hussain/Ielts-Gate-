@@ -19,12 +19,12 @@ const CATALOGUE = [
   { id: "listening-2", module: "listening", tab: "cambridge", provider: "Cambridge-style Practice", book: "Book 21", testNo: 2, title: "Listening Test 2", playable: false, inProduction: true },
   { id: "listening-3", module: "listening", tab: "cambridge", provider: "Cambridge-style Practice", book: "Book 22", testNo: 1, title: "Listening Test 1", playable: false, inProduction: true },
   { id: "listening-idp-1", module: "listening", tab: "other", provider: "IDP-style Practice", book: "", testNo: 1, title: "Listening Test 1", playable: false, inProduction: true },
-  { id: "listening-pers-1", module: "listening", tab: "personalized", provider: "Engnovate Original", book: "", testNo: 1, title: "Personalized Listening 1", playable: false, inProduction: true },
+  { id: "listening-pers-1", module: "listening", tab: "personalized", provider: "Engnovate Original", book: "", testNo: 1, title: "Personalized Listening 1", playable: true },
   { id: "reading-1", module: "reading", tab: "cambridge", provider: "Cambridge-style Practice", book: "Book 21", testNo: 1, title: "Reading Test 1", playable: true },
   { id: "reading-2", module: "reading", tab: "cambridge", provider: "Cambridge-style Practice", book: "Book 21", testNo: 2, title: "Reading Test 2", playable: false, inProduction: true },
   { id: "reading-3", module: "reading", tab: "cambridge", provider: "Cambridge-style Practice", book: "Book 22", testNo: 1, title: "Reading Test 1", playable: false, inProduction: true },
   { id: "reading-idp-1", module: "reading", tab: "other", provider: "IDP-style Practice", book: "", testNo: 1, title: "Reading Test 1", playable: false, inProduction: true },
-  { id: "reading-pers-1", module: "reading", tab: "personalized", provider: "Engnovate Original", book: "", testNo: 1, title: "Personalized Reading 1", playable: false, inProduction: true }
+  { id: "reading-pers-1", module: "reading", tab: "personalized", provider: "Engnovate Original", book: "", testNo: 1, title: "Personalized Reading 1", playable: true }
 ];
 
 /* ================= LISTENING TEST 1 =================
@@ -305,6 +305,267 @@ const READING_1 = {
         { n: 38, type: "short", q: "In which city do trams take power from a rail in the ground?", a: ["bordeaux"], trap: "Bordeaux is the ground-rail city. Battery trams are 'elsewhere' — no city is named for them.", anchor: { p: 5, quote: "In Bordeaux, trams take power from a rail in the ground" } },
         { n: 39, type: "short", q: "What do battery trams do at stops?", a: ["recharge"], trap: "One word from the text: 'recharge at stops'. They run several kilometres from the wires first — the question asks only what happens AT stops.", anchor: { p: 5, quote: "recharge at stops" } },
         { n: 40, type: "short", q: "More than how many cities operate tramways today?", a: ["400"], trap: "Final paragraph: 'more than 400 cities'. Do not confuse it with the 150 cars or the £375 million — every number in a text belongs to exactly one fact.", anchor: { p: 6, quote: "more than 400 cities operate tramways" } }
+      ]
+    }
+  ]
+};
+
+/* ================= PERSONALIZED LISTENING 1 (Engnovate Original) ================= */
+const LISTENING_P1 = {
+  id: "listening-pers-1",
+  title: "Personalized Listening 1",
+  sections: [
+    {
+      no: 1, range: [1, 10], title: "Joining a climbing wall centre",
+      groups: [
+        { range: [1, 4], type: "mcq", instr: "Choose the correct answer." },
+        { range: [5, 10], type: "text", instr: "Complete the membership form below. Write ONE WORD AND/OR A NUMBER for each answer.", formTitle: "Peak Climbing Centre — Membership Form" }
+      ],
+      questions: [
+        { n: 1, type: "mcq", q: "Sara wants to join mainly because she", opts: ["wants to lose weight.", "is training for a competition.", "wants an indoor activity for winter."], a: 2, trap: "Weight and competition are both mentioned and rejected. Her real reason is winter: her usual sport, cycling, is impossible in the snow.", anchor: 4 },
+        { n: 2, type: "mcq", q: "The beginners' course runs on", opts: ["Monday and Wednesday.", "Tuesday and Thursday.", "Saturday and Sunday."], a: 0, trap: "All three pairs are named. The weekend course is full and the Tuesday course is for improvers — beginners are Monday and Wednesday.", anchor: 5 },
+        { n: 3, type: "mcq", q: "Sara decides to start", opts: ["this week.", "next week.", "next month."], a: 1, trap: "She wants to start this week, but the instructor says the group is full until next week. What she wants vs what is possible — the answer is what is agreed.", anchor: 6 },
+        { n: 4, type: "mcq", q: "Climbing shoes", opts: ["must be bought at the centre.", "can be borrowed free the first time.", "are included in the course price forever."], a: 1, trap: "Free only the FIRST time — after that you rent or buy. 'Forever' is the trap word in option C.", anchor: 7 },
+        { n: 5, type: "text", label: "Full name:", a: ["sara lindqvist", "lindqvist"], trap: "The surname is spelled L-I-N-D-Q-V-I-S-T. Unusual spellings are always spelled out — copy them exactly.", anchor: 8 },
+        { n: 6, type: "text", label: "Age:", a: ["19", "nineteen"], trap: "Her brother is 17 and cannot join alone; Sara herself is 19. Two ages — match the age to the right person.", anchor: 9 },
+        { n: 7, type: "text", label: "Course fee (£):", a: ["60", "£60"], trap: "£75 is the normal fee; students pay £60, and Sara is a student. Price traps always give you two numbers.", anchor: 10 },
+        { n: 8, type: "text", label: "Session starts at:", a: ["6.30", "6:30", "1830"], trap: "The centre opens at 6.00 and the warm-up is at 6.15 — the session itself starts at 6.30.", anchor: 11 },
+        { n: 9, type: "text", label: "Locker number:", a: ["12", "twelve"], trap: "Locker 21 is broken; she is given locker 12. The broken one is the distractor.", anchor: 12 },
+        { n: 10, type: "text", label: "Bring a ______ for the locker.", a: ["padlock", "lock"], trap: "Towels and water bottles are provided. The one thing to bring is a padlock.", anchor: 13 }
+      ],
+      segments: [
+        { t: "announce", text: "Now turn to Section 1." },
+        { t: "instruct", text: "You will hear a conversation between a woman and an instructor at a climbing centre. Before you listen, you have some time to look at Questions 1 to 10." },
+        { t: "pause", sec: 35 },
+        { t: "instruct", text: "Now listen carefully and answer Questions 1 to 10." },
+        { t: "speech", sp: "m", text: "Peak Climbing Centre. Can I help you?" },
+        { t: "speech", sp: "f", text: "I hope so. I usually cycle, but in winter the snow makes that impossible, so I am looking for an indoor activity. I am not training for a competition, and it is not about losing weight — I just want to stay active." },
+        { t: "speech", sp: "m", text: "Then our beginners' course is perfect. It runs on Monday and Wednesday evenings. We also have a course on Tuesday and Thursday, but that is for improvers, and the weekend course is completely full." },
+        { t: "speech", sp: "f", text: "Monday and Wednesday suits me. Can I start this week?" },
+        { t: "speech", sp: "m", text: "This week's group is full, I am afraid. You can start next week, on Monday." },
+        { t: "speech", sp: "f", text: "Next week, then. Do I need special shoes?" },
+        { t: "speech", sp: "m", text: "You can borrow climbing shoes free the first time. After that, most people rent them, or buy their own." },
+        { t: "speech", sp: "f", text: "My name is Sara Lindqvist. That's L, I, N, D, Q, V, I, S, T." },
+        { t: "speech", sp: "m", text: "And are you over eighteen? Your brother, for example, at seventeen, would need an adult with him." },
+        { t: "speech", sp: "f", text: "I am nineteen, so that is fine." },
+        { t: "speech", sp: "m", text: "The course fee is seventy-five pounds, but students pay sixty pounds." },
+        { t: "speech", sp: "f", text: "I am a student, good. What time?" },
+        { t: "speech", sp: "m", text: "We open at six. The warm-up starts at six fifteen, and the session itself starts at six thirty." },
+        { t: "speech", sp: "f", text: "And can I use a locker?" },
+        { t: "speech", sp: "m", text: "Of course. Locker twenty-one is broken, so take locker twelve. Please bring your own padlock — we provide towels and water." },
+        { t: "announce", text: "That is the end of Section 1. You now have some time to check your answers." },
+        { t: "pause", sec: 30 }
+      ]
+    },
+    {
+      no: 2, range: [11, 20], title: "A farmers' market talk",
+      groups: [
+        { range: [11, 15], type: "mcq", instr: "Choose the correct answer." },
+        { range: [16, 20], type: "match", instr: "Which stall sells each item? Choose A (the bakery stall), B (the cheese stall) or C (the flower stall) next to Questions 16–20." }
+      ],
+      questions: [
+        { n: 11, type: "mcq", q: "The market is held", opts: ["every day.", "on Saturdays only.", "on Saturdays and Sundays."], a: 2, trap: "It used to be Saturdays only — the speaker says it NOW runs on Sundays too. Old information vs new information is a classic trap.", anchor: 4 },
+        { n: 12, type: "mcq", q: "The market started in", opts: ["1998.", "2005.", "2012."], a: 1, trap: "1998 was the first food fair in the town; 2012 was when the market moved. The market itself started in 2005.", anchor: 5 },
+        { n: 13, type: "mcq", q: "Parking at the market is", opts: ["free before 9 a.m.", "always £2.", "only for stall holders."], a: 0, trap: "£2 is the normal price — but before 9 a.m. it is free. Time conditions change prices.", anchor: 6 },
+        { n: 14, type: "mcq", q: "The cooking demonstration is at", opts: ["10 a.m.", "11.30 a.m.", "1 p.m."], a: 1, trap: "The children's activity is at 10 and the music at 1. The cooking is at 11.30 — three times, three events.", anchor: 7 },
+        { n: 15, type: "mcq", q: "Visitors should bring their own", opts: ["chairs.", "bags.", "cups."], a: 1, trap: "Chairs are provided and cups are sold at the coffee stall. Bags are the thing to bring, because stalls no longer give plastic ones.", anchor: 8 },
+        { n: 16, type: "match", q: "Sourdough bread", opts: ["the bakery stall", "the cheese stall", "the flower stall"], a: 0, trap: "Bread is at the bakery stall — but listen carefully: the cheese stall also sells bread rolls for its tastings. The sourdough loaves are bakery only.", anchor: 10 },
+        { n: 17, type: "match", q: "Goat's cheese", opts: ["the bakery stall", "the cheese stall", "the flower stall"], a: 1, trap: "Straightforward — but note the flower stall sells cheese-shaped soap! The real goat's cheese is at the cheese stall.", anchor: 10 },
+        { n: 18, type: "match", q: "Dried lavender", opts: ["the bakery stall", "the cheese stall", "the flower stall"], a: 2, trap: "Lavender is a flower product — flower stall. The bakery uses lavender in one cake, but does not sell the dried bunches.", anchor: 11 },
+        { n: 19, type: "match", q: "Honey cakes", opts: ["the bakery stall", "the cheese stall", "the flower stall"], a: 0, trap: "Honey comes from the farm stall, but the cakes are baked and sold by the bakery stall. Ingredient source vs seller — the question asks who SELLS it.", anchor: 11 },
+        { n: 20, type: "match", q: "Cheese-shaped soap", opts: ["the bakery stall", "the cheese stall", "the flower stall"], a: 2, trap: "The funniest trap in the test: soap that looks like cheese is sold at the FLOWER stall, not the cheese stall. Listen to the end of each description.", anchor: 12 }
+      ],
+      segments: [
+        { t: "announce", text: "Now turn to Section 2." },
+        { t: "instruct", text: "You will hear a talk about a farmers' market. Before you listen, you have some time to look at Questions 11 to 20." },
+        { t: "pause", sec: 35 },
+        { t: "instruct", text: "Now listen carefully and answer Questions 11 to 20." },
+        { t: "speech", sp: "f", text: "Welcome to Millfield Farmers' Market. The market used to be held on Saturdays only, but I am pleased to say it now runs on Saturdays and Sundays." },
+        { t: "speech", sp: "f", text: "Our town held its first food fair back in 1998, and the market itself started a few years later, in 2005. In 2012 we moved to this larger field." },
+        { t: "speech", sp: "f", text: "Parking normally costs two pounds, but if you arrive before nine in the morning, parking is completely free." },
+        { t: "speech", sp: "f", text: "Today's programme: children's activities at ten, our cooking demonstration at eleven thirty, and live music from one o'clock." },
+        { t: "speech", sp: "f", text: "Please bring your own bags — our stalls no longer give out plastic bags. Chairs are provided near the stage, and the coffee stall sells reusable cups." },
+        { t: "instruct", text: "Now let me tell you about three of our stalls." },
+        { t: "speech", sp: "f", text: "The bakery stall sells wonderful sourdough bread and honey cakes — the honey comes from a local farm, but the cakes are baked by the bakery team. The cheese stall, next door, is famous for its goat's cheese, and it also offers bread rolls with its tastings." },
+        { t: "speech", sp: "f", text: "Finally, the flower stall sells dried lavender bunches — the bakery uses lavender in one cake, but the bunches are only sold here. And children love the flower stall's cheese-shaped soap — it looks exactly like cheese, but please do not eat it!" },
+        { t: "announce", text: "That is the end of Section 2. You now have some time to check your answers." },
+        { t: "pause", sec: 30 }
+      ]
+    },
+    {
+      no: 3, range: [21, 30], title: "Planning a school science fair project",
+      groups: [
+        { range: [21, 25], type: "mcq", instr: "Choose the correct answer." },
+        { range: [26, 30], type: "match", instr: "Who suggests each idea? Choose A (Mia), B (Leo) or C (their teacher) next to Questions 26–30." }
+      ],
+      questions: [
+        { n: 21, type: "mcq", q: "Their project is about", opts: ["growing plants without soil.", "building a robot.", "cleaning river water."], a: 0, trap: "The robot was last year's project and the river was another team's idea. Their project is plants without soil.", anchor: 4 },
+        { n: 22, type: "mcq", q: "They chose the topic because", opts: ["it is cheap to do.", "the teacher required it.", "it won a prize last year."], a: 0, trap: "The teacher suggested two topics; this one they chose themselves because it costs almost nothing. 'Required' is the opposite of what happened.", anchor: 5 },
+        { n: 23, type: "mcq", q: "The fair is on", opts: ["the 3rd of May.", "the 10th of May.", "the 17th of May."], a: 1, trap: "Self-correction: the teacher first says the 3rd, then corrects it to the 10th. The 17th is the results day.", anchor: 6 },
+        { n: 24, type: "mcq", q: "Their display board must be", opts: ["A3 size.", "one metre wide.", "as tall as possible."], a: 1, trap: "A3 is the size of the REPORT pages. The board rule is one metre wide — match the measurement to the right object.", anchor: 7 },
+        { n: 25, type: "mcq", q: "They will get the seeds from", opts: ["the school garden.", "a shop in town.", "Leo's grandmother."], a: 2, trap: "The school garden has no seeds left and the shop is too expensive. Leo's grandmother provides them.", anchor: 8 },
+        { n: 26, type: "match", q: "Using coloured lights", opts: ["Mia", "Leo", "their teacher"], a: 1, trap: "Leo suggests coloured lights because he has some at home. Mia wanted plain white light only.", anchor: 10 },
+        { n: 27, type: "match", q: "Keeping a daily photo diary", opts: ["Mia", "Leo", "their teacher"], a: 0, trap: "The photo diary is Mia's idea — she has the camera. Leo wanted a written diary instead.", anchor: 10 },
+        { n: 28, type: "match", q: "Testing three different liquids", opts: ["Mia", "Leo", "their teacher"], a: 2, trap: "The three-liquids test is the teacher's suggestion to make the project 'real science'. The students wanted just water.", anchor: 11 },
+        { n: 29, type: "match", q: "Making a model of the roots", opts: ["Mia", "Leo", "their teacher"], a: 0, trap: "Mia offers to build the root model from wire. Leo says models are boring — but he does not have to build it.", anchor: 11 },
+        { n: 30, type: "match", q: "Inviting a farmer to the fair", opts: ["Mia", "Leo", "their teacher"], a: 2, trap: "Inviting the farmer is the teacher's idea at the very end. End-of-conversation suggestions are easy to miss — keep listening.", anchor: 12 }
+      ],
+      segments: [
+        { t: "announce", text: "Now turn to Section 3." },
+        { t: "instruct", text: "You will hear two students, Mia and Leo, talking to their teacher about a science fair project. Before you listen, you have some time to look at Questions 21 to 30." },
+        { t: "pause", sec: 35 },
+        { t: "instruct", text: "Now listen carefully and answer Questions 21 to 30." },
+        { t: "speech", sp: "f2", text: "Our project this year is growing plants without soil. Last year we built a robot, and the river-cleaning project is another team's, not ours." },
+        { t: "speech", sp: "f", text: "And why this topic? I suggested two others." },
+        { t: "speech", sp: "m2", text: "Honestly, because it costs almost nothing. We chose it ourselves — it was not required." },
+        { t: "speech", sp: "f", text: "Good. Now, the fair is on the third of May — no wait, it has been moved. The fair is on the tenth of May, and the results are announced on the seventeenth." },
+        { t: "speech", sp: "f", text: "Remember the rules: your report pages are A3, and your display board must be exactly one metre wide — no wider." },
+        { t: "speech", sp: "f2", text: "Where will we get seeds? The school garden has none left, and the shop in town is expensive." },
+        { t: "speech", sp: "m2", text: "My grandmother has plenty. She will give us the seeds." },
+        { t: "speech", sp: "f", text: "Excellent. Any special ideas?" },
+        { t: "speech", sp: "m2", text: "I have coloured lights at home — let us use coloured lights for some plants. Mia wanted only white light, but colour is more interesting." },
+        { t: "speech", sp: "f2", text: "And I will keep a daily photo diary — I have a camera. Leo wanted a written diary, but photos show growth better. I will also make a model of the roots from wire." },
+        { t: "speech", sp: "f", text: "Good ideas. One more from me: test three different liquids, not just water — that makes it real science. And I suggest we invite a local farmer to the fair to see your work." },
+        { t: "announce", text: "That is the end of Section 3. You now have some time to check your answers." },
+        { t: "pause", sec: 30 }
+      ]
+    },
+    {
+      no: 4, range: [31, 40], title: "Lecture: The history of chocolate",
+      groups: [
+        { range: [31, 40], type: "text", instr: "Complete the notes below. Write ONE WORD ONLY for each answer.", formTitle: "The History of Chocolate — Lecture Notes" }
+      ],
+      questions: [
+        { n: 31, type: "text", label: "Chocolate first came from Central and South ______.", a: ["america"], trap: "Africa is where most cocoa grows TODAY. The origin is America — the question asks where it FIRST came from.", anchor: 4 },
+        { n: 32, type: "text", label: "The Maya used cocoa beans as ______.", a: ["money", "currency"], trap: "They drank chocolate and traded with beans — the beans were used as money. Drinks are mentioned, but the note asks what the BEANS were used as.", anchor: 5 },
+        { n: 33, type: "text", label: "The first chocolate drink in Europe was bitter and ______.", a: ["spicy"], trap: "Sweet came later, when sugar was added. The FIRST drink was bitter and spicy — time order decides.", anchor: 6 },
+        { n: 34, type: "text", label: "In the 1800s, a machine separated cocoa ______ from the beans.", a: ["butter"], trap: "The press separated cocoa butter from the powder. Both words appear — the note's verb 'separated' points to butter.", anchor: 7 },
+        { n: 35, type: "text", label: "The first chocolate bar was made in ______.", a: ["1847"], trap: "1875 is milk chocolate; 1847 is the first bar. Two dates again — match the event.", anchor: 8 },
+        { n: 36, type: "text", label: "Milk chocolate was invented in ______.", a: ["switzerland"], trap: "The inventor was Swiss and the country named is Switzerland. Belgium is famous for chocolate shops, not this invention.", anchor: 9 },
+        { n: 37, type: "text", label: "During the Second World War, soldiers carried chocolate as ______ food.", a: ["emergency"], trap: "The note needs the adjective used with soldiers' chocolate: emergency food. 'Energy' is a general claim made earlier.", anchor: 10 },
+        { n: 38, type: "text", label: "Today, most cocoa comes from West ______.", a: ["africa"], trap: "The mirror of Question 31: origin America, today's source West Africa. The lecture deliberately swaps them.", anchor: 11 },
+        { n: 39, type: "text", label: "Dark chocolate contains a high level of ______.", a: ["antioxidants", "antioxidant"], trap: "Caffeine is present in small amounts; the health research is about antioxidants. Listen for 'high level'.", anchor: 12 },
+        { n: 40, type: "text", label: "The lecturer ends by calling chocolate a ______ industry.", a: ["global"], trap: "The final summary word is 'global'. 'Billion-dollar' is a tempting phrase from earlier in the sentence, but the note's gap takes the last adjective.", anchor: 13 }
+      ],
+      segments: [
+        { t: "announce", text: "Now turn to Section 4." },
+        { t: "instruct", text: "You will hear a lecture about the history of chocolate. Before you listen, you have some time to look at Questions 31 to 40." },
+        { t: "pause", sec: 35 },
+        { t: "instruct", text: "Now listen carefully and answer Questions 31 to 40." },
+        { t: "speech", sp: "m", text: "Today, the history of chocolate. Although most cocoa now grows in Africa, chocolate first came from Central and South America, where people grew cocoa trees over three thousand years ago." },
+        { t: "speech", sp: "m", text: "The Maya drank a cocoa drink at ceremonies — and they also used the beans as money, trading them in markets like coins." },
+        { t: "speech", sp: "m", text: "When chocolate reached Europe in the 1500s, the first chocolate drink was bitter and spicy. Only later did Europeans add sugar and make it sweet." },
+        { t: "speech", sp: "m", text: "In the 1800s, a new machine — a press — separated cocoa butter from the beans, leaving a dry powder. Solid chocolate became possible." },
+        { t: "speech", sp: "m", text: "The first chocolate bar was made in 1847 in England. Milk chocolate came later, in 1875." },
+        { t: "speech", sp: "m", text: "Milk chocolate was invented in Switzerland, by Daniel Peter — Belgium became famous for chocolate shops, but the invention was Swiss." },
+        { t: "speech", sp: "m", text: "Chocolate gives energy, of course. But during the Second World War, soldiers carried chocolate specially made as emergency food, designed to survive heat." },
+        { t: "speech", sp: "m", text: "Today the picture has reversed: most cocoa comes from West Africa, while the eating happens everywhere." },
+        { t: "speech", sp: "m", text: "Modern research focuses on dark chocolate, which contains a small amount of caffeine but a high level of antioxidants." },
+        { t: "speech", sp: "m", text: "So, from sacred drink to billion-dollar business, chocolate is now a truly global industry. Thank you." },
+        { t: "announce", text: "That is the end of Section 4. You now have some time to check all your answers." },
+        { t: "pause", sec: 30 }
+      ]
+    }
+  ]
+};
+
+/* ================= PERSONALIZED READING 1 (Engnovate Original) ================= */
+const READING_P1 = {
+  id: "reading-pers-1",
+  title: "Personalized Reading 1",
+  passages: [
+    {
+      no: 1, range: [1, 13], title: "The Story of the Postcard",
+      paras: [
+        { tag: "A", text: "The postcard was born in Austria in 1869, when a professor suggested a cheap way to send short messages without an envelope. The idea spread with astonishing speed: within a few years, millions of cards were moving through the post in Britain, Germany and America. For the first time, ordinary people could send a picture and a message together for less than the price of a letter." },
+        { tag: "B", text: "At first, only the address could be written on the back of the card; the message had to squeeze onto the front, around the picture. This rule produced the tiny, crowded handwriting seen on early cards. In 1902 Britain became the first country to allow the now-familiar divided back — address on the right, message on the left — and other countries quickly copied the design." },
+        { tag: "C", text: "The years before the First World War are called the golden age of the postcard. Some towns had six postal deliveries a day, so a card posted in the morning could invite a friend to tea the same afternoon — the text message of its time. Collecting cards became a national hobby, and publishers produced cards for every possible occasion, including birthdays, jokes and even advertisements." },
+        { tag: "D", text: "War changed the postcard's job. Soldiers at the front were given free postcards to send home, and governments quickly realised the cards could carry encouraging messages and images. Families treasured these cards as proof that a son or husband was alive, and many were kept for decades in drawers and albums." },
+        { tag: "E", text: "After the war, the telephone slowly took over the postcard's everyday role, but the holiday postcard survived. Seaside towns sold bright cards showing beaches and hotels, and sending them became part of the holiday itself — a small proof that you had been there, and that the weather was, as everyone wrote, lovely." },
+        { tag: "F", text: "Today the postcard is enjoying an unexpected second life. Online communities swap cards with strangers around the world, and millions of cards are registered and tracked as they travel. In an age of instant messages that vanish, a card that takes two weeks to arrive — carrying a real stamp and a stranger's handwriting — feels strangely precious." }
+      ],
+      headings: ["i. A wartime duty", "ii. The back of the card causes problems", "iii. A cheap idea travels fast", "iv. The card as a holiday ritual", "v. Why the postcard disappeared forever", "vi. Six deliveries a day", "vii. A surprising return", "viii. The first cards in Germany", "ix. Cards become collectable money"],
+      groups: [
+        { range: [1, 6], type: "headings", instr: "Choose the correct heading for each paragraph from the list of headings." },
+        { range: [7, 10], type: "tfng", instr: "Do the following statements agree with the information given in the text? Write TRUE, FALSE or NOT GIVEN." },
+        { range: [11, 13], type: "text", instr: "Complete the summary below. Choose ONE WORD from the text for each answer." }
+      ],
+      questions: [
+        { n: 1, type: "headings", q: "Paragraph A", a: 2, trap: "The paragraph is about a cheap new idea spreading fast. Heading viii ('first cards in Germany') is wrong — the idea was Austrian; Germany is only listed as a country it spread to.", anchor: { p: 0 } },
+        { n: 2, type: "headings", q: "Paragraph B", a: 1, trap: "The whole paragraph is about the problem of writing on the back and the divided-back solution — heading ii.", anchor: { p: 1 } },
+        { n: 3, type: "headings", q: "Paragraph C", a: 5, trap: "Collecting is mentioned (ix is tempting) but the paragraph's centre is the six deliveries a day and same-day messages — heading vi.", anchor: { p: 2 } },
+        { n: 4, type: "headings", q: "Paragraph D", a: 0, trap: "Soldiers, free cards, proof of life — the postcard's wartime duty, heading i.", anchor: { p: 3 } },
+        { n: 5, type: "headings", q: "Paragraph E", a: 3, trap: "Heading v claims the postcard disappeared forever — the paragraph says the holiday card SURVIVED. The ritual is heading iv.", anchor: { p: 4 } },
+        { n: 6, type: "headings", q: "Paragraph F", a: 6, trap: "An 'unexpected second life' — a surprising return, heading vii.", anchor: { p: 5 } },
+        { n: 7, type: "tfng", q: "The postcard was invented in Germany.", a: "FALSE", trap: "It was invented in Austria (1869). Germany is named only as an early adopter — a place-name swap.", anchor: { p: 0, quote: "born in Austria in 1869" } },
+        { n: 8, type: "tfng", q: "Britain was the first country to allow messages on the back of postcards.", a: "TRUE", trap: "Stated directly: in 1902 Britain became the first country to allow the divided back.", anchor: { p: 1, quote: "Britain became the first country to allow the now-familiar divided back" } },
+        { n: 9, type: "tfng", q: "Soldiers had to pay for the postcards they sent home.", a: "FALSE", trap: "The text says soldiers were GIVEN FREE postcards. The statement flips the fact.", anchor: { p: 3, quote: "given free postcards to send home" } },
+        { n: 10, type: "tfng", q: "Postcard collecting was more popular in Britain than in Germany.", a: "NOT GIVEN", trap: "Collecting is described as 'a national hobby' without comparing countries. No comparison is made — NOT GIVEN.", anchor: { p: 2 } },
+        { n: 11, type: "text", q: "Summary: Early postcards were cheaper than a ______, which helped them spread quickly.", a: ["letter"], trap: "Paragraph A: 'for less than the price of a letter'. The summary paraphrases 'less than the price of' as 'cheaper than'.", anchor: { p: 0, quote: "less than the price of a letter" } },
+        { n: 12, type: "text", q: "During the golden age, a card posted in the morning could invite a friend to ______ the same afternoon.", a: ["tea"], trap: "A very British detail: 'invite a friend to tea'. It is stated plainly in paragraph C — find the matching sentence.", anchor: { p: 2, quote: "invite a friend to tea" } },
+        { n: 13, type: "text", q: "Modern card-swapping communities register and ______ cards as they travel.", a: ["track"], trap: "The text says cards 'are registered and tracked'. The summary uses the active form — the verb is track.", anchor: { p: 5, quote: "registered and tracked as they travel" } }
+      ]
+    },
+    {
+      no: 2, range: [14, 26], title: "Gardens on the Roof",
+      paras: [
+        { tag: "A", text: "Look down on any modern city from the air and you will see a desert of grey roofs. Yet a growing number of those roofs are turning green. Rooftop gardens — soil, plants and even small trees on top of buildings — have moved from architects' experiments to normal practice in cities from Toronto to Tokyo." },
+        { tag: "B", text: "The environmental argument is strong. A green roof absorbs rainwater that would otherwise rush into drains, and in heavy storms this can cut the water leaving a building by more than half. Plants also cool the air around them: on a hot day, a planted roof can be 30 degrees cooler on its surface than a black roof, and the rooms below need far less air conditioning." },
+        { tag: "C", text: "Food is the second argument. City farms on roofs now supply restaurants and markets with vegetables that travel metres rather than miles. Because the produce is picked in the morning and sold the same day, it is fresher than anything a supermarket can offer — and customers, restaurants report, are willing to pay more for it." },
+        { tag: "D", text: "There are real obstacles. Soil and water are heavy, so many older buildings simply cannot carry a garden without expensive strengthening. Waterproofing must be perfect, because a leak under half a metre of soil is a builder's nightmare. And someone must actually garden: a neglected green roof quickly becomes a brown one." },
+        { tag: "E", text: "Governments have begun to push. Toronto was the first North American city to require green roofs on large new buildings, and several European cities now pay part of the cost for owners who plant their roofs. Supporters say the next step is to treat roofs as public space — the 'fifth façade' of the city — rather than wasted area." }
+      ],
+      groups: [
+        { range: [14, 18], type: "matchinginfo", instr: "Which paragraph contains the following information? Choose the correct letter, A–E." },
+        { range: [19, 22], type: "mcq", instr: "Choose the correct answer." },
+        { range: [23, 26], type: "ynng", instr: "Do the following statements agree with the views of the writer? Write YES, NO or NOT GIVEN." }
+      ],
+      questions: [
+        { n: 14, type: "matchinginfo", q: "a comparison of roof temperatures", a: "B", trap: "Only B compares temperatures (30 degrees cooler). A also mentions roofs from the air — but no temperatures.", anchor: { p: 1, quote: "30 degrees cooler on its surface" } },
+        { n: 15, type: "matchinginfo", q: "a reason customers pay extra", a: "C", trap: "Restaurants report customers pay more because the food is fresher — paragraph C. Money also appears in D (costs), but that is about building, not customers.", anchor: { p: 2, quote: "willing to pay more for it" } },
+        { n: 16, type: "matchinginfo", q: "a problem caused by the weight of gardens", a: "D", trap: "Paragraph D: soil and water are heavy and older buildings cannot carry them. Weight is the key word.", anchor: { p: 3, quote: "Soil and water are heavy" } },
+        { n: 17, type: "matchinginfo", q: "a city that made green roofs compulsory", a: "E", trap: "Toronto 'require green roofs on large new buildings' — paragraph E. Toronto is also named in A as a place with gardens, but the LAW is in E.", anchor: { p: 4, quote: "require green roofs on large new buildings" } },
+        { n: 18, type: "matchinginfo", q: "an effect on the water system during storms", a: "B", trap: "Rainwater rushing into drains is reduced by more than half — paragraph B's storm point.", anchor: { p: 1, quote: "cut the water leaving a building by more than half" } },
+        { n: 19, type: "mcq", q: "A planted roof helps the rooms below because it", opts: ["blocks all sunlight.", "reduces the need for cooling.", "collects drinking water."], a: 1, trap: "The text says rooms need 'far less air conditioning' — reduced cooling. Drinking water is never claimed; the rainwater goes to drains more slowly, not into taps.", anchor: { p: 1, quote: "the rooms below need far less air conditioning" } },
+        { n: 20, type: "mcq", q: "Roof vegetables are popular with restaurants because they are", opts: ["cheaper than supermarket food.", "grown without soil.", "extremely fresh."], a: 2, trap: "Customers pay MORE, not less — so 'cheaper' is backwards. Freshness is the stated reason.", anchor: { p: 2, quote: "it is fresher than anything a supermarket can offer" } },
+        { n: 21, type: "mcq", q: "A leaking green roof is a serious problem because", opts: ["the water is dirty.", "the leak is under deep soil.", "plants die quickly."], a: 1, trap: "'A leak under half a metre of soil is a builder's nightmare' — depth of soil is the reason. Plant death belongs to the neglect point, a different sentence.", anchor: { p: 3, quote: "a leak under half a metre of soil" } },
+        { n: 22, type: "mcq", q: "Some European cities help owners by", opts: ["building the gardens for them.", "paying part of the cost.", "training their gardeners."], a: 1, trap: "They 'pay part of the cost'. Building and training are invented helpers — plausible, but not in the text.", anchor: { p: 4, quote: "pay part of the cost for owners who plant their roofs" } },
+        { n: 23, type: "ynng", q: "Rooftop gardens should be seen as part of the city's public space.", a: "YES", trap: "Supporters (whose view the writer presents approvingly) say roofs should be treated as public space — the 'fifth façade'.", anchor: { p: 4, quote: "treat roofs as public space" } },
+        { n: 24, type: "ynng", q: "Every building in a city can support a green roof.", a: "NO", trap: "Paragraph D directly contradicts this: many older buildings cannot carry a garden without strengthening.", anchor: { p: 3, quote: "many older buildings simply cannot carry a garden" } },
+        { n: 25, type: "ynng", q: "Green roofs are more popular in Tokyo than in Toronto.", a: "NOT GIVEN", trap: "Both cities are named as places where gardens exist — but their popularity is never compared.", anchor: { p: 0 } },
+        { n: 26, type: "ynng", q: "Neglected rooftop gardens lose their benefits.", a: "YES", trap: "'A neglected green roof quickly becomes a brown one' — the writer's clear view is that upkeep is essential to keep the benefits.", anchor: { p: 3, quote: "a neglected green roof quickly becomes a brown one" } }
+      ]
+    },
+    {
+      no: 3, range: [27, 40], title: "The Bicycle: A Simple Machine That Changed the World",
+      paras: [
+        { tag: "A", text: "The first machine we can call a bicycle appeared in 1817: a wooden frame with two wheels, no pedals, and a rider who pushed himself along with his feet. It was heavy and slow, but it proved a thrilling idea — a person, balanced on two wheels, could travel three times faster than walking, using no horse and no fuel." },
+        { tag: "B", text: "Pedals arrived in the 1860s, fixed to the front wheel. To go faster, makers simply made the front wheel bigger — which produced the famous 'penny-farthing', with a front wheel up to 1.5 metres high. Riding one required skill and courage: a stop too sudden, and the rider flew over the top, a crash known cheerfully as a 'header'." },
+        { tag: "C", text: "The breakthrough came in 1885 with the 'safety bicycle': two equal wheels, pedals driving the back wheel by a chain, and brakes a rider could trust. Within five years, the pneumatic tyre — a tube filled with air, invented by John Boyd Dunlop for his son's tricycle — made the ride comfortable as well. The modern bicycle was complete, and its design has barely changed since." },
+        { tag: "D", text: "The effects reached far beyond transport. For women, the bicycle meant freedom: they could travel alone, wear practical clothes instead of heavy skirts, and visit friends without permission. 'It has done more to free women than anything else in the world,' said the American reformer Susan B. Anthony in 1896. Map-makers, too, had to work harder — cyclists demanded good maps and smooth roads years before car drivers did." },
+        { tag: "E", text: "The bicycle also built the car industry. Many early car makers began as bicycle firms, and the skills of the bicycle workshop — light tubes, ball bearings, chains and gears — passed directly into the first cars and even into the Wright brothers' first aeroplane, which was built in a bicycle shop." },
+        { tag: "F", text: "Today there are roughly a billion bicycles in the world — about twice the number of cars. The Netherlands leads the way: around a quarter of all journeys there are made by bike, and the average Dutch person cycles about 900 kilometres a year. In a world worried about air and health, the oldest machine of the modern age is suddenly the most modern of all." }
+      ],
+      groups: [
+        { range: [27, 30], type: "text", instr: "Complete the sentences below. Choose ONE WORD from the text for each answer." },
+        { range: [31, 35], type: "mcq", instr: "Choose the correct answer." },
+        { range: [36, 40], type: "short", instr: "Answer the questions below. Choose ONE WORD AND/OR A NUMBER from the text for each answer." }
+      ],
+      questions: [
+        { n: 27, type: "text", q: "The rider of the 1817 machine moved it by pushing with his ______.", a: ["feet"], trap: "No pedals — he pushed with his feet. 'Hands' is the guess most people make; the text says feet.", anchor: { p: 0, quote: "pushed himself along with his feet" } },
+        { n: 28, type: "text", q: "On a penny-farthing, a sudden stop could throw the rider over the ______.", a: ["top"], trap: "The crash is described as flying 'over the top'. The word needed is top.", anchor: { p: 1, quote: "the rider flew over the top" } },
+        { n: 29, type: "text", q: "On the safety bicycle, the back wheel was driven by a ______.", a: ["chain"], trap: "Pedals + chain drive the back wheel. 'Chain' is the mechanism word in paragraph C.", anchor: { p: 2, quote: "pedals driving the back wheel by a chain" } },
+        { n: 30, type: "text", q: "Dunlop invented the air-filled tyre for his son's ______.", a: ["tricycle"], trap: "Not a bicycle — a tricycle. The detail is small and easy to misread under time pressure.", anchor: { p: 2, quote: "invented by John Boyd Dunlop for his son's tricycle" } },
+        { n: 31, type: "mcq", q: "The first bicycle was important because it showed that a person could", opts: ["ride without any practice.", "travel much faster than on foot.", "carry heavy loads."], a: 1, trap: "'Three times faster than walking' is the point of paragraph A. Loads are never mentioned.", anchor: { p: 0, quote: "travel three times faster than walking" } },
+        { n: 32, type: "mcq", q: "Makers enlarged the front wheel in order to", opts: ["make the bicycle safer.", "increase its speed.", "make it easier to stop."], a: 1, trap: "'To go faster, makers simply made the front wheel bigger.' Safety is the opposite — the big wheel caused the crashes.", anchor: { p: 1, quote: "To go faster, makers simply made the front wheel bigger" } },
+        { n: 33, type: "mcq", q: "The safety bicycle was a breakthrough mainly because of its", opts: ["equal wheels and reliable brakes.", "wooden frame.", "air-filled tyres."], a: 0, trap: "The tyres came within five years AFTER, as a separate improvement. The breakthrough itself = equal wheels, chain drive, trustworthy brakes.", anchor: { p: 2, quote: "two equal wheels, pedals driving the back wheel by a chain, and brakes a rider could trust" } },
+        { n: 34, type: "mcq", q: "According to Susan B. Anthony, the bicycle gave women", opts: ["better health.", "more freedom.", "new jobs."], a: 1, trap: "Her quote is about freeing women — freedom. Health and jobs belong to other parts of the text (or nowhere).", anchor: { p: 3, quote: "It has done more to free women than anything else in the world" } },
+        { n: 35, type: "mcq", q: "The first aeroplane was built", opts: ["by two car makers.", "in a bicycle workshop.", "in the Netherlands."], a: 1, trap: "The Wright brothers built it in their bicycle shop. Car makers are the previous sentence's subject — a topic-swap distractor.", anchor: { p: 4, quote: "built in a bicycle shop" } },
+        { n: 36, type: "short", q: "In what year did the safety bicycle appear?", a: ["1885"], trap: "1885 = safety bicycle; 1817 = first machine; 1860s = pedals. Match the date to the machine.", anchor: { p: 2, quote: "The breakthrough came in 1885" } },
+        { n: 37, type: "short", q: "How high could a penny-farthing's front wheel be? (Write the measurement as in the text.)", a: ["1.5 metres", "1.5", "1.5 metres high"], trap: "'Up to 1.5 metres high.' Other numbers (three times faster, a billion bikes) belong to other facts.", anchor: { p: 1, quote: "a front wheel up to 1.5 metres high" } },
+        { n: 38, type: "short", q: "Roughly how many bicycles are there in the world today?", a: ["a billion", "one billion", "1 billion", "billion"], trap: "Paragraph F: 'roughly a billion bicycles — about twice the number of cars'. The 'twice' describes cars, not the count.", anchor: { p: 5, quote: "roughly a billion bicycles in the world" } },
+        { n: 39, type: "short", q: "In which country is about a quarter of all journeys made by bicycle?", a: ["netherlands", "the netherlands", "holland"], trap: "The Netherlands. Other countries are named earlier (America, and Dunlop's story) — the quarter-of-journeys fact belongs to the Netherlands.", anchor: { p: 5, quote: "The Netherlands leads the way: around a quarter of all journeys" } },
+        { n: 40, type: "short", q: "About how many kilometres a year does the average Dutch person cycle?", a: ["900", "900 kilometres"], trap: "900 kilometres a year — the last number in the text, attached to the average Dutch person.", anchor: { p: 5, quote: "cycles about 900 kilometres a year" } }
       ]
     }
   ]

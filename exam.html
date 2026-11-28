@@ -11,7 +11,7 @@
 
 <!-- ============ STATUS SCREEN (shown first, like test day) ============ -->
 <section id="view-status" class="statusview">
-  <div class="status-top"><span id="st-cand">XXXXXXXXX</span><a href="tests.html" class="st-back">← Mock Tests</a></div>
+  <div class="status-top"><span id="st-cand">Student</span><a href="tests.html" class="st-back">← Mock Tests</a></div>
   <h1 class="status-title" id="st-title">IELTS Mock Test</h1>
   <div class="today">Today</div>
   <div id="st-cards"></div>
@@ -28,7 +28,7 @@
 <section id="view-test" class="examview" hidden>
   <div class="topbar">
     <div class="tb-left">
-      <div class="cand">XXXXXXXXX</div>
+      <div class="cand">Student</div>
       <div class="remain"><span id="t-timer">30 minutes remaining</span></div>
       <div class="audioctl" id="audioctl">
         <button id="a-play" class="playbtn" title="Play / Pause">▶</button>
@@ -61,43 +61,6 @@
   </div>
   <div class="bottombar" id="bottombar"></div>
 </section>
-
-<!-- ============ RESULTS ============ -->
-<section id="view-result" class="resultview" hidden>
-  <div class="resultcard">
-    <h1 id="r-title">Your Result</h1>
-    <div class="scoreline"><div><b id="r-score">0/40</b><span>Raw score</span></div><div><b id="r-band">–</b><span>Band (indicative)</span></div><div><b id="r-time">–</b><span>Time taken</span></div></div>
-    <div class="countline"><span class="ok" id="r-correct"></span><span class="bad" id="r-wrong"></span><span class="skip" id="r-blank"></span></div>
-    <div id="r-sections"></div>
-    <div class="resultbtns">
-      <button class="btn-main" id="r-review">Detailed Review — every question &amp; trap</button>
-      <a class="btn-line" href="app.html">Back to Mock Tests</a>
-    </div>
-    <p class="fineprint">Band conversion uses the official-style tables for this module. Results are indicative practice estimates, not official IELTS scores.</p>
-  </div>
-</section>
-
-<!-- ============ DETAILED REVIEW ============ -->
-<section id="view-review" class="reviewview" hidden>
-  <div class="review-top">
-    <button class="btn-line" id="rv-back">← Back to result</button>
-    <h2>Detailed Review</h2>
-    <span class="rv-hint">Click a question — the exact answer lights up on the right.</span>
-  </div>
-  <div class="review-split">
-    <div class="rv-left" id="rv-questions"></div>
-    <div class="rv-right" id="rv-source"></div>
-  </div>
-</section>
-
-<!-- trap modal -->
-<div id="trapmodal" class="modal" hidden>
-  <div class="modalcard">
-    <button class="modalx" id="trap-close">✕</button>
-    <h3><span class="h3ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg></span> What was the trap here?</h3>
-    <div id="trap-body"></div>
-  </div>
-</div>
 
 <div id="toast" class="toast" hidden></div>
 <script src="config.js"></script>

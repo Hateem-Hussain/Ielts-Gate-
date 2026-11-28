@@ -1,0 +1,17 @@
+.resultview { max-width: 1060px; }
+.resultcard { margin-bottom: 22px; }
+.res-top { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; }
+.res-top h1 { margin: 0; }
+.res-meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px 22px; margin: 16px 0 6px; font-size: 14.5px; color: #43554c; }
+.res-meta b { color: #004643; }
+.resh2 { color: #004643; margin: 0 0 14px; font-size: 21px; }
+.qrow { border: 1px solid #e0e3e8; border-radius: 10px; padding: 12px 15px; margin-bottom: 10px; }
+.qrow p { margin: 4px 0; font-size: 14px; line-height: 1.55; }
+.qrow .st-ok { color: #2e7d32; font-weight: 700; }
+.qrow .st-bad { color: #b3001b; font-weight: 700; }
+.qrow .st-skip { color: #777; font-weight: 700; }
+.review-split.inpage { height: 560px; border: 1px solid #e0e3e8; border-radius: 12px; overflow: hidden; }
+.notfound { text-align: center; padding: 60px 20px; }
+.h3ic svg { width: 19px; height: 19px; vertical-align: -3px; }
+.trapbtn svg { width: 14px; height: 14px; vertical-align: -2px; margin-right: 3px; }
+.modal[hidden] { display: none !important; }

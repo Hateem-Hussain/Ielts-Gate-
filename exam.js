@@ -6,9 +6,10 @@ const $$ = s => Array.from(document.querySelectorAll(s));
 const params = new URLSearchParams(location.search);
 let TEST_ID = params.get("test") || (location.hash === "#reading" ? "reading-1" : "listening-1");
 const PART = params.get("part") ? parseInt(params.get("part"), 10) : null;
-const TEST = TEST_ID === "reading-1" ? READING_1 : LISTENING_1;
-const MODULE = TEST_ID === "reading-1" ? "reading" : "listening";
+const CONTENT = { "listening-1": LISTENING_1, "reading-1": READING_1, "listening-pers-1": LISTENING_P1, "reading-pers-1": READING_P1 };
 const CAT = CATALOGUE.find(c => c.id === TEST_ID) || {};
+const TEST = CONTENT[TEST_ID] || LISTENING_1;
+const MODULE = CAT.module || "listening";
 const startedAt = Date.now();
 let MODE = "practice";
 let answers = {};
@@ -21,11 +22,17 @@ const norm = v => String(v == null ? "" : v).toLowerCase().replace(/[£.,;:!?'"]
 
 /* ============ STATUS SCREEN ============ */
 const MODULE_INFO = {
-  "listening-1": { name: "Listening", mins: 30, desc: "4 parts, 40 questions. The recording plays as one continuous exam: introduction, section announcements, preparation pauses, then each recording." },
-  "reading-1": { name: "Reading", mins: 60, desc: "3 passages, 40 questions. The passage is on the left and the questions on the right, each with its own scroll." }
+  listening: { name: "Listening", mins: 30, desc: "4 parts, 40 questions. The recording plays as one continuous exam: introduction, section announcements, preparation pauses, then each recording." },
+  reading: { name: "Reading", mins: 60, desc: "3 passages, 40 questions. The passage is on the left and the questions on the right, each with its own scroll." }
 };
+function studentName() {
+  const s = session();
+  if (!s || !s.user) return "Student";
+  return s.user.name || s.user.email || "Student";
+}
 function statusCard(id) {
-  const info = MODULE_INFO[id];
+  const cat = CATALOGUE.find(c => c.id === id) || {};
+  const info = MODULE_INFO[cat.module || "listening"];
   const active = id === TEST_ID;
   const partNote = active && PART ? `<div class="modtiming"><b>Part Practice — Part ${PART} only</b></div>` : "";
   return `<div class="modcard">
@@ -39,8 +46,10 @@ function statusCard(id) {
 }
 function buildStatus() {
   $("#st-title").textContent = PART ? `${TEST.title} — Part ${PART} Practice` : TEST.title.replace(" Test 1", " Mock Test");
+  $("#st-cand").textContent = studentName();
+  const otherDefault = MODULE === "listening" ? "reading-1" : "listening-1";
   $("#st-cards").innerHTML =
-    statusCard("listening-1") + statusCard("reading-1") +
+    statusCard(TEST_ID) + statusCard(otherDefault) +
     `<div class="modcard"><div class="modcard-head"><div><h2>Writing</h2><div class="modstatus not">Not completed</div><div class="modtiming">Timing: 60 minutes</div></div></div>
      <div class="modtiming" style="margin-top:10px;color:#999">Coming Soon — the Writing screen is ready, tests open in the Writing phase.</div></div>`;
   $$("[data-open]").forEach(b => b.addEventListener("click", () => {
@@ -187,6 +196,7 @@ function startTest() {
   MODE = document.querySelector('input[name="mode"]:checked').value;
   $("#view-status").hidden = true;
   $("#view-test").hidden = false;
+  document.querySelector(".cand").textContent = studentName();
   loadDraft();
   buildBottomBar();
   showPart(currentPart);
@@ -351,19 +361,23 @@ async function saveAttempt(rec) {
   const cfg = window.ENGNOVATE_CONFIG || {}, s = session();
   if (cfg.SUPABASE_ANON_KEY && s && s.access_token && !s.demo) {
     try {
-      await fetch(cfg.SUPABASE_URL + "/rest/v1/attempts", {
+      const resp = await fetch(cfg.SUPABASE_URL + "/rest/v1/attempts", {
         method: "POST",
         headers: { "apikey": cfg.SUPABASE_ANON_KEY, "Authorization": "Bearer " + s.access_token, "Content-Type": "application/json", "Prefer": "return=minimal" },
         body: JSON.stringify({ user_id: s.user.id, test_id: rec.test_id, provider: rec.provider, module: rec.module, part_id: rec.part_id, attempt_number: rec.attempt_number, submitted_at: new Date().toISOString(), answers: rec.answers, total_questions: rec.total, correct_count: rec.correct, incorrect_count: rec.incorrect, unanswered_count: rec.unanswered, raw_score: rec.correct, band: rec.band, time_taken_seconds: rec.time_taken_seconds, question_performance: rec.question_performance, section_performance: rec.section_performance, status: "submitted" })
       });
-    } catch (e) { /* local copy is kept regardless */ }
+      if (!resp.ok) return false;
+    } catch (e) { return false; }
   }
+  return true;
 }
 let lastResult = null;
-function finishTest(auto) {
+async function finishTest(auto) {
   if (finished) return;
   if (!auto && !confirm("Finish the test now? You cannot change answers after this.")) return;
   finished = true;
+  const fbtn = $("#t-finish");
+  fbtn.disabled = true; fbtn.textContent = "Submitting...";
   clearInterval(timerInt); clearInterval(tickInt);
   try { speechSynthesis.cancel(); } catch {}
   const qs = allQuestions();
@@ -377,98 +391,16 @@ function finishTest(auto) {
   });
   const timeTaken = Math.round((Date.now() - startedAt) / 1000);
   const s = session();
-  lastResult = { test_id: TEST_ID, provider: CAT.provider || "", module: MODULE, part_id: PART ? "part-" + PART : null, user_email: s ? s.user.email : "", answers, total: qs.length, correct, incorrect: wrong, unanswered: blank, band, time_taken_seconds: timeTaken, question_performance: qperf, section_performance: secs, submitted_at: new Date().toISOString() };
-  saveAttempt(lastResult);
+  lastResult = { id: "att_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7), test_id: TEST_ID, provider: CAT.provider || "", module: MODULE, part_id: PART ? "part-" + PART : null, user_email: s ? s.user.email : "", student_name: studentName(), answers, total: qs.length, correct, incorrect: wrong, unanswered: blank, band, time_taken_seconds: timeTaken, question_performance: qperf, section_performance: secs, submitted_at: new Date().toISOString() };
+  const saved = await saveAttempt(lastResult);
+  if (!saved) {
+    finished = false;
+    fbtn.disabled = false; fbtn.textContent = "Finish test";
+    toast("Submission failed — your answers are safe. Please check your connection and press Finish again.");
+    return;
+  }
   try { localStorage.removeItem(`engnovate_draft_${TEST_ID}${PART ? "_p" + PART : ""}`); } catch {}
-  $("#view-test").hidden = true;
-  $("#view-result").hidden = false;
-  $("#r-title").textContent = `${TEST.title}${PART ? " — Part " + PART + " Practice" : ""} · Result`;
-  $("#r-score").textContent = `${correct}/${qs.length}`;
-  $("#r-band").textContent = band ? band.toFixed(1) : "—";
-  $("#r-time").textContent = `${Math.floor(timeTaken / 60)}m ${timeTaken % 60}s`;
-  $("#r-correct").textContent = `✓ ${correct} correct`;
-  $("#r-wrong").textContent = `✗ ${wrong} incorrect`;
-  $("#r-blank").textContent = `– ${blank} unanswered`;
-  $("#r-sections").innerHTML = secs.map(x => `<div class="secperf"><span>Part ${x.part} · Questions ${partsOf().find(p => p.no === x.part).range.join("–")}</span><b>${x.correct} / ${x.total}</b></div>`).join("");
-  window.scrollTo(0, 0);
+  location.href = `results.html?attempt=${lastResult.id}`;
 }
-$("#r-review").addEventListener("click", buildReview);
 
-/* ============ DETAILED REVIEW ============ */
-function headingText(q, idx) {
-  const part = partsOf().find(p => p.questions.includes(q));
-  return part && part.headings ? part.headings[idx] : String(idx);
-}
-function answerText(q, val) {
-  if (val === undefined || val === "") return "Not answered";
-  if (q.type === "headings") return headingText(q, +val);
-  if (typeof q.a === "number") return (q.type === "match" ? String.fromCharCode(65 + +val) + ". " : "") + q.opts[+val];
-  return String(val);
-}
-function correctText(q) {
-  if (q.type === "headings") return headingText(q, q.a);
-  if (typeof q.a === "number") return (q.type === "match" ? String.fromCharCode(65 + q.a) + ". " : "") + q.opts[q.a];
-  if (Array.isArray(q.a) && (q.type === "text" || q.type === "short")) return q.a[0];
-  return String(q.a);
-}
-function buildReview() {
-  $("#view-result").hidden = true;
-  $("#view-review").hidden = false;
-  const qs = allQuestions();
-  $("#rv-questions").innerHTML = qs.map(q => {
-    const c = isCorrect(q);
-    const st = c === true ? `<span class="st-ok">✓ Correct</span>` : c === null ? `<span class="st-skip">– Not answered</span>` : `<span class="st-bad">✗ Incorrect</span>`;
-    return `<div class="rv-q" data-q="${q.n}">
-      <b>Question ${q.n}</b> · ${st}
-      <p>${q.q || q.label || ""}</p>
-      <p>Your answer: <b>${answerText(q, answers[q.n])}</b><br>Correct answer: <b>${correctText(q)}</b></p>
-      <button class="trapbtn" data-trap="${q.n}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg> What was the trap here?</button></div>`;
-  }).join("");
-  if (MODULE === "listening") {
-    $("#rv-source").innerHTML = `<h4>Transcript</h4>` + partsOf().map(sec => `
-      <h4>Section ${sec.no} — Questions ${sec.range[0]}–${sec.range[1]}</h4>
-      ${sec.segments.map((sg, i) => sg.text ? `<div class="seg" id="seg-${sec.no}-${i}">${sg.t === "speech" ? `<b>${sg.sp === "f" || sg.sp === "f2" ? "Speaker:" : "Speaker:"}</b> ` : ""}${sg.text}</div>` : "").join("")}`).join("");
-  } else {
-    $("#rv-source").innerHTML = partsOf().map(p => `
-      <h4>Part ${p.no} — ${p.title}</h4>
-      ${p.paras.map((para, i) => `<p id="para-${p.no}-${i}"><b>${para.tag}</b> · ${para.text}</p>`).join("")}`).join("");
-  }
-  $$("#rv-questions .rv-q").forEach(el => el.addEventListener("click", e => {
-    if (e.target.dataset.trap) return;
-    selectReviewQ(+el.dataset.q);
-  }));
-  $$("[data-trap]").forEach(b => b.addEventListener("click", () => openTrap(+b.dataset.trap)));
-  selectReviewQ(qs[0].n);
-}
-function selectReviewQ(n) {
-  $$("#rv-questions .rv-q").forEach(el => el.classList.toggle("sel", +el.dataset.q === n));
-  $$("#rv-source .seg.hl, #rv-source mark").forEach(el => { if (el.tagName === "MARK") el.replaceWith(document.createTextNode(el.textContent)); else el.classList.remove("hl"); });
-  const q = allQuestions().find(x => x.n === n);
-  if (!q) return;
-  if (MODULE === "listening") {
-    const sec = partsOf().find(p => n >= p.range[0] && n <= p.range[1]);
-    const el = document.getElementById(`seg-${sec.no}-${q.anchor}`);
-    if (el) { el.classList.add("hl"); el.scrollIntoView({ block: "center", behavior: "smooth" }); }
-  } else {
-    const part = partsOf().find(p => n >= p.range[0] && n <= p.range[1]);
-    const pel = document.getElementById(`para-${part.no}-${q.anchor.p}`);
-    if (pel) {
-      if (q.anchor.quote && pel.textContent.includes(q.anchor.quote)) {
-        pel.innerHTML = pel.innerHTML.replace(q.anchor.quote, `<mark>${q.anchor.quote}</mark>`);
-      } else pel.classList.add("hl");
-      pel.scrollIntoView({ block: "center", behavior: "smooth" });
-    }
-  }
-}
-function openTrap(n) {
-  const q = allQuestions().find(x => x.n === n);
-  $("#trap-body").innerHTML = `
-    <p><b>Question ${n}:</b> ${q.q || q.label || ""}</p>
-    <p>Correct answer: <b>${correctText(q)}</b><br>Your answer: <b>${answerText(q, answers[q.n])}</b></p>
-    <p>${q.trap}</p>
-    <p style="color:#666;font-size:13.5px">Tip: read the trap, then find the exact line in the ${MODULE === "listening" ? "transcript" : "passage"} on the review screen — the answer is always there, in the speaker's or writer's own words.</p>`;
-  $("#trapmodal").hidden = false;
-}
-$("#trap-close").addEventListener("click", () => $("#trapmodal").hidden = true);
-$("#trapmodal").addEventListener("click", e => { if (e.target.id === "trapmodal") $("#trapmodal").hidden = true; });
-$("#rv-back").addEventListener("click", () => { $("#view-review").hidden = true; $("#view-result").hidden = false; });
+

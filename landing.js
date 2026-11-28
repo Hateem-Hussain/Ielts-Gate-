@@ -15,13 +15,22 @@ if (window.ASSET_DATA) {
     const box = document.querySelector(".navauth");
     if (box) {
       box.innerHTML = "";
-      const go = document.createElement("a");
-      go.className = "btn solid"; go.href = "tests.html";
-      go.textContent = "My Tests — " + (s.user.name || s.user.email);
+      const wrap = document.createElement("div");
+      wrap.className = "profilewrap";
+      const btn = document.createElement("button");
+      btn.className = "profilebtn";
+      btn.textContent = (s.user.name || s.user.email) + " ▾";
+      const menu = document.createElement("div");
+      menu.className = "profilemenu"; menu.hidden = true;
+      menu.innerHTML = `<a href="tests.html">Mock Tests</a><a href="app.html">My Progress</a>`;
       const out = document.createElement("button");
-      out.className = "btn ghost"; out.textContent = "Logout";
+      out.textContent = "Logout";
       out.addEventListener("click", () => { localStorage.removeItem("engnovate_session"); location.reload(); });
-      box.append(go, out);
+      menu.appendChild(out);
+      btn.addEventListener("click", e => { e.stopPropagation(); menu.hidden = !menu.hidden; });
+      document.addEventListener("click", () => { menu.hidden = true; });
+      wrap.append(btn, menu);
+      box.appendChild(wrap);
     }
   }
 })();
