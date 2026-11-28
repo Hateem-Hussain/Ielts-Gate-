@@ -47,7 +47,7 @@
       <span class="tbicon" title="Connection"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-5"/><path d="M10 20v-9"/><path d="M15 20V7"/><path d="M20 20V4"/></svg></span><span class="tbicon" title="Alerts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9Z"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg></span><span class="tbicon" title="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg></span><span class="tbicon" title="Notes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6"/><path d="M9 12h6"/><path d="M9 16h4"/></svg></span>
     </div>
   </div>
-  <div class="progresswrap" id="a-progresswrap" title="Drag to forward or rewind (Practice Mode)">
+  <div class="progresswrap" id="a-progresswrap" title="Audio progress">
     <div class="progressbar" id="a-progress"></div><div class="progressknob" id="a-knob"></div>
   </div>
   <div class="progresstime" id="a-timewrap"><span id="a-cur">0:00</span> / <span id="a-dur">0:00</span> · <span id="a-section">Section 1 · Questions 1–10</span></div>
@@ -62,6 +62,16 @@
   <div class="bottombar" id="bottombar"></div>
 </section>
 
+<div id="finishmodal" class="modal" hidden>
+  <div class="modalcard">
+    <h3>Finish the test now?</h3>
+    <p>You cannot change your answers after finishing.</p>
+    <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:16px">
+      <button class="btn-line" id="fin-no">Keep answering</button>
+      <button class="finish" id="fin-yes" style="border:0;cursor:pointer">Finish test</button>
+    </div>
+  </div>
+</div>
 <div id="toast" class="toast" hidden></div>
 <script src="config.js"></script>
 <script src="data.js"></script>

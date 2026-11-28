@@ -205,6 +205,7 @@ function startTest() {
   $("#t-next").addEventListener("click", () => gotoQ(Math.min(partsOf()[partsOf().length - 1].range[1], currentQ + 1)));
   $("#t-finish").addEventListener("click", () => finishTest(false));
   if (MODULE === "listening") {
+    $("#a-progresswrap").title = MODE === "practice" ? "Drag to forward or rewind (Practice Mode)" : "Exam Simulation Mode — the recording plays once, without pause or rewind";
     $("#audioctl").style.display = "";
     initAudio();
     startTimer(PART ? 12 : 32);
@@ -372,9 +373,15 @@ async function saveAttempt(rec) {
   return true;
 }
 let lastResult = null;
-async function finishTest(auto) {
+function finishTest(auto) {
   if (finished) return;
-  if (!auto && !confirm("Finish the test now? You cannot change answers after this.")) return;
+  if (!auto) { $("#finishmodal").hidden = false; return; }
+  doFinish();
+}
+$("#fin-yes").addEventListener("click", () => { $("#finishmodal").hidden = true; doFinish(); });
+$("#fin-no").addEventListener("click", () => { $("#finishmodal").hidden = true; });
+async function doFinish() {
+  if (finished) return;
   finished = true;
   const fbtn = $("#t-finish");
   fbtn.disabled = true; fbtn.textContent = "Submitting...";
