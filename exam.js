@@ -380,12 +380,18 @@ function finishTest(auto) {
 $("#r-review").addEventListener("click", buildReview);
 
 /* ============ DETAILED REVIEW ============ */
+function headingText(q, idx) {
+  const part = partsOf().find(p => p.questions.includes(q));
+  return part && part.headings ? part.headings[idx] : String(idx);
+}
 function answerText(q, val) {
   if (val === undefined || val === "") return "Not answered";
+  if (q.type === "headings") return headingText(q, +val);
   if (typeof q.a === "number") return (q.type === "match" ? String.fromCharCode(65 + +val) + ". " : "") + q.opts[+val];
   return String(val);
 }
 function correctText(q) {
+  if (q.type === "headings") return headingText(q, q.a);
   if (typeof q.a === "number") return (q.type === "match" ? String.fromCharCode(65 + q.a) + ". " : "") + q.opts[q.a];
   if (Array.isArray(q.a) && (q.type === "text" || q.type === "short")) return q.a[0];
   return String(q.a);
