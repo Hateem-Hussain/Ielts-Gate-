@@ -6,7 +6,7 @@ const $$ = s => Array.from(document.querySelectorAll(s));
 const params = new URLSearchParams(location.search);
 let TEST_ID = params.get("test") || (location.hash === "#reading" ? "reading-1" : "listening-1");
 const PART = params.get("part") ? parseInt(params.get("part"), 10) : null;
-const CONTENT = { "listening-1": LISTENING_1, "reading-1": READING_1, "listening-pers-1": LISTENING_P1, "reading-pers-1": READING_P1 };
+const CONTENT = { "listening-1": LISTENING_1, "reading-1": READING_1, "listening-pers-1": LISTENING_P1, "reading-pers-1": READING_P1, "listening-2": LISTENING_2, "reading-2": READING_2 };
 const CAT = CATALOGUE.find(c => c.id === TEST_ID) || {};
 const TEST = CONTENT[TEST_ID] || LISTENING_1;
 const MODULE = CAT.module || "listening";

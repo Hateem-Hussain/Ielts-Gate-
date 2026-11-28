@@ -16,12 +16,12 @@ function bandFor(module, raw) {
 
 const CATALOGUE = [
   { id: "listening-1", module: "listening", tab: "cambridge", provider: "Cambridge-style Practice", book: "Book 21", testNo: 1, title: "Listening Test 1", playable: true },
-  { id: "listening-2", module: "listening", tab: "cambridge", provider: "Cambridge-style Practice", book: "Book 21", testNo: 2, title: "Listening Test 2", playable: false, inProduction: true },
+  { id: "listening-2", module: "listening", tab: "cambridge", provider: "Cambridge-style Practice", book: "Book 21", testNo: 2, title: "Listening Test 2", playable: true },
   { id: "listening-3", module: "listening", tab: "cambridge", provider: "Cambridge-style Practice", book: "Book 22", testNo: 1, title: "Listening Test 1", playable: false, inProduction: true },
   { id: "listening-idp-1", module: "listening", tab: "other", provider: "IDP-style Practice", book: "", testNo: 1, title: "Listening Test 1", playable: false, inProduction: true },
   { id: "listening-pers-1", module: "listening", tab: "personalized", provider: "Engnovate Original", book: "", testNo: 1, title: "Personalized Listening 1", playable: true },
   { id: "reading-1", module: "reading", tab: "cambridge", provider: "Cambridge-style Practice", book: "Book 21", testNo: 1, title: "Reading Test 1", playable: true },
-  { id: "reading-2", module: "reading", tab: "cambridge", provider: "Cambridge-style Practice", book: "Book 21", testNo: 2, title: "Reading Test 2", playable: false, inProduction: true },
+  { id: "reading-2", module: "reading", tab: "cambridge", provider: "Cambridge-style Practice", book: "Book 21", testNo: 2, title: "Reading Test 2", playable: true },
   { id: "reading-3", module: "reading", tab: "cambridge", provider: "Cambridge-style Practice", book: "Book 22", testNo: 1, title: "Reading Test 1", playable: false, inProduction: true },
   { id: "reading-idp-1", module: "reading", tab: "other", provider: "IDP-style Practice", book: "", testNo: 1, title: "Reading Test 1", playable: false, inProduction: true },
   { id: "reading-pers-1", module: "reading", tab: "personalized", provider: "Engnovate Original", book: "", testNo: 1, title: "Personalized Reading 1", playable: true }
@@ -566,6 +566,277 @@ const READING_P1 = {
         { n: 38, type: "short", q: "Roughly how many bicycles are there in the world today?", a: ["a billion", "one billion", "1 billion", "billion"], trap: "Paragraph F: 'roughly a billion bicycles — about twice the number of cars'. The 'twice' describes cars, not the count.", anchor: { p: 5, quote: "roughly a billion bicycles in the world" } },
         { n: 39, type: "short", q: "In which country is about a quarter of all journeys made by bicycle?", a: ["netherlands", "the netherlands", "holland"], trap: "The Netherlands. Other countries are named earlier (America, and Dunlop's story) — the quarter-of-journeys fact belongs to the Netherlands.", anchor: { p: 5, quote: "The Netherlands leads the way: around a quarter of all journeys" } },
         { n: 40, type: "short", q: "About how many kilometres a year does the average Dutch person cycle?", a: ["900", "900 kilometres"], trap: "900 kilometres a year — the last number in the text, attached to the average Dutch person.", anchor: { p: 5, quote: "cycles about 900 kilometres a year" } }
+      ]
+    }
+  ]
+};
+
+/* ================= LISTENING TEST 2 (original, Cambridge-style) ================= */
+const LISTENING_2 = {
+  id: "listening-2",
+  title: "Listening Test 2",
+  sections: [
+    {
+      no: 1, range: [1, 10], title: "Booking a train journey",
+      groups: [
+        { range: [1, 4], type: "mcq", instr: "Choose the correct answer." },
+        { range: [5, 10], type: "text", instr: "Complete the booking details below. Write ONE WORD AND/OR A NUMBER for each answer.", formTitle: "Rail Booking — Customer Details" }
+      ],
+      questions: [
+        { n: 1, type: "mcq", q: "David is travelling to", opts: ["Bristol.", "Bath.", "Cardiff."], a: 1, trap: "He works in Bristol and his sister lives in Cardiff — but this trip is to Bath, to visit a friend. Three cities, three different reasons.", anchor: 4 },
+        { n: 2, type: "mcq", q: "He wants to travel on", opts: ["Friday morning.", "Friday evening.", "Saturday morning."], a: 2, trap: "Friday evening is fully booked and Friday morning he is at work. Saturday morning is what is agreed — not what he first asked for.", anchor: 5 },
+        { n: 3, type: "mcq", q: "He chooses the cheaper ticket because it", opts: ["is faster.", "does not allow changes.", "includes a seat reservation."], a: 1, trap: "The flexible ticket allows changes; the cheaper one does not. The clerk explains the restriction — listen for what the cheap ticket CANNOT do.", anchor: 6 },
+        { n: 4, type: "mcq", q: "David will pay by", opts: ["cash.", "card.", "cheque."], a: 1, trap: "He asks about cash and cheques; the clerk accepts cards only, and he agrees to pay by card.", anchor: 7 },
+        { n: 5, type: "text", label: "Surname:", a: ["okonkwo"], trap: "The name is spelled O-K-O-N-K-W-O. Spelled-out names must be copied exactly.", anchor: 8 },
+        { n: 6, type: "text", label: "Train departs at:", a: ["9.45", "9:45", "0945"], trap: "The 8.45 is full and the 10.45 is too late. His train is the 9.45.", anchor: 9 },
+        { n: 7, type: "text", label: "Platform:", a: ["7", "seven"], trap: "Platform 11 is for the Bristol train; the Bath train leaves from platform 7.", anchor: 10 },
+        { n: 8, type: "text", label: "Ticket price (£):", a: ["34", "£34", "34.00"], trap: "£48 is the flexible fare; his advance ticket is £34. Two prices — match the ticket he actually buys.", anchor: 11 },
+        { n: 9, type: "text", label: "Seat number:", a: ["22a", "22 a"], trap: "Seat 22B is taken by another passenger in the same booking story; David's seat is 22A.", anchor: 12 },
+        { n: 10, type: "text", label: "Collect tickets from the ______.", a: ["machine", "ticket machine"], trap: "The ticket office is closed for repairs — he must use the machine. The office is the place you expect, which is exactly why it is the trap.", anchor: 13 }
+      ],
+      segments: [
+        { t: "announce", text: "Now turn to Section 1." },
+        { t: "instruct", text: "You will hear a conversation between a customer and a railway booking clerk. Before you listen, you have some time to look at Questions 1 to 10." },
+        { t: "pause", sec: 35 },
+        { t: "instruct", text: "Now listen carefully and answer Questions 1 to 10." },
+        { t: "speech", sp: "f", text: "Good afternoon, Central Rail bookings. How can I help?" },
+        { t: "speech", sp: "m", text: "Hello. I work in Bristol, and my sister lives in Cardiff, but this trip is different — I need a ticket to Bath, to visit a friend." },
+        { t: "speech", sp: "f", text: "Certainly. When would you like to travel?" },
+        { t: "speech", sp: "m", text: "Friday evening, if possible. I am at work on Friday morning." },
+        { t: "speech", sp: "f", text: "I am sorry, Friday evening is fully booked. The first available seat is Saturday morning." },
+        { t: "speech", sp: "m", text: "Saturday morning, then." },
+        { t: "speech", sp: "f", text: "There are two fares. The flexible ticket is forty-eight pounds and allows changes. The advance ticket is cheaper, but it does not allow changes at all." },
+        { t: "speech", sp: "m", text: "I will take the cheaper advance ticket. Can I pay in cash, or by cheque?" },
+        { t: "speech", sp: "f", text: "We accept cards only, I am afraid." },
+        { t: "speech", sp: "m", text: "Card is fine. My surname is Okonkwo — O, K, O, N, K, W, O." },
+        { t: "speech", sp: "f", text: "Thank you. The eight forty-five train is full, and the ten forty-five may be too late for you, so let us book the nine forty-five." },
+        { t: "speech", sp: "m", text: "Nine forty-five is perfect. Which platform?" },
+        { t: "speech", sp: "f", text: "Platform eleven is for Bristol. Your Bath train leaves from platform seven." },
+        { t: "speech", sp: "m", text: "And the price is forty-eight pounds?" },
+        { t: "speech", sp: "f", text: "No — forty-eight is the flexible fare. Your advance ticket is thirty-four pounds." },
+        { t: "speech", sp: "m", text: "Can I sit next to the window?" },
+        { t: "speech", sp: "f", text: "Seat twenty-two B is already taken, but twenty-two A, the window seat, is free. It is yours." },
+        { t: "speech", sp: "m", text: "Where do I collect the tickets — the ticket office?" },
+        { t: "speech", sp: "f", text: "The ticket office is closed for repairs this week. Please collect them from the ticket machine at the entrance." },
+        { t: "announce", text: "That is the end of Section 1. You now have some time to check your answers." },
+        { t: "pause", sec: 30 }
+      ]
+    },
+    {
+      no: 2, range: [11, 20], title: "A talk about a city library",
+      groups: [
+        { range: [11, 15], type: "mcq", instr: "Choose the correct answer." },
+        { range: [16, 20], type: "map", instr: "Label the plan below. Choose the correct letter, A–H, next to Questions 16–20.", map: {
+          svg: `<svg viewBox="0 0 640 400" class="mapsvg" role="img" aria-label="Library ground floor plan">
+<rect x="10" y="10" width="620" height="380" class="maproom"/><text x="320" y="36" class="maptitle">CITY LIBRARY — GROUND FLOOR</text>
+<rect x="30" y="60" width="170" height="110" class="mapbox"/><text x="115" y="108" class="maplab">Children's Area</text><text x="115" y="130" class="maplab2">A</text>
+<rect x="235" y="60" width="170" height="110" class="mapbox"/><text x="320" y="108" class="maplab">Café</text><text x="320" y="130" class="maplab2">B</text>
+<rect x="440" y="60" width="170" height="110" class="mapbox"/><text x="525" y="108" class="maplab">Computer Room</text><text x="525" y="130" class="maplab2">C</text>
+<rect x="30" y="205" width="170" height="110" class="mapbox"/><text x="115" y="253" class="maplab">Study Room</text><text x="115" y="275" class="maplab2">D</text>
+<rect x="235" y="205" width="170" height="110" class="mapbox"/><text x="320" y="253" class="maplab">Main Hall</text><text x="320" y="275" class="maplab2">E</text>
+<rect x="440" y="205" width="170" height="110" class="mapbox"/><text x="525" y="253" class="maplab">Book Returns</text><text x="525" y="275" class="maplab2">F</text>
+<rect x="235" y="335" width="170" height="40" class="mapbox"/><text x="320" y="360" class="maplab">ENTRANCE</text></svg>`,
+          note: "Plan: A Children's Area · B Café · C Computer Room · D Study Room · E Main Hall · F Book Returns" } }
+      ],
+      questions: [
+        { n: 11, type: "mcq", q: "The new library opened", opts: ["last year.", "two years ago.", "five years ago."], a: 0, trap: "The OLD library closed five years ago and the building work took two years. The new library opened last year — three time facts, three different events.", anchor: 4 },
+        { n: 12, type: "mcq", q: "Membership is free for", opts: ["everyone.", "people who live in the city.", "students only."], a: 1, trap: "Students are mentioned as heavy users, not as the free group. Free membership is for city residents; visitors pay.", anchor: 5 },
+        { n: 13, type: "mcq", q: "The library closes at", opts: ["8 p.m.", "9 p.m.", "10 p.m."], a: 1, trap: "Self-correction: the speaker says ten, then corrects to nine. Eight is the café's closing time.", anchor: 6 },
+        { n: 14, type: "mcq", q: "Story time for children is on", opts: ["Wednesday.", "Friday.", "Saturday."], a: 2, trap: "Wednesday is homework club and Friday is film night. Story time is Saturday morning.", anchor: 7 },
+        { n: 15, type: "mcq", q: "Visitors are asked not to", opts: ["talk in the study room.", "bring food into the reading areas.", "use phones anywhere."], a: 1, trap: "Phones are allowed on silent and talking is fine in the café. The rule is about food in the reading areas.", anchor: 8 },
+        { n: 16, type: "map", q: "Café", opts: ["A", "B", "C", "D", "E", "F"], a: 1, trap: "The café is B, in the middle at the top — between the children's area and the computer room.", anchor: 10 },
+        { n: 17, type: "map", q: "Study Room", opts: ["A", "B", "C", "D", "E", "F"], a: 3, trap: "The study room is D, bottom left — do not confuse it with the main hall in the centre (E).", anchor: 10 },
+        { n: 18, type: "map", q: "Computer Room", opts: ["A", "B", "C", "D", "E", "F"], a: 2, trap: "Computers are C, top right corner.", anchor: 11 },
+        { n: 19, type: "map", q: "Book Returns", opts: ["A", "B", "C", "D", "E", "F"], a: 5, trap: "Returns is F, bottom right — near the entrance so you can drop books quickly.", anchor: 11 },
+        { n: 20, type: "map", q: "Children's Area", opts: ["A", "B", "C", "D", "E", "F"], a: 0, trap: "Children's area is A, top left — the first room you see on entering that side.", anchor: 10 }
+      ],
+      segments: [
+        { t: "announce", text: "Now turn to Section 2." },
+        { t: "instruct", text: "You will hear a talk about a city library. Before you listen, you have some time to look at Questions 11 to 20." },
+        { t: "pause", sec: 35 },
+        { t: "instruct", text: "Now listen carefully and answer Questions 11 to 20." },
+        { t: "speech", sp: "f", text: "Welcome to our new city library. The old library closed five years ago, building work took two years, and we finally opened our doors last year." },
+        { t: "speech", sp: "f", text: "Membership is free for everyone who lives in the city. Visitors from outside pay a small fee. Students, who use us a lot, follow the same rule as other residents." },
+        { t: "speech", sp: "f", text: "We close at ten — no, forgive me, at nine in the evening. The café closes earlier, at eight." },
+        { t: "speech", sp: "f", text: "For families: Wednesday is homework club, Friday is film night, and story time for young children is on Saturday morning." },
+        { t: "speech", sp: "f", text: "Two requests: phones are welcome if they are on silent, and please do not bring food into the reading areas. Talking is fine in the café." },
+        { t: "instruct", text: "Now let me describe the ground floor plan." },
+        { t: "speech", sp: "f", text: "At the top left is the children's area, A. In the middle at the top is the café, B, and in the top right corner, the computer room, C. Below the children's area is the study room, D. The main hall, E, is in the centre, and book returns, F, is at the bottom right, near the entrance." },
+        { t: "announce", text: "That is the end of Section 2. You now have some time to check your answers." },
+        { t: "pause", sec: 30 }
+      ]
+    },
+    {
+      no: 3, range: [21, 30], title: "Students discuss a group presentation",
+      groups: [
+        { range: [21, 25], type: "mcq", instr: "Choose the correct answer." },
+        { range: [26, 30], type: "match", instr: "Who will do each task? Choose A (Priya), B (Tom) or C (both of them) next to Questions 26–30." }
+      ],
+      questions: [
+        { n: 21, type: "mcq", q: "Their presentation is about", opts: ["electric cars.", "urban farming.", "wind energy."], a: 1, trap: "Wind energy was their first idea and electric cars is another group's topic. They settled on urban farming.", anchor: 4 },
+        { n: 22, type: "mcq", q: "The presentation must last", opts: ["10 minutes.", "15 minutes.", "20 minutes."], a: 1, trap: "Last term's limit was 10 minutes and the exam is 20. This presentation is 15 — old rules vs new rules.", anchor: 5 },
+        { n: 23, type: "mcq", q: "They will practise the presentation", opts: ["on Monday.", "on Wednesday.", "on Friday."], a: 1, trap: "Monday Tom has football and Friday is the real presentation day. Practice is Wednesday.", anchor: 6 },
+        { n: 24, type: "mcq", q: "The tutor asked them to include more", opts: ["pictures.", "statistics.", "interviews."], a: 1, trap: "They already have pictures and one interview. The tutor's comment was: more statistics.", anchor: 7 },
+        { n: 25, type: "mcq", q: "They disagree about", opts: ["the title.", "using video.", "the ending."], a: 1, trap: "They agree quickly on the title and the ending. Video is the disagreement — Priya wants it, Tom does not.", anchor: 8 },
+        { n: 26, type: "match", q: "Writing the introduction", opts: ["Priya", "Tom", "both of them"], a: 0, trap: "Priya takes the introduction because she wrote the outline. Tom only offers — listen to who finally agrees to do it.", anchor: 10 },
+        { n: 27, type: "match", q: "Finding statistics", opts: ["Priya", "Tom", "both of them"], a: 1, trap: "Tom takes statistics — he is good with numbers. Priya will check them afterwards, but finding them is Tom's job.", anchor: 10 },
+        { n: 28, type: "match", q: "Designing the slides", opts: ["Priya", "Tom", "both of them"], a: 2, trap: "Slides are shared — they will design them together on Wednesday. 'Both' answers are easy to miss.", anchor: 11 },
+        { n: 29, type: "match", q: "Answering questions at the end", opts: ["Priya", "Tom", "both of them"], a: 2, trap: "They decide to answer questions together, in case one of them gets stuck.", anchor: 11 },
+        { n: 30, type: "match", q: "Printing the handouts", opts: ["Priya", "Tom", "both of them"], a: 1, trap: "Tom prints the handouts because the printer is in his building. Priya only designs them — printing is Tom.", anchor: 12 }
+      ],
+      segments: [
+        { t: "announce", text: "Now turn to Section 3." },
+        { t: "instruct", text: "You will hear two students, Priya and Tom, planning a group presentation. Before you listen, you have some time to look at Questions 21 to 30." },
+        { t: "pause", sec: 35 },
+        { t: "instruct", text: "Now listen carefully and answer Questions 21 to 30." },
+        { t: "speech", sp: "f2", text: "So, our presentation. We dropped the wind energy idea, and electric cars is the other group's topic — ours is urban farming." },
+        { t: "speech", sp: "m2", text: "Right. And remember, last term the limit was ten minutes, but this one must be fifteen. The exam is twenty, but that is different." },
+        { t: "speech", sp: "f2", text: "When shall we practise? I cannot do Monday." },
+        { t: "speech", sp: "m2", text: "Monday I have football anyway. Friday is the real thing. Let us practise on Wednesday." },
+        { t: "speech", sp: "f2", text: "Good. The tutor liked our pictures and the interview, but she said we need more statistics." },
+        { t: "speech", sp: "m2", text: "Agreed. We still disagree about one thing though — you want a video in the middle, and I think it is risky." },
+        { t: "speech", sp: "f2", text: "We agree on the title and the ending at least. Now tasks. I wrote the outline, so I will write the introduction." },
+        { t: "speech", sp: "m2", text: "And I am good with numbers, so I will find the statistics. You can check them later." },
+        { t: "speech", sp: "f2", text: "Slides — let us design them together on Wednesday. And questions at the end, we should answer together, in case one of us gets stuck." },
+        { t: "speech", sp: "m2", text: "Fine. I will print the handouts too — the printer is in my building. You just design them." },
+        { t: "announce", text: "That is the end of Section 3. You now have some time to check your answers." },
+        { t: "pause", sec: 30 }
+      ]
+    },
+    {
+      no: 4, range: [31, 40], title: "Lecture: How bees communicate",
+      groups: [
+        { range: [31, 40], type: "text", instr: "Complete the notes below. Write ONE WORD ONLY for each answer.", formTitle: "How Bees Communicate — Lecture Notes" }
+      ],
+      questions: [
+        { n: 31, type: "text", label: "A honey bee colony can contain up to ______ bees.", a: ["60000", "60,000", "sixty thousand"], trap: "A small colony has 20,000; a large one up to 60,000. The note says 'up to' — take the maximum, not the first number.", anchor: 4 },
+        { n: 32, type: "text", label: "Scout bees search for new sources of ______.", a: ["food", "nectar", "flowers"], trap: "The scouts look for food; water and shelter are needs of the colony but not the scouts' search. The verb 'search for' points to food.", anchor: 5 },
+        { n: 33, type: "text", label: "The waggle dance tells other bees the ______ of the food.", a: ["direction"], trap: "The dance gives direction AND distance. The next note takes distance, so this one is direction — read both gaps before answering.", anchor: 6 },
+        { n: 34, type: "text", label: "The length of the dance shows the ______ to the food.", a: ["distance"], trap: "Paired with Question 33: angle = direction, length = distance. Swapping them is the designed trap.", anchor: 6 },
+        { n: 35, type: "text", label: "If food is near, bees do a ______ dance instead.", a: ["round"], trap: "Two dances: round for near, waggle for far. The note says 'near', so the answer is round.", anchor: 7 },
+        { n: 36, type: "text", label: "Bees also communicate using chemical signals called ______.", a: ["pheromones"], trap: "One-word answer from the lecture: pheromones. 'Smells' is the everyday word used in the next sentence, but the technical term is the one the note wants.", anchor: 8 },
+        { n: 37, type: "text", label: "The queen's special pheromone keeps the colony ______.", a: ["calm", "together", "united"], trap: "The queen's pheromone keeps the colony calm. Workers staying 'busy' is a different claim in the same sentence area.", anchor: 9 },
+        { n: 38, type: "text", label: "Alarmed bees release a pheromone that smells of ______.", a: ["bananas", "banana"], trap: "A famous detail: the alarm smell is like bananas. Lemons are mentioned as a comparison people guess — the lecture says bananas.", anchor: 10 },
+        { n: 39, type: "text", label: "Scientists decoded the waggle dance in the ______ century.", a: ["twentieth", "20th", "twentieth century"], trap: "Von Frisch decoded it in the twentieth century; the bees were first described in the nineteenth. Two centuries, two events.", anchor: 11 },
+        { n: 40, type: "text", label: "Today, tiny ______ are attached to bees to track their flights.", a: ["sensors", "tags", "trackers"], trap: "The final point: tiny sensors are attached to bees. Cameras watch the hive entrance, but the things ATTACHED are sensors.", anchor: 12 }
+      ],
+      segments: [
+        { t: "announce", text: "Now turn to Section 4." },
+        { t: "instruct", text: "You will hear a lecture about how bees communicate. Before you listen, you have some time to look at Questions 31 to 40." },
+        { t: "pause", sec: 35 },
+        { t: "instruct", text: "Now listen carefully and answer Questions 31 to 40." },
+        { t: "speech", sp: "m", text: "A honey bee colony is a city in miniature. A small colony holds about twenty thousand bees, and a large one can contain up to sixty thousand." },
+        { t: "speech", sp: "m", text: "The colony needs water and shelter, of course, but its scout bees have one job: to search for new sources of food." },
+        { t: "speech", sp: "m", text: "When a scout finds food far away, she performs the famous waggle dance. The angle of the dance tells the other bees the direction of the food, and the length of the dance shows the distance." },
+        { t: "speech", sp: "m", text: "If the food is near the hive, the scout does something simpler — a round dance, going in circles." },
+        { t: "speech", sp: "m", text: "Bees also communicate chemically, using signals called pheromones — smells, in everyday language, but each with a precise meaning." },
+        { t: "speech", sp: "m", text: "The queen produces a special pheromone that keeps the whole colony calm, while other pheromones keep the workers busy at their tasks." },
+        { t: "speech", sp: "m", text: "When bees are alarmed, they release a pheromone that, surprisingly, smells of bananas. People often guess lemons — but it is bananas." },
+        { t: "speech", sp: "m", text: "Bees were described by scientists in the nineteenth century, but the waggle dance was only decoded in the twentieth century, by Karl von Frisch." },
+        { t: "speech", sp: "m", text: "Today, researchers attach tiny sensors to bees to track their flights, while cameras watch the hive entrance." },
+        { t: "announce", text: "That is the end of Section 4. You now have some time to check all your answers." },
+        { t: "pause", sec: 30 }
+      ]
+    }
+  ]
+};
+
+/* ================= READING TEST 2 (original) ================= */
+const READING_2 = {
+  id: "reading-2",
+  title: "Reading Test 2",
+  passages: [
+    {
+      no: 1, range: [1, 13], title: "The History of the Hotel",
+      paras: [
+        { tag: "A", text: "For most of history, travellers slept where they could: in monasteries, in private houses, or in rough inns beside the road. The inn was not a business in the modern sense — the innkeeper fed his guests whatever the family was eating, and strangers often shared a bed. Privacy, cleanliness and a bill at the end were ideas that belonged to the future." },
+        { tag: "B", text: "The railway changed everything. When trains began carrying thousands of passengers in the 1840s, huge hotels rose beside the stations of industrial cities. These railway hotels were palaces of a new kind: hundreds of rooms, lifts, electric light and dining rooms that could serve five hundred people at once. For the first time, a traveller could expect the same standard of room in a strange city as at home." },
+        { tag: "C", text: "One invention mattered more than any other: the private bathroom. Early hotels shared a few bathrooms between floors, and guests queued with their towels. When the American hotelier Ellsworth Statler opened his Buffalo hotel in 1908 with a bathroom in every room, rivals called it madness — the cost would ruin him. Instead it made him rich, because travellers chose his hotel precisely for that luxury, and within twenty years no new hotel dared to open without one." },
+        { tag: "D", text: "The twentieth century put the hotel on the road. As families bought cars, the 'motor hotel' — soon shortened to motel — spread across America: a row of rooms around a car park, where you could park outside your own door and leave without ceremony. What the railway hotel did for train passengers, the motel did for drivers, at a tenth of the price." },
+        { tag: "E", text: "After the Second World War, American chains carried the hotel around the world. Their promise was sameness: a room in Bangkok would match a room in Boston, with the same bed, the same shower and the same breakfast. Business travellers loved the certainty. Critics complained that the traveller now went everywhere and saw nothing — the hotel had become a bubble that protected guests from the very places they had come to visit." },
+        { tag: "F", text: "The newest chapter is a reaction against that sameness. Small 'lifestyle' hotels now compete on difference: local art, neighbourhood food, staff who act as guides rather than servants. At the same time, platforms that let people rent rooms in private homes have forced the big chains to ask what a hotel really is. The answer, after two thousand years, is still changing." }
+      ],
+      headings: ["i. The bathroom that changed hotels", "ii. Why the first hotels failed", "iii. The car creates a new kind of hotel", "iv. Travelling in the age of the inn", "v. Hotels built for the train age", "vi. The value of being different", "vii. The same room, everywhere on earth", "viii. Hotels and the Second World War"],
+      groups: [
+        { range: [1, 6], type: "headings", instr: "Choose the correct heading for each paragraph from the list of headings." },
+        { range: [7, 10], type: "tfng", instr: "Do the following statements agree with the information given in the text? Write TRUE, FALSE or NOT GIVEN." },
+        { range: [11, 13], type: "text", instr: "Complete the summary below. Choose ONE WORD from the text for each answer." }
+      ],
+      questions: [
+        { n: 1, type: "headings", q: "Paragraph A", a: 3, trap: "Paragraph A describes travel in the age of the inn — shared beds, family food. Heading ii ('why the first hotels failed') invents a failure the text never mentions.", anchor: { p: 0 } },
+        { n: 2, type: "headings", q: "Paragraph B", a: 4, trap: "Railway hotels beside stations — hotels built for the train age, heading v.", anchor: { p: 1 } },
+        { n: 3, type: "headings", q: "Paragraph C", a: 0, trap: "The whole paragraph is the private bathroom story — heading i.", anchor: { p: 2 } },
+        { n: 4, type: "headings", q: "Paragraph D", a: 2, trap: "Cars and the motel — heading iii. The war heading (viii) belongs to the NEXT paragraph's opening, not this one.", anchor: { p: 3 } },
+        { n: 5, type: "headings", q: "Paragraph E", a: 6, trap: "Chains promising the SAME room everywhere — heading vii.", anchor: { p: 4 } },
+        { n: 6, type: "headings", q: "Paragraph F", a: 5, trap: "Small hotels competing on DIFFERENCE — heading vi, 'the value of being different'.", anchor: { p: 5 } },
+        { n: 7, type: "tfng", q: "In early inns, guests usually had a private room.", a: "FALSE", trap: "The text says strangers often SHARED a bed. Private rooms are the opposite of the picture given.", anchor: { p: 0, quote: "strangers often shared a bed" } },
+        { n: 8, type: "tfng", q: "Statler's rivals believed his Buffalo hotel would fail.", a: "TRUE", trap: "Rivals 'called it madness — the cost would ruin him'. That is a belief the hotel would fail.", anchor: { p: 2, quote: "the cost would ruin him" } },
+        { n: 9, type: "tfng", q: "Motels were more expensive than railway hotels.", a: "FALSE", trap: "The motel did the same job 'at a tenth of the price' — far cheaper, not more expensive.", anchor: { p: 3, quote: "at a tenth of the price" } },
+        { n: 10, type: "tfng", q: "Business travellers disliked the sameness of chain hotels.", a: "FALSE", trap: "Business travellers LOVED the certainty; it was critics who complained. The statement gives the critics' view to the wrong people.", anchor: { p: 4, quote: "Business travellers loved the certainty" } },
+        { n: 11, type: "text", q: "Summary: Railway hotels appeared beside ______ in industrial cities.", a: ["stations"], trap: "Paragraph B: 'huge hotels rose beside the stations'. One word, straight from the text.", anchor: { p: 1, quote: "huge hotels rose beside the stations" } },
+        { n: 12, type: "text", q: "Statler's hotel was unusual because every room had its own ______.", a: ["bathroom"], trap: "A bathroom in every room — the paragraph's central invention.", anchor: { p: 2, quote: "a bathroom in every room" } },
+        { n: 13, type: "text", q: "The word 'motel' is a shortened form of 'motor ______'.", a: ["hotel"], trap: "'Motor hotel — soon shortened to motel.' The missing word is hotel.", anchor: { p: 3, quote: "the 'motor hotel' — soon shortened to motel" } }
+      ]
+    },
+    {
+      no: 2, range: [14, 26], title: "Why Do We Yawn?",
+      paras: [
+        { tag: "A", text: "Everyone yawns — babies, old people, even fish and snakes. A yawn lasts about six seconds: the mouth opens wide, air rushes in, and for a moment the senses seem to sharpen. Yet for such a familiar act, yawning has kept its secrets well. Scientists still argue about why we do it, and the argument has produced some surprising experiments." },
+        { tag: "B", text: "The oldest explanation is also the simplest: we yawn because our blood needs more oxygen, or carries too much carbon dioxide. It sounds sensible, but tests in the 1980s largely killed the idea. Volunteers who breathed extra oxygen yawned just as much, and so did volunteers breathing extra carbon dioxide. If gases controlled yawning, the results should have been very different." },
+        { tag: "C", text: "A newer idea says the yawn is a cooling system for the brain. Like a computer, the brain works best within a narrow temperature range, and the rush of air and blood during a yawn may act as a radiator. The theory predicts that people yawn less in cold weather — and studies of pedestrians in winter and summer found exactly that: yawning dropped sharply when the air outside was colder than the body." },
+        { tag: "D", text: "Then there is the mystery of the contagious yawn. Reading about yawning — including this sentence — makes about half of all adults yawn. Contagion seems linked to empathy: people who score highly on empathy tests 'catch' yawns most easily, and we catch yawns from friends far more readily than from strangers. Children under about four, whose empathy is still developing, rarely catch yawns at all." },
+        { tag: "E", text: "What seems certain is that yawning is connected to change: we yawn when we are waking up, falling asleep, bored, anxious or about to compete. Many Olympic athletes yawn before a race. Rather than a single cause, yawning may be the body's general way of pressing a reset button — shifting the brain from one state to another." }
+      ],
+      groups: [
+        { range: [14, 18], type: "matchinginfo", instr: "Which paragraph contains the following information? Choose the correct letter, A–E." },
+        { range: [19, 22], type: "mcq", instr: "Choose the correct answer." },
+        { range: [23, 26], type: "ynng", instr: "Do the following statements agree with the views of the writer? Write YES, NO or NOT GIVEN." }
+      ],
+      questions: [
+        { n: 14, type: "matchinginfo", q: "an experiment that disproved an early theory", a: "B", trap: "The 1980s breathing tests are in B — they 'largely killed' the oxygen idea.", anchor: { p: 1, quote: "tests in the 1980s largely killed the idea" } },
+        { n: 15, type: "matchinginfo", q: "a comparison between the brain and a machine", a: "C", trap: "'Like a computer, the brain works best...' — paragraph C. Machines are not compared anywhere else.", anchor: { p: 2, quote: "Like a computer, the brain works best" } },
+        { n: 16, type: "matchinginfo", q: "a link between yawning and feelings for other people", a: "D", trap: "Empathy — feelings for others — is paragraph D's whole subject.", anchor: { p: 3, quote: "Contagion seems linked to empathy" } },
+        { n: 17, type: "matchinginfo", q: "yawning among sportspeople", a: "E", trap: "Olympic athletes yawning before a race — paragraph E.", anchor: { p: 4, quote: "Many Olympic athletes yawn before a race" } },
+        { n: 18, type: "matchinginfo", q: "the length of a typical yawn", a: "A", trap: "'A yawn lasts about six seconds' — the opening paragraph A.", anchor: { p: 0, quote: "A yawn lasts about six seconds" } },
+        { n: 19, type: "mcq", q: "The oxygen theory was weakened because", opts: ["volunteers refused to breathe the gases.", "changing the gases did not change yawning.", "the tests were done in the wrong decade."], a: 1, trap: "Extra oxygen AND extra carbon dioxide left yawning unchanged — so gases do not control it.", anchor: { p: 1, quote: "Volunteers who breathed extra oxygen yawned just as much" } },
+        { n: 20, type: "mcq", q: "The cooling theory is supported by the finding that people yawn", opts: ["more in winter.", "less when the air is very cold.", "only indoors."], a: 1, trap: "Yawning DROPPED when outside air was colder than the body — less yawning in cold air, the opposite of option A.", anchor: { p: 2, quote: "yawning dropped sharply when the air outside was colder than the body" } },
+        { n: 21, type: "mcq", q: "We are most likely to catch a yawn from", opts: ["a stranger.", "a young child.", "a friend."], a: 2, trap: "'We catch yawns from friends far more readily than from strangers' — and young children rarely catch them at all.", anchor: { p: 3, quote: "we catch yawns from friends far more readily than from strangers" } },
+        { n: 22, type: "mcq", q: "The writer's final view is that yawning probably", opts: ["has one simple cause.", "helps the brain change state.", "is a sign of illness."], a: 1, trap: "The last paragraph rejects a single cause: yawning is a 'reset button' shifting the brain between states.", anchor: { p: 4, quote: "shifting the brain from one state to another" } },
+        { n: 23, type: "ynng", q: "The oxygen explanation is probably wrong.", a: "YES", trap: "The writer says the tests 'largely killed the idea' — the writer's view is that it is wrong.", anchor: { p: 1, quote: "largely killed the idea" } },
+        { n: 24, type: "ynng", q: "Yawning is more common in summer than in winter.", a: "YES", trap: "From the cooling studies: yawning dropped when air was colder than the body — so it is more common in warm conditions. This follows from C.", anchor: { p: 2, quote: "yawning dropped sharply when the air outside was colder than the body" } },
+        { n: 25, type: "ynng", q: "Scientists have proved that empathy causes contagious yawning.", a: "NOT GIVEN", trap: "The text says contagion 'seems linked' to empathy — a link is suggested, never proved. 'Proved' is stronger than anything the writer claims.", anchor: { p: 3 } },
+        { n: 26, type: "ynng", q: "Yawning before a competition shows that athletes are bored.", a: "NO", trap: "Athletes yawn before races, but the writer links it to state change and readiness — boredom is only one of several triggers listed, and the racing example is about preparing, not boredom.", anchor: { p: 4, quote: "bored, anxious or about to compete" } }
+      ]
+    },
+    {
+      no: 3, range: [27, 40], title: "The Return of the Seaside Pier",
+      paras: [
+        { tag: "A", text: "In the nineteenth century, Britain built more than a hundred seaside piers — long iron platforms stretching out to sea, where holidaymakers could walk, breathe the sea air and listen to music. The pier was the palace of the working-class holiday: for a penny or two, anyone could feel, for an hour, like a passenger on a great ship." },
+        { tag: "B", text: "The twentieth century was cruel to piers. Storms smashed them, fires gutted their theatres, and two world wars saw many cut in half so that enemy soldiers could not land on them. Worst of all, cheap flights took the holidaymakers away to Spain. By the 1980s dozens of piers had closed, and some towns pulled theirs down entirely, calling them dangerous relics." },
+        { tag: "C", text: "The survivors owe their lives to an unlikely alliance: local campaigners and the law. Many piers are now protected buildings, which cannot be demolished without permission. When Hastings Pier burned down in 2010, the town refused to accept its death: after a six-year campaign, it reopened in 2016, deliberately plain — an empty deck that hosts markets, concerts and, one famous summer, a full-size circus." },
+        { tag: "D", text: "Money remains the hard question. A pier earns from cafés, rides and events for perhaps five months a year, but the sea attacks its iron legs for twelve. Restoration of a single pier can cost over £10 million, and the money increasingly comes from a mixture of lottery funds, local business and community shares — in Hastings, hundreds of residents own a small piece of their pier." },
+        { tag: "E", text: "The newest piers are not being restored but reimagined. In several towns, architects propose piers that generate their own power from the waves below, carry gardens instead of amusement arcades, and stay open all year as places to work and learn, not just to stroll. Whether these designs are ever built, they show how completely the pier's image has changed: from dying relic to a symbol of what a coastal town wants to become." }
+      ],
+      groups: [
+        { range: [27, 30], type: "text", instr: "Complete the sentences below. Choose ONE WORD from the text for each answer." },
+        { range: [31, 35], type: "mcq", instr: "Choose the correct answer." },
+        { range: [36, 40], type: "short", instr: "Answer the questions below. Choose ONE WORD AND/OR A NUMBER from the text for each answer." }
+      ],
+      questions: [
+        { n: 27, type: "text", q: "Piers were built so that holidaymakers could walk out to ______.", a: ["sea"], trap: "Paragraph A: platforms 'stretching out to sea'. The gap takes the place word — sea.", anchor: { p: 0, quote: "stretching out to sea" } },
+        { n: 28, type: "text", q: "During the wars, many piers were cut so that enemy ______ could not land on them.", a: ["soldiers"], trap: "Enemy soldiers — the war sentence in B. 'Sailors' is the tempting sea-word, but the text says soldiers.", anchor: { p: 1, quote: "enemy soldiers could not land on them" } },
+        { n: 29, type: "text", q: "Hastings Pier was destroyed by ______ in 2010.", a: ["fire"], trap: "It 'burned down' — the word is fire. Storms damaged OTHER piers; Hastings was fire.", anchor: { p: 2, quote: "When Hastings Pier burned down in 2010" } },
+        { n: 30, type: "text", q: "The reopened Hastings Pier is deliberately ______, hosting markets and concerts.", a: ["plain"], trap: "'Deliberately plain — an empty deck'. The adjective is plain.", anchor: { p: 2, quote: "deliberately plain" } },
+        { n: 31, type: "mcq", q: "In the nineteenth century, a pier visit was popular because it was", opts: ["free for workers.", "cheap and felt grand.", "recommended by doctors."], a: 1, trap: "It cost 'a penny or two' (not free) and made anyone feel like a ship's passenger — cheap and grand.", anchor: { p: 0, quote: "for a penny or two, anyone could feel" } },
+        { n: 32, type: "mcq", q: "The biggest single blow to piers in the twentieth century was", opts: ["storm damage.", "wartime cutting.", "cheap air travel."], a: 2, trap: "The text lists storms and wars, then says 'Worst of all, cheap flights...' — the writer's own ranking makes air travel the biggest blow.", anchor: { p: 1, quote: "Worst of all, cheap flights took the holidaymakers away" } },
+        { n: 33, type: "mcq", q: "Protected-building status helps piers because it", opts: ["provides restoration money.", "prevents demolition without permission.", "attracts more visitors."], a: 1, trap: "Protection blocks demolition; money comes from lottery funds and shares — a different paragraph. Keep each fact with its own mechanism.", anchor: { p: 2, quote: "cannot be demolished without permission" } },
+        { n: 34, type: "mcq", q: "A pier's finances are difficult because income is seasonal but", opts: ["staff must be paid all year.", "the sea damages it all year.", "rent is charged monthly."], a: 1, trap: "'Earns for five months, but the sea attacks its legs for twelve' — the mismatch is earning vs damage, not staff or rent.", anchor: { p: 3, quote: "the sea attacks its iron legs for twelve" } },
+        { n: 35, type: "mcq", q: "The proposed new piers would produce power from", opts: ["the sun.", "the wind.", "the waves."], a: 2, trap: "'Generate their own power from the waves below.' Sun and wind are the usual guesses — the text says waves.", anchor: { p: 4, quote: "generate their own power from the waves below" } },
+        { n: 36, type: "short", q: "How many piers did Britain build in the nineteenth century? (Write 'more than' plus the number as in the text.)", a: ["more than a hundred", "more than 100", "a hundred"], trap: "'More than a hundred' — the qualifier matters; exactly a hundred is not what the text says.", anchor: { p: 0, quote: "more than a hundred seaside piers" } },
+        { n: 37, type: "short", q: "In which year did Hastings Pier reopen?", a: ["2016"], trap: "Burned 2010, six-year campaign, reopened 2016. The fire year is the distractor.", anchor: { p: 2, quote: "it reopened in 2016" } },
+        { n: 38, type: "short", q: "For how many months a year can a pier earn money from events?", a: ["five", "5", "five months"], trap: "'For perhaps five months a year' — twelve is the damage figure, five is the earning figure.", anchor: { p: 3, quote: "for perhaps five months a year" } },
+        { n: 39, type: "short", q: "Restoring one pier can cost over how many pounds?", a: ["£10 million", "10 million", "£10m", "ten million"], trap: "'Over £10 million' — the only cost figure in the text.", anchor: { p: 3, quote: "can cost over £10 million" } },
+        { n: 40, type: "short", q: "In Hastings, who owns small shares in the pier? (One word.)", a: ["residents"], trap: "'Hundreds of residents own a small piece of their pier.' The owners are residents.", anchor: { p: 3, quote: "hundreds of residents own a small piece of their pier" } }
       ]
     }
   ]
