@@ -36,3 +36,5 @@
 @media (max-width: 900px) { .cards { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 620px) { .cards { grid-template-columns: 1fr; } }
 .mtab svg { width: 16px; height: 16px; vertical-align: -3px; margin-right: 5px; }
+
+.modal[hidden] { display: none !important; }
