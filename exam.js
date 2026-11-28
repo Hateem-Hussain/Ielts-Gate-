@@ -36,9 +36,9 @@ function statusCard(id) {
   const active = id === TEST_ID;
   const partNote = active && PART ? `<div class="modtiming"><b>Part Practice — Part ${PART} only</b></div>` : "";
   return `<div class="modcard">
-    <div class="modcard-head"><div><h2>${info.name}</h2><div class="modstatus not">Not completed</div><div class="modtiming">Timing: ${info.mins} minutes</div>${partNote}</div></div>
+    <div class="modcard-head"><div><h2>${info.name}</h2><div class="modstatus not">Not completed</div><div class="modtiming">Timing: ${active && PART ? (MODULE === "listening" ? 12 : 20) : info.mins} minutes</div>${partNote}</div></div>
     ${active ? `<details class="infobox" open><summary>Test information. <b>Confirmed below.</b></summary>
-      <div class="infobody">${info.desc}<br>Answers are saved as you go. You cannot return after you press Finish test.</div>
+      <div class="infobody">${PART ? `Part Practice — Part ${PART} only, ${partsOf()[0].questions.length} questions from this test.` : info.desc}<br>Answers are saved as you go. You cannot return after you press Finish test.</div>
       <label class="confirmrow"><input type="checkbox" id="st-confirm"> I confirm I am ready to start.</label>
       <button class="startbtn" id="st-start" disabled>→ Start ${info.name}</button></details>`
     : `<button class="openbtn" data-open="${id}">Open ${info.name} instead</button>`}
@@ -208,7 +208,7 @@ function startTest() {
     $("#a-progresswrap").title = MODE === "practice" ? "Drag to forward or rewind (Practice Mode)" : "Exam Simulation Mode — the recording plays once, without pause or rewind";
     $("#audioctl").style.display = "";
     initAudio();
-    startTimer(PART ? 12 : 32);
+    startTimer(PART ? 12 : 30);
   } else {
     $("#audioctl").style.display = "none";
     $("#a-progresswrap").style.display = "none";

@@ -66,6 +66,7 @@ $("#r-time").textContent = `${Math.floor(att.time_taken_seconds / 60)}m ${att.ti
 $("#r-correct").textContent = `✓ ${att.correct} correct`;
 $("#r-wrong").textContent = `✗ ${att.incorrect} incorrect`;
 $("#r-blank").textContent = `– ${att.unanswered} unanswered`;
+if (att.part_id) document.querySelector(".fineprint").textContent = "Part Practice result — a band score is given for complete tests only. " + document.querySelector(".fineprint").textContent;
 $("#r-sections").innerHTML = (att.section_performance || []).map(x =>
   `<div class="secperf"><span>Part ${x.part}</span><b>${x.correct} / ${x.total}</b></div>`).join("");
 $("#src-name").textContent = MODULE === "listening" ? "transcript" : "passage";

@@ -71,7 +71,7 @@ function openParts(id) {
   $("#pp-body").innerHTML = parts.map(p => `
     <div><h4 style="margin:14px 0 8px;color:var(--green)">Part ${p.no} · Questions ${p.range[0]}–${p.range[1]}</h4>
     ${p.groups.map(g => `<div class="pgroup"><div><b>${TYPE_NAMES[g.type] || g.type}</b> · Questions ${g.range[0]}–${g.range[1]}<small>${TYPE_EXPLAIN[g.type] || ""} (${g.range[1] - g.range[0] + 1} questions)</small></div>
-      <button class="btn-main2" data-start="${id}|${p.no}">Start Practice</button></div>`).join("")}</div>`).join("");
+      <button class="btn-main2" data-start="${id}|${p.no}">Start Part Practice</button></div>`).join("")}</div>`).join("");
   $$("#pp-body [data-start]").forEach(b => b.addEventListener("click", () => {
     const [t, part] = b.dataset.start.split("|");
     location.href = `exam.html?test=${t}&part=${part}`;
