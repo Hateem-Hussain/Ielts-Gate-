@@ -7,7 +7,7 @@ button { font-family: inherit; }
 /* ---------- status screen ---------- */
 .statusview { max-width: 880px; margin: 0 auto; padding: 18px 22px 60px; }
 .status-top { display: flex; justify-content: space-between; border-bottom: 1.5px solid #d8dce1; padding-bottom: 8px; font-weight: bold; letter-spacing: 1px; }
-.st-back { color: #0a4a3e; font-weight: 600; letter-spacing: 0; text-decoration: none; }
+.st-back { color: #004743; font-weight: 600; letter-spacing: 0; text-decoration: none; }
 .status-title { color: #c8102e; font-size: 27px; margin: 18px 0 4px; }
 .today { color: #666; border-bottom: 1px solid #e2e5e9; padding-bottom: 6px; margin-bottom: 18px; }
 .modcard { border: 1.5px solid #c9ced5; border-radius: 8px; padding: 20px 22px; margin-bottom: 16px; background: #fff; }
@@ -98,7 +98,7 @@ button { font-family: inherit; }
 /* ---------- results ---------- */
 .resultview { max-width: 760px; margin: 0 auto; padding: 40px 22px 70px; }
 .resultcard { border: 1.5px solid #c9ced5; border-radius: 14px; padding: 30px 34px; }
-.resultcard h1 { margin: 0 0 20px; color: #0a4a3e; }
+.resultcard h1 { margin: 0 0 20px; color: #004743; }
 .scoreline { display: flex; gap: 44px; flex-wrap: wrap; margin-bottom: 14px; }
 .scoreline b { display: block; font-size: 32px; }
 .scoreline span { color: #666; font-size: 13.5px; }
@@ -106,7 +106,7 @@ button { font-family: inherit; }
 .countline .ok { color: #2e7d32; } .countline .bad { color: #b3001b; } .countline .skip { color: #777; }
 .secperf { border-top: 1px solid #e3e6ea; padding: 10px 0; font-size: 15px; display: flex; justify-content: space-between; }
 .resultbtns { display: flex; gap: 12px; margin-top: 24px; flex-wrap: wrap; align-items: center; }
-.btn-main { background: #0a4a3e; color: #fff; border: 0; border-radius: 999px; padding: 13px 24px; font-size: 15px; font-weight: 600; cursor: pointer; }
+.btn-main { background: #004743; color: #fff; border: 0; border-radius: 999px; padding: 13px 24px; font-size: 15px; font-weight: 600; cursor: pointer; }
 .btn-line { background: #fff; color: #17352d; border: 1.5px solid #c6cdd6; border-radius: 999px; padding: 11px 20px; font-size: 14.5px; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-block; }
 .fineprint { color: #8d99ab; font-size: 13px; margin-top: 18px; line-height: 1.55; }
 
@@ -118,7 +118,7 @@ button { font-family: inherit; }
 .review-split { display: grid; grid-template-columns: 1fr 1fr; flex: 1; min-height: 0; }
 .rv-left { overflow-y: auto; padding: 14px 20px 60px; border-right: 2px solid #c9ccd1; }
 .rv-right { overflow-y: auto; padding: 14px 22px 60px; font-size: 15px; line-height: 1.7; }
-.rv-right h4 { margin: 16px 0 6px; color: #0a4a3e; }
+.rv-right h4 { margin: 16px 0 6px; color: #004743; }
 .rv-right .seg { padding: 3px 5px; border-radius: 4px; }
 .rv-right .seg.hl, .rv-right mark { background: #fff1a8; outline: 1.5px solid #d9b23a; }
 .rv-q { border: 1px solid #e0e3e8; border-radius: 10px; padding: 13px 15px; margin-bottom: 11px; cursor: pointer; }

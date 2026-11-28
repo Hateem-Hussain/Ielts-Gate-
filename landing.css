@@ -2,13 +2,13 @@
    warm cream background, deep green headings/buttons, white rounded cards.
    (Blog page reuses .nav/.footer/.post classes.) */
 :root {
-  --green: #0a4a3e;
-  --green-dark: #07362c;
-  --ink: #17352d;
+  --green: #004743;
+  --green-dark: #00332e;
+  --ink: #1d2b28;
   --muted: #5f7268;
-  --cream: #f6f2e7;
-  --band: #efe9da;
-  --line: #e4ddcb;
+  --cream: #f0ede4;
+  --band: #eae7de;
+  --line: #e0dacb;
   --gold: #d9a441;
 }
 * { box-sizing: border-box; }
@@ -52,7 +52,7 @@ img { max-width: 100%; display: block; }
 .sic { background: var(--green); color: #fff; width: 40px; height: 40px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 17px; flex: none; }
 .stat b { display: block; font-size: 17px; color: var(--green-dark); }
 .stat small { color: var(--muted); font-size: 12.5px; }
-.hero-img { position: relative; background: radial-gradient(ellipse 78% 62% at 50% 42%, #dcebe2 0%, #eef3e6 55%, rgba(238,243,230,0) 72%); border-radius: 24px; padding: 18px 10px 0; }
+.hero-img { position: relative; background: radial-gradient(ellipse 78% 62% at 50% 42%, #e4e5dd 0%, #edeade 55%, rgba(238,243,230,0) 72%); border-radius: 24px; padding: 18px 10px 0; }
 .hero-img img { width: 100%; height: auto; max-height: 500px; object-fit: contain; filter: drop-shadow(0 22px 26px rgba(7,54,44,.18)); }
 .floatcard { position: absolute; background: #fff; border-radius: 12px; box-shadow: 0 14px 30px rgba(7,54,44,.18); padding: 10px 14px; font-size: 13px; display: flex; flex-direction: column; }
 .floatcard b { color: var(--green-dark); }
@@ -61,7 +61,7 @@ img { max-width: 100%; display: block; }
 .fc2 { bottom: 26px; left: -14px; }
 
 .about { display: grid; grid-template-columns: 1fr 1fr; gap: 54px; padding: 30px 38px 70px; max-width: 1240px; margin: 0 auto; align-items: center; }
-.about-img { position: relative; background: radial-gradient(ellipse 80% 64% at 50% 40%, #f3e3cf 0%, #f8efe0 55%, rgba(248,239,224,0) 72%); border-radius: 24px; padding: 16px 8px 0; }
+.about-img { position: relative; background: radial-gradient(ellipse 80% 64% at 50% 40%, #eae7de 0%, #f0ede4 55%, rgba(248,239,224,0) 72%); border-radius: 24px; padding: 16px 8px 0; }
 .about-img img { width: 100%; height: auto; max-height: 460px; object-fit: contain; filter: drop-shadow(0 18px 22px rgba(7,54,44,.15)); }
 .ratecard { position: absolute; bottom: 18px; right: 18px; background: #fff; border-radius: 12px; box-shadow: 0 12px 26px rgba(7,54,44,.16); padding: 12px 16px; display: flex; flex-direction: column; font-size: 13px; }
 .ratecard b { color: var(--green); }
@@ -93,7 +93,7 @@ img { max-width: 100%; display: block; }
 .tile b { font-size: 19px; }
 .tile small { font-size: 13px; opacity: .85; }
 .tile.dark { background: var(--green); color: #fff; }
-.tile.light { background: #e7e2d2; color: var(--green-dark); }
+.tile.light { background: #e8e2d0; color: var(--green-dark); }
 .tile.white { background: #fff; border: 1px solid var(--line); color: var(--green-dark); }
 .tpill { margin-top: auto; align-self: flex-start; background: #fff; color: var(--green); font-size: 12.5px; font-weight: 700; padding: 6px 14px; border-radius: 999px; }
 .tile.light .tpill { background: var(--green); color: #fff; }
