@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IELTS Gate — IELTS Simulation & Practice</title>
+<meta name="description" content="IELTS Gate: practice Reading, Listening, Writing and Speaking on a real exam simulation screen, with instant band scores, AI-style checking, daily tests and a leaderboard.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="logo">IG</span><div><strong>IELTS Gate</strong><small>Simulation + Practice</small></div></div>
+  <nav class="mainnav">
+    <button data-nav="dashboard" class="navbtn active">Dashboard</button>
+    <button data-nav="library" class="navbtn">Mock Test</button>
+    <a href="exam.html" class="navbtn" style="text-decoration:none">Exam Screen (New UI)</a>
+    <button data-nav="flashcards" class="navbtn">Flashcards</button>
+    <button data-nav="leaderboard" class="navbtn">Leaderboard</button>
+    <button data-nav="progress" class="navbtn">My Progress</button>
+  </nav>
+  <div class="candidate">Candidate: Guest<br><small>No. 0001</small></div>
+</header>
+
+<main>
+  <!-- DASHBOARD -->
+  <section id="view-dashboard" class="view active">
+    <div class="hero">
+      <div>
+        <h1>Practice that feels exactly like the real IELTS test.</h1>
+        <p>The same screen, the same timer, the same question types — plus instant band scores, writing &amp; speaking checking, a daily exam and a leaderboard, like Engnovate.</p>
+        <div class="hero-btns">
+          <button class="primary" data-start="reading">Start a Reading Test</button>
+          <button class="ghost" data-nav="library">Browse 12+ Tests</button>
+        </div>
+      </div>
+      <div class="hero-card">
+        <h3>Today's Daily Exam</h3>
+        <p>Reading — Cambridge 18, Test 2 style passage set</p>
+        <p class="big-band">Top today: Band 8.0</p>
+        <button class="primary small" data-start="reading">Take Daily Exam</button>
+      </div>
+    </div>
+
+    <div class="cards4">
+      <button class="skillcard" data-start="reading"><span>📖</span><h3>Reading</h3><p>Split screen, highlight, flag for review, 60-min timer, instant marking + band.</p></button>
+      <button class="skillcard" data-start="listening"><span>🎧</span><h3>Listening</h3><p>Audio plays section by section, answer while you listen, instant marking + band.</p></button>
+      <button class="skillcard" data-start="writing"><span>✍️</span><h3>Writing</h3><p>Task 1 &amp; Task 2, live word count, checker feedback on 4 examiner criteria.</p></button>
+      <button class="skillcard" data-start="speaking"><span>🎤</span><h3>Speaking</h3><p>Parts 1–3, cue card with 1-min prep and 2-min talk timer, Band 9 samples.</p></button>
+    </div>
+
+    <div class="panel">
+      <h2>Your bands at a glance</h2>
+      <div id="dash-bands" class="bands-row"></div>
+      <p class="muted" id="dash-note">No tests yet in this browser — take a test and your band will show here and in My Progress.</p>
+    </div>
+  </section>
+
+  <!-- LIBRARY -->
+  <section id="view-library" class="view">
+    <h1>Mock Test</h1>
+    <p class="muted">Like Engnovate: tests grouped by skill and source, with difficulty. Free sample tests are fully working; more sets can be added as new test files.</p>
+    <div class="filters">
+      <button class="chip active" data-filter="all">All</button>
+      <button class="chip" data-filter="reading">Reading</button>
+      <button class="chip" data-filter="listening">Listening</button>
+      <button class="chip" data-filter="writing">Writing</button>
+      <button class="chip" data-filter="speaking">Speaking</button>
+    </div>
+    <div id="library-grid" class="library-grid"></div>
+  </section>
+
+  <!-- TEST PLAYER (shared simulation screen) -->
+  <section id="view-test" class="view">
+    <div class="exam-bar">
+      <div><strong id="exam-title">Test</strong> <span id="exam-subtitle" class="muted"></span></div>
+      <div class="exam-tools">
+        <label>Text size <select id="fontsize"><option value="16">Normal</option><option value="19">Large</option><option value="22">Extra large</option></select></label>
+        <button id="btn-highlight" class="toolbtn" title="Select text in the passage, then click Highlight">Highlight</button>
+        <button id="btn-note" class="toolbtn">Notes</button>
+        <div class="timer" id="exam-timer">60:00</div>
+      </div>
+    </div>
+    <div id="note-box" class="note-box hidden"><textarea id="note-text" placeholder="Your notes (not marked)…"></textarea></div>
+
+    <!-- Reading / Listening split -->
+    <div id="player-split" class="split">
+      <div class="pane left" id="passage-pane"></div>
+      <div class="pane right" id="questions-pane"></div>
+    </div>
+
+    <!-- Writing player -->
+    <div id="player-writing" class="split hidden">
+      <div class="pane left" id="writing-task-pane"></div>
+      <div class="pane right">
+        <div class="wtabs"><button class="wtab active" data-wtask="1">Task 1</button><button class="wtab" data-wtask="2">Task 2</button></div>
+        <textarea id="writing-answer" class="writing-box" placeholder="Write your answer here…"></textarea>
+        <div class="wordrow"><span>Words: <strong id="word-count">0</strong></span><span class="muted" id="word-target">Target: at least 150 words (Task 1)</span></div>
+        <div id="writing-feedback"></div>
+      </div>
+    </div>
+
+    <!-- Speaking player -->
+    <div id="player-speaking" class="hidden speaking-wrap"></div>
+
+    <div class="exam-footer">
+      <div id="palette" class="palette"></div>
+      <div class="footer-btns">
+        <button id="btn-flag" class="ghost small">⚑ Flag for review</button>
+        <button id="btn-submit" class="primary small">Submit test</button>
+        <button id="btn-exit" class="ghost small">Exit</button>
+      </div>
+    </div>
+    <div id="result-box" class="panel hidden"></div>
+  </section>
+
+  <!-- FLASHCARDS -->
+  <section id="view-flashcards" class="view">
+    <h1>Flashcards — IELTS Vocabulary</h1>
+    <p class="muted">Click the card to flip it. Mark Know / Don't know — your score is saved on this device.</p>
+    <div class="flash-wrap">
+      <div id="flash-card" class="flash-card"><div id="flash-front"></div><div id="flash-back" class="hidden"></div></div>
+      <div class="flash-btns">
+        <button class="ghost" id="flash-prev">← Prev</button>
+        <button class="ghost" id="flash-dont">Don't know</button>
+        <button class="primary" id="flash-know">Know ✓</button>
+        <button class="ghost" id="flash-next">Next →</button>
+      </div>
+      <p id="flash-status" class="muted"></p>
+    </div>
+  </section>
+
+  <!-- LEADERBOARD -->
+  <section id="view-leaderboard" class="view">
+    <h1>Daily Exam Leaderboard</h1>
+    <p class="muted">Today's daily exam ranking. Your best band from this browser is added as “You”.</p>
+    <table class="board"><thead><tr><th>#</th><th>Name</th><th>Test</th><th>Band</th></tr></thead><tbody id="board-body"></tbody></table>
+  </section>
+
+  <!-- PROGRESS -->
+  <section id="view-progress" class="view">
+    <h1>My Progress</h1>
+    <p class="muted">Every test you submit on this device is saved here (like Engnovate Premium progress tracking).</p>
+    <div id="progress-list"></div>
+    <button class="ghost" id="btn-clear-progress">Clear my progress</button>
+  </section>
+</main>
+
+<footer class="sitefoot">IELTS Gate — an independent practice platform. Not affiliated with IELTS, IDP, the British Council or Cambridge. Sample content is original practice material.</footer>
+<script src="app.js"></script>
+</body>
+</html>

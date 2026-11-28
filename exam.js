@@ -34,6 +34,14 @@ function startTimer(view) {
   }, 1000);
 }
 startTimer("listening");
+// Deep links from the landing page: exam.html#reading / #writing / #listening
+(function () {
+  const v = (location.hash || "").replace("#", "");
+  if (["listening", "reading", "writing"].includes(v)) {
+    const btn = document.querySelector(`.switcher .sw[data-view="${v}"]`);
+    if (btn) btn.click();
+  }
+})();
 
 /* ================= LISTENING ================= */
 const L_SEGMENTS = [

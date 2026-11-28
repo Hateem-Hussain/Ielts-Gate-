@@ -3,149 +3,147 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>IELTS Gate — IELTS Simulation & Practice</title>
-<meta name="description" content="IELTS Gate: practice Reading, Listening, Writing and Speaking on a real exam simulation screen, with instant band scores, AI-style checking, daily tests and a leaderboard.">
-<link rel="stylesheet" href="styles.css">
+<title>Engnovate — IELTS Mock Tests in the Real Exam Screen</title>
+<meta name="description" content="Practise IELTS Listening and Reading in the real computer-exam screen. Full mock tests, part practice, instant band score and trap-by-trap review.">
+<link rel="stylesheet" href="landing.css">
 </head>
 <body>
-<header class="topbar">
-  <div class="brand"><span class="logo">IG</span><div><strong>IELTS Gate</strong><small>Simulation + Practice</small></div></div>
-  <nav class="mainnav">
-    <button data-nav="dashboard" class="navbtn active">Dashboard</button>
-    <button data-nav="library" class="navbtn">Mock Test</button>
-    <a href="exam.html" class="navbtn" style="text-decoration:none">Exam Screen (New UI)</a>
-    <button data-nav="flashcards" class="navbtn">Flashcards</button>
-    <button data-nav="leaderboard" class="navbtn">Leaderboard</button>
-    <button data-nav="progress" class="navbtn">My Progress</button>
+
+<header class="nav">
+  <a class="logo" href="index.html">ENG<span>NOVATE</span></a>
+  <nav class="links">
+    <a href="index.html" class="active">Home</a>
+    <div class="dropdown">
+      <button class="dropbtn">IELTS Tests ▾</button>
+      <div class="dropmenu">
+        <a href="exam.html#listening">Listening</a>
+        <a href="exam.html#reading">Reading</a>
+        <a class="soon">Writing <em>Coming Soon</em></a>
+        <a class="soon">Speaking <em>Coming Soon</em></a>
+      </div>
+    </div>
+    <a href="app.html">Mock Test</a>
+    <a href="blog.html">Blog</a>
+    <a href="#contact">Contact Us</a>
   </nav>
-  <div class="candidate">Candidate: Guest<br><small>No. 0001</small></div>
+  <div class="navauth">
+    <a class="btn ghost" href="app.html">Login</a>
+    <a class="btn solid" href="app.html">Sign Up Free</a>
+  </div>
 </header>
 
-<main>
-  <!-- DASHBOARD -->
-  <section id="view-dashboard" class="view active">
-    <div class="hero">
-      <div>
-        <h1>Practice that feels exactly like the real IELTS test.</h1>
-        <p>The same screen, the same timer, the same question types — plus instant band scores, writing &amp; speaking checking, a daily exam and a leaderboard, like Engnovate.</p>
-        <div class="hero-btns">
-          <button class="primary" data-start="reading">Start a Reading Test</button>
-          <button class="ghost" data-nav="library">Browse 12+ Tests</button>
-        </div>
-      </div>
-      <div class="hero-card">
-        <h3>Today's Daily Exam</h3>
-        <p>Reading — Cambridge 18, Test 2 style passage set</p>
-        <p class="big-band">Top today: Band 8.0</p>
-        <button class="primary small" data-start="reading">Take Daily Exam</button>
-      </div>
+<section class="hero">
+  <div class="hero-text">
+    <div class="pill">IELTS on Computer — Practice Platform</div>
+    <h1>Give your IELTS mock test in the <span>real exam screen</span>.</h1>
+    <p>Engnovate puts you in the same screen you will see on test day — the same timer, the same question bar, the same split Reading screen — so on the real day, nothing feels new. Only your band feels different.</p>
+    <div class="hero-cta">
+      <a class="btn solid big" href="exam.html">Start a Free Mock Test</a>
+      <a class="btn ghost big" href="#modules">See the Modules</a>
     </div>
-
-    <div class="cards4">
-      <button class="skillcard" data-start="reading"><span>📖</span><h3>Reading</h3><p>Split screen, highlight, flag for review, 60-min timer, instant marking + band.</p></button>
-      <button class="skillcard" data-start="listening"><span>🎧</span><h3>Listening</h3><p>Audio plays section by section, answer while you listen, instant marking + band.</p></button>
-      <button class="skillcard" data-start="writing"><span>✍️</span><h3>Writing</h3><p>Task 1 &amp; Task 2, live word count, checker feedback on 4 examiner criteria.</p></button>
-      <button class="skillcard" data-start="speaking"><span>🎤</span><h3>Speaking</h3><p>Parts 1–3, cue card with 1-min prep and 2-min talk timer, Band 9 samples.</p></button>
+    <div class="hero-stats">
+      <div><b>40</b><span>Questions per test</span></div>
+      <div><b>2</b><span>Modes: Practice &amp; Exam</span></div>
+      <div><b>100%</b><span>Original Engnovate tests</span></div>
     </div>
+  </div>
+  <div class="hero-card">
+    <div class="mini-topbar"><span>XXXXXXXXX</span><b>30 minutes remaining</b><span>🔊 Audio is playing</span></div>
+    <div class="mini-redline"><i></i></div>
+    <div class="mini-part">Part 1 — Listen and answer questions 1 – 10</div>
+    <div class="mini-q">1&nbsp; Mr Carter has been to the Riverside Hotel ...<br><label><input type="radio" disabled> ... once previously.</label><label><input type="radio" checked disabled> ... twice previously.</label></div>
+    <div class="mini-bottom"><span>Part 1&nbsp; <b>1</b> 2 3 4 5 6 7 8 9 10</span><span>Part 2 · 0 of 10</span></div>
+    <p class="mini-note">A live look at the Engnovate Listening screen — try it yourself.</p>
+    <a class="btn solid" href="exam.html#listening">Open the Listening Screen →</a>
+  </div>
+</section>
 
-    <div class="panel">
-      <h2>Your bands at a glance</h2>
-      <div id="dash-bands" class="bands-row"></div>
-      <p class="muted" id="dash-note">No tests yet in this browser — take a test and your band will show here and in My Progress.</p>
+<section class="strip">
+  <div>🎧 Real exam layout</div><div>⏱️ Live countdown timer</div><div>📊 Instant band score</div><div>🎯 Trap-by-trap review</div><div>🔁 Practice + Exam modes</div>
+</section>
+
+<section id="modules" class="section">
+  <h2>IELTS Modules</h2>
+  <p class="sub">Full tests and part-by-part practice — exactly how the real test is built.</p>
+  <div class="cards">
+    <div class="card">
+      <div class="icon">🎧</div><h3>Listening</h3>
+      <p>4 parts, 40 questions, one fixed audio bar with play/pause, forward/rewind and a YouTube-style progress line in Practice Mode. Exam Mode plays the audio once, like the real test.</p>
+      <a class="btn solid" href="exam.html#listening">Start Listening</a>
     </div>
-  </section>
-
-  <!-- LIBRARY -->
-  <section id="view-library" class="view">
-    <h1>Mock Test</h1>
-    <p class="muted">Like Engnovate: tests grouped by skill and source, with difficulty. Free sample tests are fully working; more sets can be added as new test files.</p>
-    <div class="filters">
-      <button class="chip active" data-filter="all">All</button>
-      <button class="chip" data-filter="reading">Reading</button>
-      <button class="chip" data-filter="listening">Listening</button>
-      <button class="chip" data-filter="writing">Writing</button>
-      <button class="chip" data-filter="speaking">Speaking</button>
+    <div class="card">
+      <div class="icon">📖</div><h3>Reading</h3>
+      <p>3 passages in the split screen — passage on the left, questions on the right, each with its own scroll. All real IELTS question types, with click-to-highlight review.</p>
+      <a class="btn solid" href="exam.html#reading">Start Reading</a>
     </div>
-    <div id="library-grid" class="library-grid"></div>
-  </section>
-
-  <!-- TEST PLAYER (shared simulation screen) -->
-  <section id="view-test" class="view">
-    <div class="exam-bar">
-      <div><strong id="exam-title">Test</strong> <span id="exam-subtitle" class="muted"></span></div>
-      <div class="exam-tools">
-        <label>Text size <select id="fontsize"><option value="16">Normal</option><option value="19">Large</option><option value="22">Extra large</option></select></label>
-        <button id="btn-highlight" class="toolbtn" title="Select text in the passage, then click Highlight">Highlight</button>
-        <button id="btn-note" class="toolbtn">Notes</button>
-        <div class="timer" id="exam-timer">60:00</div>
-      </div>
+    <div class="card dim">
+      <div class="icon">✍️</div><h3>Writing</h3>
+      <p>Task 1 and Task 2 in the same exam screen, with live word count. The screen is ready — tests open soon.</p>
+      <span class="badge">Coming Soon</span>
     </div>
-    <div id="note-box" class="note-box hidden"><textarea id="note-text" placeholder="Your notes (not marked)…"></textarea></div>
-
-    <!-- Reading / Listening split -->
-    <div id="player-split" class="split">
-      <div class="pane left" id="passage-pane"></div>
-      <div class="pane right" id="questions-pane"></div>
+    <div class="card dim">
+      <div class="icon">🎤</div><h3>Speaking</h3>
+      <p>Parts 1–3 with cue-card preparation and speaking timers, recorded answers and examiner-style feedback.</p>
+      <span class="badge">Coming Soon</span>
     </div>
+  </div>
+</section>
 
-    <!-- Writing player -->
-    <div id="player-writing" class="split hidden">
-      <div class="pane left" id="writing-task-pane"></div>
-      <div class="pane right">
-        <div class="wtabs"><button class="wtab active" data-wtask="1">Task 1</button><button class="wtab" data-wtask="2">Task 2</button></div>
-        <textarea id="writing-answer" class="writing-box" placeholder="Write your answer here…"></textarea>
-        <div class="wordrow"><span>Words: <strong id="word-count">0</strong></span><span class="muted" id="word-target">Target: at least 150 words (Task 1)</span></div>
-        <div id="writing-feedback"></div>
-      </div>
+<section class="section alt">
+  <h2>How a Mock Test Works</h2>
+  <div class="steps">
+    <div class="step"><b>1</b><h4>Pick a test</h4><p>Choose a Complete Test or practise one part — only the question types that test really has.</p></div>
+    <div class="step"><b>2</b><h4>Confirm &amp; start</h4><p>The test-day status screen shows every module — Completed ✓ or Not completed — with its timing. Confirm the test information and press Start.</p></div>
+    <div class="step"><b>3</b><h4>Sit the exam screen</h4><p>Timer on top, questions in the middle, question bar at the bottom. Answers save as you go.</p></div>
+    <div class="step"><b>4</b><h4>Review every trap</h4><p>Instant score and band, then a detailed review: click a question and the exact answer line lights up in the passage or transcript — plus "What was the trap here?" for every question.</p></div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Personalized for Learning</h2>
+  <p class="sub">Engnovate's own original tests, written for learning — not copied from any book. Same full system: complete test, part practice, band conversion, detailed review and performance history that is never overwritten.</p>
+  <div class="features">
+    <div>✅&nbsp; Band score from the official conversion tables (indicative)</div>
+    <div>✅&nbsp; Every attempt saved — latest score and best score on each test card</div>
+    <div>✅&nbsp; Question-by-question analysis with your answer vs the correct answer</div>
+    <div>✅&nbsp; Section-by-section performance, so you know your weak part</div>
+  </div>
+  <div class="center"><a class="btn solid big" href="app.html">Open the Mock Test Library</a></div>
+</section>
+
+<section id="contact" class="section alt">
+  <h2>Contact Us</h2>
+  <p class="sub">Questions about a test, your band, or your account? Message us — we reply on WhatsApp and email.</p>
+  <div class="center">
+    <button class="btn whatsapp" id="wa-btn">💬 Chat on WhatsApp</button>
+    <a class="btn ghost" href="blog.html">Read the Blog</a>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="fcols">
+    <div class="fbrand">
+      <a class="logo light" href="index.html">ENG<span>NOVATE</span></a>
+      <p>IELTS mock tests in the real computer-exam screen. Original tests, honest band estimates, and a review that teaches you the trap behind every wrong answer.</p>
+      <div class="socials"><a href="#" aria-label="Facebook">f</a><a href="#" aria-label="Instagram">◎</a><a href="#" aria-label="YouTube">▶</a><a href="#" aria-label="LinkedIn">in</a></div>
     </div>
-
-    <!-- Speaking player -->
-    <div id="player-speaking" class="hidden speaking-wrap"></div>
-
-    <div class="exam-footer">
-      <div id="palette" class="palette"></div>
-      <div class="footer-btns">
-        <button id="btn-flag" class="ghost small">⚑ Flag for review</button>
-        <button id="btn-submit" class="primary small">Submit test</button>
-        <button id="btn-exit" class="ghost small">Exit</button>
-      </div>
+    <div>
+      <h5>Quick Links</h5>
+      <a href="index.html">Home</a><a href="app.html">Mock Test</a><a href="blog.html">Blog</a><a href="#contact">Contact Us</a>
     </div>
-    <div id="result-box" class="panel hidden"></div>
-  </section>
-
-  <!-- FLASHCARDS -->
-  <section id="view-flashcards" class="view">
-    <h1>Flashcards — IELTS Vocabulary</h1>
-    <p class="muted">Click the card to flip it. Mark Know / Don't know — your score is saved on this device.</p>
-    <div class="flash-wrap">
-      <div id="flash-card" class="flash-card"><div id="flash-front"></div><div id="flash-back" class="hidden"></div></div>
-      <div class="flash-btns">
-        <button class="ghost" id="flash-prev">← Prev</button>
-        <button class="ghost" id="flash-dont">Don't know</button>
-        <button class="primary" id="flash-know">Know ✓</button>
-        <button class="ghost" id="flash-next">Next →</button>
-      </div>
-      <p id="flash-status" class="muted"></p>
+    <div>
+      <h5>IELTS Tests</h5>
+      <a href="exam.html#listening">Listening</a><a href="exam.html#reading">Reading</a><a class="soon">Writing — Coming Soon</a><a class="soon">Speaking — Coming Soon</a>
     </div>
-  </section>
+    <div>
+      <h5>Contact</h5>
+      <a href="#contact">WhatsApp Us</a><a href="blog.html">Help &amp; Guides</a><a href="#">Privacy Policy</a><a href="#">Terms of Use</a>
+    </div>
+  </div>
+  <div class="fbar">© 2026 Engnovate. All rights reserved. &nbsp;·&nbsp; Practice material is original to Engnovate; band scores are indicative estimates.</div>
+</footer>
 
-  <!-- LEADERBOARD -->
-  <section id="view-leaderboard" class="view">
-    <h1>Daily Exam Leaderboard</h1>
-    <p class="muted">Today's daily exam ranking. Your best band from this browser is added as “You”.</p>
-    <table class="board"><thead><tr><th>#</th><th>Name</th><th>Test</th><th>Band</th></tr></thead><tbody id="board-body"></tbody></table>
-  </section>
-
-  <!-- PROGRESS -->
-  <section id="view-progress" class="view">
-    <h1>My Progress</h1>
-    <p class="muted">Every test you submit on this device is saved here (like Engnovate Premium progress tracking).</p>
-    <div id="progress-list"></div>
-    <button class="ghost" id="btn-clear-progress">Clear my progress</button>
-  </section>
-</main>
-
-<footer class="sitefoot">IELTS Gate — an independent practice platform. Not affiliated with IELTS, IDP, the British Council or Cambridge. Sample content is original practice material.</footer>
-<script src="app.js"></script>
+<script src="config.js"></script>
+<script src="landing.js"></script>
 </body>
 </html>
