@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Engnovate — Mock Test</title>
+<link rel="stylesheet" href="exam.css">
+</head>
+<body>
+
+<!-- Module switcher (demo navigation between the three interfaces) -->
+<div class="switcher">
+  <span class="brand">ENGNOVATE</span>
+  <button class="sw active" data-view="listening">Listening</button>
+  <button class="sw" data-view="reading">Reading</button>
+  <button class="sw" data-view="writing">Writing</button>
+  <a class="backlink" href="index.html">← Back to site</a>
+</div>
+
+<!-- ================= LISTENING ================= -->
+<section id="view-listening" class="examview">
+  <div class="topbar">
+    <div class="tb-left">
+      <div class="cand">XXXXXXXXX</div>
+      <div class="remain"><span id="l-timer">30 minutes remaining</span></div>
+      <div class="audioctl">
+        <button id="l-play" class="playbtn" title="Play / Pause">▶</button>
+        <button id="l-back" class="seekbtn" title="Back 10 seconds">⏪ 10s</button>
+        <span class="audiostatus">🔊 <span id="l-status">Audio is ready</span></span>
+        <button id="l-fwd" class="seekbtn" title="Forward 10 seconds">10s ⏩</button>
+        <label class="vol">Volume <input id="l-vol" type="range" min="0" max="1" step="0.1" value="1"></label>
+        <label class="vol">Speed
+          <select id="l-speed">
+            <option value="0.75">0.75×</option>
+            <option value="0.9">0.9×</option>
+            <option value="1" selected>1×</option>
+            <option value="1.25">1.25×</option>
+            <option value="1.5">1.5×</option>
+          </select>
+        </label>
+      </div>
+    </div>
+    <div class="tb-right">
+      <button class="finish" id="l-finish">Finish test</button>
+      <span class="tbicon" title="Connection">📶</span>
+      <span class="tbicon" title="Alerts">🔔</span>
+      <span class="tbicon" title="Menu">☰</span>
+      <span class="tbicon" title="Notes">🗒️</span>
+    </div>
+  </div>
+  <!-- YouTube-style red progress line: drag to forward / rewind -->
+  <div class="progresswrap" id="l-progresswrap" title="Drag to forward or rewind">
+    <div class="progressbar" id="l-progress"></div>
+    <div class="progressknob" id="l-knob"></div>
+  </div>
+  <div class="progresstime"><span id="l-cur">0:00</span> / <span id="l-dur">0:00</span></div>
+
+  <div class="partbox">
+    <h2>Part 1</h2>
+    <p>Listen and answer questions 1 – 10.</p>
+  </div>
+
+  <div class="qscroll" id="l-questions">
+    <h3>Questions 1 – 6</h3>
+    <p class="qinstr">Choose the correct answer.</p>
+    <div class="qgrid" id="l-mcq"></div>
+
+    <h3>Questions 7 – 10</h3>
+    <p class="qinstr">Complete the form below. Write <b>ONE WORD AND/OR A NUMBER</b> for each answer.</p>
+    <div class="formbox" id="l-form"></div>
+    <div id="l-result" class="resultbox" hidden></div>
+  </div>
+
+  <div class="arrows">
+    <button class="arrow grey" id="l-prev" title="Previous question">⬅</button>
+    <button class="arrow black" id="l-next" title="Next question">➡</button>
+  </div>
+
+  <div class="bottombar">
+    <div class="partgroup"><span class="partlabel">Part 1</span><span class="qnums" id="l-nums"></span></div>
+    <div class="partgroup dim"><span class="partlabel">Part 2</span><span class="ofcount" data-soon>0 of 10</span></div>
+    <div class="partgroup dim"><span class="partlabel">Part 3</span><span class="ofcount" data-soon>0 of 10</span></div>
+    <div class="partgroup dim"><span class="partlabel">Part 4</span><span class="ofcount" data-soon>0 of 10</span></div>
+  </div>
+</section>
+
+<!-- ================= READING ================= -->
+<section id="view-reading" class="examview" hidden>
+  <div class="topbar">
+    <div class="tb-left">
+      <div class="cand">XXXXXXXXX</div>
+      <div class="remain"><span id="r-timer">60 minutes remaining</span></div>
+    </div>
+    <div class="tb-right">
+      <button class="finish" id="r-finish">Finish test</button>
+      <span class="tbicon" title="Connection">📶</span>
+      <span class="tbicon" title="Alerts">🔔</span>
+      <span class="tbicon" title="Menu">☰</span>
+      <span class="tbicon" title="Notes">🗒️</span>
+    </div>
+  </div>
+
+  <div class="partbox">
+    <h2>Part 1</h2>
+    <p>Read the text below and answer questions 1 – 8.</p>
+  </div>
+
+  <div class="split">
+    <div class="pane passage" id="r-passage"></div>
+    <div class="pane questions" id="r-questions">
+      <h3>Questions 1 – 5</h3>
+      <p class="qinstr">Choose the correct heading for each paragraph from the list of headings below.</p>
+      <div id="r-match"></div>
+      <h3>Questions 6 – 8</h3>
+      <p class="qinstr">Do the following statements agree with the information given in the text? Write <b>TRUE</b>, <b>FALSE</b> or <b>NOT GIVEN</b>.</p>
+      <div id="r-tfng"></div>
+      <div id="r-result" class="resultbox" hidden></div>
+    </div>
+  </div>
+
+  <div class="arrows">
+    <button class="arrow grey" id="r-prev" title="Previous question">⬅</button>
+    <button class="arrow black" id="r-next" title="Next question">➡</button>
+  </div>
+
+  <div class="bottombar">
+    <div class="partgroup"><span class="partlabel">Part 1</span><span class="qnums" id="r-nums"></span></div>
+    <div class="partgroup dim"><span class="partlabel">Part 2</span><span class="ofcount" data-soon>0 of 13</span></div>
+    <div class="partgroup dim"><span class="partlabel">Part 3</span><span class="ofcount" data-soon>0 of 13</span></div>
+  </div>
+</section>
+
+<!-- ================= WRITING ================= -->
+<section id="view-writing" class="examview" hidden>
+  <div class="topbar">
+    <div class="tb-left">
+      <div class="cand">XXXXXXXXX</div>
+      <div class="remain"><span id="w-timer">60 minutes remaining</span></div>
+    </div>
+    <div class="tb-right">
+      <button class="finish" id="w-finish">Finish test</button>
+      <span class="tbicon" title="Connection">📶</span>
+      <span class="tbicon" title="Alerts">🔔</span>
+      <span class="tbicon" title="Menu">☰</span>
+      <span class="tbicon" title="Notes">🗒️</span>
+    </div>
+  </div>
+
+  <div class="partbox">
+    <h2 id="w-parttitle">Part 1</h2>
+    <p id="w-partinstr">You should spend about 20 minutes on this task. Write at least 150 words.</p>
+  </div>
+
+  <div class="split">
+    <div class="pane task" id="w-task"></div>
+    <div class="pane writepane">
+      <textarea id="w-text" placeholder="Write your answer here..."></textarea>
+      <div class="wordcount">Word count: <span id="w-count">0</span></div>
+    </div>
+  </div>
+
+  <div class="arrows">
+    <button class="arrow grey" id="w-prev" title="Previous task">⬅</button>
+    <button class="arrow black" id="w-next" title="Next task">➡</button>
+  </div>
+
+  <div class="bottombar">
+    <div class="partgroup"><span class="partlabel">Part 1</span><span class="qnums"><button class="qnum current" id="w-num1">1</button></span></div>
+    <div class="partgroup dim"><span class="partlabel">Part 2</span><span class="ofcount" id="w-num2">0 of 1</span></div>
+  </div>
+</section>
+
+<div id="toast" class="toast" hidden></div>
+<script src="exam.js"></script>
+</body>
+</html>

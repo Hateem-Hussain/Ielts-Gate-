@@ -8,7 +8,7 @@ IELTS Gate — an IELTS simulation and practice website.
 
 ## V1 contents
 - Dashboard with the 4 skills, daily exam card and your latest bands
-- Test Library — 12 catalogue entries (Reading / Listening / Writing / Speaking)
+- Mock Test — 12 catalogue entries (Reading / Listening / Writing / Speaking)
 - Working Reading sample test — 13 questions, auto-marked, with explanations
 - Working Listening sample test — 8 questions, audio read by the device voice, auto-marked
 - Working Writing test — Task 1 + Task 2, live word count, rule-based checker feedback
