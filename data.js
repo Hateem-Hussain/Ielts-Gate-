@@ -110,6 +110,12 @@ const CATALOGUE = [
   { id: "reading-idp-10", module: "reading", tab: "other", provider: "IDP-style Practice", book: "", testNo: 10, title: "Reading Test 10", playable: true },
   { id: "reading-pers-10", module: "reading", tab: "personalized", provider: "Engnovate Original", book: "", testNo: 10, title: "Personalized Reading 10", playable: true },
   { id: "reading-pers-11", module: "reading", tab: "personalized", provider: "Engnovate Original", book: "", testNo: 11, title: "Personalized Reading 11", playable: true },
+  { id: "reading-13", module: "reading", tab: "cambridge", provider: "Cambridge-style Practice", book: "Book 25", testNo: 1, title: "Reading Test 1", playable: true },
+  { id: "reading-14", module: "reading", tab: "cambridge", provider: "Cambridge-style Practice", book: "Book 25", testNo: 2, title: "Reading Test 2", playable: true },
+  { id: "reading-idp-11", module: "reading", tab: "other", provider: "IDP-style Practice", book: "", testNo: 11, title: "Reading Test 11", playable: true },
+  { id: "reading-idp-12", module: "reading", tab: "other", provider: "IDP-style Practice", book: "", testNo: 12, title: "Reading Test 12", playable: true },
+  { id: "reading-pers-12", module: "reading", tab: "personalized", provider: "Engnovate Original", book: "", testNo: 12, title: "Personalized Reading 12", playable: true },
+  { id: "reading-pers-13", module: "reading", tab: "personalized", provider: "Engnovate Original", book: "", testNo: 13, title: "Personalized Reading 13", playable: true },
   { id: "listening-pers-4", module: "listening", tab: "personalized", provider: "Engnovate Original", book: "", testNo: 4, title: "Personalized Listening 4", playable: true },
   { id: "listening-pers-5", module: "listening", tab: "personalized", provider: "Engnovate Original", book: "", testNo: 5, title: "Personalized Listening 5", playable: true },
   { id: "listening-pers-2", module: "listening", tab: "personalized", provider: "Engnovate Original", book: "", testNo: 2, title: "Personalized Listening 2", playable: true },
@@ -16574,6 +16580,708 @@ const READING_P11 = {
           trap: "The searchers recovered Scott's diary, 'which described the disaster in heartbreaking detail'. The tent and flag belong to Amundsen's story, not this question.",
           anchor: { p: 5, quote: "beside them, his diary" }
         }
+      ]
+    }
+  ]
+};
+
+const READING_13 = {
+  id: "reading-13",
+  title: "Reading Test 1",
+  passages: [
+    {
+      no: 1,
+      range: [1, 13],
+      title: "The History of the Postcard",
+      paras: [
+        { tag: "A", text: "The postcard was born in Austria in 1869, when the government there issued the first official postal card. A professor named Emmanuel Hermann had suggested the idea: a simple card that could be sent through the post without an envelope. The early cards were plain, with space for an address on one side and a short message on the other. They carried a printed stamp, and posting one cost half as much as sending a letter." },
+        { tag: "B", text: "The new cards were an immediate success, largely because they were cheap and easy to use. There was no envelope to buy, no sheet of paper to fold, and no need to write at length. Within months, millions were being sold across Europe. Businesses quickly saw their value and began using postcards for bills, price lists and advertisements, while ordinary people used them for brief everyday messages, from meeting times to family news." },
+        { tag: "C", text: "In the 1890s, printers began adding pictures to the cards, and the postcard changed from a practical tool into a souvenir. Seaside towns were among the first places to sell picture postcards, showing beaches, piers and hotels. Holidaymakers bought them eagerly, and a new habit was born: sending a card home from a trip, often with views the sender had just seen. By 1900, picture postcards were being sent in huge numbers." },
+        { tag: "D", text: "At first, the message had to fit around the picture, because the back of the card was reserved for the address alone. In 1902 Britain became the first country to allow the 'divided back', with the address on one half and the message on the other. Other countries soon followed. Writers suddenly had far more space, and the years that followed are often called the golden age of the postcard." },
+        { tag: "E", text: "During the First World War, postcards became a lifeline between soldiers and their families. Men at the front were given free postage, and they sent home millions of cards, many of them printed with flags, flowers or embroidered silk designs. Because letters were checked by officers, many soldiers preferred the official field postcard, on which they could only delete printed sentences rather than write freely." },
+        { tag: "F", text: "In the second half of the twentieth century, the telephone took over the postcard's everyday job, and later emails and text messages pushed it further aside. Yet the postcard did not disappear. Collecting old cards, known as deltiology, became one of the world's most popular hobbies, and rare cards from the golden age can sell for hundreds of pounds at auction. Tourist shops still sell postcards today, bought as souvenirs even by travellers who never post them." }
+      ],
+      headings: [
+        "i. A holiday habit is born",
+        "ii. Why artists hated the picture postcard",
+        "iii. The first official postcard",
+        "iv. More room to write: the divided back",
+        "v. A royal invention in Austria",
+        "vi. A cheap and simple way to write",
+        "vii. Postcards that crossed the oceans by ship",
+        "viii. Messages from the front line",
+        "ix. From everyday tool to collector's item"
+      ],
+      groups: [
+        { range: [1, 6], type: "headings", instr: "Choose the correct heading for each paragraph from the list of headings." },
+        { range: [7, 10], type: "tfng", instr: "Do the following statements agree with the information given in the text? Write TRUE, FALSE or NOT GIVEN." },
+        { range: [11, 13], type: "text", instr: "Complete the summary below. Choose NO MORE THAN TWO WORDS from the text for each answer." }
+      ],
+      questions: [
+        { n: 1, type: "headings", q: "Paragraph A", a: 2, trap: "Paragraph A describes the first official card, issued in Austria. Heading v is the distractor: Austria is mentioned, but no king or queen invented the postcard - a professor suggested it.", anchor: { p: 0, quote: "issued the first official postal card" } },
+        { n: 2, type: "headings", q: "Paragraph B", a: 5, trap: "The whole paragraph explains why the cards succeeded: they were cheap and simple. Business use is only one example inside that bigger point.", anchor: { p: 1, quote: "they were cheap and easy to use" } },
+        { n: 3, type: "headings", q: "Paragraph C", a: 0, trap: "The paragraph is about the new custom of sending cards home from trips. Heading i matches the sentence 'a new habit was born'.", anchor: { p: 2, quote: "a new habit was born" } },
+        { n: 4, type: "headings", q: "Paragraph D", a: 3, trap: "The divided back is the main event of this paragraph because it gave writers more space. The golden age is a result of the change, not the subject itself.", anchor: { p: 3, quote: "the golden age of the postcard" } },
+        { n: 5, type: "headings", q: "Paragraph E", a: 7, trap: "These are cards sent by soldiers at the front during the war. Heading viii is the only one about war; the embroidered designs are just a detail.", anchor: { p: 4, quote: "a lifeline between soldiers and their families" } },
+        { n: 6, type: "headings", q: "Paragraph F", a: 8, trap: "The paragraph moves from decline (telephone, email) to survival as a collector's item. Heading ix covers both halves of that journey.", anchor: { p: 5, quote: "Collecting old cards, known as deltiology" } },
+        { n: 7, type: "tfng", q: "The first official postcard appeared in Austria in 1869.", a: "TRUE", trap: "Paragraph A states this directly: born in Austria in 1869. A plain statement of the text is TRUE.", anchor: { p: 0, quote: "The postcard was born in Austria in 1869" } },
+        { n: 8, type: "tfng", q: "The first postcards had pictures printed on them.", a: "FALSE", trap: "The early cards were plain; pictures only arrived in the 1890s. The statement contradicts the text, so it is FALSE, not NOT GIVEN.", anchor: { p: 0, quote: "The early cards were plain" } },
+        { n: 9, type: "tfng", q: "Businesses used postcards for advertisements.", a: "TRUE", trap: "Paragraph B lists bills, price lists and advertisements as business uses. All three are stated, so the statement is TRUE.", anchor: { p: 1, quote: "began using postcards for bills, price lists and advertisements" } },
+        { n: 10, type: "tfng", q: "Emmanuel Hermann became rich from his postcard idea.", a: "NOT GIVEN", trap: "Hermann is named only as the man who suggested the idea. The text says nothing about his money, so this is NOT GIVEN, however likely it may seem.", anchor: { p: 0, quote: "had suggested the idea" } },
+        { n: 11, type: "text", q: "Summary: Picture postcards became popular in ______ towns, where they were sold as souvenirs.", a: ["seaside"], trap: "Paragraph C says seaside towns were among the first places to sell picture postcards. The summary copies that sentence pattern.", anchor: { p: 2, quote: "Seaside towns were among the first places to sell picture postcards" } },
+        { n: 12, type: "text", q: "In 1902, Britain introduced the ______, allowing a message and an address on the same side of the card.", a: ["divided back"], trap: "The name of the 1902 change is the 'divided back'. The summary describes what it did; the text gives its name.", anchor: { p: 3, quote: "allow the 'divided back'" } },
+        { n: 13, type: "text", q: "Collecting postcards, a hobby known as ______, is now popular around the world.", a: ["deltiology"], trap: "One word from paragraph F: collecting old cards is 'known as deltiology'. It is an unusual word, but it is copied exactly from the text.", anchor: { p: 5, quote: "known as deltiology" } }
+      ]
+    },
+    {
+      no: 2,
+      range: [14, 26],
+      title: "How Taste Works",
+      paras: [
+        { tag: "A", text: "Taste begins on the tongue, which is covered with thousands of tiny taste buds. Each taste bud lasts only about two weeks before being replaced, and children are born with more of them than adults have. Working together, these buds detect five basic tastes: sweet, sour, salty, bitter and a savoury taste called umami, first described in Japan. Every other flavour we enjoy is built from these five, combined with information from the other senses." },
+        { tag: "B", text: "In fact, most of what we call flavour actually comes from smell. As we chew, air carries scent molecules to the back of the nose, which can distinguish thousands of different odours. This is why food tastes so dull when you have a cold: the smell pathway is blocked, and flavour collapses. Chefs have long known this, and a simple test proves it - hold your nose while eating a sweet, and most of its flavour disappears." },
+        { tag: "C", text: "Not everyone tastes the world in the same way. About a quarter of people are supertasters, born with more taste buds packed onto their tongues, so flavours hit them with unusual force. The difference is genetic. A chemical called PTC tastes intensely bitter to some people, yet completely tasteless to others, depending on the genes they inherit. Supertasters often find coffee, grapefruit and green vegetables unpleasantly bitter, and may avoid them all their lives." },
+        { tag: "D", text: "Taste is also learned. Children copy the eating habits of the adults around them, and the foods of childhood become the flavours of home. Repeated tasting matters too: children who refuse green vegetables will often accept them after tasting small amounts on ten or more occasions. Even the heat of a chilli, which is not a taste at all, but a pain signal triggered by a chemical called capsaicin, can become a pleasure that people actively seek." },
+        { tag: "E", text: "These instincts once protected us. Bitterness warned of possible poison, while sweetness signalled energy-rich food that was safe to eat. The problem is that the modern world has reversed the old conditions: sugar and salt, once scarce, are now cheap and everywhere, and food companies design products to exploit these cravings. The writer believes that understanding how taste works can help us make healthier choices, by showing us why willpower alone so often fails." }
+      ],
+      groups: [
+        { range: [14, 18], type: "matchinginfo", instr: "Which paragraph contains the following information? Choose the correct letter, A-E." },
+        { range: [19, 22], type: "mcq", instr: "Choose the correct answer." },
+        { range: [23, 26], type: "ynng", instr: "Do the following statements agree with the views of the writer? Write YES, NO or NOT GIVEN." }
+      ],
+      questions: [
+        { n: 14, type: "matchinginfo", q: "a reason why food seems tasteless when you are ill", a: "B", trap: "Only paragraph B explains illness: with a cold, the smell pathway is blocked. Other paragraphs mention flavour, but none links it to being ill.", anchor: { p: 1, quote: "food tastes so dull when you have a cold" } },
+        { n: 15, type: "matchinginfo", q: "a group of people who experience tastes more strongly than others", a: "C", trap: "Supertasters are introduced in paragraph C. Children in paragraph A have more taste buds, but the named group with unusually strong taste is in C.", anchor: { p: 2, quote: "born with more taste buds packed onto their tongues" } },
+        { n: 16, type: "matchinginfo", q: "an explanation of why humans like sweet foods", a: "E", trap: "Paragraph E gives the protective reason: sweetness signalled safe, energy-rich food. Paragraph A lists sweet as a taste but gives no reason for liking it.", anchor: { p: 4, quote: "sweetness signalled energy-rich food" } },
+        { n: 17, type: "matchinginfo", q: "a change in taste that comes from repeated experience", a: "D", trap: "Paragraph D describes children accepting vegetables after repeated tasting. Paragraph C is about fixed genetic differences, the opposite of learned change.", anchor: { p: 3, quote: "after tasting small amounts on ten or more occasions" } },
+        { n: 18, type: "matchinginfo", q: "the length of time a taste bud survives", a: "A", trap: "The two-week life of a taste bud is in paragraph A. Numbers also appear in C (a quarter of people) and D (ten occasions), but they answer different questions.", anchor: { p: 0, quote: "lasts only about two weeks" } },
+        { n: 19, type: "mcq", q: "According to paragraph A, the tongue can detect", opts: ["five basic tastes.", "hundreds of basic tastes.", "only sweet and salty tastes."], a: 0, trap: "The text lists exactly five basic tastes. 'Hundreds' confuses tastes with the thousands of odours the nose can distinguish in paragraph B.", anchor: { p: 0, quote: "detect five basic tastes" } },
+        { n: 20, type: "mcq", q: "Most of what we call flavour actually comes from", opts: ["the tongue.", "the temperature of the food.", "the sense of smell."], a: 2, trap: "Paragraph B opens with this claim. The tongue detects only the five basic tastes (paragraph A); temperature is never mentioned at all.", anchor: { p: 1, quote: "most of what we call flavour actually comes from smell" } },
+        { n: 21, type: "mcq", q: "Supertasters are people who", opts: ["enjoy all vegetables.", "are born with more taste buds.", "cannot taste bitter foods."], a: 1, trap: "Supertasters taste bitter foods MORE strongly, not less, and they often avoid green vegetables. They are born with extra taste buds - it is genetic, not learned.", anchor: { p: 2, quote: "born with more taste buds" } },
+        { n: 22, type: "mcq", q: "The writer says children learn their tastes mainly by", opts: ["watching what adults eat.", "reading about food.", "avoiding new foods."], a: 0, trap: "Paragraph D: children copy the eating habits of the adults around them. Avoiding new foods is the problem that repeated tasting solves, not the way tastes are learned.", anchor: { p: 3, quote: "copy the eating habits of the adults around them" } },
+        { n: 23, type: "ynng", q: "Understanding taste can help people eat more healthily.", a: "YES", trap: "The writer states this belief directly in the final paragraph, so the statement agrees with the writer's view: YES.", anchor: { p: 4, quote: "understanding how taste works can help us make healthier choices" } },
+        { n: 24, type: "ynng", q: "Food companies should be banned from adding sugar to food.", a: "NOT GIVEN", trap: "The writer criticises companies for exploiting cravings, but never proposes a ban. A criticism is not the same as a policy view, so this is NOT GIVEN.", anchor: { p: 4, quote: "food companies design products to exploit these cravings" } },
+        { n: 25, type: "ynng", q: "Chilli peppers taste hot because they contain a poison.", a: "NO", trap: "The writer says the heat is not a taste at all, but a pain signal from capsaicin. Poison belongs to the bitterness discussion in paragraph E, so the statement contradicts the writer: NO.", anchor: { p: 3, quote: "not a taste at all, but a pain signal" } },
+        { n: 26, type: "ynng", q: "Taste is more important than smell in enjoying food.", a: "NO", trap: "Paragraph B says most flavour comes from smell, which contradicts the statement. The writer gives smell the bigger role: NO.", anchor: { p: 1, quote: "what we call flavour actually comes from smell" } }
+      ]
+    },
+    {
+      no: 3,
+      range: [27, 40],
+      title: "Nomads of the Steppe",
+      paras: [
+        { tag: "A", text: "Across the grasslands of Central Asia, in countries such as Mongolia and Kazakhstan, nomadic families still live by moving with their herds. The steppe offers rich grass in summer, but rain is unreliable and grass and water are spread unevenly across the land, so staying in one place would soon exhaust it. Winters are brutal: temperatures can fall to minus 40 degrees, and only movement keeps both people and animals alive." },
+        { tag: "B", text: "The nomads' home is the ger, a round tent that is perfectly designed for a travelling life. Its wooden frame folds flat, and its covers of felt, made from sheep's wool, roll up for transport. A skilled family can put up a ger in about an hour. Inside, a stove stands in the centre for cooking and heat, and the wooden furniture is traditionally painted orange." },
+        { tag: "C", text: "The herd is the family's supermarket, wardrobe and bank. Sheep, goats, cattle and horses provide milk, meat, wool and transport, and almost nothing is wasted. In summer, mares are milked to make a lightly fermented drink called airag, while milk is also dried into hard curds that keep for months. Horses stand at the centre of steppe culture, and children learn to ride almost as soon as they can walk." },
+        { tag: "D", text: "Movement follows the seasons and the grass. Most families move three or four times a year between known pastures, travelling perhaps twenty or thirty kilometres each time. The pattern is ancient, but the transport is changing: trucks now carry the family's ger and furniture, and some herders round up their animals on motorbikes rather than horses, charging the bike's battery from a small solar panel." },
+        { tag: "E", text: "Even so, the nomadic life is shrinking. Towns attract families with schools, hospitals and paid work, while mining and new fences block the old migration routes. Climate change brings a further danger: a disaster known as a dzud, a winter so severe that millions of animals may starve in a single season. Each year, fewer families remain on the steppe full time." },
+        { tag: "F", text: "Governments now promote nomadic culture as national heritage. The highlight of the year is the Naadam festival, held every July, when nomads gather for wrestling, horse racing and archery. In the west of Mongolia, Kazakh hunters train golden eagles to hunt foxes on the winter steppe. Tourists can sleep in ger camps, and some young people who left for the city are choosing to return to the travelling life." }
+      ],
+      groups: [
+        { range: [27, 30], type: "text", instr: "Complete the sentences below. Choose NO MORE THAN TWO WORDS from the text for each answer." },
+        { range: [31, 35], type: "mcq", instr: "Choose the correct answer." },
+        { range: [36, 40], type: "short", instr: "Answer the questions below. Choose ONE WORD AND/OR A NUMBER from the text for each answer." }
+      ],
+      questions: [
+        { n: 27, type: "text", q: "In winter, temperatures on the steppe can fall to ______ degrees.", a: ["minus 40"], trap: "Paragraph A gives one winter figure: minus 40 degrees. The other numbers in the passage (twenty or thirty kilometres) belong to journeys, not temperatures.", anchor: { p: 0, quote: "temperatures can fall to minus 40 degrees" } },
+        { n: 28, type: "text", q: "The felt covers of a ger are made from sheep's ______.", a: ["wool"], trap: "The text says the felt is 'made from sheep's wool'. The sentence copies that phrase, so the missing word is wool.", anchor: { p: 1, quote: "made from sheep's wool" } },
+        { n: 29, type: "text", q: "In summer, mares are milked to make a fermented drink called ______.", a: ["airag"], trap: "The drink's name is airag. The dried curds in the next sentence are a distractor: they are food, not a drink.", anchor: { p: 2, quote: "a lightly fermented drink called airag" } },
+        { n: 30, type: "text", q: "These days, ______ carry the family's ger and furniture between pastures.", a: ["trucks"], trap: "Paragraph D contrasts the ancient pattern with modern transport: trucks now carry the ger. Motorbikes are used for herding animals, not for carrying the home.", anchor: { p: 3, quote: "trucks now carry the family's ger" } },
+        { n: 31, type: "mcq", q: "Why do steppe nomads keep moving?", opts: ["Grass and water are unevenly spread.", "They enjoy travelling to new places.", "Their animals refuse to stay in one place."], a: 0, trap: "Paragraph A gives the practical reason: grass and water are spread unevenly, so one place would soon be exhausted. Enjoyment is never mentioned as a reason.", anchor: { p: 0, quote: "grass and water are spread unevenly across the land" } },
+        { n: 32, type: "mcq", q: "A skilled family can put up a ger", opts: ["without any wooden parts.", "in about an hour.", "only in summer."], a: 1, trap: "The ger has a wooden frame, so the first option is false. The text gives the time directly: about an hour. No season is mentioned for building it.", anchor: { p: 1, quote: "put up a ger in about an hour" } },
+        { n: 33, type: "mcq", q: "Children on the steppe", opts: ["learn to ride horses from a very young age.", "are taught inside the ger.", "milk the mares by themselves."], a: 0, trap: "The text says children learn to ride almost as soon as they can walk. Schools appear only in paragraph E, as a reason families move to towns.", anchor: { p: 2, quote: "children learn to ride almost as soon as they can walk" } },
+        { n: 34, type: "mcq", q: "One modern threat to the nomadic way of life is", opts: ["a shortage of horses.", "tourism on the steppe.", "fences and mining that block traditional routes."], a: 2, trap: "Paragraph E lists the threats: towns, mining, fences and climate change. Tourism appears in paragraph F as something that supports nomad culture, not a threat.", anchor: { p: 4, quote: "new fences block the old migration routes" } },
+        { n: 35, type: "mcq", q: "The Naadam festival includes competitions in", opts: ["wrestling, horse racing and archery.", "eagle hunting and camel racing.", "singing and dancing."], a: 0, trap: "The three festival sports are named in one list in paragraph F. Golden eagles are mentioned in the same paragraph but belong to Kazakh hunters, not to Naadam.", anchor: { p: 5, quote: "wrestling, horse racing and archery" } },
+        { n: 36, type: "short", q: "How many times a year do most families move?", a: ["three or four", "three or four times"], trap: "Paragraph D: most families move three or four times a year. Do not confuse this with the twenty or thirty kilometres travelled each time.", anchor: { p: 3, quote: "move three or four times a year" } },
+        { n: 37, type: "short", q: "What colour is the wooden furniture in a ger traditionally painted?", a: ["orange"], trap: "One colour is given in paragraph B: orange. The stove and the felt are described too, but neither has a colour.", anchor: { p: 1, quote: "traditionally painted orange" } },
+        { n: 38, type: "short", q: "In which month is the Naadam festival held?", a: ["july"], trap: "Paragraph F says the festival is held every July. Summer is mentioned for other activities, but the month named is July.", anchor: { p: 5, quote: "held every July" } },
+        { n: 39, type: "short", q: "Which birds do Kazakh hunters in the west train to hunt foxes?", a: ["golden eagles", "eagles"], trap: "The hunters train golden eagles. Foxes are what the eagles hunt, not the trained animal - read the question carefully.", anchor: { p: 5, quote: "train golden eagles" } },
+        { n: 40, type: "short", q: "What is the name of the severe winter disaster that can kill millions of animals?", a: ["dzud", "a dzud"], trap: "Paragraph E names it: a dzud. Climate change is the wider cause discussed, but the disaster itself has its own name.", anchor: { p: 4, quote: "a disaster known as a dzud" } }
+      ]
+    }
+  ]
+};
+
+const READING_14 = {
+  id: "reading-14",
+  title: "Reading Test 2",
+  passages: [
+    {
+      no: 1,
+      range: [1, 13],
+      title: "The Story of the Lock and Key",
+      paras: [
+        { tag: "A", text: "The earliest locks we know of were made in ancient Egypt more than 4,000 years ago. They were built from wood: a bolt across the inside of a door was held in place by wooden pins that dropped into holes from above. The key was a heavy piece of wood with pegs on it, and it was often so large that servants carried it on their shoulder. Such locks kept out honest people, but they offered little protection against a determined thief." },
+        { tag: "B", text: "The Romans turned lock-making into a metal craft. Their keys were made of iron or bronze and were small enough to be worn as rings on the finger, so a key could double as a sign of wealth. Roman locksmiths also invented the warded lock, in which fixed plates inside the lock, called wards, blocked any key whose cuts did not match their shape." },
+        { tag: "C", text: "In the Middle Ages, locks became works of art. Craftsmen covered them with carvings, religious scenes and coats of arms, and some locks were designed so that the keyhole was hidden behind a secret door. The finest locksmiths worked in the German city of Nuremberg, whose locks were exported across Europe. Yet for all their beauty, medieval locks were not much harder to open than Roman ones: the decoration impressed visitors, but the mechanism inside changed very little." },
+        { tag: "D", text: "Real progress came in the late eighteenth century. In 1778 the English locksmith Robert Barron patented a lock in which levers had to be lifted to exactly the right height before the bolt would move. A few years later Joseph Bramah produced a lock so secure that he offered a reward to anyone who could pick it; the reward was not claimed for more than fifty years. Then, in the 1840s, the American Linus Yale returned to the ancient Egyptian idea of pins and produced the small, flat-key cylinder lock that is still used in front doors today." },
+        { tag: "E", text: "In the twentieth century, locks became cheap enough for everyone. Machines could stamp out thousands of identical keys in a day, and a householder could buy a new lock for less than a day's wages. Hotels, offices and car makers all demanded better security, and the lock industry grew into a global business worth billions." },
+        { tag: "F", text: "Today the metal key itself is under threat. Hotel guests open doors with plastic cards or phones, offices use fingerprint readers, and many cars start at the touch of a button. Some experts predict that within a generation the traditional key will survive only as a backup, kept for the day the battery fails. After 4,000 years, the story of the lock may continue - but the key's part in it is shrinking." }
+      ],
+      headings: [
+        "i. Beauty that added no security",
+        "ii. Locks for ships and trains",
+        "iii. Wooden locks and keys too big to pocket",
+        "iv. How burglars defeated medieval locks",
+        "v. Keys that doubled as jewellery",
+        "vi. Security that finally improved",
+        "vii. The first locks made of iron",
+        "viii. Locks become cheap enough for everyone",
+        "ix. The key begins to disappear"
+      ],
+      groups: [
+        { range: [1, 6], type: "headings", instr: "Choose the correct heading for each paragraph from the list of headings." },
+        { range: [7, 10], type: "tfng", instr: "Do the following statements agree with the information given in the text? Write TRUE, FALSE or NOT GIVEN." },
+        { range: [11, 13], type: "text", instr: "Complete the summary below. Choose ONE WORD from the text for each answer." }
+      ],
+      questions: [
+        { n: 1, type: "headings", q: "Paragraph A", a: 2, trap: "Paragraph A describes wooden Egyptian locks and keys so large that servants carried them - heading iii. Heading vii (iron) belongs to a later age and is a distractor here.", anchor: { p: 0 } },
+        { n: 2, type: "headings", q: "Paragraph B", a: 4, trap: "Roman keys were worn as rings and doubled as a sign of wealth - heading v. Heading vii says 'first locks made of iron', but the paragraph never claims the Romans were first with iron.", anchor: { p: 1 } },
+        { n: 3, type: "headings", q: "Paragraph C", a: 0, trap: "The locks were beautiful but 'not much harder to open' - beauty added no security (i). Heading iv is tempting because burglars are implied, but the paragraph never describes how burglars defeated them.", anchor: { p: 2 } },
+        { n: 4, type: "headings", q: "Paragraph D", a: 5, trap: "Barron, Bramah and Yale finally made locks genuinely secure - heading vi. The fifty-year reward is a detail inside the paragraph, not its main idea.", anchor: { p: 3 } },
+        { n: 5, type: "headings", q: "Paragraph E", a: 7, trap: "Machines made keys cheap and a lock cost less than a day's wages - heading viii. Hotels and cars are only examples of demand, not the main point.", anchor: { p: 4 } },
+        { n: 6, type: "headings", q: "Paragraph F", a: 8, trap: "Cards, phones and fingerprints are replacing the metal key - heading ix. The paragraph does not say locks themselves are disappearing, only keys.", anchor: { p: 5 } },
+        { n: 7, type: "tfng", q: "The earliest known locks were made in ancient Egypt.", a: "TRUE", trap: "Stated directly in the first sentence of paragraph A. Check the place: Egypt, not Rome or Germany.", anchor: { p: 0, quote: "The earliest locks we know of were made in ancient Egypt" } },
+        { n: 8, type: "tfng", q: "Roman keys were too large to carry by hand.", a: "FALSE", trap: "The opposite: Roman keys were small enough to wear as rings. The huge shoulder-carried keys were Egyptian - do not mix the two periods.", anchor: { p: 1, quote: "small enough to be worn as rings on the finger" } },
+        { n: 9, type: "tfng", q: "Medieval locks were much harder to open than Roman locks.", a: "FALSE", trap: "Paragraph C says medieval locks were 'not much harder to open than Roman ones' despite their decoration. Beauty is not the same as security.", anchor: { p: 2, quote: "medieval locks were not much harder to open than Roman ones" } },
+        { n: 10, type: "tfng", q: "Joseph Bramah sold most of his locks to banks.", a: "NOT GIVEN", trap: "Bramah's reward and the security of his lock are described, but his customers are never mentioned. If the text is silent about who bought the locks, the answer is NOT GIVEN.", anchor: { p: 3 } },
+        { n: 11, type: "text", q: "Summary: In Barron's lock, ______ had to be lifted to exactly the right height before the bolt would move.", a: ["levers"], trap: "Paragraph D describes levers that 'had to be lifted to exactly the right height'. Pins belong to Yale's lock later in the same paragraph - a planted confusion.", anchor: { p: 3, quote: "levers had to be lifted to exactly the right height" } },
+        { n: 12, type: "text", q: "In the twentieth century, machines could stamp out thousands of identical ______ in a day.", a: ["keys"], trap: "Paragraph E: machines 'stamp out thousands of identical keys in a day'. Locks are mentioned too, but it is keys that are stamped out in thousands.", anchor: { p: 4, quote: "stamp out thousands of identical keys in a day" } },
+        { n: 13, type: "text", q: "Hotel guests today open doors with plastic cards or ______.", a: ["phones"], trap: "The sentence in paragraph F lists 'plastic cards or phones'. Fingerprint readers appear in the next clause but belong to offices, not hotel guests.", anchor: { p: 5, quote: "open doors with plastic cards or phones" } }
+      ]
+    },
+    {
+      no: 2,
+      range: [14, 26],
+      title: "The Science of Boredom",
+      paras: [
+        { tag: "A", text: "For years, boredom was dismissed as a trivial complaint - the whine of lazy students and impatient children. Psychologists now take it far more seriously. They define boredom as the uncomfortable feeling that arises when we want to engage with the world but nothing around us seems worth doing. Like pain, they argue, boredom is a signal: it tells us that our current activity has stopped serving a purpose." },
+        { tag: "B", text: "Experiments show how strongly people dislike the feeling. In one famous study, volunteers were left alone in a room for fifteen minutes with nothing to do except press a button that gave them an electric shock - a shock they had already said they would pay to avoid. Many chose to shock themselves rather than sit quietly with their thoughts. Other experiments suggest boredom has a brighter side: volunteers who first completed a dull task, such as copying numbers from a telephone directory, afterwards produced more original ideas in a creativity test than volunteers who had been kept busy." },
+        { tag: "C", text: "Not all boredom is equal. Researchers distinguish the brief boredom everyone feels in a queue from the chronic boredom that follows people from one activity to the next. It is this second kind that worries doctors: people who are easily and often bored report higher rates of gambling, overeating and dangerous driving, and bored pupils do worse at school even when their ability is the same as their classmates'." },
+        { tag: "D", text: "Modern technology may be changing our relationship with boredom. The smartphone means that a spare moment - in a lift, at a bus stop, in a queue - is instantly filled. Some researchers welcome this, but others worry that by escaping boredom too quickly we lose its benefits: a wandering mind is often the one that makes plans, solves old problems and sets new goals. Interestingly, checking a phone can itself be a sign of boredom rather than a cure for it." },
+        { tag: "E", text: "The sensible response, surely, is neither to fear boredom nor to surrender to it. Boredom is information: it tells us to change what we are doing, learn something new or rest properly instead of scrolling. Teachers and employers who build small pauses into the day may get more original work, not less. A few empty minutes are not a problem to be solved; they are an invitation to think." }
+      ],
+      groups: [
+        { range: [14, 18], type: "matchinginfo", instr: "Which paragraph contains the following information? Choose the correct letter, A-E." },
+        { range: [19, 22], type: "mcq", instr: "Choose the correct answer." },
+        { range: [23, 26], type: "ynng", instr: "Do the following statements agree with the views of the writer? Write YES, NO or NOT GIVEN." }
+      ],
+      questions: [
+        { n: 14, type: "matchinginfo", q: "a definition of boredom", a: "A", trap: "Only paragraph A defines boredom ('They define boredom as...'). Other paragraphs use the word constantly but never define it.", anchor: { p: 0, quote: "They define boredom as the uncomfortable feeling" } },
+        { n: 15, type: "matchinginfo", q: "an experiment in which people hurt themselves to escape boredom", a: "B", trap: "The shock-button study is in B. Paragraph B also contains a second experiment (the directory task) - the question asks about the one where people hurt themselves.", anchor: { p: 1, quote: "Many chose to shock themselves rather than sit quietly" } },
+        { n: 16, type: "matchinginfo", q: "a link between boredom and performance at school", a: "C", trap: "Paragraph C says bored pupils do worse at school. Pupils also appear in A (lazy students), but no performance link is made there.", anchor: { p: 2, quote: "bored pupils do worse at school" } },
+        { n: 17, type: "matchinginfo", q: "a suggestion that empty moments can help people plan ahead", a: "D", trap: "Paragraph D says a wandering mind 'makes plans'. Paragraph E also praises empty minutes, but planning is mentioned only in D.", anchor: { p: 3, quote: "a wandering mind is often the one that makes plans" } },
+        { n: 18, type: "matchinginfo", q: "advice for teachers and employers", a: "E", trap: "Only the final paragraph addresses teachers and employers directly, advising them to build pauses into the day.", anchor: { p: 4, quote: "Teachers and employers who build small pauses into the day" } },
+        { n: 19, type: "mcq", q: "According to paragraph A, boredom is best understood as", opts: ["a sign of laziness in students.", "a signal that an activity is no longer useful.", "a feeling that only children experience."], a: 1, trap: "Laziness and children are the OLD dismissive view the writer rejects in the first sentence. The writer's own view is that boredom is a signal about purpose.", anchor: { p: 0, quote: "it tells us that our current activity has stopped serving a purpose" } },
+        { n: 20, type: "mcq", q: "In the shock experiment described in paragraph B, volunteers", opts: ["were paid to press the button.", "chose an electric shock over doing nothing.", "copied numbers from a telephone directory."], a: 1, trap: "The directory task was a DIFFERENT experiment in the same paragraph. And nobody was paid to press the button - the volunteers had said they would pay to AVOID the shock.", anchor: { p: 1, quote: "Many chose to shock themselves rather than sit quietly" } },
+        { n: 21, type: "mcq", q: "Chronic boredom is associated with", opts: ["higher ability at school.", "a greater risk of unhealthy behaviour.", "a stronger desire to use phones."], a: 1, trap: "Gambling, overeating and dangerous driving are the risks listed in C. Phones belong to paragraph D, and bored pupils do WORSE at school, not better.", anchor: { p: 2, quote: "higher rates of gambling, overeating and dangerous driving" } },
+        { n: 22, type: "mcq", q: "Some researchers worry about smartphones because they", opts: ["make queues and bus stops more boring.", "are a reliable cure for boredom.", "remove the benefits of a wandering mind."], a: 2, trap: "The worry is that escaping boredom too quickly means losing the benefits of mind-wandering. The text says phone-checking can be a SIGN of boredom - the opposite of a cure.", anchor: { p: 3, quote: "by escaping boredom too quickly we lose its benefits" } },
+        { n: 23, type: "ynng", q: "Boredom is always a harmful feeling.", a: "NO", trap: "The writer argues boredom is a useful signal with real benefits - the opposite of 'always harmful'. One word, 'always', makes the statement contradict the writer.", anchor: { p: 0, quote: "boredom is a signal" } },
+        { n: 24, type: "ynng", q: "Schools should ban smartphones so that pupils feel bored more often.", a: "NOT GIVEN", trap: "Smartphones and schools both appear in the text, but the writer never recommends a school ban. Combining two mentioned topics into an unmade recommendation is a classic NOT GIVEN trap.", anchor: { p: 3 } },
+        { n: 25, type: "ynng", q: "Pausing during the day can lead to more original work.", a: "YES", trap: "Paragraph E: pauses 'may get more original work, not less'. The writer states this as advice he supports - YES.", anchor: { p: 4, quote: "may get more original work, not less" } },
+        { n: 26, type: "ynng", q: "Copying numbers from a directory is a useful cure for boredom.", a: "NOT GIVEN", trap: "The directory task is described as a dull task that boosted creativity afterwards. Whether it cures boredom is never discussed - do not stretch the finding into a claim the writer did not make.", anchor: { p: 1 } }
+      ]
+    },
+    {
+      no: 3,
+      range: [27, 40],
+      title: "Glaciers in Retreat",
+      paras: [
+        { tag: "A", text: "Glaciers are the world's largest store of fresh water on land, holding roughly 70 percent of it locked up as ice. For most of the twentieth century their slow advance and retreat balanced out, but that balance has gone. Satellite measurements show that the world's glaciers are now losing well over 250 billion tonnes of ice every year, and the loss is speeding up." },
+        { tag: "B", text: "The main cause is straightforward: the air is warmer, so more ice melts in summer than falls as snow in winter. But other forces make the melting faster. Soot from factories and forest fires settles on the ice and darkens it, so it absorbs more of the sun's heat. And as bright ice disappears, the dark rock beneath is exposed, absorbing still more heat and warming the valley further - a vicious circle that scientists call a feedback loop." },
+        { tag: "C", text: "The meltwater does not disappear - it flows to the sea. Mountain glaciers alone, if they melted completely, would raise global sea levels by roughly a third of a metre, enough to flood many coastal cities regularly. The far larger ice sheets of Greenland and Antarctica hold much more, but the mountain glaciers are retreating fastest, and they are the ones people depend on directly." },
+        { tag: "D", text: "For almost two billion people, glaciers are a water tower in the sky. In the dry season, when rain fails, rivers in parts of Asia and South America keep flowing only because glacier ice is melting upstream. At first, faster melting means more water and sometimes destructive floods. But once a glacier has shrunk past a certain point, the river's flow falls sharply - a moment hydrologists call 'peak water' - and farms and cities downstream must find water elsewhere." },
+        { tag: "E", text: "Not every glacier is shrinking. In the Karakoram mountains of Central Asia, many glaciers have stayed the same size or even grown slightly, probably because winters there have brought more snow. A few glaciers elsewhere suddenly surge forward, racing down their valleys at many metres a day, but these advances are mechanical, not climatic, and they never last. Scientists stress that such exceptions are local and temporary: worldwide, the direction of travel is unmistakable." },
+        { tag: "F", text: "Can anything be done? Cutting greenhouse gas emissions would slow the loss and save many glaciers, though some are now committed to disappear whatever we do. Local fixes exist: in Switzerland, ski resorts wrap parts of a glacier in white blankets each summer to reflect the sun and slow melting. Such blankets can protect a small patch of ice, but they cannot save a mountain range. The glaciers, in the end, are messengers: what happens to them is a preview of what is happening to the whole climate." }
+      ],
+      groups: [
+        { range: [27, 30], type: "text", instr: "Complete the sentences below. Choose ONE WORD from the text for each answer." },
+        { range: [31, 35], type: "mcq", instr: "Choose the correct answer." },
+        { range: [36, 40], type: "short", instr: "Answer the questions below. Choose ONE WORD AND/OR A NUMBER from the text for each answer." }
+      ],
+      questions: [
+        { n: 27, type: "text", q: "Glaciers are the world's largest store of fresh ______ on land.", a: ["water"], trap: "The sentence copies the opening of paragraph A word for word. Ice is the form the water is stored in, but the missing word in the phrase 'fresh ___ on land' is water.", anchor: { p: 0, quote: "largest store of fresh water on land" } },
+        { n: 28, type: "text", q: "Soot darkens the ice, so it absorbs more of the sun's ______.", a: ["heat"], trap: "Paragraph B: darkened ice 'absorbs more of the sun's heat'. Light is the obvious guess, but the text says heat - copy the text, not your expectation.", anchor: { p: 1, quote: "so it absorbs more of the sun's heat" } },
+        { n: 29, type: "text", q: "In the dry season, some rivers keep flowing only because glacier ice is ______ upstream.", a: ["melting"], trap: "The phrase is 'keep flowing only because glacier ice is melting upstream'. Falling and shrinking appear nearby but do not fit this sentence.", anchor: { p: 3, quote: "keep flowing only because glacier ice is melting upstream" } },
+        { n: 30, type: "text", q: "Cutting greenhouse gas ______ would slow the loss of the glaciers.", a: ["emissions"], trap: "Paragraph F opens the solution with 'Cutting greenhouse gas emissions'. Gases is in the sentence already; the missing word is emissions.", anchor: { p: 5, quote: "Cutting greenhouse gas emissions would slow the loss" } },
+        { n: 31, type: "mcq", q: "Satellite measurements show that glaciers are", opts: ["advancing and retreating equally.", "losing ice faster than before.", "gaining 250 billion tonnes of ice a year."], a: 1, trap: "The balance between advance and retreat 'has gone', and the loss 'is speeding up'. The 250 billion tonnes is a LOSS, not a gain - the third option reverses it.", anchor: { p: 0, quote: "the loss is speeding up" } },
+        { n: 32, type: "mcq", q: "The feedback loop described in paragraph B happens because", opts: ["soot from fires settles on the ice.", "dark rock exposed by melting absorbs more heat.", "less snow falls in winter than before."], a: 1, trap: "Soot and reduced snowfall are separate causes in the same paragraph. The loop itself is specifically the exposed dark rock absorbing more heat, which melts more ice.", anchor: { p: 1, quote: "the dark rock beneath is exposed, absorbing still more heat" } },
+        { n: 33, type: "mcq", q: "If all mountain glaciers melted completely, sea levels would", opts: ["rise by roughly a third of a metre.", "fall as rivers dried up.", "flood the ice sheets of Greenland."], a: 0, trap: "Paragraph C gives the figure directly. Greenland and Antarctica are mentioned as holding MORE ice, not as places that would be flooded.", anchor: { p: 2, quote: "would raise global sea levels by roughly a third of a metre" } },
+        { n: 34, type: "mcq", q: "'Peak water' is the moment when", opts: ["flooding from meltwater is at its worst.", "a glacier starts to grow again.", "river flow begins to fall sharply."], a: 2, trap: "Floods come BEFORE peak water, during the early phase of faster melting. Peak water is the turning point after which the flow falls sharply.", anchor: { p: 3, quote: "the river's flow falls sharply" } },
+        { n: 35, type: "mcq", q: "The Karakoram glaciers are mentioned to show that", opts: ["not all glaciers behave in the same way.", "scientists have measured glaciers wrongly.", "glaciers in Asia are safe from warming."], a: 0, trap: "The paragraph opens 'Not every glacier is shrinking' - an exception, not a measurement error. And scientists stress the exceptions are temporary, so Asian glaciers are not 'safe'.", anchor: { p: 4, quote: "Not every glacier is shrinking" } },
+        { n: 36, type: "short", q: "Glaciers are losing well over how many billion tonnes of ice every year?", a: ["250"], trap: "250 billion tonnes is the yearly loss in paragraph A. The other large number in the text, 70, is a percentage of fresh water, not a tonnage.", anchor: { p: 0, quote: "losing well over 250 billion tonnes of ice every year" } },
+        { n: 37, type: "short", q: "Which substance from factories and forest fires darkens the ice?", a: ["soot"], trap: "One word from paragraph B: 'Soot from factories and forest fires settles on the ice'. Snow is also mentioned in the paragraph but it does not darken anything.", anchor: { p: 1, quote: "Soot from factories and forest fires settles on the ice" } },
+        { n: 38, type: "short", q: "For almost how many billion people are glaciers a vital water source?", a: ["two", "2"], trap: "Paragraph D opens 'For almost two billion people'. Do not confuse this with the 250 billion tonnes in paragraph A - same word 'billion', different fact.", anchor: { p: 3, quote: "For almost two billion people" } },
+        { n: 39, type: "short", q: "In which mountain range have many glaciers stayed the same size or grown slightly?", a: ["karakoram"], trap: "The Karakoram mountains of Central Asia, in paragraph E. Asia and South America in paragraph D are about rivers, not growing glaciers.", anchor: { p: 4, quote: "In the Karakoram mountains of Central Asia" } },
+        { n: 40, type: "short", q: "What do Swiss ski resorts wrap parts of a glacier in each summer?", a: ["blankets", "white blankets"], trap: "Paragraph F: resorts 'wrap parts of a glacier in white blankets'. The blankets reflect the sun - but the question asks what the ice is wrapped IN.", anchor: { p: 5, quote: "wrap parts of a glacier in white blankets each summer" } }
+      ]
+    }
+  ]
+};
+
+const READING_IDP_11 = {
+  id: "reading-idp-11",
+  title: "Reading Test 11",
+  passages: [
+    {
+      no: 1,
+      range: [1, 13],
+      title: "The Story of the Candle",
+      paras: [
+        { tag: "A", text: "Long before electric light, the candle was the main source of light in homes after dark. The earliest candles were made in several parts of the world at roughly the same time. In ancient Rome, workers made candles by dipping rolled papyrus again and again into melted tallow, the fat of cattle and sheep. In China, candles were made from whale fat with wicks of rolled rice paper, while in India people boiled the fruit of the cinnamon tree to obtain a kind of wax." },
+        { tag: "B", text: "For ordinary homes, tallow was the usual material because it was cheap and easy to obtain. Yet tallow candles were far from pleasant: they produced thick smoke and an unpleasant smell, and they melted quickly in warm rooms. Beeswax, by contrast, burned with a clean, steady flame and a mild, sweet scent, but it cost so much that only churches and wealthy families could afford it. In the eighteenth century, a wax taken from the head of the sperm whale, called spermaceti, gave an even brighter light and became the standard against which other candles were measured." },
+        { tag: "C", text: "A candle is only as good as its wick, and for centuries the wick was a serious problem. The early wick was a simple twist of cotton which had to be cut short every half hour or so; if it grew too long, the flame smoked and the wax ran uselessly down the sides. The answer came in the 1820s, when French makers introduced the braided wick. The braided wick curled into the hottest part of the flame and burned away completely, so it did not need trimming, and candles became far easier and safer to use." },
+        { tag: "D", text: "The greatest change came in the 1850s, when chemists learned to make paraffin wax from petroleum. Paraffin was cheap, white and almost without smell, and it burned slowly and evenly. The Scottish chemist James Young patented an early method of producing paraffin, and factories in Britain and America soon followed. As the price of candles fell sharply, even poor families could afford to light their homes after dark, and reading and sewing in the evening became possible for millions of people." },
+        { tag: "E", text: "By the nineteenth century, candle making had become a factory industry, with workers pouring melted wax into rows of metal moulds. Candles were sold in standard sizes and by weight. They also served as a rough kind of clock: specially marked candles burned down at a steady rate, allowing people to estimate the time. In some places, land was sold at candle auctions, where the bidding closed at the exact moment when a pin stuck into a candle fell out as the wax melted." },
+        { tag: "F", text: "Electric light finally replaced the candle as the normal way of lighting homes in the twentieth century, but the candle never disappeared. Candles are still used in religious ceremonies, at birthday parties, and during power cuts, when they remain the simplest emergency light. Scented candles have become a large modern industry, sold for atmosphere rather than light. After more than two thousand years, the candle survives because it offers something a light bulb cannot: a living flame." }
+      ],
+      headings: [
+        "i. A wick that looks after itself",
+        "ii. Why electricity ended the candle industry",
+        "iii. Animal fat: cheap but unpleasant",
+        "iv. The earliest candles around the world",
+        "v. A cheap new wax from oil",
+        "vi. Candles as clocks and measures",
+        "vii. Why beeswax was banned in churches",
+        "viii. Factories in Scotland only",
+        "ix. Still burning in the modern world"
+      ],
+      groups: [
+        { range: [1, 6], type: "headings", instr: "Choose the correct heading for each paragraph from the list of headings." },
+        { range: [7, 10], type: "tfng", instr: "Do the following statements agree with the information given in the text? Write TRUE, FALSE or NOT GIVEN." },
+        { range: [11, 13], type: "text", instr: "Complete the summary below. Choose ONE WORD from the text for each answer." }
+      ],
+      questions: [
+        { n: 1, type: "headings", q: "Paragraph A", a: 3, trap: "Paragraph A describes the earliest candles in Rome, China and India - heading iv. Beeswax and tallow belong to paragraph B, so heading iii is a distractor here.", anchor: { p: 0 } },
+        { n: 2, type: "headings", q: "Paragraph B", a: 2, trap: "The paragraph is mainly about tallow: cheap, but smoky with an unpleasant smell - heading iii. Heading vii claims beeswax was banned, which the text never says.", anchor: { p: 1 } },
+        { n: 3, type: "headings", q: "Paragraph C", a: 0, trap: "The braided wick burned away by itself and did not need trimming - a wick that looks after itself, heading i.", anchor: { p: 2 } },
+        { n: 4, type: "headings", q: "Paragraph D", a: 4, trap: "Paraffin came from petroleum (oil) and was cheap - heading v. Heading viii mentions Scotland, but Young was only one part of this paragraph, and factories were not in Scotland only.", anchor: { p: 3 } },
+        { n: 5, type: "headings", q: "Paragraph E", a: 5, trap: "Marked candles measuring time and candle auctions are about candles used as clocks and measures - heading vi, not just about factories.", anchor: { p: 4 } },
+        { n: 6, type: "headings", q: "Paragraph F", a: 8, trap: "Heading ii says electricity ended candles - the paragraph argues the opposite: candles are still burning today, heading ix.", anchor: { p: 5 } },
+        { n: 7, type: "tfng", q: "The Romans made candles by dipping papyrus in tallow.", a: "TRUE", trap: "Stated directly in paragraph A: rolled papyrus dipped again and again into melted tallow.", anchor: { p: 0, quote: "dipping rolled papyrus again and again into melted tallow" } },
+        { n: 8, type: "tfng", q: "Beeswax candles produced a great deal of smoke.", a: "FALSE", trap: "The text says beeswax burned with a clean, steady flame. It was TALLOW that produced thick smoke - the statement swaps the two materials.", anchor: { p: 1, quote: "burned with a clean, steady flame" } },
+        { n: 9, type: "tfng", q: "The braided wick was invented in Scotland.", a: "FALSE", trap: "Paragraph C says French makers introduced the braided wick. Scotland appears in paragraph D with James Young and paraffin - a different invention.", anchor: { p: 2, quote: "French makers introduced the braided wick" } },
+        { n: 10, type: "tfng", q: "Candle makers in ancient Rome were well paid.", a: "NOT GIVEN", trap: "Paragraph A describes how Roman candles were made, but says nothing about the workers' pay. If the text is silent, the answer is NOT GIVEN.", anchor: { p: 0 } },
+        { n: 11, type: "text", q: "Summary: Tallow candles were cheap, but they produced thick smoke and an unpleasant ______.", a: ["smell"], trap: "Paragraph B lists the faults of tallow: thick smoke and an unpleasant smell. The summary already gives 'smoke' - the missing word is 'smell'.", anchor: { p: 1, quote: "an unpleasant smell" } },
+        { n: 12, type: "text", q: "The braided wick burned away in the flame, so it did not need ______.", a: ["trimming"], trap: "Paragraph C ends with the exact phrase: the braided wick 'did not need trimming'. Copy the word exactly as it appears.", anchor: { p: 2, quote: "did not need trimming" } },
+        { n: 13, type: "text", q: "In the 1850s, chemists learned to make paraffin wax from ______.", a: ["petroleum"], trap: "Paragraph D states paraffin wax was made from petroleum. Oil is the heading's word, but the text word - the one the summary needs - is 'petroleum'.", anchor: { p: 3, quote: "paraffin wax from petroleum" } }
+      ]
+    },
+    {
+      no: 2,
+      range: [14, 26],
+      title: "How Coral Reefs Grow",
+      paras: [
+        { tag: "A", text: "A coral reef looks like a garden of coloured rock, but it is built by animals. Coral polyps are tiny animals, most of them only a few millimetres wide, that live together in huge colonies. Each polyp has a soft body with a mouth surrounded by small tentacles, which it uses to catch floating food at night. A single reef may contain millions of polyps, all connected to each other, working as one enormous organism." },
+        { tag: "B", text: "The polyp does not live alone. Inside its tissues live microscopic algae, which give the coral its bright colours. The algae use sunlight to make food, and the polyps receive most of their food from the algae in return for shelter and protection. This partnership explains why coral reefs are found in clear, sunlit water: without light, the algae cannot feed the polyps, and the colony slowly starves." },
+        { tag: "C", text: "Reefs grow because polyps secrete a hard skeleton of limestone beneath their soft bodies. When a polyp dies, its skeleton remains, and new polyps settle and grow on top of it. The process is extremely slow: each generation adds only a thin layer of new rock, often less than a centimetre a year. Yet over thousands of years the layers build mountains under the sea. Australia's Great Barrier Reef, the largest structure on Earth built by living creatures, has been growing in its present form for about 20,000 years." },
+        { tag: "D", text: "Coral can only grow in the right conditions. The water must be warm, shallow and clear, with temperatures roughly between 23 and 29 degrees Celsius all year round. Polyps also need a hard surface to attach to, and they cannot survive in fresh water or in muddy water where sediment blocks the light. For these reasons, the great reefs of the world are found in a band around the tropics, mostly in the Pacific and Indian Oceans and the Caribbean Sea." },
+        { tag: "E", text: "Today reefs face serious dangers. Rising sea temperatures are now the main cause of coral bleaching, a problem rarely recorded before the 1980s: when the water stays too warm for too long, the polyps expel the algae that feed them, turn white, and may die. Pollution and overfishing add to the damage. Some argue that moving corals to colder seas is the answer, but this is not the answer most scientists support; protecting the reefs where they are matters far more. The hopeful news is that, given protection and cooler water, reefs can recover surprisingly quickly, and scientists now help them by growing coral fragments in underwater nurseries and planting them out on damaged reefs." }
+      ],
+      groups: [
+        { range: [14, 18], type: "matchinginfo", instr: "Which paragraph contains the following information? Choose the correct letter, A-E." },
+        { range: [19, 22], type: "mcq", instr: "Choose the correct answer." },
+        { range: [23, 26], type: "ynng", instr: "Do the following statements agree with the views of the writer? Write YES, NO or NOT GIVEN." }
+      ],
+      questions: [
+        { n: 14, type: "matchinginfo", q: "a description of the tiny animals that build reefs", a: "A", trap: "Paragraph A defines coral polyps as tiny animals living in colonies. Other paragraphs mention polyps too, but only A describes what they are.", anchor: { p: 0, quote: "Coral polyps are tiny animals" } },
+        { n: 15, type: "matchinginfo", q: "organisms that live inside the coral and make food from sunlight", a: "B", trap: "The algae inside the polyp's tissues are described in B. Sunlight is also mentioned in D (blocked light), but no food-making there.", anchor: { p: 1, quote: "use sunlight to make food" } },
+        { n: 16, type: "matchinginfo", q: "the hard material that forms the structure of a reef", a: "C", trap: "Only paragraph C explains that polyps secrete a hard skeleton of limestone. 'Rock' in A is just a comparison - the reef only LOOKS like rock.", anchor: { p: 2, quote: "secrete a hard skeleton of limestone" } },
+        { n: 17, type: "matchinginfo", q: "the water conditions that coral needs in order to grow", a: "D", trap: "Warm, shallow, clear water with steady temperatures - all in D. B mentions sunlit water, but the full list of conditions is in D.", anchor: { p: 3, quote: "The water must be warm, shallow and clear" } },
+        { n: 18, type: "matchinginfo", q: "a method scientists use to help damaged reefs recover", a: "E", trap: "Underwater nurseries for growing coral fragments are in the final paragraph, E.", anchor: { p: 4, quote: "growing coral fragments in underwater nurseries" } },
+        { n: 19, type: "mcq", q: "Coral polyps receive most of their food from", opts: ["small fish that they catch at night", "algae that live inside their tissues", "minerals in the sea water"], a: 1, trap: "Polyps do catch floating food with their tentacles (paragraph A), but the text says they receive MOST of their food from the algae - option A is the partial-truth distractor.", anchor: { p: 1, quote: "receive most of their food from the algae" } },
+        { n: 20, type: "mcq", q: "Reefs grow very slowly mainly because", opts: ["the water around them is too cold", "each generation of polyps adds only a thin layer of skeleton", "fish constantly eat the new coral"], a: 1, trap: "Paragraph C gives the reason directly: each generation adds only a thin layer. Cold water (D) stops growth completely rather than slowing it, and fish eating coral is not mentioned.", anchor: { p: 2, quote: "each generation adds only a thin layer" } },
+        { n: 21, type: "mcq", q: "Coral bleaching happens when", opts: ["polyps expel the algae that feed them", "polyps are eaten by larger animals", "the limestone skeleton dissolves in warm water"], a: 0, trap: "Paragraph E defines bleaching exactly: the polyps expel the algae and turn white. Dissolving skeletons and predators are not mentioned.", anchor: { p: 4, quote: "the polyps expel the algae that feed them" } },
+        { n: 22, type: "mcq", q: "According to the text, the Great Barrier Reef is", opts: ["the largest structure on Earth built by living creatures", "about 200 years old", "growing faster than any other reef"], a: 0, trap: "Paragraph C calls it the largest structure on Earth built by living creatures, growing for about 20,000 years - not 200. Its growth speed is never compared with other reefs.", anchor: { p: 2, quote: "the largest structure on Earth built by living creatures" } },
+        { n: 23, type: "ynng", q: "Coral reefs are more valuable to humans than tropical rainforests.", a: "NOT GIVEN", trap: "The writer never compares reefs with rainforests, and human value is not discussed. A comparison the writer does not make must be NOT GIVEN.", anchor: { p: 0 } },
+        { n: 24, type: "ynng", q: "Damaged reefs are able to recover if they are given protection.", a: "YES", trap: "The writer states this plainly at the end of paragraph E: given protection and cooler water, reefs can recover.", anchor: { p: 4, quote: "reefs can recover surprisingly quickly" } },
+        { n: 25, type: "ynng", q: "The best solution is to move corals to colder seas.", a: "NO", trap: "The writer mentions this idea only to reject it: it 'is not the answer most scientists support', and protecting reefs in place matters more.", anchor: { p: 4, quote: "is not the answer most scientists support" } },
+        { n: 26, type: "ynng", q: "Bleaching has become a serious problem mainly because the sea is getting warmer.", a: "YES", trap: "Paragraph E says rising sea temperatures are now the main cause of coral bleaching, a problem rarely recorded before the 1980s - the writer clearly agrees with the statement.", anchor: { p: 4, quote: "Rising sea temperatures are now the main cause of coral bleaching" } }
+      ]
+    },
+    {
+      no: 3,
+      range: [27, 40],
+      title: "The Rise of Women's Cricket",
+      paras: [
+        { tag: "A", text: "Women have played cricket for far longer than most people realise. The first recorded women's match took place in 1745, in the English county of Surrey, between village teams from Bramley and Hambledon. The players wore their ordinary long dresses, and a local newspaper reported that the women 'played with great dexterity'. Matches between village sides continued through the century, often attracting large and enthusiastic crowds." },
+        { tag: "B", text: "In the nineteenth century the game became more organised. In 1887 a group of upper-class women founded the White Heather Club in Yorkshire, the first women's cricket club, and others soon followed. For a time, women's matches drew thousands of spectators. However, by the end of the century the game had gone into decline. Many Victorians considered unladylike any sport that involved running and competition, and schools rarely allowed girls to play." },
+        { tag: "C", text: "The modern game began in the twentieth century. The Women's Cricket Association was founded in 1926 to organise the sport in England, and in December 1934 an England team played the first Women's Test match, against Australia in Brisbane. The English players had to pay their own travelling expenses, and they wore divided skirts rather than trousers. England won the match, and women's international cricket had begun." },
+        { tag: "D", text: "In 1973 England hosted the first Women's World Cup, an event that deserves far more fame than it receives: it took place two years before the men's World Cup. The tournament was the idea of Rachael Heyhoe Flint, the England captain, who persuaded a businessman, Jack Hayward, to pay for it. England, captained by Rachael Heyhoe Flint, won the final against Australia. For years afterwards, however, the women's game remained short of money and was largely ignored by the media." },
+        { tag: "E", text: "The professional era finally arrived in the twenty-first century. In 2014 England offered its leading women central contracts, turning them into full-time professionals for the first time. Crowds grew rapidly. The clearest sign of change came in March 2020, when 86,174 spectators filled the Melbourne Cricket Ground to watch Australia beat India in the final of the Women's T20 World Cup - the largest crowd ever recorded for a women's cricket match." },
+        { tag: "F", text: "Today women's cricket is played in more countries than ever before, and new leagues offer young players a real career. Television coverage has increased, and girls can now watch their heroes and copy them. Challenges remain: in most countries pay remains far below the men's game, and facilities for girls are still limited. But the direction of travel is clear. A sport that began with village teams in long dresses has become a global professional game." }
+      ],
+      groups: [
+        { range: [27, 30], type: "text", instr: "Complete the sentences below. Choose ONE WORD AND/OR A NUMBER from the text for each answer." },
+        { range: [31, 35], type: "mcq", instr: "Choose the correct answer." },
+        { range: [36, 40], type: "short", instr: "Answer the questions below. Choose ONE WORD AND/OR A NUMBER from the text for each answer." }
+      ],
+      questions: [
+        { n: 27, type: "text", q: "The first recorded women's cricket match took place in ______.", a: ["1745"], trap: "Paragraph A gives the year 1745. Other years in the text (1887, 1926, 1934) belong to later events - match the year to the FIRST recorded match.", anchor: { p: 0, quote: "first recorded women's match took place in 1745" } },
+        { n: 28, type: "text", q: "The White Heather Club, the first women's cricket club, was founded in ______.", a: ["1887"], trap: "Paragraph B: the club was founded in 1887. Do not confuse it with the Women's Cricket Association, founded in 1926 (paragraph C).", anchor: { p: 1, quote: "In 1887 a group of upper-class women founded the White Heather Club" } },
+        { n: 29, type: "text", q: "The first Women's World Cup was held in ______.", a: ["1973"], trap: "Paragraph D opens with the year 1973. The men's first World Cup came two years later - the question asks about the women's event.", anchor: { p: 3, quote: "In 1973 England hosted the first Women's World Cup" } },
+        { n: 30, type: "text", q: "The final of the 2020 Women's T20 World Cup was watched by ______ spectators.", a: ["86,174"], trap: "Paragraph E gives the exact crowd figure: 86,174 spectators. Copy the number exactly, including the comma.", anchor: { p: 4, quote: "86,174 spectators" } },
+        { n: 31, type: "mcq", q: "The first recorded women's match in 1745 was played", opts: ["between village teams in England", "between England and Australia", "by members of the White Heather Club"], a: 0, trap: "Paragraph A describes village teams from Bramley and Hambledon. England versus Australia belongs to 1934, and the White Heather Club was not founded until 1887.", anchor: { p: 0, quote: "between village teams from Bramley and Hambledon" } },
+        { n: 32, type: "mcq", q: "Women's cricket declined at the end of the nineteenth century because", opts: ["the clubs ran out of money", "many people considered the sport unladylike", "the best players moved abroad"], a: 1, trap: "Paragraph B gives the reason: Victorians considered unladylike any sport involving running and competition. Lack of money is mentioned for a later period (paragraph D), not this decline.", anchor: { p: 1, quote: "Many Victorians considered unladylike any sport" } },
+        { n: 33, type: "mcq", q: "The first Women's Test match, in 1934, was played in", opts: ["Brisbane", "London", "Melbourne"], a: 0, trap: "Paragraph C places the 1934 Test in Brisbane. Melbourne appears in paragraph E (the 2020 final) - a classic place-swap distractor.", anchor: { p: 2, quote: "against Australia in Brisbane" } },
+        { n: 34, type: "mcq", q: "The 1973 Women's World Cup is remarkable because it", opts: ["was won by Australia", "took place two years before the first men's World Cup", "was the first women's match shown on television"], a: 1, trap: "Paragraph D stresses the date: two years before the men's World Cup. England, not Australia, won the final, and television is not mentioned.", anchor: { p: 3, quote: "two years before the men's World Cup" } },
+        { n: 35, type: "mcq", q: "The central contracts offered in 2014 allowed England's leading women to", opts: ["become full-time professionals", "travel free of charge", "play in the men's league"], a: 0, trap: "Paragraph E says the contracts turned the players into full-time professionals. Free travel is the opposite of the 1934 situation in paragraph C, where players paid their own expenses.", anchor: { p: 4, quote: "turning them into full-time professionals" } },
+        { n: 36, type: "short", q: "In which year was the Women's Cricket Association founded?", a: ["1926"], trap: "Paragraph C gives 1926 for the Association. Keep it separate from 1887 (the first club) and 1934 (the first Test).", anchor: { p: 2, quote: "Women's Cricket Association was founded in 1926" } },
+        { n: 37, type: "short", q: "Which city hosted the first Women's Test match?", a: ["Brisbane"], trap: "Brisbane, in paragraph C. Melbourne hosted the famous 2020 final - a different match in a different century.", anchor: { p: 2, quote: "against Australia in Brisbane" } },
+        { n: 38, type: "short", q: "Who captained England at the 1973 World Cup?", a: ["Rachael Heyhoe Flint"], trap: "Paragraph D names Rachael Heyhoe Flint as England captain. Jack Hayward only paid for the tournament - he did not play.", anchor: { p: 3, quote: "captained by Rachael Heyhoe Flint" } },
+        { n: 39, type: "short", q: "How many spectators watched the 2020 T20 World Cup final?", a: ["86,174"], trap: "The figure is in paragraph E: 86,174 spectators, a record for a women's cricket match. Copy it exactly.", anchor: { p: 4, quote: "86,174 spectators filled the Melbourne Cricket Ground" } },
+        { n: 40, type: "short", q: "According to the final paragraph, what remains far below the level of the men's game?", a: ["pay"], trap: "Paragraph F says pay remains far below the men's game. Facilities are described as 'limited', not 'far below' - only one phrase matches the question exactly.", anchor: { p: 5, quote: "pay remains far below the men's game" } }
+      ]
+    }
+  ]
+};
+
+const READING_IDP_12 = {
+  id: "reading-idp-12",
+  title: "Reading Test 12",
+  passages: [
+    {
+      no: 1,
+      range: [1, 13],
+      title: "The History of the School",
+      paras: [
+        { tag: "A", text: "For most of human history, children received no formal education at all. They learned by watching adults at work: farming, cooking, hunting and making tools. Knowledge passed from parent to child by word of mouth. In a few rich families, private tutors taught sons to read and write, but daughters and poor children were usually left out completely." },
+        { tag: "B", text: "The first organised schools appeared in the ancient world. In Egypt and Mesopotamia, temple schools trained scribes, the officials who kept records for kings. In ancient Greece, boys from wealthy families studied music, poetry and sport, while in Sparta children were trained mainly as soldiers. Girls, in almost every early society, stayed at home and learned domestic skills from their mothers." },
+        { tag: "C", text: "In medieval Europe, education was controlled by the Church. Monasteries and cathedral schools taught a small number of boys, mostly in Latin, and most of them were being prepared for a life as priests. Lessons were learned by heart and repeated aloud, and pupils who forgot them were often beaten. Books were so expensive that a whole class might share a single one." },
+        { tag: "D", text: "The printing press, invented in the fifteenth century, slowly changed everything. Books became cheaper, and new ideas about education began to spread. Thinkers such as Comenius argued that children should learn through pictures, play and their own language, not only through Latin grammar. By the eighteenth century, some towns had charity schools for poor children, though many pupils still left school by the age of ten to start work." },
+        { tag: "E", text: "The nineteenth century brought the biggest change of all: free, compulsory schooling. Governments in Europe and North America began to build state schools and to require every child to attend them. At first, many factory owners objected, because they depended on child workers, and many parents worried about losing a child's wages. Gradually, however, daily schooling became a normal part of childhood." },
+        { tag: "F", text: "Today, school is where most children spend their days, but questions remain. Class sizes, examinations and the role of technology are debated in every country. Online lessons reached millions of pupils during the recent pandemic, yet most experts agree that screens cannot fully replace teachers and classmates. The school has changed many times in its long history, and it will certainly change again." }
+      ],
+      headings: [
+        "i. Cheaper books and new ideas",
+        "ii. The end of the classroom",
+        "iii. Education without schools",
+        "iv. School becomes a duty for every child",
+        "v. Learning controlled by the Church",
+        "vi. Why factory owners supported free schools",
+        "vii. The first organised classrooms",
+        "viii. Old questions in a digital age",
+        "ix. Schools only for soldiers"
+      ],
+      groups: [
+        { range: [1, 6], type: "headings", instr: "Choose the correct heading for each paragraph from the list of headings." },
+        { range: [7, 10], type: "tfng", instr: "Do the following statements agree with the information given in the text? Write TRUE, FALSE or NOT GIVEN." },
+        { range: [11, 13], type: "text", instr: "Complete the summary below. Choose ONE WORD from the text for each answer." }
+      ],
+      questions: [
+        { n: 1, type: "headings", q: "Paragraph A", a: 2, trap: "Paragraph A describes learning with no schools at all - children copying adults and knowledge passed by word of mouth. That is heading iii, 'Education without schools'.", anchor: { p: 0 } },
+        { n: 2, type: "headings", q: "Paragraph B", a: 6, trap: "Sparta's soldier training is only one detail in this paragraph, so heading ix is too narrow. The main idea is the first organised schools of the ancient world - heading vii.", anchor: { p: 1 } },
+        { n: 3, type: "headings", q: "Paragraph C", a: 4, trap: "Monasteries, cathedral schools, Latin and future priests - the whole paragraph is about education controlled by the Church, heading v.", anchor: { p: 2 } },
+        { n: 4, type: "headings", q: "Paragraph D", a: 0, trap: "The paragraph links two things: printing made books cheaper, and thinkers like Comenius spread new ideas. Heading i is the only one covering both halves.", anchor: { p: 3 } },
+        { n: 5, type: "headings", q: "Paragraph E", a: 3, trap: "Heading vi claims factory owners SUPPORTED free schools - the text says the opposite, they objected. The main idea is compulsory schooling for every child, heading iv.", anchor: { p: 4 } },
+        { n: 6, type: "headings", q: "Paragraph F", a: 7, trap: "Heading ii says the classroom has ended - the paragraph argues schools still matter and will keep changing. The real idea is old questions in a digital age, heading viii.", anchor: { p: 5 } },
+        { n: 7, type: "tfng", q: "In Sparta, children were trained mainly as soldiers.", a: "TRUE", trap: "Stated directly in paragraph B. Do not be distracted by the Greek boys studying music and poetry - that was elsewhere in Greece, not Sparta.", anchor: { p: 1, quote: "in Sparta children were trained mainly as soldiers" } },
+        { n: 8, type: "tfng", q: "Medieval pupils usually had a book of their own.", a: "FALSE", trap: "The text says books were so expensive that a whole class might share a single one - the opposite of each pupil having his own.", anchor: { p: 2, quote: "a whole class might share a single one" } },
+        { n: 9, type: "tfng", q: "Factory owners welcomed the introduction of free state schools.", a: "FALSE", trap: "Paragraph E says many factory owners objected because they depended on child workers. 'Welcomed' reverses the meaning.", anchor: { p: 4, quote: "many factory owners objected" } },
+        { n: 10, type: "tfng", q: "Comenius was born in the fifteenth century.", a: "NOT GIVEN", trap: "Comenius appears in paragraph D, but his birth date is never given. The fifteenth century in that paragraph belongs to the printing press - do not transfer it to the man.", anchor: { p: 3 } },
+        { n: 11, type: "text", q: "Summary: In medieval schools, lessons were learned by ______ and repeated aloud.", a: ["heart"], trap: "The summary copies the sentence in paragraph C word for word up to the gap: 'Lessons were learned by heart and repeated aloud.'", anchor: { p: 2, quote: "Lessons were learned by heart and repeated aloud" } },
+        { n: 12, type: "text", q: "Comenius believed children should learn through pictures, ______ and their own language.", a: ["play"], trap: "Three things are listed in paragraph D: pictures, play and their own language. The summary already gives the first and third - the middle one is the answer.", anchor: { p: 3, quote: "learn through pictures, play and their own language" } },
+        { n: 13, type: "text", q: "During the recent pandemic, online lessons reached millions of ______ around the world.", a: ["pupils"], trap: "Paragraph F says online lessons reached millions of pupils. 'Children' would fit the sense, but summary answers must be the exact word from the text.", anchor: { p: 5, quote: "Online lessons reached millions of pupils" } }
+      ]
+    },
+    {
+      no: 2,
+      range: [14, 26],
+      title: "How Pearls Form",
+      paras: [
+        { tag: "A", text: "A pearl begins with an accident. When a grain of sand, a tiny parasite or another small intruder slips inside the shell of an oyster or mussel, the animal cannot push it out. Instead, it protects itself by covering the intruder with a smooth, shining material. Layer by layer, over months or years, a pearl is slowly built." },
+        { tag: "B", text: "The material an oyster uses is called nacre, the same substance that lines the inside of its shell and is often known as mother-of-pearl. Nacre is made mostly of a mineral called aragonite, held together by a natural glue. Because the layers are extremely thin, light bounces between them, which is what gives a pearl its soft glow, known as lustre." },
+        { tag: "C", text: "Natural pearls are extremely rare. In the past, divers risked their lives searching the seabed for oysters, and only a tiny fraction contained a pearl worth selling. A single fine necklace might require the pearls of thousands of oysters. This rarity is why natural pearls were once worn only by kings and queens, and why they were sometimes worth more than gold." },
+        { tag: "D", text: "In the early twentieth century, Japanese researchers changed the pearl world forever. They learned to place a small bead, together with a piece of tissue, inside an oyster, which then coated the bead with nacre exactly as it would a natural intruder. These cultured pearls look almost identical to natural ones, but farms can produce them in large numbers, so prices fell sharply and pearls became available to ordinary buyers." },
+        { tag: "E", text: "Today, most pearls sold in shops are cultured, grown in farms in Japan, China, Australia and French Polynesia. The writer believes this is a change for the better: wild oysters are no longer emptied from the seabed, and a beautiful object is no longer reserved for the rich. Even so, a perfect natural pearl still excites collectors, and one famous example was sold at auction for millions of dollars." }
+      ],
+      groups: [
+        { range: [14, 18], type: "matchinginfo", instr: "Which paragraph contains the following information? Choose the correct letter, A-E." },
+        { range: [19, 22], type: "mcq", instr: "Choose the correct answer." },
+        { range: [23, 26], type: "ynng", instr: "Do the following statements agree with the views of the writer? Write YES, NO or NOT GIVEN." }
+      ],
+      questions: [
+        { n: 14, type: "matchinginfo", q: "an explanation of why a pearl shines", a: "B", trap: "Only paragraph B explains the shine: light bounces between the thin layers of nacre, giving the pearl its glow or lustre.", anchor: { p: 1, quote: "gives a pearl its soft glow" } },
+        { n: 15, type: "matchinginfo", q: "the dangers faced by people who searched for pearls in the past", a: "C", trap: "The divers who risked their lives are in paragraph C, inside the discussion of rarity. Paragraph A mentions the seabed animal, not the people hunting it.", anchor: { p: 2, quote: "divers risked their lives searching the seabed" } },
+        { n: 16, type: "matchinginfo", q: "a method of producing pearls on purpose", a: "D", trap: "Paragraph D describes researchers deliberately placing a bead inside an oyster. Paragraph A describes the natural process, which happens by accident, not on purpose.", anchor: { p: 3, quote: "place a small bead, together with a piece of tissue, inside an oyster" } },
+        { n: 17, type: "matchinginfo", q: "what starts the growth of a pearl", a: "A", trap: "The trigger is the intruder slipping inside the shell - paragraph A. Paragraph D also mentions an intruder, but there it is placed deliberately as part of the farming method.", anchor: { p: 0, quote: "A pearl begins with an accident" } },
+        { n: 18, type: "matchinginfo", q: "the countries where most pearls are produced today", a: "E", trap: "Japan, China, Australia and French Polynesia are listed in the final paragraph. Japan also appears in D, but as the home of the researchers, not in a list of today's producing countries.", anchor: { p: 4, quote: "farms in Japan, China, Australia and French Polynesia" } },
+        { n: 19, type: "mcq", q: "According to paragraph B, nacre consists mainly of", a: 1, opts: ["a natural glue", "a mineral called aragonite", "thin layers of sand"], trap: "The glue only holds the nacre together, and sand is the intruder from paragraph A. The text says nacre is made MOSTLY of the mineral aragonite.", anchor: { p: 1, quote: "made mostly of a mineral called aragonite" } },
+        { n: 20, type: "mcq", q: "Why were natural pearls so expensive in the past?", a: 1, opts: ["They took many years to grow.", "Very few oysters contained a pearl worth selling.", "Only kings and queens were allowed to sell them."], trap: "Kings and queens WORE them - the text never says only they could sell them. The reason for the price is rarity: only a tiny fraction of oysters held a pearl worth selling.", anchor: { p: 2, quote: "only a tiny fraction contained a pearl worth selling" } },
+        { n: 21, type: "mcq", q: "Cultured pearls are produced by", a: 2, opts: ["coating beads outside the oyster", "feeding oysters a special diet", "putting a bead inside an oyster"], trap: "The bead is coated INSIDE the oyster, by the animal itself. Nothing is said about any special diet - that option is invented.", anchor: { p: 3, quote: "place a small bead, together with a piece of tissue, inside an oyster" } },
+        { n: 22, type: "mcq", q: "What happened to pearl prices after culturing began?", a: 1, opts: ["They rose quickly.", "They fell sharply.", "They stayed the same."], trap: "Farms could produce pearls in large numbers, so prices fell sharply - the opposite of the first option.", anchor: { p: 3, quote: "prices fell sharply" } },
+        { n: 23, type: "ynng", q: "Cultured pearls are less beautiful than natural pearls.", a: "NO", trap: "The writer says cultured pearls look almost identical to natural ones, and calls the pearl a beautiful object. The statement contradicts the writer's view.", anchor: { p: 3, quote: "look almost identical to natural ones" } },
+        { n: 24, type: "ynng", q: "Pearl farming is better for wild oysters than the old way of collecting pearls.", a: "YES", trap: "The writer calls farming a change for the better precisely because wild oysters are no longer emptied from the seabed. That matches the statement.", anchor: { p: 4, quote: "wild oysters are no longer emptied from the seabed" } },
+        { n: 25, type: "ynng", q: "Natural pearls are no longer of interest to collectors.", a: "NO", trap: "The final paragraph says a perfect natural pearl still excites collectors, and one sold for millions. The statement is the opposite of the writer's view.", anchor: { p: 4, quote: "a perfect natural pearl still excites collectors" } },
+        { n: 26, type: "ynng", q: "The Japanese researchers who developed culturing became very rich.", a: "NOT GIVEN", trap: "The researchers are named in paragraph D, but their wealth is never mentioned. Falling prices and ordinary buyers are discussed - the inventors' money is not.", anchor: { p: 3 } }
+      ]
+    },
+    {
+      no: 3,
+      range: [27, 40],
+      title: "Living in a Tiny House",
+      paras: [
+        { tag: "A", text: "A tiny house is a home with a floor area of less than 37 square metres - about the size of a single garage. Most are built on wheels, which means they can be moved like caravans, and many stand in gardens, fields or special tiny-house parks. What began as a hobby for a few enthusiasts has become a worldwide movement, with television programmes, magazines and thousands of followers online." },
+        { tag: "B", text: "The main reason people give for choosing a tiny house is money. A tiny house can cost as little as 20,000 dollars to build, and owners escape the heavy debts that come with a normal house loan. Monthly bills are small too: there is less space to heat, and many tiny houses use solar panels for electricity and collect rainwater for washing." },
+        { tag: "C", text: "Living in so little space forces people to change their habits. Every object must earn its place, so owners give away or sell most of their possessions before they move in. Furniture has to do two jobs at once: a table becomes a desk, stairs contain drawers, and a sofa turns into a guest bed. Visitors often say the houses feel surprisingly comfortable, though owners admit that privacy is the hardest thing when two people share one small room." },
+        { tag: "D", text: "The movement also attracts people who care about the environment. A tiny house uses far fewer building materials than a normal home, and its small size means it produces less waste and uses less energy throughout its life. Some owners grow their own vegetables beside the house and share tools and cars with neighbours, reducing their impact still further." },
+        { tag: "E", text: "Tiny houses are not legal everywhere. In many towns, building rules set a minimum size for a house, and a home on wheels may be classed as a caravan, which cannot be lived in all year. Insurance can be difficult to arrange, and finding a legal place to park is, for many owners, the biggest problem of all. Lovers of tiny houses are now campaigning for the law to change." },
+        { tag: "F", text: "Not everyone is convinced. Critics point out that tiny houses suit single people and couples far better than families, and that climbing a ladder to a sleeping shelf every night is no fun for older owners. Yet for those who choose it, the tiny life offers freedom from debt, a smaller footprint on the planet, and more time for the things that matter. As one owner puts it: you stop working to pay for a house, and start living in one." }
+      ],
+      groups: [
+        { range: [27, 30], type: "text", instr: "Complete the sentences below. Choose ONE WORD from the text for each answer." },
+        { range: [31, 35], type: "mcq", instr: "Choose the correct answer." },
+        { range: [36, 40], type: "short", instr: "Answer the questions below. Choose ONE WORD AND/OR A NUMBER from the text for each answer." }
+      ],
+      questions: [
+        { n: 27, type: "text", q: "Most tiny houses are built on ______, so they can be moved from place to place.", a: ["wheels"], trap: "Paragraph A: 'Most are built on wheels, which means they can be moved like caravans.' The sentence in the question copies this exactly up to the gap.", anchor: { p: 0, quote: "Most are built on wheels" } },
+        { n: 28, type: "text", q: "Many tiny houses use solar panels for ______.", a: ["electricity"], trap: "Two uses of natural resources are mentioned: solar panels for electricity and rainwater for washing. The question asks about the panels, so the answer is electricity, not rainwater.", anchor: { p: 1, quote: "use solar panels for electricity" } },
+        { n: 29, type: "text", q: "In a tiny house, the stairs often contain ______ used for storage.", a: ["drawers"], trap: "Paragraph C lists three pieces of double-duty furniture: a table, stairs with drawers, and a sofa bed. Only the stairs answer this sentence.", anchor: { p: 2, quote: "stairs contain drawers" } },
+        { n: 30, type: "text", q: "For many owners, the biggest problem is finding a legal place to ______ their house.", a: ["park"], trap: "Paragraph E calls finding a legal place to park the biggest problem of all. Insurance is mentioned too, but as a separate, smaller difficulty.", anchor: { p: 4, quote: "finding a legal place to park" } },
+        { n: 31, type: "mcq", q: "How large is a tiny house?", a: 0, opts: ["under 37 square metres", "about 70 square metres", "the same size as a garage door"], trap: "The text says less than 37 square metres, about the size of a single GARAGE - not a garage door. Read the comparison carefully.", anchor: { p: 0, quote: "less than 37 square metres" } },
+        { n: 32, type: "mcq", q: "Why do tiny-house owners sell most of their possessions before moving in?", a: 1, opts: ["to pay for building the house", "because there is no room for them all", "because the objects are too old"], trap: "The reason given is space: every object must earn its place in so little room. Selling to raise money is never mentioned.", anchor: { p: 2, quote: "Every object must earn its place" } },
+        { n: 33, type: "mcq", q: "Tiny houses are good for the environment because they", a: 2, opts: ["are always built from recycled wood", "must stand in the countryside", "need fewer materials and less energy"], trap: "Recycled wood is never mentioned, and tiny houses can stand in gardens and parks, not only the countryside. The text's reasons are fewer building materials and less energy.", anchor: { p: 3, quote: "uses far fewer building materials than a normal home" } },
+        { n: 34, type: "mcq", q: "Why can living in a tiny house all year be against the law?", a: 0, opts: ["Building rules may demand a minimum house size.", "Wheels are banned in many towns.", "Neighbours often complain about the houses."], trap: "Wheels are not banned - the problem is that building rules set a minimum size, and a home on wheels may count as a caravan. Neighbours complaining is invented.", anchor: { p: 4, quote: "building rules set a minimum size for a house" } },
+        { n: 35, type: "mcq", q: "According to critics, tiny houses are a poor choice for", a: 1, opts: ["single people", "families", "young couples"], trap: "Critics say tiny houses suit single people and couples far BETTER than families - so families are the group they are a poor choice for. The statement reverses the comparison.", anchor: { p: 5, quote: "suit single people and couples far better than families" } },
+        { n: 36, type: "short", q: "What is the lowest price mentioned for building a tiny house?", a: ["20,000 dollars"], trap: "Paragraph B says a tiny house can cost as little as 20,000 dollars to build. No other price appears in the text.", anchor: { p: 1, quote: "as little as 20,000 dollars" } },
+        { n: 37, type: "short", q: "What do many tiny houses collect for washing?", a: ["rainwater"], trap: "The houses collect rainwater for washing. Solar panels are collected for nothing - they produce electricity, so do not mix the two halves of the sentence.", anchor: { p: 1, quote: "collect rainwater for washing" } },
+        { n: 38, type: "short", q: "What does a sofa in a tiny house turn into for visitors?", a: ["guest bed"], trap: "The sofa turns into a guest bed. The table becomes a desk - a tempting wrong answer if you scan too quickly.", anchor: { p: 2, quote: "a sofa turns into a guest bed" } },
+        { n: 39, type: "short", q: "What may a home on wheels be officially classed as?", a: ["caravan"], trap: "Paragraph E: a home on wheels may be classed as a caravan. Paragraph A uses caravans in a comparison about moving - the official classification is in E.", anchor: { p: 4, quote: "may be classed as a caravan" } },
+        { n: 40, type: "short", q: "What do older owners have to climb to reach their bed?", a: ["ladder"], trap: "Critics mention climbing a ladder to a sleeping shelf every night. 'Shelf' is where they sleep, but what they climb is the ladder.", anchor: { p: 5, quote: "climbing a ladder to a sleeping shelf" } }
+      ]
+    }
+  ]
+};
+
+const READING_P12 = {
+  id: "reading-pers-12",
+  title: "Personalized Reading 12",
+  passages: [
+    {
+      no: 1,
+      range: [1, 13],
+      title: "The History of the Kettle",
+      paras: [
+        { tag: "A", text: "Long before the kettle had a name, people heated water in whatever vessel they owned. The earliest kettles were little more than metal pots, hung over open fires or set among hot stones, and the water inside was dipped out with a cup or ladle. Examples survive from ancient Mesopotamia and China, made of bronze or iron, blackened by years of smoke. Heating water was slow, smoky work, and the pot gave no sign of when its contents were ready." },
+        { tag: "B", text: "The spout seems a small detail, but it changed the act of pouring completely. With a spout, a heavy pot of boiling water could be tilted safely and aimed into a cup. Kettles in China had short spouts centuries before Japanese craftsmen produced the famous iron tetsubin used in tea ceremonies. Handles changed too: an overhead handle of woven cane kept hands away from the steam, while later side handles suited smaller pots." },
+        { tag: "C", text: "In the nineteenth century, as coal stoves replaced open hearths in many homes, the kettle gained a voice. When steam forced its way through a small cap on the spout, the kettle whistled. The sound was more than a convenience: it warned the cook that the water was ready, so the fire was not kept burning longer than necessary, and precious fuel was saved. A boiling kettle left unwatched could boil dry and crack, so the whistle protected the kettle as well." },
+        { tag: "D", text: "Electricity promised a cleaner way to boil water, and the first electric kettles appeared in the 1890s. They were not an instant success. In the earliest models the heating element sat in a separate chamber below the water, so a full kettle might take more than ten minutes to boil. Only in the 1950s, when makers placed the element directly in the water, did the electric kettle become genuinely fast." },
+        { tag: "E", text: "Speed brought a new danger: a kettle that boiled dry could overheat, damage itself or even start a fire. The answer was a clever switch built around a strip of two metals. The metals expand at different rates, so the strip bends as it heats; at boiling point it bends far enough to click the switch off. This bimetallic control, perfected in the middle of the twentieth century, made the kettle one of the first appliances that could be safely left alone." },
+        { tag: "F", text: "Today's kettles compete on control rather than speed. Many models let users select different temperatures, because green tea tastes bitter in boiling water while black tea needs it. Plastic bodies, once criticised, are now lighter and stay cooler than metal ones, though metal has returned to fashion in many kitchens. Designers also compete on energy: a modern kettle that switches off promptly and measures the water you need can cut the cost of every cup." }
+      ],
+      headings: [
+        "i. Heating water over open flames",
+        "ii. A whistle that warns the cook",
+        "iii. The perfect pour becomes possible",
+        "iv. Electricity arrives, but slowly",
+        "v. A switch that thinks for itself",
+        "vi. Choosing the right heat for every drink",
+        "vii. The first kettle on the moon",
+        "viii. A ban on tea in Britain",
+        "ix. Why metal kettles disappeared"
+      ],
+      groups: [
+        { range: [1, 6], type: "headings", instr: "Choose the correct heading for each paragraph from the list of headings." },
+        { range: [7, 10], type: "tfng", instr: "Do the following statements agree with the information given in the text? Write TRUE, FALSE or NOT GIVEN." },
+        { range: [11, 13], type: "text", instr: "Complete the summary below. Choose ONE WORD from the text for each answer." }
+      ],
+      questions: [
+        { n: 1, type: "headings", q: "Paragraph A", a: 0, trap: "Paragraph A is about pots hung over open fires - heading i. The moon and tea-ban headings are invented distractors with no support anywhere in the text.", anchor: { p: 0 } },
+        { n: 2, type: "headings", q: "Paragraph B", a: 2, trap: "The whole paragraph is about the spout making pouring possible (iii). Japan and the tetsubin are only details inside that bigger idea.", anchor: { p: 1 } },
+        { n: 3, type: "headings", q: "Paragraph C", a: 1, trap: "The whistle is the subject from the second sentence onwards - heading ii. Heading i belongs to the open fires of paragraph A.", anchor: { p: 2 } },
+        { n: 4, type: "headings", q: "Paragraph D", a: 3, trap: "Electric kettles arrived in the 1890s but took more than ten minutes to boil - 'electricity arrives, but slowly' (iv).", anchor: { p: 3 } },
+        { n: 5, type: "headings", q: "Paragraph E", a: 4, trap: "The bimetallic strip switches the kettle off by itself - a switch that 'thinks for itself' (v).", anchor: { p: 4 } },
+        { n: 6, type: "headings", q: "Paragraph F", a: 5, trap: "Modern kettles are about choosing temperatures for different drinks (vi). Heading ix claims metal kettles disappeared - the text says metal has returned to fashion.", anchor: { p: 5 } },
+        { n: 7, type: "tfng", q: "The earliest kettles were hung over open fires.", a: "TRUE", trap: "Stated directly in paragraph A. Check the detail: hung over open fires or set among hot stones - both are given.", anchor: { p: 0, quote: "hung over open fires" } },
+        { n: 8, type: "tfng", q: "Japanese craftsmen were the first to add a spout to a kettle.", a: "FALSE", trap: "Chinese kettles had spouts centuries BEFORE the Japanese tetsubin. The famous Japanese kettle is the distractor - fame is not the same as first.", anchor: { p: 1, quote: "Kettles in China had short spouts centuries before Japanese craftsmen" } },
+        { n: 9, type: "tfng", q: "The whistle on a kettle helped households save fuel.", a: "TRUE", trap: "The whistle warned the cook, so the fire was not kept burning longer than necessary and fuel was saved - stated in paragraph C.", anchor: { p: 2, quote: "precious fuel was saved" } },
+        { n: 10, type: "tfng", q: "The first electric kettles were cheaper than stove-top kettles.", a: "NOT GIVEN", trap: "Paragraph D discusses speed and design, never price. Do not guess that new technology must have been expensive - if the text is silent, the answer is NOT GIVEN.", anchor: { p: 3 } },
+        { n: 11, type: "text", q: "Summary: In the earliest electric kettles, the heating element sat in a ______ chamber below the water.", a: ["separate"], trap: "The summary copies the sentence pattern of paragraph D - the missing word is 'separate'.", anchor: { p: 3, quote: "sat in a separate chamber below the water" } },
+        { n: 12, type: "text", q: "The automatic switch works because a strip of two ______ bends as it heats.", a: ["metals"], trap: "Paragraph E: 'a strip of two metals'. The summary keeps the same wording - find the matching sentence.", anchor: { p: 4, quote: "a strip of two metals" } },
+        { n: 13, type: "text", q: "Many modern kettles let users select different ______ for different kinds of tea.", a: ["temperatures"], trap: "The exact phrase in paragraph F is 'select different temperatures' - the summary repeats it word for word.", anchor: { p: 5, quote: "let users select different temperatures" } }
+      ]
+    },
+    {
+      no: 2,
+      range: [14, 26],
+      title: "The Science of Smiling",
+      paras: [
+        { tag: "A", text: "A smile appears early in life. Newborn babies smile in their sleep, and at about six weeks they begin to smile back at faces. Crucially, babies who are born blind smile too, although they have never seen a smile to copy. For scientists, this is strong evidence that smiling is part of our biology, not a habit we simply pick up from others." },
+        { tag: "B", text: "Not all smiles are equal. In the nineteenth century the French scientist Duchenne de Boulogne noticed that a truly happy smile uses more than the mouth: a ring of muscle around each eye tightens as well. Modern researchers call this the Duchenne smile, and most people can recognise it instantly. A polite smile, by contrast, moves the mouth alone, which is why it can look friendly but feel empty." },
+        { tag: "C", text: "Can a smile change how you feel, or does it only show how you feel? In a famous experiment, volunteers held a pen in their teeth, which forced their faces into a smile shape, and rated the same cartoons as funnier than a group whose faces were kept straight. The result suggested that the face feeds back to the brain. Later, larger studies have been less kind: the effect, if real, is small, and some scientists doubt it exists at all." },
+        { tag: "D", text: "Whatever the science, society rewards a smile. In studies of restaurants, waiting staff who smiled warmly received larger tips than those who did not, even when the service was identical. People in photographs who are smiling are judged more trustworthy and more competent than the same people with straight faces. The pressure to smile has a cost, though: workers who must smile all day at difficult customers often report feeling drained by the evening." },
+        { tag: "E", text: "The smile itself seems to be universal: travellers recognise it everywhere on Earth. What changes is the rule book. In the United States, a broad smile is a normal greeting between strangers. In parts of northern and eastern Europe, people smile mainly at friends and family, and a smile offered to a stranger may be treated with suspicion. The expression is the same; the rules for using it vary from place to place." }
+      ],
+      groups: [
+        { range: [14, 18], type: "matchinginfo", instr: "Which paragraph contains the following information? Choose the correct letter, A-E." },
+        { range: [19, 22], type: "mcq", instr: "Choose the correct answer." },
+        { range: [23, 26], type: "ynng", instr: "Do the following statements agree with the views of the writer? Write YES, NO or NOT GIVEN." }
+      ],
+      questions: [
+        { n: 14, type: "matchinginfo", q: "evidence that smiling is not simply copied from other people", a: "A", trap: "Blind babies who smile are in paragraph A. Babies also appear in no other paragraph - the key detail is that they have never seen a smile.", anchor: { p: 0, quote: "babies who are born blind smile too" } },
+        { n: 15, type: "matchinginfo", q: "a muscle movement that shows whether a smile is genuine", a: "B", trap: "Only paragraph B describes the ring of muscle around the eye. The mouth is mentioned in B and C - the eye muscle is unique to B.", anchor: { p: 1, quote: "a ring of muscle around each eye tightens" } },
+        { n: 16, type: "matchinginfo", q: "an experiment involving an object held in the mouth", a: "C", trap: "The pen-in-teeth experiment is in C. Studies are also mentioned in D (restaurants) - but no object is held in the mouth there.", anchor: { p: 2, quote: "held a pen in their teeth" } },
+        { n: 17, type: "matchinginfo", q: "a financial effect of smiling", a: "D", trap: "Larger tips are money - paragraph D. Paragraph C has an experiment and B has a scientist, but neither mentions money.", anchor: { p: 3, quote: "received larger tips" } },
+        { n: 18, type: "matchinginfo", q: "places where a smile for a stranger may cause suspicion", a: "E", trap: "Northern and eastern Europe, in the final paragraph. The United States is mentioned in E too - but there the stranger's smile is normal, not suspicious.", anchor: { p: 4, quote: "a smile offered to a stranger may be treated with suspicion" } },
+        { n: 19, type: "mcq", q: "According to paragraph A, babies begin to smile back at faces", opts: ["at birth", "at about six weeks", "after their first birthday"], a: 1, trap: "Newborns smile in their sleep, but smiling BACK at faces starts at about six weeks. The birth option confuses the two kinds of early smile.", anchor: { p: 0, quote: "at about six weeks they begin to smile back at faces" } },
+        { n: 20, type: "mcq", q: "The Duchenne smile is different from a polite smile because", opts: ["it lasts for a shorter time", "it uses the muscles around the eyes as well as the mouth", "it is only seen in young children"], a: 1, trap: "Paragraph B: a true smile 'uses more than the mouth'. Duration and children are never mentioned.", anchor: { p: 1, quote: "a truly happy smile uses more than the mouth" } },
+        { n: 21, type: "mcq", q: "The pen experiment suggested that", opts: ["people in a smile position found cartoons funnier", "pens are the best tool for studying emotion", "cartoons are funnier than real-life jokes"], a: 0, trap: "The pen group rated the same cartoons as funnier. The other options add claims the experiment never made.", anchor: { p: 2, quote: "rated the same cartoons as funnier" } },
+        { n: 22, type: "mcq", q: "What is the main point of paragraph E?", opts: ["Smiles mean the same thing everywhere and are used in the same way", "The smile is universal, but the rules for using it vary", "People in some countries never smile at all"], a: 1, trap: "The paragraph's own summary is its last sentence: the expression is the same, the rules vary. Option A ignores the second half; option C goes too far.", anchor: { p: 4, quote: "the rules for using it vary from place to place" } },
+        { n: 23, type: "ynng", q: "The writer believes smiling is partly built into human beings.", a: "YES", trap: "The writer presents blind babies as strong evidence that 'smiling is part of our biology' - that is the writer's own conclusion, not just a report.", anchor: { p: 0, quote: "smiling is part of our biology" } },
+        { n: 24, type: "ynng", q: "The writer says the effect of a forced smile on mood is strong and beyond doubt.", a: "NO", trap: "The writer says the opposite: the effect 'if real, is small' and some scientists doubt it exists. Strong and certain is exactly what the writer denies.", anchor: { p: 2, quote: "the effect, if real, is small" } },
+        { n: 25, type: "ynng", q: "The writer thinks restaurant staff should be given training in how to smile.", a: "NOT GIVEN", trap: "Paragraph D reports studies about tips, but training is never suggested. A likely idea is not the same as the writer's stated view.", anchor: { p: 3 } },
+        { n: 26, type: "ynng", q: "The writer states that people who smile are usually judged to be more trustworthy.", a: "YES", trap: "Stated directly in paragraph D: people in photographs who are smiling 'are judged more trustworthy'. Competence is mentioned too, but trustworthiness is what the statement asks about.", anchor: { p: 3, quote: "are judged more trustworthy" } }
+      ]
+    },
+    {
+      no: 3,
+      range: [27, 40],
+      title: "Gardens on Rooftops",
+      paras: [
+        { tag: "A", text: "People have grown plants on roofs for thousands of years: the Hanging Gardens of Babylon, if they existed, were an early and famous example. The modern green roof, however, began in Germany in the 1960s, where engineers looked for ways to soften the country's concrete cities. The idea spread slowly at first, then quickly: Toronto's 2009 law, which requires large new buildings to cover part of the roof with plants, showed how seriously cities had begun to take it." },
+        { tag: "B", text: "A green roof is built in layers. First comes a waterproof sheet to protect the building, then a drainage layer, then the soil itself - often only a few centimetres deep. Sedum is the most common choice of plant: this tough, low-growing species has shallow roots and survives long dry periods without watering. Grasses and wild flowers are used where deeper soil allows them." },
+        { tag: "C", text: "For the building below, the advantages begin with protection. The soil and plants cover the roof surface, shielding it from the sun and from sudden changes of temperature, so the roof beneath can last twice as long as an exposed one. The layers also act as insulation: a green roof cuts the cost of heating the building in winter and cooling it in summer, sometimes by a noticeable amount." },
+        { tag: "D", text: "The city gains as well. A normal roof sends rain straight into the drains, but a green roof can soak up rainwater and release it slowly, reducing the risk of flooded streets after storms. Plants also cool the air above them, fighting the way cities trap heat. Perhaps most surprisingly, high above the traffic, green roofs provide a habitat for bees, butterflies and even nesting birds." },
+        { tag: "E", text: "None of this comes cheaply. A green roof costs far more to install than a normal one, and the soil and water it holds add considerable weight, so older buildings may need strengthening first. Maintenance never fully stops: dead plants must be replaced and drains kept clear. And when the waterproof layer is fitted badly, poor installation can cause leaks that are expensive to trace under all that soil." },
+        { tag: "F", text: "The newest roofs try to do two jobs at once. Engineers now combine green roofs with solar panels: the plants cool the panels, and cooler panels produce more electricity, while the panels shade the plants below. Other roofs are becoming farms: in several cities, rooftop growers now grow tomatoes and salad leaves for local restaurants. What began as a covering for a roof is turning into a new kind of city land." }
+      ],
+      groups: [
+        { range: [27, 30], type: "text", instr: "Complete the sentences below. Choose ONE WORD from the text for each answer." },
+        { range: [31, 35], type: "mcq", instr: "Choose the correct answer." },
+        { range: [36, 40], type: "short", instr: "Answer the questions below. Choose ONE WORD AND/OR A NUMBER from the text for each answer." }
+      ],
+      questions: [
+        { n: 27, type: "text", q: "The modern green roof movement began in ______ in the 1960s.", a: ["Germany"], trap: "Paragraph A names Germany directly. Babylon is the ancient distractor - famous, but thousands of years earlier.", anchor: { p: 0, quote: "began in Germany in the 1960s" } },
+        { n: 28, type: "text", q: "The low-growing plant most often chosen for green roofs is ______.", a: ["sedum"], trap: "The text says 'Sedum is the most common choice'. Grasses and wild flowers are mentioned too, but only as secondary options.", anchor: { p: 1, quote: "Sedum is the most common choice" } },
+        { n: 29, type: "text", q: "A green roof protects the surface below from the ______, so the roof lasts longer.", a: ["sun"], trap: "Paragraph C lists two threats: the sun and sudden temperature changes. The sentence structure ('from the ______') takes the first one - 'sun'.", anchor: { p: 2, quote: "shielding it from the sun" } },
+        { n: 30, type: "text", q: "In cities, green roofs reduce flooding by absorbing ______.", a: ["rainwater"], trap: "Paragraph D: a green roof can 'soak up rainwater'. Heat is what plants fight in the next sentence - not what they absorb.", anchor: { p: 3, quote: "soak up rainwater" } },
+        { n: 31, type: "mcq", q: "Toronto's 2009 law requires", opts: ["all new houses to have a green roof", "large new buildings to cover part of the roof with plants", "old buildings to remove their concrete roofs"], a: 1, trap: "The law covers LARGE NEW BUILDINGS and only PART of the roof. Option A widens it to all houses - a classic over-generalisation.", anchor: { p: 0, quote: "requires large new buildings to cover part of the roof with plants" } },
+        { n: 32, type: "mcq", q: "Why is sedum the most common plant on green roofs?", opts: ["It grows very tall and gives shade", "It has shallow roots and survives long dry periods", "It produces flowers throughout the year"], a: 1, trap: "Sedum is described as LOW-growing, the opposite of option A. Its shallow roots and drought survival are the stated reasons.", anchor: { p: 1, quote: "survives long dry periods" } },
+        { n: 33, type: "mcq", q: "How does a green roof affect the cost of running the building below?", opts: ["It removes the need for heating completely", "It cuts the cost of heating and cooling the building", "It increases the cost of repairs every year"], a: 1, trap: "The text says it 'cuts the cost' - not that it removes heating altogether (option A goes too far). Repair costs belong to paragraph E, not insulation.", anchor: { p: 2, quote: "cooling it in summer" } },
+        { n: 34, type: "mcq", q: "What problem with green roofs is mentioned in paragraph E?", opts: ["They attract too many birds to the city", "They add weight and cost a lot to install", "The soil dries out completely in summer"], a: 1, trap: "Birds are presented as a BENEFIT in paragraph D. Paragraph E's problems are cost, weight, maintenance and leaks - the option names the first two.", anchor: { p: 4, quote: "add considerable weight" } },
+        { n: 35, type: "mcq", q: "What happens when green roofs are combined with solar panels?", opts: ["The plants cool the panels, so the panels produce more electricity", "The panels stop all rain from reaching the plants", "The plants grow faster in complete shade"], a: 0, trap: "Paragraph F states the exchange directly: plants cool panels, panels shade plants. Only the cooling effect raises electricity production.", anchor: { p: 5, quote: "the plants cool the panels" } },
+        { n: 36, type: "short", q: "In which year did Toronto pass its green-roof law?", a: ["2009"], trap: "2009 = Toronto's law; the 1960s = the start in Germany. Two time references - match the city first.", anchor: { p: 0, quote: "Toronto's 2009 law" } },
+        { n: 37, type: "short", q: "What do green roofs provide for bees and butterflies in cities?", a: ["habitat"], trap: "The phrase is 'provide a habitat for bees'. Food and shelter are plausible guesses, but the text's word is 'habitat'.", anchor: { p: 3, quote: "provide a habitat for bees" } },
+        { n: 38, type: "short", q: "What problem can occur if the waterproof layer of a green roof is fitted badly?", a: ["leaks"], trap: "Paragraph E: poor installation 'can cause leaks'. Weight and cost are separate problems with different causes.", anchor: { p: 4, quote: "poor installation can cause leaks" } },
+        { n: 39, type: "short", q: "Name one food crop that rooftop growers produce for local restaurants.", a: ["tomatoes"], trap: "Two crops are named - tomatoes and salad leaves. Either matches the text; the trap is naming a crop from another part of the passage, such as sedum, which is not grown for food.", anchor: { p: 5, quote: "grow tomatoes and salad leaves" } },
+        { n: 40, type: "short", q: "What do cooler solar panels produce more of?", a: ["electricity"], trap: "The final paragraph: 'cooler panels produce more electricity'. Shade is what the panels give the plants - electricity is what the panels themselves produce.", anchor: { p: 5, quote: "produce more electricity" } }
+      ]
+    }
+  ]
+};
+
+const READING_P13 = {
+  id: "reading-pers-13",
+  title: "Personalized Reading 13",
+  passages: [
+    {
+      no: 1,
+      range: [1, 13],
+      title: "The Story of the Mirror",
+      paras: [
+        { tag: "A", text: "For most of human history, the only mirror was still water. People knelt beside calm pools and rivers to see a wavering picture of their own faces. The first mirrors that people actually made were pieces of polished stone, especially a black volcanic glass called obsidian. Examples found in Turkey are around 8,000 years old, which makes the mirror one of the oldest inventions of all." },
+        { tag: "B", text: "Later, craftsmen in Egypt and Mesopotamia learned to polish metals such as copper and bronze until they shone. These metal mirrors were small, round and heavy, with a handle on the back. Only the rich could afford them, and servants often carried them for their owners. In Roman times, mirrors made of silver were the most prized of all, because silver gave the clearest reflection." },
+        { tag: "C", text: "The modern mirror began in Venice in the sixteenth century. Glassmakers on the island of Murano discovered how to cover flat glass with a thin layer of tin and mercury, producing a reflection far clearer than polished metal. The Venetian government guarded the method as a state secret, and workers who revealed it faced severe punishment. A single Venetian mirror could cost more than a painting by a famous artist." },
+        { tag: "D", text: "France was determined to break the Venetian monopoly. In the 1660s, French agents persuaded several Murano workers to escape to Paris and share their knowledge. The result was the Hall of Mirrors at Versailles, a gallery lined with 357 mirrors that astonished visitors from every court in Europe. What had been a secret craft in Venice now became a symbol of French power." },
+        { tag: "E", text: "Mirrors stayed luxury objects until 1835, when the German chemist Justus von Liebig invented a cheaper method of coating glass with silver. Factories could now produce mirrors quickly and at low cost. Within a few decades, ordinary families could afford a mirror for the home, and barbers, tailors and dentists all depended on them in their daily work." },
+        { tag: "F", text: "Today the mirror has escaped from the bathroom wall. Astronomers use enormous mirrors to collect the faint light of distant stars, and the largest telescope mirrors are built from many smaller segments fitted together. Mirrors also direct laser beams in factories, concentrate sunlight in solar power stations and carry signals inside communication satellites. The simple act of looking at ourselves has grown into a tool for looking at the universe." }
+      ],
+      headings: [
+        "i. Why silver mirrors were banned",
+        "ii. Reflections before glass",
+        "iii. A palace built to impress Europe",
+        "iv. Mirrors for the wealthy few",
+        "v. From faces to the stars",
+        "vi. A closely guarded Venetian secret",
+        "vii. A German invention cuts the price",
+        "viii. Mirrors that could predict the future",
+        "ix. The first mirrors in China"
+      ],
+      groups: [
+        { range: [1, 6], type: "headings", instr: "Choose the correct heading for each paragraph from the list of headings." },
+        { range: [7, 10], type: "tfng", instr: "Do the following statements agree with the information given in the text? Write TRUE, FALSE or NOT GIVEN." },
+        { range: [11, 13], type: "text", instr: "Complete the summary below. Choose ONE WORD from the text for each answer." }
+      ],
+      questions: [
+        { n: 1, type: "headings", q: "Paragraph A", a: 1, trap: "Water and polished stone, not glass - heading ii covers the earliest reflections. The distractor about China (ix) is never mentioned in the passage at all.", anchor: { p: 0 } },
+        { n: 2, type: "headings", q: "Paragraph B", a: 3, trap: "Copper, bronze and silver mirrors were small luxuries that only the rich could afford - heading iv. The servants who carried them are a detail, not the main idea.", anchor: { p: 1 } },
+        { n: 3, type: "headings", q: "Paragraph C", a: 5, trap: "The paragraph stresses secrecy: a state secret and punishment for workers who revealed it - heading vi. The price of a mirror, higher than a famous painting, is only a supporting detail.", anchor: { p: 2 } },
+        { n: 4, type: "headings", q: "Paragraph D", a: 2, trap: "France stole the secret and displayed the result at Versailles to impress Europe - heading iii. The guarding of the secret (vi) was paragraph C, not this one.", anchor: { p: 3 } },
+        { n: 5, type: "headings", q: "Paragraph E", a: 6, trap: "Liebig's cheaper silver method in 1835 made mirrors affordable - heading vii. The paragraph is about price falling, not about new scientific uses (v).", anchor: { p: 4 } },
+        { n: 6, type: "headings", q: "Paragraph F", a: 4, trap: "Telescopes, lasers, solar stations and satellites: mirrors moved from faces to the universe - heading v. Heading i (banned silver mirrors) is invented; nothing in the passage was banned.", anchor: { p: 5 } },
+        { n: 7, type: "tfng", q: "The oldest known mirrors were made of glass.", a: "FALSE", trap: "The statement swaps stone for glass. The text says the first made mirrors were polished stone; glass mirrors came thousands of years later.", anchor: { p: 0, quote: "The first mirrors that people actually made were pieces of polished stone" } },
+        { n: 8, type: "tfng", q: "Venetian mirror workers were forbidden to share their method.", a: "TRUE", trap: "Directly stated: the method was guarded as a state secret and workers who revealed it faced severe punishment. That makes the statement TRUE.", anchor: { p: 2, quote: "workers who revealed it faced severe punishment" } },
+        { n: 9, type: "tfng", q: "The Hall of Mirrors contains more than 400 mirrors.", a: "FALSE", trap: "The number in the text is 357, not more than 400. Number swaps are a classic trap - check the figure, not the general feeling.", anchor: { p: 3, quote: "a gallery lined with 357 mirrors" } },
+        { n: 10, type: "tfng", q: "Justus von Liebig sold his mirrors in ordinary shops.", a: "NOT GIVEN", trap: "Liebig invented the cheaper method, but the text never says he sold mirrors himself or ran a shop. If the text is silent, the answer is NOT GIVEN.", anchor: { p: 4 } },
+        { n: 11, type: "text", q: "Summary: Venetian craftsmen covered flat glass with a thin layer of tin and ______.", a: ["mercury"], trap: "Two metals are named together in the text: tin and mercury. The summary already gives 'tin', so the missing partner is 'mercury'.", anchor: { p: 2, quote: "a thin layer of tin and mercury" } },
+        { n: 12, type: "text", q: "After 1835, factories could produce mirrors quickly and at low ______.", a: ["cost"], trap: "The phrase in the text is 'quickly and at low cost'. A word like 'price' fits the meaning, but summary answers must be copied from the text exactly.", anchor: { p: 4, quote: "produce mirrors quickly and at low cost" } },
+        { n: 13, type: "text", q: "In solar power stations, mirrors concentrate ______.", a: ["sunlight"], trap: "Mirrors in solar stations concentrate 'sunlight'. Do not write the shorter word 'light' - the answer must be the text's exact word.", anchor: { p: 5, quote: "concentrate sunlight in solar power stations" } }
+      ]
+    },
+    {
+      no: 2,
+      range: [14, 26],
+      title: "How Children Learn to Read",
+      paras: [
+        { tag: "A", text: "Reading feels automatic to skilled adults, but unlike speech, it is not a natural human ability. Children learn to talk simply by listening to the people around them, yet reading must be taught, step by step. The written word is a recent invention, only a few thousand years old, and the brain has no special area that was designed for it." },
+        { tag: "B", text: "The first step for most children is connecting letters with sounds. Teachers call this approach phonics: the child learns that the letter b makes a particular sound, and that sounds can be blended together to form words. Research comparing different teaching methods has repeatedly found that children taught with systematic phonics learn to decode new words faster than children left to guess from pictures." },
+        { tag: "C", text: "Sounding out every letter is slow, so with practice children begin to recognise whole words at a glance. Teachers call these 'sight words', and a large sight vocabulary is what allows a reader to move smoothly through a page. At this stage, reading aloud becomes fluent, and the child can finally pay attention to meaning rather than to individual letters." },
+        { tag: "D", text: "Long before school, the home plays a powerful part. Children who are regularly read to by their parents arrive at school knowing far more words than children who are not. Bedtime stories also teach something less obvious: how stories work, with a beginning, a problem and an ending. Teachers say this 'story sense' makes classroom reading lessons much easier to follow." },
+        { tag: "E", text: "Not every child finds reading easy. About one child in ten has dyslexia, a difficulty in linking letters and sounds that has nothing to do with intelligence. The writer believes the greatest mistake schools make is waiting too long before offering help: children who receive support in their first two years usually catch up, while those left until the age of nine rarely close the gap completely." }
+      ],
+      groups: [
+        { range: [14, 18], type: "matchinginfo", instr: "Which paragraph contains the following information? Choose the correct letter, A-E." },
+        { range: [19, 22], type: "mcq", instr: "Choose the correct answer." },
+        { range: [23, 26], type: "ynng", instr: "Do the following statements agree with the views of the writer? Write YES, NO or NOT GIVEN." }
+      ],
+      questions: [
+        { n: 14, type: "matchinginfo", q: "a contrast between reading and spoken language", a: "A", trap: "Paragraph A opens with the contrast: speech is natural, reading is not. Other paragraphs mention children too, but only A makes this comparison.", anchor: { p: 0, quote: "unlike speech, it is not a natural human ability" } },
+        { n: 15, type: "matchinginfo", q: "evidence that one teaching method produces faster progress than another", a: "B", trap: "The research finding is in B: children taught with phonics decode faster than children left to guess. Look for the comparison of methods, not just the word 'research'.", anchor: { p: 1, quote: "learn to decode new words faster than children left to guess from pictures" } },
+        { n: 16, type: "matchinginfo", q: "the point at which reading starts to feel smooth and easy", a: "C", trap: "Fluency arrives in C, when whole words are recognised at a glance. Paragraph B describes the slower first step of sounding out letters.", anchor: { p: 2, quote: "reading aloud becomes fluent" } },
+        { n: 17, type: "matchinginfo", q: "a benefit of bedtime stories that is not about vocabulary", a: "D", trap: "Vocabulary is the obvious benefit in D, but the question asks for the other one: learning how stories work, with a beginning, a problem and an ending.", anchor: { p: 3, quote: "how stories work, with a beginning, a problem and an ending" } },
+        { n: 18, type: "matchinginfo", q: "a reading difficulty that is not connected to intelligence", a: "E", trap: "Only E states that dyslexia 'has nothing to do with intelligence'. Other paragraphs discuss learning in general terms, not this specific difficulty.", anchor: { p: 4, quote: "has nothing to do with intelligence" } },
+        { n: 19, type: "mcq", q: "According to the writer, reading differs from speech because reading", opts: ["is much older than speech.", "must be taught rather than picked up naturally.", "uses a special area of the brain."], a: 1, trap: "Option 3 reverses the text: the brain has NO special area for reading. Option 1 is backwards too - writing is the recent invention, while speech is ancient.", anchor: { p: 0, quote: "reading must be taught, step by step" } },
+        { n: 20, type: "mcq", q: "In phonics teaching, children learn to", opts: ["memorise whole words from pictures.", "connect letters with sounds and blend them.", "read stories aloud to their parents."], a: 1, trap: "Guessing from pictures is what phonics replaces, and parents reading to children belongs to paragraph D. Phonics itself is letters, sounds and blending.", anchor: { p: 1, quote: "sounds can be blended together to form words" } },
+        { n: 21, type: "mcq", q: "Children who are read to at home tend to", opts: ["need fewer reading lessons at school.", "start school with a larger vocabulary.", "prefer stories to other kinds of books."], a: 1, trap: "The text says these children arrive knowing far more words - a larger vocabulary. It never says they need fewer lessons, and book preferences are not mentioned.", anchor: { p: 3, quote: "arrive at school knowing far more words than children who are not" } },
+        { n: 22, type: "mcq", q: "The writer says children with dyslexia", opts: ["usually catch up without any help.", "are less intelligent than other children.", "benefit most from help given early."], a: 2, trap: "Option 2 repeats the misunderstanding the writer attacks. Option 1 ignores the writer's point: help works when it comes in the first two years.", anchor: { p: 4, quote: "children who receive support in their first two years usually catch up" } },
+        { n: 23, type: "ynng", q: "Guessing words from pictures is as effective as phonics.", a: "NO", trap: "The writer reports the opposite: children left to guess from pictures learn more slowly than children taught with phonics. The statement disagrees with the writer - NO.", anchor: { p: 1, quote: "faster than children left to guess from pictures" } },
+        { n: 24, type: "ynng", q: "Parents can help their children before school begins.", a: "YES", trap: "Paragraph D says the home plays a powerful part long before school, through regular reading aloud. The writer clearly agrees - YES.", anchor: { p: 3, quote: "the home plays a powerful part" } },
+        { n: 25, type: "ynng", q: "Children who struggle with reading are usually less intelligent.", a: "NO", trap: "The writer states that dyslexia 'has nothing to do with intelligence'. The statement is exactly the myth the writer rejects - NO.", anchor: { p: 4, quote: "has nothing to do with intelligence" } },
+        { n: 26, type: "ynng", q: "Schools should wait until children are nine before giving extra help.", a: "NO", trap: "The writer calls waiting too long the greatest mistake schools make, and says children left until nine rarely close the gap. The statement is the opposite of the writer's view - NO.", anchor: { p: 4, quote: "children who receive support in their first two years usually catch up" } }
+      ]
+    },
+    {
+      no: 3,
+      range: [27, 40],
+      title: "Saving the Giant Panda",
+      paras: [
+        { tag: "A", text: "The giant panda lives only in the mountain forests of central China. By the 1980s, fewer than 1,100 pandas remained in the wild, and many experts feared the animal would disappear within a generation. The main cause was the loss of its forest home, as trees were cut for timber and land was cleared for farms." },
+        { tag: "B", text: "The panda's diet makes survival harder. An adult eats bamboo for up to 14 hours a day, consuming as much as 38 kilograms, yet bamboo provides so little energy that the animal must eat almost constantly. Worse, bamboo plants flower and die all at once every few decades, and in the past whole panda populations starved when their local bamboo disappeared." },
+        { tag: "C", text: "China responded by creating protected reserves where logging was banned. Today there are more than 60 panda reserves, and engineers have built green corridors of planted forest to connect them. These corridors matter because isolated groups of pandas cannot meet and breed; linked forests allow the animals to move safely between reserves." },
+        { tag: "D", text: "Breeding pandas in zoos proved surprisingly difficult. Females are ready to breed for only two or three days each year, and mothers who give birth to twins usually care for just one baby, abandoning the other. At breeding centres in China, keepers solve this problem by secretly swapping the twins, so that each baby spends time with the mother and neither is rejected." },
+        { tag: "E", text: "Pandas in foreign zoos are not gifts but loans. China lends pandas to overseas zoos for about ten years, and the zoos pay roughly one million dollars a year for each pair. This money is required by contract to be spent on conservation work in China, so the famous black-and-white animals effectively pay for the protection of their wild cousins." },
+        { tag: "F", text: "The effort has worked. In 2016, the giant panda's official status was changed from 'endangered' to 'vulnerable', after surveys counted 1,864 adults in the wild. Conservationists warn, however, that the story is not finished: climate change is expected to shrink the bamboo forests again this century, and the reserves will need to expand if the recovery is to last." }
+      ],
+      groups: [
+        { range: [27, 30], type: "text", instr: "Complete the sentences below. Choose ONE WORD AND/OR A NUMBER from the text for each answer." },
+        { range: [31, 35], type: "mcq", instr: "Choose the correct answer." },
+        { range: [36, 40], type: "short", instr: "Answer the questions below. Choose ONE WORD AND/OR A NUMBER from the text for each answer." }
+      ],
+      questions: [
+        { n: 27, type: "text", q: "An adult panda may spend up to ______ hours a day eating bamboo.", a: ["14"], trap: "Three numbers appear in paragraph B: 14 hours, 38 kilograms and a few decades. The question asks about hours, so the answer is 14.", anchor: { p: 1, quote: "eats bamboo for up to 14 hours a day" } },
+        { n: 28, type: "text", q: "Engineers have built green ______ to connect the reserves.", a: ["corridors"], trap: "The corridors are made of planted forest, but the missing word is what they are called: 'corridors'. The sentence copies the wording of paragraph C.", anchor: { p: 2, quote: "built green corridors of planted forest" } },
+        { n: 29, type: "text", q: "Mothers who give birth to twins usually care for just one ______.", a: ["baby"], trap: "The mother cares for 'just one baby'. 'Twins' is the tempting word nearby, but the sentence structure needs 'baby'.", anchor: { p: 3, quote: "care for just one baby" } },
+        { n: 30, type: "text", q: "In 2016, the panda's official status was changed from 'endangered' to '______'.", a: ["vulnerable"], trap: "The new label is 'vulnerable'. 'Endangered' is the old label, already given in the question - a classic copy-the-wrong-word trap.", anchor: { p: 5, quote: "changed from 'endangered' to 'vulnerable'" } },
+        { n: 31, type: "mcq", q: "Why did panda numbers fall in the twentieth century?", opts: ["Hunters killed large numbers of pandas.", "Their forest home was destroyed.", "Bamboo stopped growing in China."], a: 1, trap: "Hunting is never mentioned, and bamboo still grew. The stated main cause is the loss of the forest home, as trees were cut and land was cleared.", anchor: { p: 0, quote: "The main cause was the loss of its forest home" } },
+        { n: 32, type: "mcq", q: "Why must a panda eat almost all day?", opts: ["Bamboo contains very little energy.", "Pandas have unusually small stomachs.", "Other animals steal their food."], a: 0, trap: "Small stomachs and stolen food are invented. The text's reason is that bamboo provides so little energy that eating must be almost constant.", anchor: { p: 1, quote: "bamboo provides so little energy" } },
+        { n: 33, type: "mcq", q: "The green corridors were built so that pandas could", opts: ["escape from forest fires.", "find new kinds of bamboo.", "move between reserves and breed."], a: 2, trap: "Fires are not mentioned, and the corridors are ordinary planted forest. The stated purpose is movement between reserves so that isolated pandas can meet and breed.", anchor: { p: 2, quote: "allow the animals to move safely between reserves" } },
+        { n: 34, type: "mcq", q: "The money foreign zoos pay for pandas must be", opts: ["returned to China after ten years.", "spent on conservation work.", "used to build new zoos."], a: 1, trap: "The money is not returned and does not build zoos; the contract requires it to be spent on conservation work in China.", anchor: { p: 4, quote: "spent on conservation work in China" } },
+        { n: 35, type: "mcq", q: "Why are conservationists still worried about the panda?", opts: ["Zoos no longer want to borrow pandas.", "Climate change may reduce the bamboo forests.", "The number of reserves is falling."], a: 1, trap: "Zoos still borrow pandas and the number of reserves has grown. The remaining threat named in paragraph F is climate change shrinking the bamboo forests.", anchor: { p: 5, quote: "climate change is expected to shrink the bamboo forests" } },
+        { n: 36, type: "short", q: "In which country do wild giant pandas live?", a: ["China"], trap: "Pandas live in the mountain forests of central China, and nowhere else in the wild. Pandas in foreign zoos are loaned animals, not wild populations.", anchor: { p: 0, quote: "mountain forests of central China" } },
+        { n: 37, type: "short", q: "How many kilograms of bamboo can an adult panda eat in one day?", a: ["38"], trap: "38 kilograms is the daily amount. Do not confuse it with 14, which is the number of hours spent eating.", anchor: { p: 1, quote: "consuming as much as 38 kilograms" } },
+        { n: 38, type: "short", q: "There are more than how many panda reserves today?", a: ["60"], trap: "The text says 'more than 60' reserves. The question asks 'more than how many', so the answer is 60, copied exactly.", anchor: { p: 2, quote: "more than 60 panda reserves" } },
+        { n: 39, type: "short", q: "For about how many years does China lend pandas to overseas zoos?", a: ["ten"], trap: "The loan lasts 'about ten years'. One million dollars is the yearly payment - a number placed nearby to catch careless readers.", anchor: { p: 4, quote: "lends pandas to overseas zoos for about ten years" } },
+        { n: 40, type: "short", q: "How many adult pandas did surveys count in the wild?", a: ["1,864"], trap: "The recent survey counted 1,864 adults. The 1980s figure, fewer than 1,100, refers to all pandas at that time, not the recent adult count.", anchor: { p: 5, quote: "surveys counted 1,864 adults in the wild" } }
       ]
     }
   ]
