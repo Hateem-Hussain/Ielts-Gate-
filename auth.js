@@ -144,8 +144,10 @@ $("form-forgot").addEventListener("submit", async e => {
   }
 })();
 
-// Already logged in? Offer a straight path in.
+// Already logged in? Just say so - never auto-login or auto-redirect from
+// this page (user report 2026-11-29: the Login button seemed to log in by
+// itself). The student can carry on from the navbar profile icon, or log
+// out there first to use a different account.
 if (getSession()) {
-  msg("You are already logged in as " + (getSession().user.name || getSession().user.email) + ". Taking you to your tests...", true);
-  setTimeout(goNext, 900);
+  msg("You are already logged in as " + (getSession().user.name || getSession().user.email) + ". Use the profile icon in the navbar for your dashboard, or logout from there to switch accounts.", true);
 }
