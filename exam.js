@@ -6,7 +6,7 @@ const $$ = s => Array.from(document.querySelectorAll(s));
 const params = new URLSearchParams(location.search);
 let TEST_ID = params.get("test") || (location.hash === "#reading" ? "reading-1" : "listening-1");
 const PART = params.get("part") ? parseInt(params.get("part"), 10) : null;
-const CONTENT = { "listening-1": LISTENING_1, "reading-1": READING_1, "listening-pers-1": LISTENING_P1, "reading-pers-1": READING_P1, "listening-2": LISTENING_2, "reading-2": READING_2 };
+const CONTENT = { "listening-1": LISTENING_1, "reading-1": READING_1, "listening-pers-1": LISTENING_P1, "reading-pers-1": READING_P1, "listening-2": LISTENING_2, "reading-2": READING_2, "listening-3": LISTENING_3, "listening-idp-1": LISTENING_IDP_1 };
 const CAT = CATALOGUE.find(c => c.id === TEST_ID) || {};
 const TEST = CONTENT[TEST_ID] || LISTENING_1;
 const MODULE = CAT.module || "listening";
@@ -289,7 +289,9 @@ function playSegment() {
   }
   $("#prepchip").hidden = true;
   $("#a-status").textContent = "Audio is playing";
-  const u = new SpeechSynthesisUtterance(sg.text);
+  // Speak "IELTS" as one word ("eye-elts"), not spelled out letter by
+  // letter. Only the spoken text changes — the transcript keeps "IELTS".
+  const u = new SpeechSynthesisUtterance(sg.text.replace(/\bIELTS\b/g, "eye-elts"));
   const v = voiceFor(sg.sp || "narrator"); if (v) u.voice = v;
   u.lang = "en-GB";
   u.pitch = PITCH[sg.sp || "narrator"] || 1;

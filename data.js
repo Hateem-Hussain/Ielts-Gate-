@@ -17,8 +17,8 @@ function bandFor(module, raw) {
 const CATALOGUE = [
   { id: "listening-1", module: "listening", tab: "cambridge", provider: "Cambridge-style Practice", book: "Book 21", testNo: 1, title: "Listening Test 1", playable: true },
   { id: "listening-2", module: "listening", tab: "cambridge", provider: "Cambridge-style Practice", book: "Book 21", testNo: 2, title: "Listening Test 2", playable: true },
-  { id: "listening-3", module: "listening", tab: "cambridge", provider: "Cambridge-style Practice", book: "Book 22", testNo: 1, title: "Listening Test 1", playable: false, inProduction: true },
-  { id: "listening-idp-1", module: "listening", tab: "other", provider: "IDP-style Practice", book: "", testNo: 1, title: "Listening Test 1", playable: false, inProduction: true },
+  { id: "listening-3", module: "listening", tab: "cambridge", provider: "Cambridge-style Practice", book: "Book 22", testNo: 1, title: "Listening Test 1", playable: true },
+  { id: "listening-idp-1", module: "listening", tab: "other", provider: "IDP-style Practice", book: "", testNo: 1, title: "Listening Test 1", playable: true },
   { id: "listening-pers-1", module: "listening", tab: "personalized", provider: "Engnovate Original", book: "", testNo: 1, title: "Personalized Listening 1", playable: true },
   { id: "reading-1", module: "reading", tab: "cambridge", provider: "Cambridge-style Practice", book: "Book 21", testNo: 1, title: "Reading Test 1", playable: true },
   { id: "reading-2", module: "reading", tab: "cambridge", provider: "Cambridge-style Practice", book: "Book 21", testNo: 2, title: "Reading Test 2", playable: true },
@@ -837,6 +837,316 @@ const READING_2 = {
         { n: 38, type: "short", q: "For how many months a year can a pier earn money from events?", a: ["five", "5", "five months"], trap: "'For perhaps five months a year' — twelve is the damage figure, five is the earning figure.", anchor: { p: 3, quote: "for perhaps five months a year" } },
         { n: 39, type: "short", q: "Restoring one pier can cost over how many pounds?", a: ["£10 million", "10 million", "£10m", "ten million"], trap: "'Over £10 million' — the only cost figure in the text.", anchor: { p: 3, quote: "can cost over £10 million" } },
         { n: 40, type: "short", q: "In Hastings, who owns small shares in the pier? (One word.)", a: ["residents"], trap: "'Hundreds of residents own a small piece of their pier.' The owners are residents.", anchor: { p: 3, quote: "hundreds of residents own a small piece of their pier" } }
+      ]
+    }
+  ]
+};
+
+/* ================= LISTENING TEST 3 (original, Book 22 Test 1) ================= */
+const LISTENING_3 = {
+  id: "listening-3",
+  title: "Listening Test 1",
+  sections: [
+    {
+      no: 1, range: [1, 10], title: "Renting a flat",
+      groups: [
+        { range: [1, 4], type: "mcq", instr: "Choose the correct answer." },
+        { range: [5, 10], type: "text", instr: "Complete the rental form below. Write ONE WORD AND/OR A NUMBER for each answer.", formTitle: "City Lets — Rental Application" }
+      ],
+      questions: [
+        { n: 1, type: "mcq", q: "Emma is looking for a flat because she", opts: ["has a new job in the city.", "is starting university.", "wants to live alone."], a: 0, trap: "University finished last year and she already lives alone in a shared house. The move is for a new job.", anchor: 4 },
+        { n: 2, type: "mcq", q: "The flat in Bridge Street costs", opts: ["£650 a month.", "£700 a month.", "£750 a month."], a: 1, trap: "£650 is the smaller flat and £750 includes bills. Bridge Street itself is £700, bills extra.", anchor: 5 },
+        { n: 3, type: "mcq", q: "Emma can move in from", opts: ["the 1st of June.", "the 15th of June.", "the 1st of July."], a: 1, trap: "She wants the 1st, the agent first says July, and they settle on the 15th of June when the current tenant leaves early.", anchor: 6 },
+        { n: 4, type: "mcq", q: "The flat is", opts: ["unfurnished.", "partly furnished.", "fully furnished."], a: 2, trap: "A washing machine is missing, which sounds 'partly' — but beds, sofas and tables are all included: fully furnished.", anchor: 7 },
+        { n: 5, type: "text", label: "Full name:", a: ["emma hartley", "hartley"], trap: "Hartley is spelled H-A-R-T-L-E-Y. The agent first writes 'Hartley' wrong as 'Heartley' — the spelling given aloud is the correct one.", anchor: 8 },
+        { n: 6, type: "text", label: "Deposit (£):", a: ["700", "£700"], trap: "The deposit equals one month's rent: £700. The £350 figure is the holding fee, a different payment.", anchor: 9 },
+        { n: 7, type: "text", label: "Viewing time on Saturday:", a: ["11.30", "11:30"], trap: "The office opens at 10 and another viewing is at 12.30. Emma's slot is 11.30.", anchor: 10 },
+        { n: 8, type: "text", label: "Flat is on the ______ floor.", a: ["third", "3rd"], trap: "The building has five floors and the lift is mentioned; the flat itself is on the third floor.", anchor: 11 },
+        { n: 9, type: "text", label: "Parking space number:", a: ["9", "nine"], trap: "Space 6 belongs to the flat below; Emma's space is number 9.", anchor: 12 },
+        { n: 10, type: "text", label: "Agent will send the ______ by email today.", a: ["contract"], trap: "Photos and the inventory were already sent. The contract is what he promises to send today.", anchor: 13 }
+      ],
+      segments: [
+        { t: "announce", text: "Now turn to Section 1." },
+        { t: "instruct", text: "You will hear a conversation between a woman and a letting agent about renting a flat. Before you listen, you have some time to look at Questions 1 to 10." },
+        { t: "pause", sec: 35 },
+        { t: "instruct", text: "Now listen carefully and answer Questions 1 to 10." },
+        { t: "speech", sp: "m", text: "City Lets, good morning." },
+        { t: "speech", sp: "f", text: "Hello. I finished university last year, and I am moving to the city for a new job. I live in a shared house now, so I am looking for a flat of my own." },
+        { t: "speech", sp: "m", text: "The Bridge Street flat may suit you. The smaller flat is six hundred and fifty pounds a month, Bridge Street is seven hundred — bills are extra — and the large one at seven fifty includes bills." },
+        { t: "speech", sp: "f", text: "Bridge Street, please. Can I move in on the first of June?" },
+        { t: "speech", sp: "m", text: "The tenant leaves at the end of June, so I first thought the first of July. But she has agreed to leave early — you can move in on the fifteenth of June." },
+        { t: "speech", sp: "f", text: "Is it furnished?" },
+        { t: "speech", sp: "m", text: "Fully furnished — beds, sofas, tables. There is no washing machine, but everything else is there." },
+        { t: "speech", sp: "f", text: "My name is Emma Hartley. H, A, R, T, L, E, Y — not Heartley." },
+        { t: "speech", sp: "m", text: "Thank you. The holding fee is three hundred and fifty pounds, and the deposit is one month's rent — seven hundred pounds." },
+        { t: "speech", sp: "f", text: "Can I view it on Saturday? The office opens at ten, I think." },
+        { t: "speech", sp: "m", text: "We have a viewing at twelve thirty, but I can give you eleven thirty." },
+        { t: "speech", sp: "f", text: "Which floor is it on? The building has five floors." },
+        { t: "speech", sp: "m", text: "The third floor — and there is a lift. Your parking space is number nine; number six belongs to the flat below." },
+        { t: "speech", sp: "f", text: "You already sent the photos and the inventory. What else will you send?" },
+        { t: "speech", sp: "m", text: "I will email you the contract today." },
+        { t: "announce", text: "That is the end of Section 1. You now have some time to check your answers." },
+        { t: "pause", sec: 30 }
+      ]
+    },
+    {
+      no: 2, range: [11, 20], title: "A talk about a walking club",
+      groups: [
+        { range: [11, 15], type: "mcq", instr: "Choose the correct answer." },
+        { range: [16, 20], type: "match", instr: "Which walk is best for each person? Choose A (the river walk), B (the hill walk) or C (the forest walk) next to Questions 16–20." }
+      ],
+      questions: [
+        { n: 11, type: "mcq", q: "The club was founded", opts: ["in 1985.", "in 1995.", "in 2005."], a: 1, trap: "The founder was born in 1985 and the club's big anniversary walk was 2005. The club itself began in 1995.", anchor: 4 },
+        { n: 12, type: "mcq", q: "Walks take place on", opts: ["Sundays only.", "Saturdays and Sundays.", "every day of the week."], a: 1, trap: "Originally Sundays only — now Saturdays too. 'Every day' describes the office being open, not the walks.", anchor: 5 },
+        { n: 13, type: "mcq", q: "New members must first", opts: ["pay the yearly fee.", "complete a short walk.", "buy walking boots."], a: 1, trap: "Boots are recommended and the fee comes later. The rule is: a short trial walk first.", anchor: 6 },
+        { n: 14, type: "mcq", q: "The club's longest walk is", opts: ["12 kilometres.", "18 kilometres.", "24 kilometres."], a: 2, trap: "12 is the most popular distance and 18 is the hill walk. The longest, once a year, is 24.", anchor: 7 },
+        { n: 15, type: "mcq", q: "Dogs are", opts: ["not allowed.", "allowed on all walks.", "allowed on some walks."], a: 2, trap: "Not all and not none: dogs are welcome on the river and forest walks, but not the hill walk. 'Some' is the careful answer.", anchor: 8 },
+        { n: 16, type: "match", q: "A family with a pushchair", opts: ["the river walk", "the hill walk", "the forest walk"], a: 0, trap: "The river path is flat and smooth — the only one suitable for a pushchair.", anchor: 10 },
+        { n: 17, type: "match", q: "An experienced climber wanting a challenge", opts: ["the river walk", "the hill walk", "the forest walk"], a: 1, trap: "The hill walk is the steep, challenging one.", anchor: 10 },
+        { n: 18, type: "match", q: "A photographer who loves trees", opts: ["the river walk", "the hill walk", "the forest walk"], a: 2, trap: "Trees mean the forest walk — even though the river walk also has some trees at its start, the photography group uses the forest.", anchor: 11 },
+        { n: 19, type: "match", q: "Someone who wants to bring a dog", opts: ["the river walk", "the hill walk", "the forest walk"], a: 0, trap: "Dogs are allowed on river and forest — but the speaker recommends the river walk for dogs because of the open space. Listen for the recommendation, not just permission.", anchor: 11 },
+        { n: 20, type: "match", q: "A beginner who wants shade on a hot day", opts: ["the river walk", "the hill walk", "the forest walk"], a: 2, trap: "Shade means trees — the forest walk. The river walk is sunny and open.", anchor: 12 }
+      ],
+      segments: [
+        { t: "announce", text: "Now turn to Section 2." },
+        { t: "instruct", text: "You will hear a talk about a walking club. Before you listen, you have some time to look at Questions 11 to 20." },
+        { t: "pause", sec: 35 },
+        { t: "instruct", text: "Now listen carefully and answer Questions 11 to 20." },
+        { t: "speech", sp: "m", text: "Welcome to the Valley Walking Club. Our founder was born in 1985, and he started this club in 1995. Our big anniversary walk in 2005 is still famous." },
+        { t: "speech", sp: "m", text: "We used to walk on Sundays only, but now walks take place on Saturdays and Sundays. Our office is open every day." },
+        { t: "speech", sp: "m", text: "New members: walking boots are recommended, and the yearly fee comes later. The one rule is that everyone first completes a short trial walk with us." },
+        { t: "speech", sp: "m", text: "Our most popular walk is twelve kilometres, the hill walk is eighteen, and once a year we do our longest — twenty-four kilometres." },
+        { t: "speech", sp: "m", text: "Dogs are welcome on some walks — the river walk and the forest walk — but not on the hill walk, where the path is narrow." },
+        { t: "instruct", text: "Now, our three regular walks." },
+        { t: "speech", sp: "m", text: "The river walk is flat and smooth — perfect for families with pushchairs, and we recommend it for dogs because of the open space. The hill walk is steep and challenging, for experienced walkers." },
+        { t: "speech", sp: "m", text: "The forest walk is shaded and cool on hot days, and our photography group loves its trees. Beginners enjoy it too." },
+        { t: "announce", text: "That is the end of Section 2. You now have some time to check your answers." },
+        { t: "pause", sec: 30 }
+      ]
+    },
+    {
+      no: 3, range: [21, 30], title: "Discussing a dissertation topic",
+      groups: [
+        { range: [21, 25], type: "mcq", instr: "Choose the correct answer." },
+        { range: [26, 30], type: "match", instr: "Which source does each comment describe? Choose A (the journal article), B (the government report) or C (the interviews) next to Questions 26–30." }
+      ],
+      questions: [
+        { n: 21, type: "mcq", q: "Nadia's dissertation is about", opts: ["school meals.", "food waste in homes.", "restaurant kitchens."], a: 1, trap: "School meals was her essay last term; restaurants are her part-time job. The dissertation is food waste in homes.", anchor: 4 },
+        { n: 22, type: "mcq", q: "Her supervisor advised her to", opts: ["study one city only.", "compare three countries.", "interview chefs."], a: 0, trap: "Comparing countries was Nadia's own first plan — the supervisor said narrow it to one city. Advice vs the student's own idea.", anchor: 5 },
+        { n: 23, type: "mcq", q: "The dissertation deadline is", opts: ["the end of March.", "the end of April.", "the end of May."], a: 1, trap: "The first draft is due end of March and the presentation is in May. The dissertation itself: end of April.", anchor: 6 },
+        { n: 24, type: "mcq", q: "Nadia will collect her main data by", opts: ["questionnaire.", "observation.", "experiments."], a: 0, trap: "Observation was rejected as too slow and experiments are for the science students. She will use a questionnaire.", anchor: 7 },
+        { n: 25, type: "mcq", q: "She is most worried about", opts: ["the word limit.", "finding enough families.", "the statistics software."], a: 1, trap: "She is confident about words and software. Her worry is finding enough families to take part.", anchor: 8 },
+        { n: 26, type: "match", q: "It is very recent.", opts: ["the journal article", "the government report", "the interviews"], a: 0, trap: "The journal article came out last month. The report is five years old — old vs new sources.", anchor: 10 },
+        { n: 27, type: "match", q: "It is very long.", opts: ["the journal article", "the government report", "the interviews"], a: 1, trap: "The government report is 300 pages — the long one.", anchor: 10 },
+        { n: 28, type: "match", q: "It gives people's real opinions.", opts: ["the journal article", "the government report", "the interviews"], a: 2, trap: "Real opinions come from the interviews she did herself.", anchor: 11 },
+        { n: 29, type: "match", q: "It disagrees with her argument.", opts: ["the journal article", "the government report", "the interviews"], a: 0, trap: "The journal article argues the opposite — she must answer it in her discussion chapter.", anchor: 11 },
+        { n: 30, type: "match", q: "It is free to access.", opts: ["the journal article", "the government report", "the interviews"], a: 1, trap: "The government report is free online. The journal needs a subscription — free vs paid sources.", anchor: 12 }
+      ],
+      segments: [
+        { t: "announce", text: "Now turn to Section 3." },
+        { t: "instruct", text: "You will hear a student, Nadia, talking to a tutor about her dissertation. Before you listen, you have some time to look at Questions 21 to 30." },
+        { t: "pause", sec: 35 },
+        { t: "instruct", text: "Now listen carefully and answer Questions 21 to 30." },
+        { t: "speech", sp: "f2", text: "My dissertation is about food waste in homes. My essay last term was on school meals, and I work in a restaurant kitchen, but the dissertation is about families at home." },
+        { t: "speech", sp: "f", text: "Good topic. You wanted to compare three countries, but my advice is to narrow it — study one city only." },
+        { t: "speech", sp: "f2", text: "Agreed. My first draft is due at the end of March, and the presentation is in May." },
+        { t: "speech", sp: "f", text: "And the dissertation itself is due at the end of April. How will you collect data?" },
+        { t: "speech", sp: "f2", text: "Observation would take too long, and experiments are not suitable. I will use a questionnaire." },
+        { t: "speech", sp: "f", text: "And what worries you most — the word limit? The statistics software?" },
+        { t: "speech", sp: "f2", text: "Neither, really. I am worried about finding enough families to take part." },
+        { t: "speech", sp: "f", text: "Let us look at your sources." },
+        { t: "speech", sp: "f2", text: "The journal article came out last month, so it is very recent — but it argues the opposite of my position, so I must answer it. The government report is five years old and very long — three hundred pages — but it is free to access online, unlike the journal, which needs a subscription. And my interviews give me people's real opinions." },
+        { t: "announce", text: "That is the end of Section 3. You now have some time to check your answers." },
+        { t: "pause", sec: 30 }
+      ]
+    },
+    {
+      no: 4, range: [31, 40], title: "Lecture: The science of sleep",
+      groups: [
+        { range: [31, 40], type: "text", instr: "Complete the notes below. Write ONE WORD ONLY for each answer.", formTitle: "The Science of Sleep — Lecture Notes" }
+      ],
+      questions: [
+        { n: 31, type: "text", label: "Sleep is controlled by a ______ clock inside the brain.", a: ["biological", "internal", "body"], trap: "The lecture's term is 'biological clock'. 'Alarm' is the joke the lecturer makes — the notes want the science word.", anchor: 4 },
+        { n: 32, type: "text", label: "During deep sleep, the brain moves memories into long-term ______.", a: ["storage"], trap: "Memories move into long-term storage. 'Dreams' happen in a different stage — the note's verb 'moves into' points to storage.", anchor: 5 },
+        { n: 33, type: "text", label: "Dreams mostly happen during ______ sleep.", a: ["rem", "rapid eye movement"], trap: "REM sleep is when dreams happen. Deep sleep is the stage BEFORE this point in the lecture — order matters.", anchor: 6 },
+        { n: 34, type: "text", label: "Teenagers naturally fall asleep later because of a hormone called ______.", a: ["melatonin"], trap: "Melatonin is released later in teenagers. Caffeine is mentioned as a problem, not a hormone the body makes for sleep timing.", anchor: 7 },
+        { n: 35, type: "text", label: "Light from ______ can delay sleep by an hour.", a: ["screens", "phones", "tablets"], trap: "Screens delay sleep. Lamps are mentioned as weak by comparison — the strong effect is from screens.", anchor: 8 },
+        { n: 36, type: "text", label: "A short afternoon nap should last no more than ______ minutes.", a: ["20", "twenty"], trap: "Twenty minutes is the recommended maximum. Ninety minutes is a full cycle — the trap number for a different claim.", anchor: 9 },
+        { n: 37, type: "text", label: "People who work at night have a higher risk of ______ problems.", a: ["health", "heart"], trap: "The lecture says 'health problems' generally, then gives heart disease as one example. The note copies the lecture's first phrase: health problems.", anchor: 10 },
+        { n: 38, type: "text", label: "Exercise helps sleep, but not within ______ hours of bedtime.", a: ["three", "3"], trap: "Three hours is the gap advised. One hour is about caffeine — numbers belong to different rules.", anchor: 11 },
+        { n: 39, type: "text", label: "The bedroom should be cool, dark and ______.", a: ["quiet"], trap: "The classic trio: cool, dark and quiet. All three are in one sentence — the gap is the third word.", anchor: 12 },
+        { n: 40, type: "text", label: "The lecturer calls sleep the cheapest form of ______.", a: ["medicine"], trap: "The closing line: sleep is 'the cheapest form of medicine'. 'Therapy' is close in meaning but not the word used.", anchor: 13 }
+      ],
+      segments: [
+        { t: "announce", text: "Now turn to Section 4." },
+        { t: "instruct", text: "You will hear a lecture about the science of sleep. Before you listen, you have some time to look at Questions 31 to 40." },
+        { t: "pause", sec: 35 },
+        { t: "instruct", text: "Now listen carefully and answer Questions 31 to 40." },
+        { t: "speech", sp: "m", text: "Sleep is controlled by a biological clock inside the brain — not an alarm clock, whatever students may wish." },
+        { t: "speech", sp: "m", text: "During deep sleep, the brain does its filing: it moves the day's memories into long-term storage." },
+        { t: "speech", sp: "m", text: "Later in the night comes REM sleep — rapid eye movement — and this is when most dreams happen." },
+        { t: "speech", sp: "m", text: "Teenagers are not lazy: their bodies release the hormone melatonin later in the evening, so they naturally fall asleep later." },
+        { t: "speech", sp: "m", text: "Ordinary lamps have a weak effect, but light from screens — phones and tablets — can delay sleep by a full hour." },
+        { t: "speech", sp: "m", text: "A full sleep cycle lasts ninety minutes, but a short afternoon nap should last no more than twenty minutes, or you wake feeling worse." },
+        { t: "speech", sp: "m", text: "People who work at night have a higher risk of health problems — heart disease is one example among several." },
+        { t: "speech", sp: "m", text: "Caffeine within one hour of bed is a mistake, of course. Exercise helps sleep greatly — but not within three hours of bedtime." },
+        { t: "speech", sp: "m", text: "Keep the bedroom cool, dark and quiet." },
+        { t: "speech", sp: "m", text: "I end with this: sleep is the cheapest form of medicine we have. Thank you." },
+        { t: "announce", text: "That is the end of Section 4. You now have some time to check all your answers." },
+        { t: "pause", sec: 30 }
+      ]
+    }
+  ]
+};
+
+/* ================= IDP-STYLE LISTENING 1 (original) ================= */
+const LISTENING_IDP_1 = {
+  id: "listening-idp-1",
+  title: "Listening Test 1",
+  sections: [
+    {
+      no: 1, range: [1, 10], title: "Joining a gym",
+      groups: [
+        { range: [1, 4], type: "mcq", instr: "Choose the correct answer." },
+        { range: [5, 10], type: "text", instr: "Complete the membership details below. Write ONE WORD AND/OR A NUMBER for each answer.", formTitle: "FitLife Gym — New Member Form" }
+      ],
+      questions: [
+        { n: 1, type: "mcq", q: "Jack wants to join the gym mainly to", opts: ["train for a marathon.", "recover from an injury.", "get fit for his wedding."], a: 1, trap: "The marathon is his brother's goal and the wedding is next year. Jack is recovering from a knee injury — his own reason.", anchor: 4 },
+        { n: 2, type: "mcq", q: "The gym opens at", opts: ["5 a.m.", "6 a.m.", "7 a.m."], a: 1, trap: "The pool opens at 7 and the café at 5 was the OLD time. The gym itself opens at 6.", anchor: 5 },
+        { n: 3, type: "mcq", q: "A standard membership costs", opts: ["£25 a month.", "£30 a month.", "£40 a month."], a: 1, trap: "£25 is the student rate and £40 is premium. Standard is £30.", anchor: 6 },
+        { n: 4, type: "mcq", q: "Jack's first session will be", opts: ["a fitness test.", "a swimming lesson.", "a yoga class."], a: 0, trap: "Yoga is what he wants later; every new member starts with a fitness test.", anchor: 7 },
+        { n: 5, type: "text", label: "Full name:", a: ["jack moriarty", "moriarty"], trap: "Moriarty is spelled M-O-R-I-A-R-T-Y — listen to the spelling, not your guess.", anchor: 8 },
+        { n: 6, type: "text", label: "Membership starts on:", a: ["monday"], trap: "He joins on Friday but the membership starts on Monday — joining day vs start day.", anchor: 9 },
+        { n: 7, type: "text", label: "Locker key deposit (£):", a: ["10", "£10"], trap: "The towel hire is £2 and the guest pass £15. The locker key deposit is £10.", anchor: 10 },
+        { n: 8, type: "text", label: "Fitness test at ______ p.m.", a: ["4.30", "4:30"], trap: "Tests run at 3.30 and 5.30 too; Jack books 4.30 because of work.", anchor: 11 },
+        { n: 9, type: "text", label: "Bring a ______ and a water bottle.", a: ["towel"], trap: "Water bottle and towel are the two things to bring; trainers are worn, not brought separately in the list.", anchor: 12 },
+        { n: 10, type: "text", label: "Car park code:", a: ["4821"], trap: "The code is 4821. The membership number 4281 is said just before — two similar numbers, a classic trap.", anchor: 13 }
+      ],
+      segments: [
+        { t: "announce", text: "Now turn to Section 1." },
+        { t: "instruct", text: "You will hear a conversation between a man and a gym receptionist. Before you listen, you have some time to look at Questions 1 to 10." },
+        { t: "pause", sec: 35 },
+        { t: "instruct", text: "Now listen carefully and answer Questions 1 to 10." },
+        { t: "speech", sp: "f", text: "FitLife Gym, how can I help?" },
+        { t: "speech", sp: "m", text: "I would like to join. My brother is training for a marathon, but I am recovering from a knee injury, so I need gentle exercise. My wedding is next year, but that is not the reason." },
+        { t: "speech", sp: "f", text: "We can help with that. The café opens at five — that was the old time, it is six now, like the gym. The gym opens at six in the morning; the pool opens later, at seven." },
+        { t: "speech", sp: "m", text: "What are the prices?" },
+        { t: "speech", sp: "f", text: "Students pay twenty-five pounds a month, premium is forty, and standard membership is thirty pounds a month." },
+        { t: "speech", sp: "m", text: "Standard, please. I would love to try yoga." },
+        { t: "speech", sp: "f", text: "Yoga can come later — every new member starts with a fitness test. Your name, please?" },
+        { t: "speech", sp: "m", text: "Jack Moriarty. M, O, R, I, A, R, T, Y." },
+        { t: "speech", sp: "f", text: "You are joining today, Friday, and your membership starts on Monday. Towel hire is two pounds, a guest pass is fifteen, and the locker key deposit is ten pounds." },
+        { t: "speech", sp: "m", text: "When is my fitness test? I work until four." },
+        { t: "speech", sp: "f", text: "Tests are at three thirty, four thirty and five thirty. Let us book four thirty." },
+        { t: "speech", sp: "m", text: "What should I bring?" },
+        { t: "speech", sp: "f", text: "A towel and a water bottle. And for the car park: your membership number is 4281, but the car park code is different — 4821." },
+        { t: "announce", text: "That is the end of Section 1. You now have some time to check your answers." },
+        { t: "pause", sec: 30 }
+      ]
+    },
+    {
+      no: 2, range: [11, 20], title: "A talk about a food festival",
+      groups: [
+        { range: [11, 15], type: "mcq", instr: "Choose the correct answer." },
+        { range: [16, 20], type: "match", instr: "Which stall is in each place? Choose A (by the entrance), B (by the stage) or C (by the river) next to Questions 16–20." }
+      ],
+      questions: [
+        { n: 11, type: "mcq", q: "The festival lasts", opts: ["one day.", "two days.", "three days."], a: 2, trap: "It began as a one-day event and the market runs two days. The festival itself is now three days.", anchor: 4 },
+        { n: 12, type: "mcq", q: "Entry to the festival is", opts: ["free.", "£3.", "£5."], a: 0, trap: "Parking is £3 and the programme is £5 — but entry itself is free.", anchor: 5 },
+        { n: 13, type: "mcq", q: "The cooking competition is judged by", opts: ["local chefs.", "the mayor.", "festival visitors."], a: 0, trap: "The mayor opens the festival and visitors vote for a different prize. The cooking competition is judged by local chefs.", anchor: 6 },
+        { n: 14, type: "mcq", q: "The children's area closes at", opts: ["4 p.m.", "5 p.m.", "6 p.m."], a: 1, trap: "The festival closes at 6 and the last bus is at 4. The children's area closes at 5.", anchor: 7 },
+        { n: 15, type: "mcq", q: "Visitors should note that the stalls", opts: ["take cards only.", "take cash only.", "take both cash and cards."], a: 1, trap: "Surprising but stated: the stalls take cash only — the card machine belongs to the ticket office story from last year.", anchor: 8 },
+        { n: 16, type: "match", q: "The bread stall", opts: ["by the entrance", "by the stage", "by the river"], a: 0, trap: "Bread is by the entrance, so visitors can buy it on their way in — and out.", anchor: 10 },
+        { n: 17, type: "match", q: "The ice-cream stall", opts: ["by the entrance", "by the stage", "by the river"], a: 2, trap: "Ice cream is by the river, near the picnic tables — not by the stage, where the noise is.", anchor: 10 },
+        { n: 18, type: "match", q: "The cheese stall", opts: ["by the entrance", "by the stage", "by the river"], a: 1, trap: "Cheese is by the stage this year; it was by the river last year. Year-to-year changes are classic traps.", anchor: 11 },
+        { n: 19, type: "match", q: "The fruit stall", opts: ["by the entrance", "by the stage", "by the river"], a: 0, trap: "Fruit is also by the entrance, next to the bread stall.", anchor: 11 },
+        { n: 20, type: "match", q: "The coffee stall", opts: ["by the entrance", "by the stage", "by the river"], a: 1, trap: "Coffee is by the stage, for the music crowds in the evening.", anchor: 12 }
+      ],
+      segments: [
+        { t: "announce", text: "Now turn to Section 2." },
+        { t: "instruct", text: "You will hear a talk about a food festival. Before you listen, you have some time to look at Questions 11 to 20." },
+        { t: "pause", sec: 35 },
+        { t: "instruct", text: "Now listen carefully and answer Questions 11 to 20." },
+        { t: "speech", sp: "f", text: "Welcome to the Riverside Food Festival. We began as a one-day event; the farmers' market still runs for two days, but the festival itself now lasts three days." },
+        { t: "speech", sp: "f", text: "Entry is completely free. Parking costs three pounds, and the printed programme is five pounds." },
+        { t: "speech", sp: "f", text: "The mayor will open the festival, and visitors can vote for the best-decorated stall. But the cooking competition is judged by local chefs." },
+        { t: "speech", sp: "f", text: "The last bus leaves at four, the children's area closes at five, and the festival closes at six." },
+        { t: "speech", sp: "f", text: "One important note: our stalls take cash only this year, so please bring coins and notes." },
+        { t: "instruct", text: "Now, where to find the stalls." },
+        { t: "speech", sp: "f", text: "By the entrance you will find the bread stall and the fruit stall side by side. Down by the river, near the picnic tables, is the ice-cream stall." },
+        { t: "speech", sp: "f", text: "The cheese stall has moved — it was by the river last year, but this year it is by the stage, together with the coffee stall, which serves the evening music crowds." },
+        { t: "announce", text: "That is the end of Section 2. You now have some time to check your answers." },
+        { t: "pause", sec: 30 }
+      ]
+    },
+    {
+      no: 3, range: [21, 30], title: "Students plan a charity run",
+      groups: [
+        { range: [21, 25], type: "mcq", instr: "Choose the correct answer." },
+        { range: [26, 30], type: "match", instr: "Who is responsible for each job? Choose A (Sam), B (Ruth) or C (their teacher) next to Questions 26–30." }
+      ],
+      questions: [
+        { n: 21, type: "mcq", q: "The run will raise money for", opts: ["the school library.", "a children's hospital.", "an animal shelter."], a: 1, trap: "Last year was the animal shelter and the library is next year's plan. This year: a children's hospital.", anchor: 4 },
+        { n: 22, type: "mcq", q: "The run is", opts: ["3 kilometres.", "5 kilometres.", "10 kilometres."], a: 1, trap: "The teachers' race is 3k and the city marathon is 10k. The charity run is 5 kilometres.", anchor: 5 },
+        { n: 23, type: "mcq", q: "Each runner must raise at least", opts: ["£20.", "£30.", "£50."], a: 0, trap: "£50 is the team target per class and £30 was last year's amount. This year the minimum is £20.", anchor: 6 },
+        { n: 24, type: "mcq", q: "The run takes place in", opts: ["the school field.", "the city park.", "the sports stadium."], a: 1, trap: "Training is on the school field and the finish-line photo is at the stadium gates. The run itself is in the city park.", anchor: 7 },
+        { n: 25, type: "mcq", q: "If it rains, the run will", opts: ["be cancelled.", "move indoors.", "still go ahead."], a: 2, trap: "Only lightning cancels. Rain means the run still goes ahead — bring a jacket.", anchor: 8 },
+        { n: 26, type: "match", q: "Designing the poster", opts: ["Sam", "Ruth", "their teacher"], a: 1, trap: "Ruth designs the poster — she is the artist. Sam only prints it.", anchor: 10 },
+        { n: 27, type: "match", q: "Collecting the money", opts: ["Sam", "Ruth", "their teacher"], a: 2, trap: "Money is handled by the teacher, for safety. The students only record the amounts.", anchor: 10 },
+        { n: 28, type: "match", q: "Booking the park", opts: ["Sam", "Ruth", "their teacher"], a: 0, trap: "Sam books the park because his father works at the council office.", anchor: 11 },
+        { n: 29, type: "match", q: "Buying the drinks", opts: ["Sam", "Ruth", "their teacher"], a: 0, trap: "Sam buys drinks with the class fund; Ruth brings cups from home — cups vs drinks.", anchor: 11 },
+        { n: 30, type: "match", q: "Taking photographs", opts: ["Sam", "Ruth", "their teacher"], a: 1, trap: "Ruth takes the photographs — she has the good camera. Her second job in the list.", anchor: 12 }
+      ],
+      segments: [
+        { t: "announce", text: "Now turn to Section 3." },
+        { t: "instruct", text: "You will hear two students, Sam and Ruth, planning a charity run. Before you listen, you have some time to look at Questions 21 to 30." },
+        { t: "pause", sec: 35 },
+        { t: "instruct", text: "Now listen carefully and answer Questions 21 to 30." },
+        { t: "speech", sp: "m2", text: "Our charity run this year is for a children's hospital. Last year we ran for the animal shelter, and the library is next year's plan." },
+        { t: "speech", sp: "f2", text: "And it is five kilometres — not the teachers' three-kilometre race, and not the ten-kilometre city marathon." },
+        { t: "speech", sp: "m2", text: "Each class has a team target of fifty pounds, but each runner must raise at least twenty pounds. Last year it was thirty." },
+        { t: "speech", sp: "f2", text: "We train on the school field, and the finish photos are at the stadium gates — but the run itself is in the city park." },
+        { t: "speech", sp: "m2", text: "And if it rains? Only lightning cancels the run. Rain means we still go ahead — bring a jacket." },
+        { t: "speech", sp: "f2", text: "Jobs, then. I will design the poster — Sam, you can print it. Our teacher will collect the money, for safety; we only record the amounts." },
+        { t: "speech", sp: "m2", text: "I will book the park — my father works at the council office. And I will buy the drinks with the class fund." },
+        { t: "speech", sp: "f2", text: "I will bring the cups from home, and I will take the photographs — I have the good camera." },
+        { t: "announce", text: "That is the end of Section 3. You now have some time to check your answers." },
+        { t: "pause", sec: 30 }
+      ]
+    },
+    {
+      no: 4, range: [31, 40], title: "Lecture: Volcanoes",
+      groups: [
+        { range: [31, 40], type: "text", instr: "Complete the notes below. Write ONE WORD ONLY for each answer.", formTitle: "Volcanoes — Lecture Notes" }
+      ],
+      questions: [
+        { n: 31, type: "text", label: "Most volcanoes are found around the edge of the ______ Ocean.", a: ["pacific"], trap: "The 'Ring of Fire' circles the Pacific Ocean. The Atlantic has famous islands, but the ring belongs to the Pacific.", anchor: 4 },
+        { n: 32, type: "text", label: "Liquid rock below the surface is called ______.", a: ["magma"], trap: "Below ground it is magma; above ground it becomes lava. The note says 'below the surface' — that one word decides it.", anchor: 5 },
+        { n: 33, type: "text", label: "When magma reaches the surface, it is called ______.", a: ["lava"], trap: "The mirror of Question 32: on the surface, the name changes to lava.", anchor: 5 },
+        { n: 34, type: "text", label: "The largest volcano on Earth is Mauna Loa in ______.", a: ["hawaii"], trap: "Mauna Loa is in Hawaii. Iceland is the lecture's other famous volcanic place — match the volcano to its home.", anchor: 6 },
+        { n: 35, type: "text", label: "Volcanic ash can make soil very ______ for farming.", a: ["rich", "fertile", "good"], trap: "Ash makes soil rich — that is why people farm near volcanoes despite the danger.", anchor: 7 },
+        { n: 36, type: "text", label: "Scientists measure tiny movements in the ______ to predict eruptions.", a: ["ground"], trap: "They measure the ground swelling and moving. Gas is also measured, but the note's word 'movements' points to the ground.", anchor: 8 },
+        { n: 37, type: "text", label: "The eruption of Mount St Helens happened in ______.", a: ["1980"], trap: "1980 is St Helens; 2010 is the Icelandic eruption that stopped flights. Two eruptions, two dates.", anchor: 9 },
+        { n: 38, type: "text", label: "The Icelandic ash cloud stopped ______ across Europe.", a: ["flights", "planes", "air travel"], trap: "The ash stopped flights. Trains and ferries carried MORE people because of it — the opposite effect.", anchor: 10 },
+        { n: 39, type: "text", label: "Some homes in Iceland are heated by volcanic ______.", a: ["energy", "heat", "steam"], trap: "Geothermal energy heats the homes. The lecture's phrase is 'volcanic energy' in the notes' wording — listen for 'heat their homes with energy from below the ground'.", anchor: 11 },
+        { n: 40, type: "text", label: "The lecturer calls volcanoes 'dangerous ______'.", a: ["neighbours"], trap: "The closing metaphor: volcanoes are 'dangerous neighbours' — people live beside them because of the benefits.", anchor: 12 }
+      ],
+      segments: [
+        { t: "announce", text: "Now turn to Section 4." },
+        { t: "instruct", text: "You will hear a lecture about volcanoes. Before you listen, you have some time to look at Questions 31 to 40." },
+        { t: "pause", sec: 35 },
+        { t: "instruct", text: "Now listen carefully and answer Questions 31 to 40." },
+        { t: "speech", sp: "m", text: "Most of the world's volcanoes are found around the edge of the Pacific Ocean — the famous Ring of Fire." },
+        { t: "speech", sp: "m", text: "Deep below a volcano is liquid rock. While it is below the surface, we call it magma. The moment it reaches the surface, its name changes: it becomes lava." },
+        { t: "speech", sp: "m", text: "The largest volcano on Earth is Mauna Loa, in Hawaii. Iceland, our other example today, has smaller but very active volcanoes." },
+        { t: "speech", sp: "m", text: "Why do people live near volcanoes? Because volcanic ash, over time, makes soil very rich for farming." },
+        { t: "speech", sp: "m", text: "To predict eruptions, scientists measure gases, and they measure tiny movements in the ground as it swells." },
+        { t: "speech", sp: "m", text: "The eruption of Mount St Helens, in America, happened in 1980." },
+        { t: "speech", sp: "m", text: "Thirty years later, in 2010, an eruption in Iceland sent ash across Europe and stopped flights for days — trains and ferries had never been busier." },
+        { t: "speech", sp: "m", text: "In Iceland, many homes are heated with energy from below the ground — volcanic energy, clean and cheap." },
+        { t: "speech", sp: "m", text: "So we live beside volcanoes, farm beside them, and take their energy — they are, in the end, our dangerous neighbours." },
+        { t: "announce", text: "That is the end of Section 4. You now have some time to check all your answers." },
+        { t: "pause", sec: 30 }
       ]
     }
   ]
