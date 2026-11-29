@@ -35,7 +35,33 @@
   .msg.you { background: #eef3ee; align-self: flex-end; }
   .msg.you .who { color: #2e7d46; }
   .empty { color: rgba(27,27,35,.55); font-size: 14px; }
-  #report { font-size: 14.5px; line-height: 1.65; white-space: pre-wrap; }
+  #report { font-size: 14.5px; line-height: 1.65; margin-top: 14px; }
+  .bandrow { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+  .bandbig { width: 96px; height: 96px; border-radius: 50%; background: #E31E24; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; flex: none; }
+  .bandbig .n { font-size: 34px; font-weight: 800; line-height: 1; }
+  .bandbig .t { font-size: 10.5px; font-weight: 700; letter-spacing: .6px; margin-top: 3px; }
+  .repsec { margin-top: 20px; }
+  .repsec h3 { font-size: 15px; margin-bottom: 9px; }
+  .critgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (max-width: 560px) { .critgrid { grid-template-columns: 1fr; } }
+  .crit { border: 1px solid rgba(27,27,35,.15); border-radius: 11px; padding: 12px 13px; }
+  .crit .cn { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .4px; color: rgba(27,27,35,.65); }
+  .crit .cb { display: inline-block; background: #E31E24; color: #fff; font-weight: 800; border-radius: 20px; padding: 2px 11px; font-size: 14px; margin: 6px 0; }
+  .crit .cc { font-size: 13.5px; line-height: 1.55; color: rgba(27,27,35,.85); }
+  table.mk { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  table.mk th, table.mk td { border: 1px solid rgba(27,27,35,.16); padding: 8px 10px; text-align: left; vertical-align: top; line-height: 1.5; }
+  table.mk th { background: #faf5ec; font-size: 12px; text-transform: uppercase; letter-spacing: .4px; }
+  table.mk td.said { color: #b00020; }
+  table.mk td.fix { color: #1e7a34; font-weight: 600; }
+  ul.tick { list-style: none; }
+  ul.tick li { padding: 4px 0 4px 24px; position: relative; font-size: 14px; line-height: 1.55; }
+  ul.tick li::before { content: "✓"; position: absolute; left: 2px; color: #1faa55; font-weight: 800; }
+  ol.prac li { margin: 0 0 6px 18px; font-size: 14px; line-height: 1.55; }
+  .partrow { display: flex; gap: 10px; padding: 8px 0; border-bottom: 1px dashed rgba(27,27,35,.15); font-size: 14px; line-height: 1.55; }
+  .partrow:last-child { border-bottom: none; }
+  .parttag { flex: none; background: #1b1b23; color: #fff; font-size: 11px; font-weight: 800; border-radius: 6px; padding: 3px 8px; height: fit-content; letter-spacing: .4px; }
+  .qalist { display: flex; flex-direction: column; gap: 10px; }
+  @media print { .noprint { display: none !important; } body { padding: 0; background: #fff; } .card { box-shadow: none; border: none; } }
   .note { font-size: 13px; color: rgba(27,27,35,.65); line-height: 1.55; margin-top: 10px; }
   [hidden] { display: none !important; }
 </style>
@@ -45,7 +71,7 @@
   <h1>AI Speaking Test <span>Demo</span></h1>
   <p class="sub">This is a short demo of the real-time AI examiner. The examiner will ask you questions out loud, listen to your answers, repeat a question if you ask, and give you a band score with your mistakes at the end. Use headphones for the best result.</p>
 
-  <div class="card">
+  <div class="card noprint">
     <h2>Step 1 - Your Gemini API key</h2>
     <label for="apikey">API key (stays only in your browser)</label>
     <input type="password" id="apikey" placeholder="Paste your Google AI Studio API key here" autocomplete="off">
@@ -61,7 +87,7 @@
     <p class="note">Demo note: the key is stored only in this browser on this device. It is never sent anywhere except to Google. The real website version will keep the key safely on the server.</p>
   </div>
 
-  <div class="card">
+  <div class="card noprint">
     <h2>Step 2 - Start the test</h2>
     <div class="row">
       <button class="btn-red" id="start" type="button">Start Speaking Test</button>
@@ -75,13 +101,16 @@
     <p class="note">During the test you can say "Please repeat the question" at any time, and you can start speaking while the examiner is talking - the examiner will stop and listen.</p>
   </div>
 
-  <div class="card">
+  <div class="card noprint">
     <h2>Live conversation</h2>
     <div id="transcript"><p class="empty">Nothing yet. Start the test and the conversation will appear here, word by word.</p></div>
   </div>
 
   <div class="card" id="reportcard" hidden>
-    <h2>Your report</h2>
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+      <h2 style="margin-bottom:0;">Your detailed report</h2>
+      <button class="btn-line noprint" id="printreport" type="button" hidden>Print / Save PDF</button>
+    </div>
     <div id="report"></div>
   </div>
 </div>

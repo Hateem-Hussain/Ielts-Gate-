@@ -28,8 +28,7 @@ const EXAMINER = [
 let ws = null, micCtx = null, playCtx = null, micStream = null, micNode = null;
 let playNextTime = 0, playSources = [];
 let curExaminerEl = null, curYouEl = null;
-let reportMode = false;
-const qaLog = []; // {who, text} committed turns, for the on-screen report
+const qaLog = []; // {who, text} committed turns, for the report
 
 function setStatus(cls, text) {
   statusBox.className = cls;
@@ -52,9 +51,6 @@ function bubble(who) {
 function addToBubble(el, text) {
   el.childNodes[1].textContent += text;
   transcriptBox.scrollTop = transcriptBox.scrollHeight;
-  if (reportMode && el.classList.contains("examiner")) {
-    reportBox.textContent += text;
-  }
 }
 
 function commitBubble(who, el) {
@@ -152,7 +148,8 @@ async function startTest() {
   transcriptBox.innerHTML = "";
   qaLog.length = 0;
   reportCard.hidden = true;
-  reportBox.textContent = "";
+  reportBox.innerHTML = "";
+  $("printreport").hidden = true;
 
   try {
     micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
@@ -240,25 +237,177 @@ async function startTest() {
   };
 }
 
-function finishTest() {
-  if (!ws || ws.readyState !== WebSocket.OPEN) return;
-  finishBtn.disabled = true;
-  setStatus("on", "Making your report...");
+/* ---------- the report ----------
+   The report is NOT spoken by the live examiner. It is written by the
+   text model (gemini-3.8-flash) from the test transcript, returned as
+   JSON, and rendered below as a proper formatted report. */
+
+function h(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text != null) e.textContent = text;
+  return e;
+}
+
+async function fetchReportData() {
+  const key = keyInput.value.trim();
   const history = qaLog.map((q) => (q.who === "Examiner" ? "EXAMINER: " : "STUDENT: ") + q.text).join("\n");
-  const prompt = "The speaking test is over. Now write the FINAL REPORT as plain text only, in this exact order:\n" +
-    "1) OVERALL BAND: one IELTS band score (for example 6.5).\n" +
-    "2) FOUR SCORES: Fluency and Coherence, Lexical Resource, Grammatical Range and Accuracy, Pronunciation - one band each.\n" +
-    "3) MAJOR MISTAKES: list the student's most important mistakes. For each one, write what the student said and the corrected version.\n" +
-    "4) WHAT TO PRACTISE: simple advice to fix those mistakes.\n" +
-    "Base everything only on this test transcript:\n" + history;
-  ws.send(JSON.stringify({
-    clientContent: { turns: [{ role: "user", parts: [{ text: prompt }] }], turnComplete: true }
-  }));
-  // The report text arrives as output transcription; collect it into the report box.
-  reportMode = true;
+  const prompt = [
+    "You are an expert IELTS Speaking examiner. A student just finished a speaking test. Below is the full transcript.",
+    "Assess the student ONLY on what they actually said in this transcript. Use the real IELTS band descriptors (bands can be whole or .5, for example 3.0 or 3.5).",
+    "Return ONLY a JSON object (no other text, no markdown) with exactly these keys:",
+    "overall_band: a number, the overall IELTS speaking band.",
+    "summary: a string, 2-3 sentences, an honest overall impression of the student's speaking.",
+    "criteria: an array of 4 objects, one for each of: Fluency and Coherence, Lexical Resource, Grammatical Range and Accuracy, Pronunciation. Each object: name (string), band (number), comment (2-3 sentences explaining the score, with a short example from the student's own answers where possible). For Pronunciation, judge from the transcription quality and word choice only, and say so in the comment.",
+    "part_notes: an object with part1, part2, part3 - each a string of 1-2 sentences about how the student did in that part. If the student did not reach a part, say that in that part's note.",
+    "strengths: an array of 3 to 5 short strings - things the student did well.",
+    "mistakes: an array of up to 8 objects for the most important mistakes. Each object: said (the student's exact words, short), correct (the corrected version), reason (a very short reason, for example: Missing verb).",
+    "practise: an array of 4 to 6 short, practical things the student should practise next, in simple English.",
+    "TRANSCRIPT:",
+    history
+  ].join("\n");
+  const res = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "x-goog-api-key": key },
+    body: JSON.stringify({
+      contents: [{ parts: [{ text: prompt }] }],
+      generationConfig: { responseMimeType: "application/json", temperature: 0.4 }
+    })
+  });
+  if (!res.ok) throw new Error("Google returned " + res.status);
+  const json = await res.json();
+  const text = json.candidates[0].content.parts.map((p) => p.text || "").join("");
+  return JSON.parse(text);
+}
+
+function renderReport(d) {
+  reportBox.innerHTML = "";
+  // Overall band + summary
+  const row = h("div", "bandrow");
+  const big = h("div", "bandbig");
+  big.appendChild(h("span", "n", d.overall_band != null ? String(d.overall_band) : "-"));
+  big.appendChild(h("span", "t", "OVERALL"));
+  row.appendChild(big);
+  const right = h("div");
+  right.style.flex = "1";
+  right.style.minWidth = "220px";
+  right.appendChild(h("h3", null, "Overall Band " + (d.overall_band != null ? d.overall_band : "-")));
+  const sum = h("p", null, d.summary || "");
+  sum.style.lineHeight = "1.6";
+  right.appendChild(sum);
+  row.appendChild(right);
+  reportBox.appendChild(row);
+  // The four criteria
+  if (Array.isArray(d.criteria) && d.criteria.length) {
+    const sec = h("div", "repsec");
+    sec.appendChild(h("h3", null, "The four scores"));
+    const grid = h("div", "critgrid");
+    for (const c of d.criteria) {
+      const box = h("div", "crit");
+      box.appendChild(h("div", "cn", c.name || ""));
+      box.appendChild(h("span", "cb", "Band " + (c.band != null ? c.band : "-")));
+      box.appendChild(h("div", "cc", c.comment || ""));
+      grid.appendChild(box);
+    }
+    sec.appendChild(grid);
+    reportBox.appendChild(sec);
+  }
+  // Part by part
+  if (d.part_notes) {
+    const sec = h("div", "repsec");
+    sec.appendChild(h("h3", null, "Part by part"));
+    const parts = [["PART 1", d.part_notes.part1], ["PART 2", d.part_notes.part2], ["PART 3", d.part_notes.part3]];
+    for (const [tag, note] of parts) {
+      if (!note) continue;
+      const r = h("div", "partrow");
+      r.appendChild(h("span", "parttag", tag));
+      r.appendChild(h("span", null, note));
+      sec.appendChild(r);
+    }
+    reportBox.appendChild(sec);
+  }
+  // Strengths
+  if (Array.isArray(d.strengths) && d.strengths.length) {
+    const sec = h("div", "repsec");
+    sec.appendChild(h("h3", null, "What you did well"));
+    const ul = h("ul", "tick");
+    for (const s of d.strengths) ul.appendChild(h("li", null, s));
+    sec.appendChild(ul);
+    reportBox.appendChild(sec);
+  }
+  // Mistakes table
+  if (Array.isArray(d.mistakes) && d.mistakes.length) {
+    const sec = h("div", "repsec");
+    sec.appendChild(h("h3", null, "Major mistakes and corrections"));
+    const table = h("table", "mk");
+    const thead = h("tr");
+    thead.appendChild(h("th", null, "You said"));
+    thead.appendChild(h("th", null, "Correct version"));
+    thead.appendChild(h("th", null, "Why"));
+    table.appendChild(thead);
+    for (const m of d.mistakes) {
+      const tr = h("tr");
+      tr.appendChild(h("td", "said", m.said || ""));
+      tr.appendChild(h("td", "fix", m.correct || ""));
+      tr.appendChild(h("td", null, m.reason || ""));
+      table.appendChild(tr);
+    }
+    sec.appendChild(table);
+    reportBox.appendChild(sec);
+  }
+  // What to practise
+  if (Array.isArray(d.practise) && d.practise.length) {
+    const sec = h("div", "repsec");
+    sec.appendChild(h("h3", null, "What to practise next"));
+    const ol = h("ol", "prac");
+    for (const s of d.practise) ol.appendChild(h("li", null, s));
+    sec.appendChild(ol);
+    reportBox.appendChild(sec);
+  }
+  // Full question-by-question record, exactly as transcribed in the test
+  if (qaLog.length) {
+    const sec = h("div", "repsec");
+    sec.appendChild(h("h3", null, "Your test - question by question"));
+    const list = h("div", "qalist");
+    for (const q of qaLog) {
+      const div = h("div", "msg " + (q.who === "Examiner" ? "examiner" : "you"));
+      div.appendChild(h("span", "who", q.who));
+      div.appendChild(document.createTextNode(q.text));
+      list.appendChild(div);
+    }
+    sec.appendChild(list);
+    reportBox.appendChild(sec);
+  }
+  $("printreport").hidden = false;
+}
+
+async function finishTest() {
+  commitBubble("Examiner", curExaminerEl);
+  commitBubble("You", curYouEl);
+  curExaminerEl = null;
+  curYouEl = null;
+  finishBtn.disabled = true;
+  // End the live session quietly - the written report is made separately.
+  if (ws) { ws.onclose = null; try { ws.close(); } catch (e) {} ws = null; }
+  stopMic();
+  stopPlayback();
+  if (playCtx) { playCtx.close(); playCtx = null; }
+  startBtn.disabled = false;
   reportCard.hidden = false;
-  reportBox.textContent = "";
+  reportBox.innerHTML = "";
+  reportBox.appendChild(h("p", "empty", "Making your detailed report..."));
+  setStatus("on", "Test ended - making your report...");
+  try {
+    const data = await fetchReportData();
+    renderReport(data);
+    setStatus("on", "Your report is ready below");
+  } catch (e) {
+    reportBox.innerHTML = "";
+    reportBox.appendChild(h("p", null, "The report could not be made just now (" + (e.message || e) + "). Please check your internet and try a short test again."));
+    setStatus("", "Report failed - please try again");
+  }
 }
 
 startBtn.addEventListener("click", startTest);
 finishBtn.addEventListener("click", finishTest);
+$("printreport").addEventListener("click", () => window.print());
