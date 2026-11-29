@@ -1,16 +1,227 @@
-.authwrap { min-height: calc(100vh - 190px); display: flex; align-items: flex-start; justify-content: center; padding: 48px 18px 60px; background: linear-gradient(180deg, #fdf3f3, #fff); }
-.authcard { background: #fff; border: 1px solid #e6c6c8; border-radius: 16px; box-shadow: 0 18px 44px rgba(20,33,61,.10); padding: 34px 34px 28px; width: 100%; max-width: 430px; }
-.authcard h1 { margin: 0 0 6px; color: #004643; font-size: 27px; }
-.authsub { color: #55647a; font-size: 14.5px; line-height: 1.55; margin: 0 0 18px; }
-.demonote { background: #fff6e0; border: 1px solid #ecd28a; color: #6d5510; border-radius: 8px; padding: 10px 12px; font-size: 13px; line-height: 1.5; margin-bottom: 16px; }
-.authtabs { display: flex; gap: 6px; margin-bottom: 20px; }
-.atab { flex: 1; padding: 10px 4px; border: 1.5px solid #d6dce4; background: #f0ede5; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 13.5px; color: #43536a; }
-.atab.active { background: #004643; color: #fff; border-color: #004643; }
-.aform label { display: block; font-size: 13.5px; font-weight: 600; color: #33404f; margin-bottom: 14px; }
-.aform input { display: block; width: 100%; margin-top: 6px; padding: 12px 13px; border: 1.5px solid #c6cdd6; border-radius: 8px; font-size: 15px; font-weight: 400; }
-.aform input:focus { outline: 2px solid #7fb3d5; border-color: #7fb3d5; }
-.btn.full { width: 100%; text-align: center; }
-.fineprint { color: #8d99ab; font-size: 13px; text-align: center; }
-.authmsg { margin-top: 16px; border-radius: 8px; padding: 11px 13px; font-size: 14px; line-height: 1.5; }
-.authmsg.ok { background: #eef8ee; border: 1px solid #a9d3a9; color: #245c24; }
-.authmsg.err { background: #fdeeee; border: 1px solid #e5a9a9; color: #8c1d1d; }
+/* Engnovate auth - sliding panel login / registration card.
+   Blue #5B8DEF panel slides between the two halves of a white card. */
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  font-family: "Poppins", "Segoe UI", Arial, sans-serif;
+  background: #e8ebf1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 16px 40px;
+  color: #22242a;
+}
+.backhome {
+  position: fixed;
+  top: 18px;
+  left: 22px;
+  color: #5b6472;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+}
+.backhome:hover { color: #5B8DEF; }
+.auth-shell { width: 100%; display: flex; flex-direction: column; align-items: center; }
+.demonote {
+  max-width: 850px;
+  width: 100%;
+  background: #fff6dd;
+  border: 1px solid #ecd28a;
+  color: #6d5510;
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-size: 13px;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+/* ---------- the card ---------- */
+.container {
+  position: relative;
+  width: 850px;
+  max-width: 100%;
+  height: 560px;
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 18px 45px rgba(31, 42, 68, .16);
+  overflow: hidden;
+}
+.form-box {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 44px;
+  transition: opacity .45s ease-in-out;
+  z-index: 1;
+}
+.form-box.register { left: 0; }
+.form-box.login { right: 0; opacity: 0; pointer-events: none; }
+.container.active .form-box.register { opacity: 0; pointer-events: none; }
+.container.active .form-box.login { opacity: 1; pointer-events: auto; }
+.form-box form { width: 100%; max-width: 340px; text-align: center; }
+.form-box h1 { font-size: 31px; font-weight: 700; margin: 0 0 26px; color: #22242a; }
+.form-sub { color: #8a8f98; font-size: 13.5px; margin: -14px 0 20px; }
+
+/* ---------- inputs ---------- */
+.input-box { position: relative; margin-bottom: 18px; }
+.input-box input {
+  width: 100%;
+  padding: 13px 46px 13px 16px;
+  background: #f0f1f5;
+  border: 1.5px solid transparent;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 14.5px;
+  color: #22242a;
+}
+.input-box input::placeholder { color: #9aa0ab; }
+.input-box input:focus { outline: none; border-color: #5B8DEF; background: #fff; }
+.input-box svg {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 19px;
+  height: 19px;
+  color: #8a8f98;
+  pointer-events: none;
+}
+
+/* ---------- buttons and socials ---------- */
+.btn-main {
+  width: 100%;
+  padding: 12px;
+  background: #5B8DEF;
+  color: #fff;
+  border: 0;
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  box-shadow: 0 10px 22px rgba(91, 141, 239, .35);
+  transition: background .2s ease, transform .15s ease;
+}
+.btn-main:hover { background: #4a7bdd; }
+.btn-main:active { transform: scale(.99); }
+.forgot-row { text-align: right; margin: -4px 0 16px; }
+.forgot-link {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #5B8DEF;
+  cursor: pointer;
+}
+.forgot-link:hover { text-decoration: underline; }
+.social-note { color: #8a8f98; font-size: 13px; margin: 20px 0 12px; }
+.socials { display: flex; gap: 12px; justify-content: center; }
+.social-btn {
+  width: 42px;
+  height: 42px;
+  background: #fff;
+  border: 1.5px solid #dfe3ea;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+.social-btn:hover { border-color: #5B8DEF; box-shadow: 0 4px 12px rgba(91, 141, 239, .18); }
+.social-btn img { display: block; }
+
+/* ---------- sliding blue panel ---------- */
+.panel {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 50%;
+  height: 100%;
+  background: #5B8DEF;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #fff;
+  border-radius: 150px 20px 20px 150px;
+  transition: transform .7s ease-in-out, border-radius .7s ease-in-out;
+}
+.container.active .panel {
+  transform: translateX(-100%);
+  border-radius: 20px 150px 150px 20px;
+}
+.panel-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 44px;
+  transition: opacity .35s ease-in-out, transform .7s ease-in-out;
+}
+.panel-text h1 { font-size: 33px; font-weight: 700; margin: 0 0 12px; }
+.panel-text p { margin: 0 0 24px; font-size: 15px; color: rgba(255, 255, 255, .92); }
+.panel-text.to-register { opacity: 0; transform: translateX(46px); pointer-events: none; }
+.container.active .panel-text.to-login { opacity: 0; transform: translateX(-46px); pointer-events: none; }
+.container.active .panel-text.to-register { opacity: 1; transform: translateX(0); pointer-events: auto; }
+.btn-outline {
+  background: transparent;
+  color: #fff;
+  border: 2px solid #fff;
+  border-radius: 9px;
+  padding: 10px 44px;
+  font: inherit;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background .2s ease;
+}
+.btn-outline:hover { background: rgba(255, 255, 255, .16); }
+
+/* ---------- message under the card ---------- */
+.authmsg {
+  margin-top: 18px;
+  max-width: 850px;
+  width: 100%;
+  text-align: center;
+  padding: 12px 18px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+.authmsg.ok { background: #e2f4e5; color: #1d6b2a; border: 1px solid #a9dcb2; }
+.authmsg.err { background: #fdeaea; color: #9c1f1f; border: 1px solid #f2b8b8; }
+
+/* ---------- mobile: stack vertically ---------- */
+@media (max-width: 720px) {
+  .container { height: auto; display: flex; flex-direction: column; }
+  .panel {
+    position: relative;
+    left: 0;
+    width: 100%;
+    height: auto;
+    min-height: 178px;
+    order: -1;
+    transform: none !important;
+    border-radius: 20px 20px 70px 70px !important;
+  }
+  .panel-text { position: static; padding: 30px 24px; }
+  .panel-text.to-register { display: none; }
+  .container.active .panel-text.to-login { display: none; }
+  .container.active .panel-text.to-register { display: flex; }
+  .form-box { position: relative; width: 100%; height: auto; padding: 34px 26px 42px; }
+  .form-box.login { display: none; opacity: 1; pointer-events: auto; }
+  .container.active .form-box.login { display: flex; }
+  .container.active .form-box.register { display: none; }
+}

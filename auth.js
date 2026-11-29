@@ -1,10 +1,17 @@
-// Engnovate auth - Supabase Auth (REST) when the publishable key is set in
-// config.js; otherwise a clearly-labelled demo mode using this browser only.
+// Engnovate auth - sliding panel login / registration card.
+// Supabase Auth (REST) when the publishable key is set in config.js;
+// otherwise a clearly-labelled demo mode using this browser only.
 "use strict";
 const CFG = window.ENGNOVATE_CONFIG || {};
 const LIVE = !!(CFG.SUPABASE_URL && CFG.SUPABASE_ANON_KEY);
 const $ = id => document.getElementById(id);
 if (!LIVE) $("demo-note").hidden = false;
+
+const container = $("container");
+function showLogin() { container.classList.add("active"); }
+function showRegister() { container.classList.remove("active"); }
+$("go-login").addEventListener("click", showLogin);
+$("go-register").addEventListener("click", showRegister);
 
 function msg(text, ok) {
   const m = $("auth-msg"); m.hidden = false; m.textContent = text;
@@ -17,23 +24,9 @@ function goNext() {
   location.href = next;
 }
 
-/* ---------- tabs ---------- */
-const TITLES = {
-  login: ["Welcome back", "Login to continue your mock tests. Tests are only available to registered students."],
-  signup: ["Create your free account", "Sign up once - then every attempt, score and review is saved to your account."],
-  forgot: ["Reset your password", "Enter your account email and we will send you a reset link."]
-};
-function showTab(name) {
-  ["login", "signup", "forgot"].forEach(t => {
-    $("tab-" + t).classList.toggle("active", t === name);
-    $("form-" + t).hidden = t !== name;
-  });
-  $("form-reset").hidden = true;
-  $("auth-title").textContent = TITLES[name][0];
-  $("auth-sub").textContent = TITLES[name][1];
-  $("auth-msg").hidden = true;
-}
-["login", "signup", "forgot"].forEach(t => $("tab-" + t).addEventListener("click", () => showTab(t)));
+document.querySelectorAll(".social-btn").forEach(b => b.addEventListener("click", () => {
+  msg(b.dataset.social + " login is coming soon - please use your email for now.", false);
+}));
 
 /* ---------- Supabase REST helpers ---------- */
 async function sb(path, body, token) {
@@ -55,10 +48,11 @@ async function sb(path, body, token) {
 const demoUsers = () => JSON.parse(localStorage.getItem("engnovate_demo_users") || "{}");
 function demoSave(u) { localStorage.setItem("engnovate_demo_users", JSON.stringify(u)); }
 
-/* ---------- sign up ---------- */
+/* ---------- register ---------- */
 $("form-signup").addEventListener("submit", async e => {
   e.preventDefault();
   const name = $("su-name").value.trim(), email = $("su-email").value.trim().toLowerCase(), pass = $("su-pass").value;
+  if (!name || !email || pass.length < 6) { msg("Please fill all fields - the password needs at least 6 characters.", false); return; }
   try {
     if (LIVE) {
       const d = await sb("/auth/v1/signup", { email, password: pass, data: { full_name: name } });
@@ -76,17 +70,25 @@ $("form-signup").addEventListener("submit", async e => {
   } catch (err) { msg(err.message, false); }
 });
 
-/* ---------- login ---------- */
+/* ---------- login (username or email) ---------- */
 $("form-login").addEventListener("submit", async e => {
   e.preventDefault();
-  const email = $("li-email").value.trim().toLowerCase(), pass = $("li-pass").value;
+  const idf = $("li-user").value.trim(), pass = $("li-pass").value;
   try {
+    let email = idf.toLowerCase();
+    if (!email.includes("@")) {
+      if (LIVE) throw new Error("Please enter your account email to login.");
+      const u = demoUsers();
+      const found = Object.keys(u).find(k => (u[k].name || "").toLowerCase() === email);
+      if (!found) throw new Error("Username or password is not correct.");
+      email = found;
+    }
     if (LIVE) {
       const d = await sb("/auth/v1/token?grant_type=password", { email, password: pass });
       setSession({ access_token: d.access_token, refresh_token: d.refresh_token, user: { id: d.user.id, email, name: (d.user.user_metadata || {}).full_name || "" } });
     } else {
       const u = demoUsers();
-      if (!u[email] || u[email].pass !== pass) throw new Error("Email or password is not correct.");
+      if (!u[email] || u[email].pass !== pass) throw new Error("Username or password is not correct.");
       setSession({ demo: true, user: { email, name: u[email].name } });
     }
     msg("Logged in - taking you to your tests...", true);
@@ -95,6 +97,14 @@ $("form-login").addEventListener("submit", async e => {
 });
 
 /* ---------- forgot / reset ---------- */
+$("forgot-link").addEventListener("click", () => {
+  $("form-login").hidden = true;
+  $("form-forgot").hidden = false;
+});
+$("back-to-login").addEventListener("click", () => {
+  $("form-forgot").hidden = true;
+  $("form-login").hidden = false;
+});
 $("form-forgot").addEventListener("submit", async e => {
   e.preventDefault();
   const email = $("fp-email").value.trim().toLowerCase();
@@ -114,10 +124,10 @@ $("form-forgot").addEventListener("submit", async e => {
 (function () {
   const h = new URLSearchParams(location.hash.replace(/^#/, ""));
   if (h.get("type") === "recovery" && h.get("access_token")) {
-    ["login", "signup", "forgot"].forEach(t => { $("tab-" + t).classList.remove("active"); $("form-" + t).hidden = true; });
+    showLogin();
+    $("form-login").hidden = true;
+    $("form-forgot").hidden = true;
     $("form-reset").hidden = false;
-    $("auth-title").textContent = "Set a new password";
-    $("auth-sub").textContent = "Choose a new password for your account.";
     $("form-reset").addEventListener("submit", async e => {
       e.preventDefault();
       try {
@@ -128,7 +138,7 @@ $("form-forgot").addEventListener("submit", async e => {
         });
         if (!res.ok) throw new Error("Could not save the new password. The link may have expired - request a new one.");
         msg("Password updated. You can now login.", true);
-        setTimeout(() => showTab("login"), 900);
+        setTimeout(() => { $("form-reset").hidden = true; $("form-login").hidden = false; }, 900);
       } catch (err) { msg(err.message, false); }
     });
   }
