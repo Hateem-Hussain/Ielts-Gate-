@@ -20,7 +20,7 @@
     <a href="blog.html">Blog</a>
     <a href="index.html#contact">Contact Us</a>
   </nav>
-  <div class="navauth"><a class="btn ghost" href="progress.html">My Progress</a></div>
+  <div class="navauth"><a class="btn ghost" href="auth.html">Login</a><a class="btn solid" href="auth.html">Sign Up Free</a></div>
 </header>
 
 <main class="testwrap">
@@ -42,10 +42,20 @@
       <option value="done">Completed</option>
       <option value="not">Not attempted</option>
     </select>
+    <select id="f-type" aria-label="Filter by question type"><option value="">All question types</option></select>
   </div>
 
   <div id="sections"></div>
 </main>
+
+<!-- Score panel -->
+<div id="scorepanel" class="modal" hidden>
+  <div class="modalcard">
+    <button class="modalx" id="sc-close">✕</button>
+    <h3 id="sc-title">Your Score</h3>
+    <div id="sc-body"></div>
+  </div>
+</div>
 
 <!-- Part practice panel -->
 <div id="partpanel" class="modal" hidden>
@@ -61,5 +71,6 @@
 </footer>
 <script src="data.js"></script>
 <script src="tests.js"></script>
+<script src="nav-auth.js"></script>
 </body>
 </html>

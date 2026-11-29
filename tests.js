@@ -40,30 +40,73 @@ function statsFor(id) {
   const best = Math.max(...list.map(a => a.correct));
   return { last, best, count: list.length };
 }
+function groupsOf(id) {
+  const t = CONTENT[id];
+  if (!t) return [];
+  return (t.sections || t.passages || []).flatMap(p => p.groups || []);
+}
+function testTypes(id) {
+  const cat = CATALOGUE.find(c => c.id === id) || {};
+  return new Set(groupsOf(id).map(g => groupLabel(cat.module || module_, g)));
+}
+function firstRangeForType(id, label) {
+  const cat = CATALOGUE.find(c => c.id === id) || {};
+  const g = groupsOf(id).find(g => groupLabel(cat.module || module_, g) === label);
+  return g ? g.range : null;
+}
 function matchesFilters(c) {
-  const q = $("#f-search").value.toLowerCase(), book = $("#f-book").value, st = $("#f-status").value;
+  const q = $("#f-search").value.toLowerCase(), book = $("#f-book").value, st = $("#f-status").value, ty = $("#f-type").value;
   return (!q || (c.title + " " + c.provider + " " + c.book).toLowerCase().includes(q))
     && (!book || (c.book || c.provider) === book)
-    && (!st || (st === "done" ? !!statsFor(c.id) : !statsFor(c.id)));
+    && (!st || (st === "done" ? !!statsFor(c.id) : !statsFor(c.id)))
+    && (!ty || testTypes(c.id).has(ty));
 }
 function cardHTML(c) {
   const st = statsFor(c.id);
   const status = c.inProduction
     ? `<span class="badge2">In production - content being prepared</span>`
-    : st ? `<div class="statusline">Last score: <b>${st.last.correct}/${st.last.total}</b> · Band: <b>${st.last.band ? st.last.band.toFixed(1) : "-"}</b><br>Attempts: <b>${st.count}</b> · Best score: <b>${st.best}/${st.last.total}</b><br>Last attempt: ${new Date(st.last.submitted_at).toLocaleDateString()}</div>`
-    : `<div class="statusline notatt">Not Attempted</div>`;
+    : st ? `<div class="scorerow"><div class="bandcircle">${st.last.band ? st.last.band.toFixed(1) : "-"}</div><div><span class="scorelbl">Latest band</span><button class="btn-score" data-score="${c.id}">View Score</button></div></div>`
+    : `<div class="scorerow"><div class="bandcircle empty">-</div><span class="notatt2">Not Attempted</span></div>`;
+  const ty = $("#f-type").value;
+  const typeBtn = ty && c.playable ? `<button class="btn-type" data-typeopen="${c.id}">Practice: ${ty}</button>` : "";
   return `<div class="tcard2">
     <h3>${c.title}</h3><div class="prov">${c.provider}${c.book ? " · " + c.book : ""} · ${module_ === "listening" ? "40 questions · 4 parts" : "40 questions · 3 passages"}</div>
     ${status}
     <div class="cardbtns">
       <button class="btn-main2" data-complete="${c.id}" ${c.playable ? "" : "disabled"}>Complete Test</button>
       <button class="btn-line2" data-parts="${c.id}" ${c.playable ? "" : "disabled"}>Specific Part Practice</button>
+      ${typeBtn}
     </div></div>`;
 }
 function wireCards(root) {
   root.querySelectorAll("[data-complete]").forEach(b => b.addEventListener("click", () => location.href = `exam.html?test=${b.dataset.complete}`));
   root.querySelectorAll("[data-parts]").forEach(b => b.addEventListener("click", () => openParts(b.dataset.parts)));
+  root.querySelectorAll("[data-score]").forEach(b => b.addEventListener("click", () => openScore(b.dataset.score)));
+  root.querySelectorAll("[data-typeopen]").forEach(b => b.addEventListener("click", () => {
+    const ty = $("#f-type").value;
+    const r = firstRangeForType(b.dataset.typeopen, ty);
+    if (r) window.open(`exam.html?test=${b.dataset.typeopen}&range=${r[0]}-${r[1]}`, "_blank");
+  }));
 }
+function openScore(id) {
+  const cat = CATALOGUE.find(c => c.id === id) || {};
+  const st = statsFor(id);
+  if (!st) return;
+  $("#sc-title").textContent = displayTitle(cat);
+  $("#sc-body").innerHTML = `<div class="sc-rows">
+      <div class="sc-row"><span>Last score</span><b>${st.last.correct}/${st.last.total}</b></div>
+      <div class="sc-row"><span>Band</span><b>${st.last.band ? st.last.band.toFixed(1) : "-"}</b></div>
+      <div class="sc-row"><span>Attempts</span><b>${st.count}</b></div>
+      <div class="sc-row"><span>Best score</span><b>${st.best}/${st.last.total}</b></div>
+      <div class="sc-row"><span>Last attempt</span><b>${new Date(st.last.submitted_at).toLocaleDateString()}</b></div>
+    </div>
+    <div class="sc-btns"><button class="btn-main2" id="sc-again">Practice Again</button><button class="btn-line2" id="sc-done">Close</button></div>`;
+  $("#sc-again").addEventListener("click", () => window.open(`exam.html?test=${id}`, "_blank"));
+  $("#sc-done").addEventListener("click", () => $("#scorepanel").hidden = true);
+  $("#scorepanel").hidden = false;
+}
+$("#sc-close").addEventListener("click", () => $("#scorepanel").hidden = true);
+$("#scorepanel").addEventListener("click", e => { if (e.target.id === "scorepanel") $("#scorepanel").hidden = true; });
 function render() {
   $("#page-title").textContent = (module_ === "listening" ? "Listening" : "Reading") + " Mock Tests";
   const books = [...new Set(CATALOGUE.filter(c => c.module === module_).map(c => c.book || c.provider))];
@@ -71,6 +114,12 @@ function render() {
   if (sel.dataset.ctx !== module_) {
     sel.dataset.ctx = module_;
     sel.innerHTML = `<option value="">All books / providers</option>` + books.map(b => `<option>${b}</option>`).join("");
+  }
+  const tsel = $("#f-type");
+  if (tsel.dataset.ctx !== module_) {
+    tsel.dataset.ctx = module_;
+    const types = [...new Set(CATALOGUE.filter(c => c.module === module_ && c.playable).flatMap(c => [...testTypes(c.id)]))].sort();
+    tsel.innerHTML = `<option value="">All question types</option>` + types.map(t => `<option>${t}</option>`).join("");
   }
   const wrap = $("#sections");
   if (providerOnly) {
@@ -146,7 +195,7 @@ $$(".mtab[data-module]").forEach(b => b.addEventListener("click", () => {
   $$(".mtab").forEach(x => x.classList.toggle("active", x === b));
   render();
 }));
-["f-search", "f-book", "f-status"].forEach(id => $("#" + id).addEventListener("input", render));
+["f-search", "f-book", "f-status", "f-type"].forEach(id => $("#" + id).addEventListener("input", render));
 $$(".mtab").forEach(x => x.classList.toggle("active", x.dataset.module === module_));
 const q0 = params.get("q"); if (q0) $("#f-search").value = q0;
 render();

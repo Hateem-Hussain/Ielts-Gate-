@@ -68,6 +68,7 @@ function buildStatus() {
   const conf = $("#st-confirm"), start = $("#st-start");
   if (conf) conf.addEventListener("change", () => start.disabled = !conf.checked);
   if (start) start.addEventListener("click", startTest);
+  if (SCOPED) startTest(); // section / part practice opens straight into the test - no status screen
   $("#modebox").style.display = PART ? "" : "";
 }
 buildStatus();
@@ -204,7 +205,7 @@ function startTimer(totalMins) {
 
 /* ============ START ============ */
 function startTest() {
-  MODE = document.querySelector('input[name="mode"]:checked').value;
+  const modeEl = document.querySelector('input[name="mode"]:checked'); MODE = modeEl ? modeEl.value : "practice";
   $("#view-status").hidden = true;
   $("#view-test").hidden = false;
   document.querySelector(".cand").textContent = studentName();
