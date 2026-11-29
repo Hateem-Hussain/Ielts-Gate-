@@ -3,8 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="robots" content="noindex, nofollow">
-<title>AI Speaking Test Demo - Hateem IELTS Learning</title>
+<title>AI Speaking Test - Hateem IELTS Learning</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: Arial, Helvetica, sans-serif; background: #f2f2f0; color: #1b1b23; padding: 24px 14px 60px; }
@@ -57,6 +56,8 @@
   ul.tick li { padding: 4px 0 4px 24px; position: relative; font-size: 14px; line-height: 1.55; }
   ul.tick li::before { content: "✓"; position: absolute; left: 2px; color: #1faa55; font-weight: 800; }
   ol.prac li { margin: 0 0 6px 18px; font-size: 14px; line-height: 1.55; }
+  ol.steps li { margin: 0 0 7px 18px; font-size: 14px; line-height: 1.6; }
+  ol.steps a { color: #E31E24; font-weight: 700; }
   .partrow { display: flex; gap: 10px; padding: 8px 0; border-bottom: 1px dashed rgba(27,27,35,.15); font-size: 14px; line-height: 1.55; }
   .partrow:last-child { border-bottom: none; }
   .parttag { flex: none; background: #1b1b23; color: #fff; font-size: 11px; font-weight: 800; border-radius: 6px; padding: 3px 8px; height: fit-content; letter-spacing: .4px; }
@@ -68,8 +69,29 @@
 </head>
 <body>
 <div class="wrap">
-  <h1>AI Speaking Test <span>Demo</span></h1>
-  <p class="sub">This is a short demo of the real-time AI examiner. The examiner will ask you questions out loud, listen to your answers, repeat a question if you ask, and give you a band score with your mistakes at the end. Use headphones for the best result.</p>
+  <h1>AI Speaking <span>Test</span></h1>
+  <p class="sub">Speak live with an AI examiner, just like the real IELTS Speaking test. The examiner asks you questions out loud - Part 1, Part 2 and Part 3 - listens to your answers, and at the end gives you a band score, your mistakes with corrections, and a full report. Every test has new questions. Use headphones for the best result.</p>
+
+  <div class="card noprint">
+    <h2>Before you start - get your free API key</h2>
+    <p class="note" style="margin: 0 0 10px;">This test runs on Google Gemini, the AI behind the examiner. You need your own free API key from Google. It takes about 2 minutes:</p>
+    <ol class="steps">
+      <li>Open Google AI Studio: <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a></li>
+      <li>Sign in with your Google account (your Gmail).</li>
+      <li>Click <b>Create API key</b>. If Google asks you to choose or create a project, pick any project or make a new one - any name is fine.</li>
+      <li>Copy the key that appears. It is a long line of letters and numbers.</li>
+      <li>Come back to this page, paste the key in Step 1 below, and press <b>Save key in this browser</b>.</li>
+    </ol>
+    <p class="note">The key is free. It stays only in your own browser on this device - we never see it, and it is never sent to our server. Your browser talks directly to Google.</p>
+    <h2 style="margin-top: 18px;">How the test works</h2>
+    <ul class="tick">
+      <li>The examiner speaks first and asks one question at a time: Part 1 questions about familiar topics, then a Part 2 cue card (speak for 1 to 2 minutes), then Part 3 discussion questions.</li>
+      <li>The questions are new in every test, for every student.</li>
+      <li>Speak in English only. If you speak another language, the examiner will stop you politely and ask you to continue in English.</li>
+      <li>You can start speaking while the examiner is talking - the examiner will stop and listen. You can also say "Please repeat the question" at any time.</li>
+      <li>When you are done, press <b>End Test and Get Report</b>. The test ends at once - the examiner stops listening and speaking - and your detailed report appears below.</li>
+    </ul>
+  </div>
 
   <div class="card noprint">
     <h2>Step 1 - Your Gemini API key</h2>
@@ -84,7 +106,7 @@
       <option value="gemini-3.1-flash-live-preview">Gemini 3.1 Flash Live</option>
       <option value="gemini-2.5-flash-native-audio-latest">Gemini 2.5 Flash Native Audio</option>
     </select>
-    <p class="note">Demo note: the key is stored only in this browser on this device. It is never sent anywhere except to Google. The real website version will keep the key safely on the server.</p>
+    <p class="note">Your key is stored only in this browser on this device. It is sent only to Google - never to our server, and we cannot see it.</p>
   </div>
 
   <div class="card noprint">

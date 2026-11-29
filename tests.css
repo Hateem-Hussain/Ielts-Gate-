@@ -23,6 +23,11 @@
 .btn-main2 { background: var(--green); color: #fff; border: 0; border-radius: 999px; padding: 10px 18px; font-weight: 600; font-size: 14px; cursor: pointer; }
 .btn-line2 { background: #fff; color: var(--green); border: 1.5px solid var(--green); border-radius: 999px; padding: 9px 16px; font-weight: 600; font-size: 14px; cursor: pointer; }
 .btn-main2:disabled, .btn-line2:disabled { opacity: .45; cursor: not-allowed; }
+.speakbox { background: #fff; border: 1px solid #d8d8d2; border-radius: 14px; padding: 20px; box-shadow: 0 2px 10px rgba(27,27,35,.06); }
+.speakbox ul { margin: 0 0 14px 18px; font-size: 14.5px; line-height: 1.65; }
+.speakbox p { font-size: 14.5px; line-height: 1.65; margin-bottom: 16px; }
+.btn-speak { display: inline-block; background: #E31E24; color: #fff; font-weight: 700; font-size: 15px; border-radius: 999px; padding: 12px 22px; text-decoration: none; }
+.btn-speak:hover { background: #C8151B; }
 .empty { text-align: center; color: var(--muted); padding: 30px 0; }
 .modal { position: fixed; inset: 0; background: rgba(10,20,16,.55); display: flex; align-items: center; justify-content: center; z-index: 60; padding: 18px; }
 .modalcard { background: #fff; border-radius: 14px; max-width: 560px; width: 100%; padding: 26px 28px; position: relative; max-height: 86vh; overflow-y: auto; }

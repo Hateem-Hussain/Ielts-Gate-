@@ -114,7 +114,23 @@ function openScore(id) {
 $("#sc-close").addEventListener("click", () => $("#scorepanel").hidden = true);
 $("#scorepanel").addEventListener("click", e => { if (e.target.id === "scorepanel") $("#scorepanel").hidden = true; });
 function render() {
-  $("#page-title").textContent = (module_ === "listening" ? "Listening" : module_ === "reading" ? "Reading" : "Writing") + " Mock Tests";
+  $("#page-title").textContent = module_ === "speaking" ? "Speaking - AI Examiner" : (module_ === "listening" ? "Listening" : module_ === "reading" ? "Reading" : "Writing") + " Mock Tests";
+  document.querySelector(".controls").style.display = module_ === "speaking" ? "none" : "";
+  if (module_ === "speaking") {
+    $("#sections").innerHTML = `<section class="prov-section"><div class="prov-head"><h2>Live AI Speaking Examiner</h2><p>There are no written speaking tests here - you speak live with an AI examiner, exactly like the real IELTS Speaking test.</p></div>
+      <div class="speakbox">
+        <ul>
+          <li>Part 1, Part 2 and Part 3, with new questions in every test</li>
+          <li>The examiner speaks out loud and listens to your answers</li>
+          <li>Ask the examiner to repeat a question at any time</li>
+          <li>English only - the examiner will remind you if you switch language</li>
+          <li>At the end you get your band score, your mistakes with corrections, and your full answers word by word</li>
+        </ul>
+        <p>You need a free Google Gemini API key to start. The Speaking page explains, step by step, how to make one in about 2 minutes. The key stays in your own browser only.</p>
+        <a class="btn-speak" href="speaking-demo.html" target="_blank" rel="noopener">Open the AI Speaking Test</a>
+      </div></section>`;
+    return;
+  }
   const books = [...new Set(CATALOGUE.filter(c => c.module === module_).map(c => c.book || c.provider))];
   const sel = $("#f-book");
   if (sel.dataset.ctx !== module_) {
