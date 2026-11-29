@@ -1,0 +1,42 @@
+/* Hateem IELTS Learning - Tools page (Band Score Calculators).
+   Uses the colour variables and base styles from landing.css. */
+
+.toolswrap { max-width: 1164px; margin: 0 auto; padding: 44px 22px 70px; }
+.toolswrap h1 { font-size: 38px; color: var(--ink); margin: 0 0 12px; line-height: 1.2; }
+.toolsub { color: var(--muted); font-size: 16px; line-height: 1.7; max-width: 640px; margin: 0 auto 10px; }
+.toolsnote { color: var(--green-dark); font-size: 14px; font-weight: 600; background: rgba(227,30,36,.07); border: 1px solid rgba(227,30,36,.18); border-radius: 12px; max-width: 720px; margin: 0 auto 34px; padding: 12px 18px; }
+
+.toolgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+.toolcard { background: #fff; border: 1px solid rgba(27,27,35,.09); border-radius: 16px; padding: 26px 24px; box-shadow: 0 16px 34px rgba(35,10,12,.10); }
+.toolcard h2 { margin: 0 0 8px; color: var(--green-dark); font-size: 21px; }
+.toolcard > p { color: var(--muted); font-size: 14.5px; line-height: 1.65; margin: 0 0 18px; }
+
+.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 16px; }
+.fields.single { grid-template-columns: 1fr; }
+.fields label { display: flex; flex-direction: column; gap: 7px; font-size: 13.5px; font-weight: 700; color: var(--ink); }
+.fields input { padding: 12px 14px; border: 1.5px solid #d9d9df; border-radius: 10px; font: inherit; font-size: 15px; font-weight: 400; color: var(--ink); background: #fff; width: 100%; }
+.fields input:focus { border-color: var(--green); outline: none; }
+
+.calcerror { color: var(--green-dark); background: rgba(227,30,36,.08); border: 1px solid rgba(227,30,36,.25); border-radius: 10px; padding: 10px 14px; font-size: 13.5px; font-weight: 600; margin: 0 0 14px; }
+
+.calcrow { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.resultbox { display: flex; align-items: center; gap: 14px; }
+.bandcircle { width: 72px; height: 72px; border-radius: 50%; background: var(--green); color: #fff; font-size: 24px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex: none; box-shadow: 0 10px 22px rgba(227,30,36,.25); }
+.resulttext { display: flex; flex-direction: column; gap: 3px; max-width: 230px; }
+.resulttext small { color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; }
+.resulttext span { color: var(--ink); font-size: 14px; line-height: 1.5; }
+
+.convtable { width: 100%; border-collapse: collapse; margin-top: 22px; font-size: 14px; }
+.convtable caption { text-align: left; font-weight: 800; color: var(--green-dark); font-size: 15px; padding-bottom: 10px; }
+.convtable th, .convtable td { border: 1px solid rgba(27,27,35,.12); padding: 8px 12px; text-align: left; }
+.convtable th { background: var(--cream); color: var(--ink); }
+.convtable td:last-child, .convtable th:last-child { text-align: center; font-weight: 700; width: 90px; }
+.convtable tr:nth-child(even) td { background: #fbfbf9; }
+
+@media (max-width: 900px) {
+  .toolgrid { grid-template-columns: 1fr; }
+  .toolswrap h1 { font-size: 30px; }
+}
+@media (max-width: 520px) {
+  .fields { grid-template-columns: 1fr; }
+}
