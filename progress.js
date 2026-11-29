@@ -1,7 +1,7 @@
 // My Progress dashboard - statistics from the student's own saved attempts.
 "use strict";
 const $ = s => document.querySelector(s);
-const TYPE_NAMES = { mcq: "Multiple Choice", text: "Form / Note Completion", map: "Map Labelling", match: "Matching", headings: "Matching Headings", tfng: "True / False / Not Given", ynng: "Yes / No / Not Given", matchinginfo: "Matching Information", short: "Short Answer" };
+const TYPE_NAMES = { mcq: "Multiple Choice", text: "Form / Note Completion", map: "Map Labelling", match: "Matching", headings: "Matching Headings", tfng: "True / False / Not Given", ynng: "Yes / No / Not Given", matchinginfo: "Matching Information", short: "Short Answer", task1: "Writing Task 1", task2: "Writing Task 2" };
 
 function myAttempts() {
   let email = "";
@@ -100,6 +100,6 @@ function render() {
     const cat = CATALOGUE.find(c => c.id === a.test_id);
     const title = cat ? cat.title : a.test_id;
     const when = new Date(a.submitted_at).toLocaleString([], { dateStyle: "medium", timeStyle: "short" });
-    return `<div class="recentrow"><span><b>${title}</b> <span class="rmeta">${a.module === "listening" ? "Listening" : "Reading"}${a.part_id ? " · " + (a.part_id.startsWith("range-") ? "Questions " + a.part_id.slice(6) + " practice" : a.part_id.replace("part-", "Part ") + " practice") : ""} · ${when}</span></span><span>Score <b>${a.correct}/${a.total}</b>${a.band ? ` · Band <b>${a.band.toFixed(1)}</b>` : ""} · <a href="results.html?attempt=${a.id}">View result</a></span></div>`;
+    return `<div class="recentrow"><span><b>${title}</b> <span class="rmeta">${a.module === "listening" ? "Listening" : a.module === "reading" ? "Reading" : "Writing"}${a.part_id ? " · " + (a.part_id.startsWith("range-") ? "Questions " + a.part_id.slice(6) + " practice" : a.part_id.replace("part-", a.module === "writing" ? "Task " : "Part ") + " practice") : ""} · ${when}</span></span><span>${a.module === "writing" ? `Words <b>${Object.values(a.task_words || {}).reduce((x, y) => x + y, 0)}</b>` : `Score <b>${a.correct}/${a.total}</b>`}${a.band ? ` · Band <b>${a.band.toFixed(1)}</b>` : ""} · <a href="results.html?attempt=${a.id}">View result</a></span></div>`;
   }).join("");
 }

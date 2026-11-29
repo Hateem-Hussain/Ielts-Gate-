@@ -149,3 +149,24 @@ button { font-family: inherit; }
 .st-back:hover { background: #004643; color: #fff !important; }
 
 [hidden] { display: none !important; }
+
+/* Writing test screen + charts */
+.wtextarea { width: 100%; min-height: 430px; border: 1.5px solid #c9ccd1; border-radius: 8px; padding: 14px; font-size: 15.5px; line-height: 1.65; font-family: inherit; resize: vertical; }
+.wcount { margin-top: 10px; font-size: 14px; color: #444; }
+.wprompt { font-weight: 600; margin: 8px 0 14px; }
+.chartbox { border: 1px solid #e0e3e8; border-radius: 10px; padding: 14px; background: #fff; margin-bottom: 14px; }
+.chart-title { font-weight: 700; font-size: 14.5px; margin-bottom: 10px; }
+.chartbox svg text { font-size: 11px; fill: #555; }
+.cb-row { display: grid; grid-template-columns: 110px 1fr; gap: 10px; margin-bottom: 9px; align-items: start; }
+.cb-label { font-size: 13px; font-weight: 600; padding-top: 3px; }
+.cb-bar { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+.cb-track { flex: 1; background: #f0f1f3; border-radius: 3px; display: block; }
+.cb-track i { display: block; height: 16px; border-radius: 3px; min-width: 2px; }
+.cb-bar b { font-size: 12.5px; white-space: nowrap; }
+.clegend { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 8px; font-size: 12.5px; }
+.clegend i, .pie-legend i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 5px; }
+.pie-wrap { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+.pie-legend div { font-size: 13px; margin-bottom: 5px; }
+.ctable { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+.ctable th, .ctable td { border: 1px solid #d5d8dd; padding: 7px 9px; text-align: left; }
+.ctable th { background: #faf5ec; }

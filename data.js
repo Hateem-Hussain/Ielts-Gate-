@@ -214,7 +214,13 @@ const CATALOGUE = [
   { id: "reading-2", module: "reading", tab: "cambridge", provider: "Cambridge-style Practice", book: "Book 21", testNo: 2, title: "Reading Test 2", playable: true },
   { id: "reading-3", module: "reading", tab: "cambridge", provider: "Cambridge-style Practice", book: "Book 22", testNo: 1, title: "Reading Test 1", playable: true },
   { id: "reading-idp-1", module: "reading", tab: "other", provider: "IDP-style Practice", book: "", testNo: 1, title: "Reading Test 1", playable: true },
-  { id: "reading-pers-1", module: "reading", tab: "personalized", provider: "Hateem Original", book: "", testNo: 1, title: "Personalized Reading 1", playable: true }
+  { id: "reading-pers-1", module: "reading", tab: "personalized", provider: "Hateem Original", book: "", testNo: 1, title: "Personalized Reading 1", playable: true },
+  { id: "writing-1", module: "writing", tab: "cambridge", provider: "Cambridge-style Practice", book: "Book 21", testNo: 1, title: "Writing Test 1", playable: true },
+  { id: "writing-2", module: "writing", tab: "cambridge", provider: "Cambridge-style Practice", book: "Book 21", testNo: 2, title: "Writing Test 2", playable: true },
+  { id: "writing-idp-1", module: "writing", tab: "other", provider: "IDP-style Practice", book: "", testNo: 1, title: "Writing Test 1", playable: true },
+  { id: "writing-idp-2", module: "writing", tab: "other", provider: "IDP-style Practice", book: "", testNo: 2, title: "Writing Test 2", playable: true },
+  { id: "writing-pers-1", module: "writing", tab: "personalized", provider: "Hateem Original", book: "", testNo: 1, title: "Writing Test 1", playable: true },
+  { id: "writing-pers-2", module: "writing", tab: "personalized", provider: "Hateem Original", book: "", testNo: 2, title: "Writing Test 2", playable: true }
 ];
 
 /* ================= LISTENING TEST 1 =================
@@ -29039,5 +29045,127 @@ const READING_P33 = {
         { n: 40, type: "short", q: "Which crop is kept as winter feed for animals?", a: ["barley"], trap: "Barley. Oats are named as a crop that stands the cold, but the harvest kept as winter feed is specifically the barley.", anchor: { p: 1, quote: "kept as winter feed for animals" } }
       ]
     }
+  ]
+};
+
+const WRITING_1 = {
+  id: "writing-1",
+  title: "Writing Test 1",
+  tasks: [
+    { no: 1, kind: "bar",
+      instruction: "You should spend about 20 minutes on this task.",
+      prompt: "The chart below shows the percentage of households with internet access in four countries in 2015 and 2025. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+      minWords: 150,
+      chart: { title: "Households with internet access in four countries, 2015 and 2025", unit: "%", labels: ["Canada", "Germany", "Japan", "Brazil"], series: [{ name: "2015", values: [82, 85, 79, 51] }, { name: "2025", values: [94, 93, 92, 78] }] },
+      modelAnswer: "The bar chart compares the proportion of households with internet access in four countries in 2015 and 2025.\n\nOverall, internet access increased in all four countries over the period. Germany and Canada had the highest levels in both years, while Brazil had the lowest figure, although it also recorded the biggest rise.\n\nIn 2015, 85% of German households had internet access, slightly more than in Canada, at 82%. Japan stood a little lower, at 79%. Brazil was well behind the other three countries, with only 51% of households online.\n\nBy 2025, the figures had risen everywhere. Canada had moved into first place, at 94%, just ahead of Germany, at 93%, and Japan was close behind, at 92%. The most noticeable change was in Brazil, where the proportion climbed from 51% to 78%, a rise of 27 percentage points. As a result, the gap between Brazil and the other countries narrowed considerably, although Brazil remained in last place in both years. In both years, the three leading countries were separated by only a few percentage points, which shows how close the figures at the top were." },
+    { no: 2, kind: "essay",
+      instruction: "You should spend about 40 minutes on this task.",
+      prompt: "Some people believe that modern technology has made learning more effective, while others argue that traditional classroom teaching is still better. Discuss both views and give your own opinion. Give reasons for your answer and include any relevant examples from your own knowledge or experience.",
+      minWords: 250,
+      modelAnswer: "These days, technology plays a central role in education, and there is disagreement about whether it is more effective than traditional classroom teaching. While both approaches have clear strengths, I believe that technology is most useful when it supports, rather than replaces, good teachers.\n\nOn the one hand, digital tools can make learning faster and more flexible. Students can watch recorded lessons again and again, use interactive apps that give instant feedback, and reach high quality material from anywhere in the world. For example, a learner in a small village can now follow a course from a famous university free of charge, something that was impossible in the past. Technology also allows teachers to track progress closely and give each student work at the right level. Online dictionaries, translation tools, and recorded pronunciation guides also save time and help learners to study independently outside the classroom.\n\nOn the other hand, the traditional classroom offers things that screens cannot easily provide. A skilled teacher can notice when a student is confused, change an explanation on the spot, and keep the class motivated. Face to face discussion also builds social skills and discipline, and many students concentrate better when phones and other distractions are kept away. In addition, young children in particular need personal attention and encouragement, which technology alone cannot give. Students also tend to remember more when they explain ideas to classmates and receive immediate human feedback on their mistakes.\n\nIn conclusion, technology has clearly improved access to learning and made study more flexible, but it works best as a tool in the hands of a good teacher. In my view, the most effective education combines modern technology with the human guidance of the traditional classroom." }
+  ]
+};
+
+const WRITING_2 = {
+  id: "writing-2",
+  title: "Writing Test 2",
+  tasks: [
+    { no: 1, kind: "line",
+      instruction: "You should spend about 20 minutes on this task.",
+      prompt: "The graph below shows the number of visitors to three attractions in a British city between 2015 and 2022. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+      minWords: 150,
+      chart: { title: "Visitors to three city attractions, 2015 to 2022", unit: "thousands of visitors", labels: ["2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022"], series: [{ name: "City Museum", values: [120, 135, 128, 150, 162, 140, 155, 170] }, { name: "Art Gallery", values: [90, 95, 110, 108, 120, 100, 118, 125] }, { name: "Science Centre", values: [60, 72, 85, 98, 110, 95, 130, 145] }] },
+      modelAnswer: "The line graph shows how many people visited three attractions in a British city between 2015 and 2022.\n\nOverall, visitor numbers rose for all three attractions over the period, despite a clear fall in 2020. The City Museum was the most popular attraction in every year, while the Science Centre grew the fastest and had nearly caught up with the Art Gallery by 2022.\n\nIn 2015, the City Museum received 120 thousand visitors, well ahead of the Art Gallery, at 90 thousand, and the Science Centre, at 60 thousand. Numbers then increased steadily at all three places until 2019, when the museum reached 162 thousand and the Science Centre passed the 100 thousand mark for the first time, at 110 thousand.\n\nIn 2020, visitor numbers fell sharply at every attraction, with the museum dropping to 140 thousand and the gallery to 100 thousand. However, all three recovered strongly after that. By 2022, the museum stood at 170 thousand, the Science Centre had climbed to 145 thousand, and the gallery had reached 125 thousand." },
+    { no: 2, kind: "essay",
+      instruction: "You should spend about 40 minutes on this task.",
+      prompt: "Many people believe that individuals cannot do much to protect the environment, and that only governments and large companies can make a real difference. To what extent do you agree or disagree? Give reasons for your answer and include any relevant examples from your own knowledge or experience.",
+      minWords: 250,
+      modelAnswer: "Many people argue that environmental problems are so large that only governments and big companies can solve them, and that the actions of individuals make little difference. I disagree with this view, because individual choices, when they are shared by millions of people, have a powerful effect.\n\nIt is true that governments and large companies have a special responsibility. Only governments can pass laws that limit pollution, protect forests, and force industries to use cleaner energy. Companies, for their part, produce most of the waste and carbon emissions in the world, so changes in how they make and package products can reduce damage on a huge scale. Without strong rules, progress would certainly be slow. For example, a single law that bans single use plastic bags can remove billions of bags from circulation within a year.\n\nHowever, individuals are far from powerless. Every product a company sells is bought by ordinary people, so when consumers choose recycled goods, waste less food, or use public transport instead of driving, companies and governments are pushed to change. Personal actions also spread: someone who installs solar panels or cycles to work often influences neighbours and friends to do the same. Small daily decisions, such as turning off lights, saving water, and repairing things instead of throwing them away, also add up to a large saving of energy and resources over a year. In addition, voters are individuals, and public pressure from millions of citizens is usually what persuades governments to act in the first place.\n\nIn conclusion, governments and companies have the greatest power to protect the environment, but this does not mean that individuals can do nothing. I believe that real change happens when personal responsibility and strong public policy work together." }
+  ]
+};
+
+const WRITING_IDP_1 = {
+  id: "writing-idp-1",
+  title: "Writing Test 1",
+  tasks: [
+    { no: 1, kind: "table",
+      instruction: "You should spend about 20 minutes on this task.",
+      prompt: "The table below shows the average monthly spending by households on food, housing and transport in four countries in 2024. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+      minWords: 150,
+      chart: { title: "Average monthly household spending (US dollars), 2024",
+        headers: ["Country", "Food", "Housing", "Transport", "Total"],
+        rows: [
+          ["Canada", "620", "1450", "380", "2450"],
+          ["Germany", "540", "1180", "290", "2010"],
+          ["Japan", "580", "990", "210", "1780"],
+          ["Brazil", "410", "620", "180", "1210"]
+        ] },
+      modelAnswer: "The table compares average monthly household expenditure on food, housing and transport in four countries in 2024.\n\nOverall, households in Canada spent the most money overall, while those in Brazil spent the least. Housing was by far the largest expense in every country, whereas transport accounted for the smallest amount of spending in each case.\n\nCanadian households had the highest total outlay, at 2,450 dollars per month. Most of this went on housing, which cost 1,450 dollars, considerably more than food (620 dollars) and transport (380 dollars). Germany ranked second overall, with a total of 2,010 dollars. German families spent 1,180 dollars on housing, 540 dollars on food and 290 dollars on transport, so the pattern was similar to that of Canada, although every figure was lower.\n\nJapan came third, with total spending of 1,780 dollars per month. Interestingly, Japanese households spent almost as much on food as Canadian ones, at 580 dollars, but their housing costs, at 990 dollars, were far lower. Brazil recorded the lowest figures in all categories. Brazilian households spent just 1,210 dollars in total, including only 620 dollars on housing and 180 dollars on transport, roughly half the Canadian amount." },
+    { no: 2, kind: "essay",
+      instruction: "You should spend about 40 minutes on this task.",
+      prompt: "Online shopping has become increasingly popular in recent years. Do the advantages of this development outweigh the disadvantages? Give reasons for your answer and include any relevant examples from your own knowledge or experience.",
+      minWords: 250,
+      modelAnswer: "In recent decades, buying goods through websites and mobile applications has grown rapidly, and for many people it has replaced regular trips to physical shops. Although this trend brings some clear drawbacks, I believe that its benefits are greater than its disadvantages.\n\nThe main advantage of shopping online is convenience. Customers can compare prices, read reviews and place an order at any hour of the day without leaving home, which is especially valuable for people who work long hours or live far from large shopping centres. Prices are also frequently lower because online sellers do not pay rent for expensive shop premises, and these savings are often passed on to buyers. For example, a student can order textbooks from an overseas website at a discount and have them delivered within days, something that would be impossible in a small town.\n\nHowever, there are disadvantages that should not be ignored. Shoppers cannot touch or try products before buying them, so items such as clothing may not fit and have to be returned. There is also a risk of fraud, because dishonest websites can steal payment details. In addition, the growth of online retail has forced many small local shops to close, which can weaken local communities. Nevertheless, these problems are becoming less serious, as secure payment systems, free returns and stronger consumer laws now protect buyers far better than in the past.\n\nIn conclusion, online shopping can create problems connected with product quality, security and local businesses. However, its convenience and lower prices improve daily life for millions of people, so I am convinced that the advantages outweigh the disadvantages." }
+  ]
+};
+
+const WRITING_IDP_2 = {
+  id: "writing-idp-2",
+  title: "Writing Test 2",
+  tasks: [
+    { no: 1, kind: "pie",
+      instruction: "You should spend about 20 minutes on this task.",
+      prompt: "The chart below shows the main ways students at one university travelled to campus in 2024. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+      minWords: 150,
+      chart: { title: "How students travelled to campus, 2024", unit: "%",
+        slices: [
+          { label: "Bus", value: 38 },
+          { label: "Bicycle", value: 24 },
+          { label: "Walking", value: 18 },
+          { label: "Car", value: 12 },
+          { label: "Train", value: 8 }
+        ] },
+      modelAnswer: "The pie chart illustrates the principal methods of transport used by students at a university to travel to campus in 2024.\n\nOverall, travelling by bus was the most common method, chosen by well over a third of students, while the train was the least popular option. Travelling on foot or by bicycle together accounted for a substantial proportion of journeys.\n\nThe largest slice of the chart is the bus, at 38%. This figure is considerably higher than the second most popular method, cycling, which was used by 24% of students. Walking ranked third, with 18% of students travelling to campus on foot. If cycling and walking are combined, they represent 42% of all journeys, which is actually more than the proportion who took the bus.\n\nCars were much less common, being used by only 12% of students, perhaps because parking near the campus is limited and expensive. Finally, the train accounted for the smallest share, at just 8%. This is less than a quarter of the figure for buses, and only half the proportion of students who walked." },
+    { no: 2, kind: "essay",
+      instruction: "You should spend about 40 minutes on this task.",
+      prompt: "Some people believe that children should not be given mobile phones, while others think phones are useful for children. Discuss both views and give your own opinion. Give reasons for your answer and include any relevant examples from your own knowledge or experience.",
+      minWords: 250,
+      modelAnswer: "Mobile phones have become a normal part of childhood in many countries, but people disagree about whether this is a positive development. While some argue that children should not have phones at all, others point to their practical benefits. This essay will discuss both sides before giving my own view.\n\nThose who oppose giving phones to children raise several serious concerns. Firstly, children can easily spend too many hours playing games or watching videos, which may harm their sleep, their schoolwork and their physical health. Secondly, phones give access to social media and websites that may not be suitable for young users, and there is a danger of contact with strangers. For instance, many parents worry that a child could be bullied online without any adult knowing about it. These risks explain why some schools have banned phones completely during the school day.\n\nOn the other hand, phones can be extremely useful for families. A child who travels to school alone can contact a parent immediately if a bus is cancelled or if there is any emergency, which gives everyone peace of mind. Phones also support learning, because children can use dictionaries, maps and educational applications. In my opinion, the answer is not to ban phones, but to introduce them gradually with clear rules. Parents can limit screen time, check which applications are installed and agree that phones stay outside the bedroom at night.\n\nIn conclusion, mobile phones carry real risks for children, especially regarding health and online safety. However, with sensible limits set by parents, their advantages for safety and learning are stronger, so I believe children should be allowed to use them responsibly." }
+  ]
+};
+
+const WRITING_P1 = {
+  id: "writing-pers-1",
+  title: "Writing Test 1",
+  tasks: [
+    { no: 1, kind: "bar",
+      instruction: "You should spend about 20 minutes on this task.",
+      prompt: "The chart below shows the number of members of a local gym in five different age groups in 2015 and 2025. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+      minWords: 150,
+      chart: { title: "Gym members by age group, 2015 and 2025", unit: "members", labels: ["18-25", "26-35", "36-45", "46-55", "56 and over"], series: [{ name: "2015", values: [420, 560, 480, 310, 150] }, { name: "2025", values: [610, 690, 520, 430, 260] }] },
+      modelAnswer: "The bar chart compares the number of members of a local gym across five age groups in 2015 and 2025.\n\nOverall, membership grew in every age group over the ten-year period. The gym was most popular with people aged 26 to 35 in both years, whereas the oldest group consistently had the fewest members.\n\nIn 2015, the 26 to 35 age group had the largest membership, at 560 people, followed by the 36 to 45 group with 480 members. Younger adults aged 18 to 25 numbered 420. Membership was considerably lower among older adults, with 310 members aged 46 to 55 and only 150 members aged 56 and over.\n\nBy 2025, numbers had risen across the board. The 26 to 35 group remained the largest, increasing to 690 members, and the 18 to 25 group saw a sharp rise to 610. The 36 to 45 group grew more modestly, reaching 520. The two oldest groups also expanded, to 430 and 260 members respectively, although they still accounted for the smallest share of the total membership in both years shown." },
+    { no: 2, kind: "essay",
+      instruction: "You should spend about 40 minutes on this task.",
+      prompt: "Many university students today work part-time while they are studying. What are the advantages of doing a part-time job as a student? What problems can it cause? Give reasons for your answer and include any relevant examples from your own knowledge or experience.",
+      minWords: 250,
+      modelAnswer: "Working part-time has become a normal part of student life at many universities. While this trend brings clear benefits, it can also create serious difficulties, and both sides deserve careful consideration.\n\nThe main advantage of a part-time job is financial independence. Many students use their earnings to pay for rent, food and course materials, which reduces the pressure on their families and lowers the amount they need to borrow. A job also teaches practical skills that lectures cannot provide, such as dealing with customers, managing time and working in a team. For example, a student who works in a cafe learns how to stay calm under pressure and communicate with different kinds of people, and such experience often makes a CV stronger when applying for a first full-time position after graduation.\n\nHowever, part-time work can seriously damage academic performance if it is not controlled. Lectures, assignments and exam revision all demand time and energy, and a student who works twenty hours a week may arrive at classes tired and fall behind with deadlines. In extreme cases, grades drop so far that students fail courses or even leave university without a degree, which wastes the very investment the job was meant to support. There is also a social cost, because long shifts leave little time for friends, sports or rest, and this can harm mental health.\n\nIn conclusion, a part-time job can give students money, independence and valuable experience, but it becomes a problem when the hours are too long and studies suffer. In my view, students should work only a limited number of hours each week, so that their education remains the first priority." }
+  ]
+};
+
+const WRITING_P2 = {
+  id: "writing-pers-2",
+  title: "Writing Test 2",
+  tasks: [
+    { no: 1, kind: "line",
+      instruction: "You should spend about 20 minutes on this task.",
+      prompt: "The graph below shows the average number of cups of coffee and tea sold per day at a small cafe between January and June. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+      minWords: 150,
+      chart: { title: "Average cups of coffee and tea sold per day at a cafe", unit: "cups per day", labels: ["January", "February", "March", "April", "May", "June"], series: [{ name: "Coffee", values: [320, 300, 270, 240, 210, 180] }, { name: "Tea", values: [150, 160, 175, 190, 205, 220] }] },
+      modelAnswer: "The line graph shows the average number of cups of coffee and tea sold per day at a small cafe over a six-month period from January to June.\n\nOverall, coffee was far more popular than tea at the beginning of the period, but sales of coffee fell steadily while sales of tea rose. As a result, tea had overtaken coffee by the final month.\n\nIn January, the cafe sold an average of 320 cups of coffee per day, which was more than double the figure for tea, at only 150 cups. Coffee sales then declined gradually over the following months, dropping to 300 cups in February, 270 in March and 240 in April. The fall continued in May and June, when just 210 and 180 cups were sold respectively.\n\nTea sales followed the opposite pattern, climbing slowly but steadily throughout the period. The figure rose from 150 cups per day in January to 175 in March and 190 in April. By May, tea had almost caught up with coffee, at 205 cups compared with 210, and in June tea moved clearly ahead, reaching 220 cups per day while coffee sales reached their lowest point." },
+    { no: 2, kind: "essay",
+      instruction: "You should spend about 40 minutes on this task.",
+      prompt: "Some people believe that museums should be free for everyone, while others think that visitors should pay an entrance fee. Discuss both views and give your own opinion. Give reasons for your answer and include any relevant examples from your own knowledge or experience.",
+      minWords: 250,
+      modelAnswer: "Museums preserve the history and culture of a society, but there is disagreement about whether visitors should enter them for free or pay a charge. This essay will examine both sides of the argument before giving my own view.\n\nSupporters of free entry argue that museums belong to the whole public, because most of them are funded by taxes and hold objects that are part of the national heritage. If entry is free, people from poorer families can visit as often as richer people, and children can develop an interest in history and art from a young age. Free museums can also attract tourists, who then spend money in local shops, hotels and restaurants. In the United Kingdom, for example, national museums have been free for many years, and visitor numbers rose greatly after charges were removed.\n\nOn the other hand, running a museum is expensive. Buildings need repair, objects must be protected and cleaned, and skilled staff have to be paid. If a museum receives no money from tickets, it depends completely on government funding, which can be cut in difficult economic times. An entrance fee gives museums a reliable income and may also make visitors value the experience more, because people often take something more seriously when they have paid for it.\n\nIn my opinion, the best solution is a balance between the two views. Basic entry should be free for residents, students and children, so that nobody is excluded, while museums can charge for special exhibitions and for foreign tourists who are willing to pay. In conclusion, free access protects the educational purpose of museums, and carefully chosen charges can still provide the money they need to survive." }
   ]
 };

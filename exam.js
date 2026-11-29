@@ -7,19 +7,19 @@ const params = new URLSearchParams(location.search);
 let TEST_ID = params.get("test") || (location.hash === "#reading" ? "reading-1" : "listening-1");
 const PART = params.get("part") ? parseInt(params.get("part"), 10) : null;
 const RANGE = (() => { const m = (params.get("range") || "").match(/^(\d+)-(\d+)$/); return m ? [parseInt(m[1], 10), parseInt(m[2], 10)] : null; })();
-const CONTENT = { "listening-1": LISTENING_1, "reading-1": READING_1, "listening-pers-1": LISTENING_P1, "reading-pers-1": READING_P1, "listening-2": LISTENING_2, "reading-2": READING_2, "listening-3": LISTENING_3, "listening-idp-1": LISTENING_IDP_1, "listening-4": LISTENING_4, "listening-idp-2": LISTENING_IDP_2, "listening-5": LISTENING_5, "listening-6": LISTENING_6, "listening-7": LISTENING_7, "listening-8": LISTENING_8, "listening-idp-3": LISTENING_IDP_3, "listening-9": LISTENING_9, "listening-10": LISTENING_10, "listening-idp-4": LISTENING_IDP_4, "listening-idp-5": LISTENING_IDP_5, "listening-pers-2": LISTENING_P2, "listening-pers-3": LISTENING_P3, "listening-11": LISTENING_11, "listening-12": LISTENING_12, "listening-idp-6": LISTENING_IDP_6, "listening-idp-7": LISTENING_IDP_7, "listening-pers-4": LISTENING_P4, "listening-pers-5": LISTENING_P5, "listening-13": LISTENING_13, "listening-14": LISTENING_14, "listening-idp-8": LISTENING_IDP_8, "listening-idp-9": LISTENING_IDP_9, "listening-pers-6": LISTENING_P6, "listening-pers-7": LISTENING_P7, "listening-15": LISTENING_15, "listening-16": LISTENING_16, "listening-idp-10": LISTENING_IDP_10, "listening-idp-11": LISTENING_IDP_11, "listening-pers-8": LISTENING_P8, "listening-pers-9": LISTENING_P9, "listening-17": LISTENING_17, "listening-18": LISTENING_18, "listening-idp-12": LISTENING_IDP_12, "listening-idp-13": LISTENING_IDP_13, "listening-pers-10": LISTENING_P10, "listening-pers-11": LISTENING_P11, "listening-19": LISTENING_19, "listening-20": LISTENING_20, "listening-idp-14": LISTENING_IDP_14, "listening-idp-15": LISTENING_IDP_15, "listening-pers-12": LISTENING_P12, "listening-pers-13": LISTENING_P13, "listening-21": LISTENING_21, "listening-22": LISTENING_22, "listening-idp-16": LISTENING_IDP_16, "listening-idp-17": LISTENING_IDP_17, "listening-pers-14": LISTENING_P14, "listening-pers-15": LISTENING_P15, "listening-23": LISTENING_23, "listening-24": LISTENING_24, "listening-idp-18": LISTENING_IDP_18, "listening-idp-19": LISTENING_IDP_19, "listening-pers-16": LISTENING_P16, "listening-pers-17": LISTENING_P17, "listening-25": LISTENING_25, "listening-26": LISTENING_26, "listening-idp-20": LISTENING_IDP_20, "listening-idp-21": LISTENING_IDP_21, "listening-pers-18": LISTENING_P18, "listening-pers-19": LISTENING_P19, "listening-27": LISTENING_27, "listening-28": LISTENING_28, "listening-idp-22": LISTENING_IDP_22, "listening-idp-23": LISTENING_IDP_23, "listening-pers-20": LISTENING_P20, "listening-pers-21": LISTENING_P21, "reading-3": READING_3, "reading-4": READING_4, "reading-idp-1": READING_IDP_1, "reading-idp-2": READING_IDP_2, "reading-pers-2": READING_P2, "reading-pers-3": READING_P3, "reading-5": READING_5, "reading-6": READING_6, "reading-idp-3": READING_IDP_3, "reading-idp-4": READING_IDP_4, "reading-pers-4": READING_P4, "reading-pers-5": READING_P5, "reading-7": READING_7, "reading-8": READING_8, "reading-idp-5": READING_IDP_5, "reading-idp-6": READING_IDP_6, "reading-pers-6": READING_P6, "reading-pers-7": READING_P7, "reading-9": READING_9, "reading-10": READING_10, "reading-idp-7": READING_IDP_7, "reading-idp-8": READING_IDP_8, "reading-pers-8": READING_P8, "reading-pers-9": READING_P9, "reading-11": READING_11, "reading-12": READING_12, "reading-idp-9": READING_IDP_9, "reading-idp-10": READING_IDP_10, "reading-pers-10": READING_P10, "reading-pers-11": READING_P11, "reading-13": READING_13, "reading-14": READING_14, "reading-idp-11": READING_IDP_11, "reading-idp-12": READING_IDP_12, "reading-pers-12": READING_P12, "reading-pers-13": READING_P13, "reading-15": READING_15, "reading-16": READING_16, "reading-idp-13": READING_IDP_13, "reading-idp-14": READING_IDP_14, "reading-pers-14": READING_P14, "reading-pers-15": READING_P15, "reading-17": READING_17, "reading-18": READING_18, "reading-idp-15": READING_IDP_15, "reading-idp-16": READING_IDP_16, "reading-pers-16": READING_P16, "reading-pers-17": READING_P17, "reading-19": READING_19, "reading-20": READING_20, "reading-idp-17": READING_IDP_17, "reading-idp-18": READING_IDP_18, "reading-pers-18": READING_P18, "reading-pers-19": READING_P19, "reading-21": READING_21, "reading-22": READING_22, "reading-idp-19": READING_IDP_19, "reading-idp-20": READING_IDP_20, "reading-pers-20": READING_P20, "reading-pers-21": READING_P21, "reading-23": READING_23, "reading-24": READING_24, "reading-idp-21": READING_IDP_21, "reading-idp-22": READING_IDP_22, "reading-pers-22": READING_P22, "reading-pers-23": READING_P23, "reading-25": READING_25, "reading-26": READING_26, "reading-idp-23": READING_IDP_23, "reading-idp-24": READING_IDP_24, "reading-pers-24": READING_P24, "reading-pers-25": READING_P25, "reading-27": READING_27, "reading-idp-25": READING_IDP_25, "reading-pers-26": READING_P26, "listening-29": LISTENING_29, "listening-30": LISTENING_30, "listening-idp-24": LISTENING_IDP_24, "listening-idp-25": LISTENING_IDP_25, "listening-pers-22": LISTENING_P22, "listening-pers-23": LISTENING_P23, "listening-31": LISTENING_31, "listening-32": LISTENING_32, "listening-idp-26": LISTENING_IDP_26, "listening-idp-27": LISTENING_IDP_27, "listening-pers-24": LISTENING_P24, "listening-pers-25": LISTENING_P25, "listening-33": LISTENING_33, "listening-34": LISTENING_34, "listening-idp-28": LISTENING_IDP_28, "listening-idp-29": LISTENING_IDP_29, "listening-pers-26": LISTENING_P26, "listening-pers-27": LISTENING_P27, "listening-35": LISTENING_35, "listening-36": LISTENING_36, "listening-idp-30": LISTENING_IDP_30, "listening-idp-31": LISTENING_IDP_31, "listening-pers-28": LISTENING_P28, "listening-pers-29": LISTENING_P29, "listening-37": LISTENING_37, "listening-38": LISTENING_38, "listening-idp-32": LISTENING_IDP_32, "listening-pers-30": LISTENING_P30, "reading-28": READING_28, "reading-29": READING_29, "reading-idp-26": READING_IDP_26, "reading-idp-27": READING_IDP_27, "reading-pers-27": READING_P27, "reading-pers-28": READING_P28, "reading-30": READING_30, "reading-31": READING_31, "reading-idp-28": READING_IDP_28, "reading-idp-29": READING_IDP_29, "reading-pers-29": READING_P29, "reading-pers-30": READING_P30, "reading-32": READING_32, "reading-33": READING_33, "reading-idp-30": READING_IDP_30, "reading-idp-31": READING_IDP_31, "reading-pers-31": READING_P31, "reading-pers-32": READING_P32, "reading-34": READING_34, "reading-35": READING_35, "reading-idp-32": READING_IDP_32, "reading-pers-33": READING_P33 };
+const CONTENT = { "listening-1": LISTENING_1, "reading-1": READING_1, "listening-pers-1": LISTENING_P1, "reading-pers-1": READING_P1, "listening-2": LISTENING_2, "reading-2": READING_2, "listening-3": LISTENING_3, "listening-idp-1": LISTENING_IDP_1, "listening-4": LISTENING_4, "listening-idp-2": LISTENING_IDP_2, "listening-5": LISTENING_5, "listening-6": LISTENING_6, "listening-7": LISTENING_7, "listening-8": LISTENING_8, "listening-idp-3": LISTENING_IDP_3, "listening-9": LISTENING_9, "listening-10": LISTENING_10, "listening-idp-4": LISTENING_IDP_4, "listening-idp-5": LISTENING_IDP_5, "listening-pers-2": LISTENING_P2, "listening-pers-3": LISTENING_P3, "listening-11": LISTENING_11, "listening-12": LISTENING_12, "listening-idp-6": LISTENING_IDP_6, "listening-idp-7": LISTENING_IDP_7, "listening-pers-4": LISTENING_P4, "listening-pers-5": LISTENING_P5, "listening-13": LISTENING_13, "listening-14": LISTENING_14, "listening-idp-8": LISTENING_IDP_8, "listening-idp-9": LISTENING_IDP_9, "listening-pers-6": LISTENING_P6, "listening-pers-7": LISTENING_P7, "listening-15": LISTENING_15, "listening-16": LISTENING_16, "listening-idp-10": LISTENING_IDP_10, "listening-idp-11": LISTENING_IDP_11, "listening-pers-8": LISTENING_P8, "listening-pers-9": LISTENING_P9, "listening-17": LISTENING_17, "listening-18": LISTENING_18, "listening-idp-12": LISTENING_IDP_12, "listening-idp-13": LISTENING_IDP_13, "listening-pers-10": LISTENING_P10, "listening-pers-11": LISTENING_P11, "listening-19": LISTENING_19, "listening-20": LISTENING_20, "listening-idp-14": LISTENING_IDP_14, "listening-idp-15": LISTENING_IDP_15, "listening-pers-12": LISTENING_P12, "listening-pers-13": LISTENING_P13, "listening-21": LISTENING_21, "listening-22": LISTENING_22, "listening-idp-16": LISTENING_IDP_16, "listening-idp-17": LISTENING_IDP_17, "listening-pers-14": LISTENING_P14, "listening-pers-15": LISTENING_P15, "listening-23": LISTENING_23, "listening-24": LISTENING_24, "listening-idp-18": LISTENING_IDP_18, "listening-idp-19": LISTENING_IDP_19, "listening-pers-16": LISTENING_P16, "listening-pers-17": LISTENING_P17, "listening-25": LISTENING_25, "listening-26": LISTENING_26, "listening-idp-20": LISTENING_IDP_20, "listening-idp-21": LISTENING_IDP_21, "listening-pers-18": LISTENING_P18, "listening-pers-19": LISTENING_P19, "listening-27": LISTENING_27, "listening-28": LISTENING_28, "listening-idp-22": LISTENING_IDP_22, "listening-idp-23": LISTENING_IDP_23, "listening-pers-20": LISTENING_P20, "listening-pers-21": LISTENING_P21, "reading-3": READING_3, "reading-4": READING_4, "reading-idp-1": READING_IDP_1, "reading-idp-2": READING_IDP_2, "reading-pers-2": READING_P2, "reading-pers-3": READING_P3, "reading-5": READING_5, "reading-6": READING_6, "reading-idp-3": READING_IDP_3, "reading-idp-4": READING_IDP_4, "reading-pers-4": READING_P4, "reading-pers-5": READING_P5, "reading-7": READING_7, "reading-8": READING_8, "reading-idp-5": READING_IDP_5, "reading-idp-6": READING_IDP_6, "reading-pers-6": READING_P6, "reading-pers-7": READING_P7, "reading-9": READING_9, "reading-10": READING_10, "reading-idp-7": READING_IDP_7, "reading-idp-8": READING_IDP_8, "reading-pers-8": READING_P8, "reading-pers-9": READING_P9, "reading-11": READING_11, "reading-12": READING_12, "reading-idp-9": READING_IDP_9, "reading-idp-10": READING_IDP_10, "reading-pers-10": READING_P10, "reading-pers-11": READING_P11, "reading-13": READING_13, "reading-14": READING_14, "reading-idp-11": READING_IDP_11, "reading-idp-12": READING_IDP_12, "reading-pers-12": READING_P12, "reading-pers-13": READING_P13, "reading-15": READING_15, "reading-16": READING_16, "reading-idp-13": READING_IDP_13, "reading-idp-14": READING_IDP_14, "reading-pers-14": READING_P14, "reading-pers-15": READING_P15, "reading-17": READING_17, "reading-18": READING_18, "reading-idp-15": READING_IDP_15, "reading-idp-16": READING_IDP_16, "reading-pers-16": READING_P16, "reading-pers-17": READING_P17, "reading-19": READING_19, "reading-20": READING_20, "reading-idp-17": READING_IDP_17, "reading-idp-18": READING_IDP_18, "reading-pers-18": READING_P18, "reading-pers-19": READING_P19, "reading-21": READING_21, "reading-22": READING_22, "reading-idp-19": READING_IDP_19, "reading-idp-20": READING_IDP_20, "reading-pers-20": READING_P20, "reading-pers-21": READING_P21, "reading-23": READING_23, "reading-24": READING_24, "reading-idp-21": READING_IDP_21, "reading-idp-22": READING_IDP_22, "reading-pers-22": READING_P22, "reading-pers-23": READING_P23, "reading-25": READING_25, "reading-26": READING_26, "reading-idp-23": READING_IDP_23, "reading-idp-24": READING_IDP_24, "reading-pers-24": READING_P24, "reading-pers-25": READING_P25, "reading-27": READING_27, "reading-idp-25": READING_IDP_25, "reading-pers-26": READING_P26, "listening-29": LISTENING_29, "listening-30": LISTENING_30, "listening-idp-24": LISTENING_IDP_24, "listening-idp-25": LISTENING_IDP_25, "listening-pers-22": LISTENING_P22, "listening-pers-23": LISTENING_P23, "listening-31": LISTENING_31, "listening-32": LISTENING_32, "listening-idp-26": LISTENING_IDP_26, "listening-idp-27": LISTENING_IDP_27, "listening-pers-24": LISTENING_P24, "listening-pers-25": LISTENING_P25, "listening-33": LISTENING_33, "listening-34": LISTENING_34, "listening-idp-28": LISTENING_IDP_28, "listening-idp-29": LISTENING_IDP_29, "listening-pers-26": LISTENING_P26, "listening-pers-27": LISTENING_P27, "listening-35": LISTENING_35, "listening-36": LISTENING_36, "listening-idp-30": LISTENING_IDP_30, "listening-idp-31": LISTENING_IDP_31, "listening-pers-28": LISTENING_P28, "listening-pers-29": LISTENING_P29, "listening-37": LISTENING_37, "listening-38": LISTENING_38, "listening-idp-32": LISTENING_IDP_32, "listening-pers-30": LISTENING_P30, "reading-28": READING_28, "reading-29": READING_29, "reading-idp-26": READING_IDP_26, "reading-idp-27": READING_IDP_27, "reading-pers-27": READING_P27, "reading-pers-28": READING_P28, "reading-30": READING_30, "reading-31": READING_31, "reading-idp-28": READING_IDP_28, "reading-idp-29": READING_IDP_29, "reading-pers-29": READING_P29, "reading-pers-30": READING_P30, "reading-32": READING_32, "reading-33": READING_33, "reading-idp-30": READING_IDP_30, "reading-idp-31": READING_IDP_31, "reading-pers-31": READING_P31, "reading-pers-32": READING_P32, "reading-34": READING_34, "reading-35": READING_35, "reading-idp-32": READING_IDP_32, "reading-pers-33": READING_P33, "writing-1": WRITING_1, "writing-2": WRITING_2, "writing-idp-1": WRITING_IDP_1, "writing-idp-2": WRITING_IDP_2, "writing-pers-1": WRITING_P1, "writing-pers-2": WRITING_P2 };
 const CAT = CATALOGUE.find(c => c.id === TEST_ID) || {};
 let TEST = CONTENT[TEST_ID] || LISTENING_1;
 const MODULE = CAT.module || "listening";
-if (RANGE) {
+if (RANGE && MODULE !== "writing") {
   const inR = q => q.n >= RANGE[0] && q.n <= RANGE[1];
   const filt = p => ({ ...p, questions: p.questions.filter(inR), groups: p.groups.filter(g => g.range[1] >= RANGE[0] && g.range[0] <= RANGE[1]) });
   if (TEST.sections) TEST = { ...TEST, sections: TEST.sections.map(filt).filter(p => p.questions.length) };
   else TEST = { ...TEST, passages: TEST.passages.map(filt).filter(p => p.questions.length) };
 }
 const SCOPED = PART !== null || !!RANGE;
-const scopedCount = () => (MODULE === "listening" ? TEST.sections : TEST.passages).reduce((a, p) => a + p.questions.length, 0);
-const scopeMins = () => MODULE === "listening" ? 12 : (PART ? 20 : Math.min(60, Math.max(5, Math.round(scopedCount() * 1.5))));
+const scopedCount = () => MODULE === "writing" ? TEST.tasks.length : (MODULE === "listening" ? TEST.sections : TEST.passages).reduce((a, p) => a + p.questions.length, 0);
+const scopeMins = () => MODULE === "writing" ? (PART === 2 ? 40 : 20) : MODULE === "listening" ? 12 : (PART ? 20 : Math.min(60, Math.max(5, Math.round(scopedCount() * 1.5))));
 const startedAt = Date.now();
 let MODE = "practice";
 let answers = {};
@@ -33,7 +33,8 @@ const norm = v => String(v == null ? "" : v).toLowerCase().replace(/[£.,;:!?'"]
 /* ============ STATUS SCREEN ============ */
 const MODULE_INFO = {
   listening: { name: "Listening", mins: 30, desc: "4 parts, 40 questions. The recording plays as one continuous exam: introduction, section announcements, preparation pauses, then each recording." },
-  reading: { name: "Reading", mins: 60, desc: "3 passages, 40 questions. The passage is on the left and the questions on the right, each with its own scroll." }
+  reading: { name: "Reading", mins: 60, desc: "3 passages, 40 questions. The passage is on the left and the questions on the right, each with its own scroll." },
+  writing: { name: "Writing", mins: 60, desc: "2 tasks in 60 minutes. Task 1: write at least 150 words in about 20 minutes. Task 2: write at least 250 words in about 40 minutes. Task 2 is worth more marks than Task 1. After you finish, you can compare your writing with a high-band model answer for each task." }
 };
 function studentName() {
   const s = session();
@@ -44,11 +45,11 @@ function statusCard(id) {
   const cat = CATALOGUE.find(c => c.id === id) || {};
   const info = MODULE_INFO[cat.module || "listening"];
   const active = id === TEST_ID;
-  const partNote = active && PART ? `<div class="modtiming"><b>Part Practice - Part ${PART} only</b></div>` : active && RANGE ? `<div class="modtiming"><b>Section Practice - Questions ${RANGE[0]}-${RANGE[1]} only</b></div>` : "";
+  const partNote = active && PART ? `<div class="modtiming"><b>${MODULE === "writing" ? "Task Practice - Task " + PART + " only" : "Part Practice - Part " + PART + " only"}</b></div>` : active && RANGE ? `<div class="modtiming"><b>Section Practice - Questions ${RANGE[0]}-${RANGE[1]} only</b></div>` : "";
   return `<div class="modcard">
     <div class="modcard-head"><div><h2>${info.name}</h2><div class="modstatus not">Not completed</div><div class="modtiming">Timing: ${active && SCOPED ? scopeMins() : info.mins} minutes</div>${partNote}</div></div>
     ${active ? `<details class="infobox" open><summary>Test information. <b>Confirmed below.</b></summary>
-      <div class="infobody">${PART ? `Part Practice - Part ${PART} only, ${(MODULE === "listening" ? TEST.sections : TEST.passages).find(p => p.no === PART).questions.length} questions from this test.` : RANGE ? `Section Practice - Questions ${RANGE[0]}-${RANGE[1]} only, ${scopedCount()} questions from this test.` : info.desc}<br>Answers are saved as you go. You cannot return after you press Finish test.</div>
+      <div class="infobody">${PART ? (MODULE === "writing" ? `Task Practice - Task ${PART} only, from this test.` : `Part Practice - Part ${PART} only, ${(MODULE === "listening" ? TEST.sections : TEST.passages).find(p => p.no === PART).questions.length} questions from this test.`) : RANGE ? `Section Practice - Questions ${RANGE[0]}-${RANGE[1]} only, ${scopedCount()} questions from this test.` : info.desc}<br>Answers are saved as you go. You cannot return after you press Finish test.</div>
       <label class="confirmrow"><input type="checkbox" id="st-confirm"> I confirm I am ready to start.</label>
       <button class="startbtn" id="st-start" disabled>→ Start ${info.name}</button></details>`
     : `<button class="openbtn" data-open="${id}">Open ${info.name} instead</button>`}
@@ -58,10 +59,7 @@ function buildStatus() {
   $("#st-title").textContent = PART ? `${TEST.title} - Part ${PART} Practice` : RANGE ? `${TEST.title} - Questions ${RANGE[0]}-${RANGE[1]} Practice` : TEST.title.replace(" Test 1", " Mock Test");
   $("#st-cand").textContent = studentName();
   const otherDefault = MODULE === "listening" ? "reading-1" : "listening-1";
-  $("#st-cards").innerHTML =
-    statusCard(TEST_ID) + statusCard(otherDefault) +
-    `<div class="modcard"><div class="modcard-head"><div><h2>Writing</h2><div class="modstatus not">Not completed</div><div class="modtiming">Timing: 60 minutes</div></div></div>
-     <div class="modtiming" style="margin-top:10px;color:#999">Coming Soon - the Writing screen is ready, tests open in the Writing phase.</div></div>`;
+  $("#st-cards").innerHTML = statusCard(TEST_ID) + statusCard(otherDefault);
   $$("[data-open]").forEach(b => b.addEventListener("click", () => {
     location.href = `exam.html?test=${b.dataset.open}${PART ? "&part=" + PART : RANGE ? "&range=" + RANGE[0] + "-" + RANGE[1] : ""}`;
   }));
@@ -74,7 +72,9 @@ function buildStatus() {
 buildStatus();
 
 /* ============ SHARED TEST UI ============ */
-const partsOf = () => MODULE === "listening"
+const partsOf = () => MODULE === "writing"
+  ? TEST.tasks.filter(t => !PART || t.no === PART)
+  : MODULE === "listening"
   ? TEST.sections.filter(s => !PART || s.no === PART)
   : TEST.passages.filter(p => !PART || p.no === PART);
 const allQuestions = () => partsOf().flatMap(p => p.questions);
@@ -210,6 +210,7 @@ function startTest() {
   $("#view-test").hidden = false;
   document.querySelector(".cand").textContent = studentName();
   loadDraft();
+  if (MODULE === "writing") { startWriting(); return; }
   buildBottomBar();
   showPart(currentPart);
   gotoQ(partsOf()[0].range[0]);
@@ -360,6 +361,127 @@ function initAudio() {
   $("#prep-skip").addEventListener("click", () => { if (playlist[segIdx] && playlist[segIdx].t === "pause") { $("#prepchip").hidden = true; nextSegment(); } });
 }
 
+/* ============ WRITING ============ */
+const wordCount = t => { const s = String(t || "").trim(); return s ? s.split(/\s+/).length : 0; };
+const CHART_COLORS = ["#E31E24", "#1b1b23", "#2e7d46", "#b8860b", "#4a7a9e", "#a0128a"];
+function chartLegend(items) {
+  return `<div class="clegend">${items.map((s, i) => `<span><i style="background:${CHART_COLORS[i % CHART_COLORS.length]}"></i>${s}</span>`).join("")}</div>`;
+}
+function renderChart(chart) {
+  if (!chart) return "";
+  const unit = chart.unit || "";
+  const val = v => `${v}${unit === "%" ? "%" : ""}`;
+  if (chart.headers) {
+    return `<div class="chartbox"><div class="chart-title">${chart.title}</div>
+      <table class="ctable"><thead><tr>${chart.headers.map(hh => `<th>${hh}</th>`).join("")}</tr></thead>
+      <tbody>${chart.rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  }
+  if (chart.slices) {
+    const total = chart.slices.reduce((a, s) => a + s.value, 0) || 1;
+    let acc = 0, paths = "";
+    chart.slices.forEach((s, i) => {
+      const a0 = (acc / total) * Math.PI * 2 - Math.PI / 2; acc += s.value;
+      const a1 = (acc / total) * Math.PI * 2 - Math.PI / 2;
+      const large = (a1 - a0) > Math.PI ? 1 : 0;
+      const x0 = 100 + 82 * Math.cos(a0), y0 = 100 + 82 * Math.sin(a0);
+      const x1 = 100 + 82 * Math.cos(a1), y1 = 100 + 82 * Math.sin(a1);
+      paths += s.value >= total ? `<circle cx="100" cy="100" r="82" fill="${CHART_COLORS[i % CHART_COLORS.length]}"/>`
+        : `<path d="M100 100 L${x0.toFixed(1)} ${y0.toFixed(1)} A82 82 0 ${large} 1 ${x1.toFixed(1)} ${y1.toFixed(1)} Z" fill="${CHART_COLORS[i % CHART_COLORS.length]}" stroke="#fff" stroke-width="1.5"/>`;
+    });
+    return `<div class="chartbox"><div class="chart-title">${chart.title}</div><div class="pie-wrap">
+      <svg viewBox="0 0 200 200" width="190" height="190">${paths}</svg>
+      <div class="pie-legend">${chart.slices.map((s, i) => `<div><i style="background:${CHART_COLORS[i % CHART_COLORS.length]}"></i>${s.label} - <b>${val(s.value)}</b></div>`).join("")}</div></div></div>`;
+  }
+  if (!chart.series) return "";
+  const allVals = chart.series.flatMap(s => s.values);
+  const max = Math.max(...allVals) || 1;
+  if (chart.kind === "line") {
+    const W = 560, H = 250, L = 46, R = 12, T = 14, B = 32;
+    const iw = W - L - R, ih = H - T - B;
+    const niceMax = Math.ceil(max * 1.1);
+    const x = i => L + (chart.labels.length === 1 ? iw / 2 : (i / (chart.labels.length - 1)) * iw);
+    const y = v => T + ih - (v / niceMax) * ih;
+    const grid = [0, 0.5, 1].map(f => { const gy = T + ih - f * ih; return `<line x1="${L}" y1="${gy}" x2="${W - R}" y2="${gy}" stroke="#e3e5e8"/><text x="${L - 6}" y="${gy + 4}" text-anchor="end">${Math.round(niceMax * f)}</text>`; }).join("");
+    const lines = chart.series.map((s, si) => {
+      const pts = s.values.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(" ");
+      const dots = s.values.map((v, i) => `<circle cx="${x(i)}" cy="${y(v)}" r="3.5" fill="${CHART_COLORS[si % CHART_COLORS.length]}"/>`).join("");
+      return `<polyline points="${pts}" fill="none" stroke="${CHART_COLORS[si % CHART_COLORS.length]}" stroke-width="2.5"/>${dots}`;
+    }).join("");
+    const xlabels = chart.labels.map((lb, i) => `<text x="${x(i)}" y="${H - 10}" text-anchor="middle">${lb}</text>`).join("");
+    return `<div class="chartbox"><div class="chart-title">${chart.title}${unit ? ` (${unit})` : ""}</div>
+      <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto">${grid}${lines}${xlabels}</svg>${chartLegend(chart.series.map(s => s.name))}</div>`;
+  }
+  // bar chart (horizontal grouped bars)
+  const rows = chart.labels.map((lb, li) => `<div class="cb-row"><span class="cb-label">${lb}</span><div>
+    ${chart.series.map((s, si) => `<div class="cb-bar"><span class="cb-track"><i style="width:${(s.values[li] / max) * 100}%;background:${CHART_COLORS[si % CHART_COLORS.length]}"></i></span><b>${val(s.values[li])}</b></div>`).join("")}
+    </div></div>`).join("");
+  return `<div class="chartbox"><div class="chart-title">${chart.title}${unit && unit !== "%" ? ` (${unit})` : ""}</div>${rows}${chart.series.length > 1 ? chartLegend(chart.series.map(s => s.name)) : ""}</div>`;
+}
+let curTask = PART || 1;
+function markWritingBar() {
+  $$("#bottombar .wtask").forEach(b => {
+    const n = +b.dataset.task;
+    b.classList.toggle("answered", wordCount(answers[n]) > 0);
+    b.classList.toggle("current", n === curTask);
+  });
+}
+function buildWritingBar() {
+  $("#bottombar").innerHTML = partsOf().map(t => `
+    <div class="partgroup"><span class="partlabel">Part ${t.no}</span><span class="qnums">
+    <button class="qnum wtask" data-task="${t.no}">1</button></span></div>`).join("");
+  $$("#bottombar .wtask").forEach(b => b.addEventListener("click", () => showWritingTask(+b.dataset.task)));
+  markWritingBar();
+}
+function showWritingTask(no) {
+  curTask = no;
+  const t = TEST.tasks.find(x => x.no === no);
+  $("#p-title").textContent = "Task " + no;
+  $("#p-sub").textContent = `${t.instruction} Write at least ${t.minWords} words.`;
+  $("#test-body").innerHTML = `<div class="split">
+    <div class="rp-pane"><p class="wprompt">${String(t.prompt).replace(/\n/g, "<br>")}</p>${t.kind === "essay" ? "" : renderChart(t.chart)}</div>
+    <div class="rq-pane"><textarea id="w-text" class="wtextarea" placeholder="Write your answer here..."></textarea>
+    <div class="wcount">Word count: <b id="w-count">0</b> &nbsp;·&nbsp; You should write at least ${t.minWords} words.</div></div></div>`;
+  const ta = $("#w-text");
+  ta.value = answers[no] || "";
+  const upd = () => { const w = wordCount(ta.value); const el = $("#w-count"); el.textContent = w; el.style.color = w >= t.minWords ? "#1e7a34" : "#b3001b"; };
+  ta.addEventListener("input", () => { answers[no] = ta.value; saveDraft(); upd(); markWritingBar(); });
+  upd();
+  markWritingBar();
+}
+function startWriting() {
+  $("#audioctl").style.display = "none";
+  $("#a-progresswrap").style.display = "none";
+  $("#a-timewrap").style.display = "none";
+  buildWritingBar();
+  showWritingTask(PART || 1);
+  $("#t-prev").addEventListener("click", () => { const ts = partsOf(); const i = ts.findIndex(t => t.no === curTask); if (i > 0) showWritingTask(ts[i - 1].no); });
+  $("#t-next").addEventListener("click", () => { const ts = partsOf(); const i = ts.findIndex(t => t.no === curTask); if (i < ts.length - 1) showWritingTask(ts[i + 1].no); });
+  $("#t-finish").addEventListener("click", () => finishTest(false));
+  startTimer(SCOPED ? scopeMins() : 60);
+}
+async function doFinishWriting() {
+  if (finished) return;
+  finished = true;
+  const fbtn = $("#t-finish");
+  fbtn.disabled = true; fbtn.textContent = "Submitting...";
+  clearInterval(timerInt);
+  const tasks = partsOf();
+  const words = {};
+  let attempted = 0;
+  tasks.forEach(t => { const w = wordCount(answers[t.no]); words[t.no] = w; if (w > 0) attempted++; });
+  const s = session();
+  lastResult = { id: "att_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7), test_id: TEST_ID, provider: CAT.provider || "", module: "writing", part_id: PART ? "part-" + PART : null, user_email: s ? s.user.email : "", student_name: studentName(), answers, total: tasks.length, correct: attempted, incorrect: 0, unanswered: tasks.length - attempted, band: null, time_taken_seconds: Math.round((Date.now() - startedAt) / 1000), question_performance: tasks.map(t => ({ n: t.no, type: t.no === 1 ? "task1" : "task2", correct: words[t.no] > 0 ? true : null })), section_performance: tasks.map(t => ({ part: t.no, correct: words[t.no] > 0 ? 1 : 0, total: 1 })), task_words: words, submitted_at: new Date().toISOString() };
+  const saved = await saveAttempt(lastResult);
+  if (!saved) {
+    finished = false;
+    fbtn.disabled = false; fbtn.textContent = "Finish test";
+    toast("Submission failed - your writing is safe. Please check your connection and press Finish again.");
+    return;
+  }
+  try { localStorage.removeItem(`engnovate_draft_${TEST_ID}${PART ? "_p" + PART : ""}`); } catch {}
+  location.href = `results.html?attempt=${lastResult.id}`;
+}
+
 /* ============ FINISH / MARKING / RESULTS ============ */
 function isCorrect(q) {
   const val = answers[q.n];
@@ -396,6 +518,7 @@ $("#fin-yes").addEventListener("click", () => { $("#finishmodal").hidden = true;
 $("#fin-no").addEventListener("click", () => { $("#finishmodal").hidden = true; });
 async function doFinish() {
   if (finished) return;
+  if (MODULE === "writing") return doFinishWriting();
   finished = true;
   const fbtn = $("#t-finish");
   fbtn.disabled = true; fbtn.textContent = "Submitting...";
