@@ -116,4 +116,5 @@ $$(".mtab[data-module]").forEach(b => b.addEventListener("click", () => {
 }));
 ["f-search", "f-book", "f-status"].forEach(id => $("#" + id).addEventListener("input", render));
 $$(".mtab").forEach(x => x.classList.toggle("active", x.dataset.module === module_));
+const q0 = params.get("q"); if (q0) $("#f-search").value = q0;
 render();
