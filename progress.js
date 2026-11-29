@@ -100,6 +100,6 @@ function render() {
     const cat = CATALOGUE.find(c => c.id === a.test_id);
     const title = cat ? cat.title : a.test_id;
     const when = new Date(a.submitted_at).toLocaleString([], { dateStyle: "medium", timeStyle: "short" });
-    return `<div class="recentrow"><span><b>${title}</b> <span class="rmeta">${a.module === "listening" ? "Listening" : "Reading"}${a.part_id ? " · " + a.part_id.replace("part-", "Part ") + " practice" : ""} · ${when}</span></span><span>Score <b>${a.correct}/${a.total}</b>${a.band ? ` · Band <b>${a.band.toFixed(1)}</b>` : ""} · <a href="results.html?attempt=${a.id}">View result</a></span></div>`;
+    return `<div class="recentrow"><span><b>${title}</b> <span class="rmeta">${a.module === "listening" ? "Listening" : "Reading"}${a.part_id ? " · " + (a.part_id.startsWith("range-") ? "Questions " + a.part_id.slice(6) + " practice" : a.part_id.replace("part-", "Part ") + " practice") : ""} · ${when}</span></span><span>Score <b>${a.correct}/${a.total}</b>${a.band ? ` · Band <b>${a.band.toFixed(1)}</b>` : ""} · <a href="results.html?attempt=${a.id}">View result</a></span></div>`;
   }).join("");
 }

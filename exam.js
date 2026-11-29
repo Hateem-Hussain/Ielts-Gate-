@@ -6,14 +6,24 @@ const $$ = s => Array.from(document.querySelectorAll(s));
 const params = new URLSearchParams(location.search);
 let TEST_ID = params.get("test") || (location.hash === "#reading" ? "reading-1" : "listening-1");
 const PART = params.get("part") ? parseInt(params.get("part"), 10) : null;
+const RANGE = (() => { const m = (params.get("range") || "").match(/^(\d+)-(\d+)$/); return m ? [parseInt(m[1], 10), parseInt(m[2], 10)] : null; })();
 const CONTENT = { "listening-1": LISTENING_1, "reading-1": READING_1, "listening-pers-1": LISTENING_P1, "reading-pers-1": READING_P1, "listening-2": LISTENING_2, "reading-2": READING_2, "listening-3": LISTENING_3, "listening-idp-1": LISTENING_IDP_1, "listening-4": LISTENING_4, "listening-idp-2": LISTENING_IDP_2, "listening-5": LISTENING_5, "listening-6": LISTENING_6, "listening-7": LISTENING_7, "listening-8": LISTENING_8, "listening-idp-3": LISTENING_IDP_3, "listening-9": LISTENING_9, "listening-10": LISTENING_10, "listening-idp-4": LISTENING_IDP_4, "listening-idp-5": LISTENING_IDP_5, "listening-pers-2": LISTENING_P2, "listening-pers-3": LISTENING_P3, "listening-11": LISTENING_11, "listening-12": LISTENING_12, "listening-idp-6": LISTENING_IDP_6, "listening-idp-7": LISTENING_IDP_7, "listening-pers-4": LISTENING_P4, "listening-pers-5": LISTENING_P5, "listening-13": LISTENING_13, "listening-14": LISTENING_14, "listening-idp-8": LISTENING_IDP_8, "listening-idp-9": LISTENING_IDP_9, "listening-pers-6": LISTENING_P6, "listening-pers-7": LISTENING_P7, "listening-15": LISTENING_15, "listening-16": LISTENING_16, "listening-idp-10": LISTENING_IDP_10, "listening-idp-11": LISTENING_IDP_11, "listening-pers-8": LISTENING_P8, "listening-pers-9": LISTENING_P9, "listening-17": LISTENING_17, "listening-18": LISTENING_18, "listening-idp-12": LISTENING_IDP_12, "listening-idp-13": LISTENING_IDP_13, "listening-pers-10": LISTENING_P10, "listening-pers-11": LISTENING_P11, "listening-19": LISTENING_19, "listening-20": LISTENING_20, "listening-idp-14": LISTENING_IDP_14, "listening-idp-15": LISTENING_IDP_15, "listening-pers-12": LISTENING_P12, "listening-pers-13": LISTENING_P13, "listening-21": LISTENING_21, "listening-22": LISTENING_22, "listening-idp-16": LISTENING_IDP_16, "listening-idp-17": LISTENING_IDP_17, "listening-pers-14": LISTENING_P14, "listening-pers-15": LISTENING_P15, "listening-23": LISTENING_23, "listening-24": LISTENING_24, "listening-idp-18": LISTENING_IDP_18, "listening-idp-19": LISTENING_IDP_19, "listening-pers-16": LISTENING_P16, "listening-pers-17": LISTENING_P17, "listening-25": LISTENING_25, "listening-26": LISTENING_26, "listening-idp-20": LISTENING_IDP_20, "listening-idp-21": LISTENING_IDP_21, "listening-pers-18": LISTENING_P18, "listening-pers-19": LISTENING_P19, "listening-27": LISTENING_27, "listening-28": LISTENING_28, "listening-idp-22": LISTENING_IDP_22, "listening-idp-23": LISTENING_IDP_23, "listening-pers-20": LISTENING_P20, "listening-pers-21": LISTENING_P21, "reading-3": READING_3, "reading-4": READING_4, "reading-idp-1": READING_IDP_1, "reading-idp-2": READING_IDP_2, "reading-pers-2": READING_P2, "reading-pers-3": READING_P3, "reading-5": READING_5, "reading-6": READING_6, "reading-idp-3": READING_IDP_3, "reading-idp-4": READING_IDP_4, "reading-pers-4": READING_P4, "reading-pers-5": READING_P5, "reading-7": READING_7, "reading-8": READING_8, "reading-idp-5": READING_IDP_5, "reading-idp-6": READING_IDP_6, "reading-pers-6": READING_P6, "reading-pers-7": READING_P7, "reading-9": READING_9, "reading-10": READING_10, "reading-idp-7": READING_IDP_7, "reading-idp-8": READING_IDP_8, "reading-pers-8": READING_P8, "reading-pers-9": READING_P9, "reading-11": READING_11, "reading-12": READING_12, "reading-idp-9": READING_IDP_9, "reading-idp-10": READING_IDP_10, "reading-pers-10": READING_P10, "reading-pers-11": READING_P11 };
 const CAT = CATALOGUE.find(c => c.id === TEST_ID) || {};
-const TEST = CONTENT[TEST_ID] || LISTENING_1;
+let TEST = CONTENT[TEST_ID] || LISTENING_1;
 const MODULE = CAT.module || "listening";
+if (RANGE) {
+  const inR = q => q.n >= RANGE[0] && q.n <= RANGE[1];
+  const filt = p => ({ ...p, questions: p.questions.filter(inR), groups: p.groups.filter(g => g.range[1] >= RANGE[0] && g.range[0] <= RANGE[1]) });
+  if (TEST.sections) TEST = { ...TEST, sections: TEST.sections.map(filt).filter(p => p.questions.length) };
+  else TEST = { ...TEST, passages: TEST.passages.map(filt).filter(p => p.questions.length) };
+}
+const SCOPED = PART !== null || !!RANGE;
+const scopedCount = () => (MODULE === "listening" ? TEST.sections : TEST.passages).reduce((a, p) => a + p.questions.length, 0);
+const scopeMins = () => MODULE === "listening" ? 12 : (PART ? 20 : Math.min(60, Math.max(5, Math.round(scopedCount() * 1.5))));
 const startedAt = Date.now();
 let MODE = "practice";
 let answers = {};
-let currentQ = 1, currentPart = PART || 1;
+let currentQ = 1, currentPart = PART || (RANGE ? (MODULE === "listening" ? TEST.sections : TEST.passages)[0].no : 1);
 let finished = false;
 
 function toast(msg) { const t = $("#toast"); t.textContent = msg; t.hidden = false; clearTimeout(t._h); t._h = setTimeout(() => t.hidden = true, 2800); }
@@ -34,18 +44,18 @@ function statusCard(id) {
   const cat = CATALOGUE.find(c => c.id === id) || {};
   const info = MODULE_INFO[cat.module || "listening"];
   const active = id === TEST_ID;
-  const partNote = active && PART ? `<div class="modtiming"><b>Part Practice - Part ${PART} only</b></div>` : "";
+  const partNote = active && PART ? `<div class="modtiming"><b>Part Practice - Part ${PART} only</b></div>` : active && RANGE ? `<div class="modtiming"><b>Section Practice - Questions ${RANGE[0]}-${RANGE[1]} only</b></div>` : "";
   return `<div class="modcard">
-    <div class="modcard-head"><div><h2>${info.name}</h2><div class="modstatus not">Not completed</div><div class="modtiming">Timing: ${active && PART ? (MODULE === "listening" ? 12 : 20) : info.mins} minutes</div>${partNote}</div></div>
+    <div class="modcard-head"><div><h2>${info.name}</h2><div class="modstatus not">Not completed</div><div class="modtiming">Timing: ${active && SCOPED ? scopeMins() : info.mins} minutes</div>${partNote}</div></div>
     ${active ? `<details class="infobox" open><summary>Test information. <b>Confirmed below.</b></summary>
-      <div class="infobody">${PART ? `Part Practice - Part ${PART} only, ${partsOf()[0].questions.length} questions from this test.` : info.desc}<br>Answers are saved as you go. You cannot return after you press Finish test.</div>
+      <div class="infobody">${PART ? `Part Practice - Part ${PART} only, ${(MODULE === "listening" ? TEST.sections : TEST.passages).find(p => p.no === PART).questions.length} questions from this test.` : RANGE ? `Section Practice - Questions ${RANGE[0]}-${RANGE[1]} only, ${scopedCount()} questions from this test.` : info.desc}<br>Answers are saved as you go. You cannot return after you press Finish test.</div>
       <label class="confirmrow"><input type="checkbox" id="st-confirm"> I confirm I am ready to start.</label>
       <button class="startbtn" id="st-start" disabled>→ Start ${info.name}</button></details>`
     : `<button class="openbtn" data-open="${id}">Open ${info.name} instead</button>`}
   </div>`;
 }
 function buildStatus() {
-  $("#st-title").textContent = PART ? `${TEST.title} - Part ${PART} Practice` : TEST.title.replace(" Test 1", " Mock Test");
+  $("#st-title").textContent = PART ? `${TEST.title} - Part ${PART} Practice` : RANGE ? `${TEST.title} - Questions ${RANGE[0]}-${RANGE[1]} Practice` : TEST.title.replace(" Test 1", " Mock Test");
   $("#st-cand").textContent = studentName();
   const otherDefault = MODULE === "listening" ? "reading-1" : "listening-1";
   $("#st-cards").innerHTML =
@@ -53,7 +63,7 @@ function buildStatus() {
     `<div class="modcard"><div class="modcard-head"><div><h2>Writing</h2><div class="modstatus not">Not completed</div><div class="modtiming">Timing: 60 minutes</div></div></div>
      <div class="modtiming" style="margin-top:10px;color:#999">Coming Soon - the Writing screen is ready, tests open in the Writing phase.</div></div>`;
   $$("[data-open]").forEach(b => b.addEventListener("click", () => {
-    location.href = `exam.html?test=${b.dataset.open}${PART ? "&part=" + PART : ""}`;
+    location.href = `exam.html?test=${b.dataset.open}${PART ? "&part=" + PART : RANGE ? "&range=" + RANGE[0] + "-" + RANGE[1] : ""}`;
   }));
   const conf = $("#st-confirm"), start = $("#st-start");
   if (conf) conf.addEventListener("change", () => start.disabled = !conf.checked);
@@ -73,7 +83,7 @@ function buildBottomBar() {
   $("#bottombar").innerHTML = partsOf().map(p => `
     <div class="partgroup"><span class="partlabel">Part ${p.no}</span><span class="qnums">
     ${p.questions.map(q => `<button class="qnum" data-q="${q.n}">${q.n}</button>`).join("")}</span></div>`).join("") +
-    (PART ? "" : (MODULE === "listening" ? [1, 2, 3, 4] : [1, 2, 3]).filter(n => !partsOf().some(p => p.no === n)).map(n =>
+    (SCOPED ? "" : (MODULE === "listening" ? [1, 2, 3, 4] : [1, 2, 3]).filter(n => !partsOf().some(p => p.no === n)).map(n =>
       `<div class="partgroup dim"><span class="partlabel">Part ${n}</span><span class="ofcount">0 of 10</span></div>`).join(""));
   $$("#bottombar .qnum").forEach(b => b.addEventListener("click", () => gotoQ(+b.dataset.q)));
 }
@@ -178,8 +188,8 @@ function bindInputs() {
     el.addEventListener("focus", () => { currentQ = +el.dataset.q; markAnswered(); $$(".qitem").forEach(x => x.classList.remove("current")); const qi = document.getElementById("q-" + currentQ); if (qi) qi.classList.add("current"); });
   });
 }
-function saveDraft() { try { localStorage.setItem(`engnovate_draft_${TEST_ID}${PART ? "_p" + PART : ""}`, JSON.stringify(answers)); } catch {} }
-function loadDraft() { try { answers = JSON.parse(localStorage.getItem(`engnovate_draft_${TEST_ID}${PART ? "_p" + PART : ""}`) || "{}"); } catch { answers = {}; } }
+function saveDraft() { try { localStorage.setItem(`engnovate_draft_${TEST_ID}${PART ? "_p" + PART : RANGE ? "_r" + RANGE[0] + "-" + RANGE[1] : ""}`, JSON.stringify(answers)); } catch {} }
+function loadDraft() { try { answers = JSON.parse(localStorage.getItem(`engnovate_draft_${TEST_ID}${PART ? "_p" + PART : RANGE ? "_r" + RANGE[0] + "-" + RANGE[1] : ""}`) || "{}"); } catch { answers = {}; } }
 
 /* ============ TIMER ============ */
 let timerInt = null;
@@ -208,12 +218,12 @@ function startTest() {
     $("#a-progresswrap").title = MODE === "practice" ? "Drag to forward or rewind (Practice Mode)" : "Exam Simulation Mode - the recording plays once, without pause or rewind";
     $("#audioctl").style.display = "";
     initAudio();
-    startTimer(PART ? 12 : 30);
+    startTimer(SCOPED ? scopeMins() : 30);
   } else {
     $("#audioctl").style.display = "none";
     $("#a-progresswrap").style.display = "none";
     $("#a-timewrap").style.display = "none";
-    startTimer(PART ? 20 : 60);
+    startTimer(SCOPED ? scopeMins() : 60);
   }
 }
 
@@ -221,7 +231,7 @@ function startTest() {
 let playlist = [], segIdx = 0, segElapsed = 0, playing = false, audioDone = false, tickInt = null, pauseLeft = 0;
 function buildPlaylist() {
   playlist = [];
-  if (!PART) playlist.push({ t: "announce", text: `This is your IELTS Listening ${TEST.title.replace("Listening ", "")}. You will hear a number of different recordings, and you will have to answer questions on what you hear. The test is in four parts.`, sec: null });
+  if (!SCOPED) playlist.push({ t: "announce", text: `This is your IELTS Listening ${TEST.title.replace("Listening ", "")}. You will hear a number of different recordings, and you will have to answer questions on what you hear. The test is in four parts.`, sec: null });
   partsOf().forEach(sec => sec.segments.forEach(sg => playlist.push({ ...sg, section: sec.no, range: sec.range })));
   // Measured from the reference recording: ~1.3s silence between spoken
   // turns, ~1.8s after announcements/instructions. Insert real gap
@@ -393,14 +403,14 @@ async function doFinish() {
   let correct = 0, blank = 0;
   const qperf = qs.map(q => { const c = isCorrect(q); if (c === true) correct++; else if (c === null) blank++; return { n: q.n, type: q.type, correct: c }; });
   const wrong = qs.length - correct - blank;
-  const band = PART ? null : bandFor(MODULE, correct);
+  const band = SCOPED ? null : bandFor(MODULE, correct);
   const secs = partsOf().map(p => {
     const pq = p.questions; const pc = pq.filter(q => isCorrect(q) === true).length;
     return { part: p.no, correct: pc, total: pq.length };
   });
   const timeTaken = Math.round((Date.now() - startedAt) / 1000);
   const s = session();
-  lastResult = { id: "att_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7), test_id: TEST_ID, provider: CAT.provider || "", module: MODULE, part_id: PART ? "part-" + PART : null, user_email: s ? s.user.email : "", student_name: studentName(), answers, total: qs.length, correct, incorrect: wrong, unanswered: blank, band, time_taken_seconds: timeTaken, question_performance: qperf, section_performance: secs, submitted_at: new Date().toISOString() };
+  lastResult = { id: "att_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7), test_id: TEST_ID, provider: CAT.provider || "", module: MODULE, part_id: PART ? "part-" + PART : RANGE ? "range-" + RANGE[0] + "-" + RANGE[1] : null, user_email: s ? s.user.email : "", student_name: studentName(), answers, total: qs.length, correct, incorrect: wrong, unanswered: blank, band, time_taken_seconds: timeTaken, question_performance: qperf, section_performance: secs, submitted_at: new Date().toISOString() };
   const saved = await saveAttempt(lastResult);
   if (!saved) {
     finished = false;
@@ -408,7 +418,7 @@ async function doFinish() {
     toast("Submission failed - your answers are safe. Please check your connection and press Finish again.");
     return;
   }
-  try { localStorage.removeItem(`engnovate_draft_${TEST_ID}${PART ? "_p" + PART : ""}`); } catch {}
+  try { localStorage.removeItem(`engnovate_draft_${TEST_ID}${PART ? "_p" + PART : RANGE ? "_r" + RANGE[0] + "-" + RANGE[1] : ""}`); } catch {}
   location.href = `results.html?attempt=${lastResult.id}`;
 }
 

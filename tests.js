@@ -91,19 +91,51 @@ function render() {
   }
   wireCards(wrap);
 }
+function displayTitle(c) {
+  const mod = c.module === "listening" ? "Listening" : "Reading";
+  if (c.tab === "cambridge") { const b = (c.book || "").replace("Book ", ""); return `Cambridge IELTS ${b} Academic ${mod} Test ${c.testNo}`; }
+  if (c.tab === "other") return `IDP IELTS Academic ${mod} Test ${c.testNo}`;
+  return c.title;
+}
+function groupLabel(mod, g) {
+  const instr = (g.instr || "").toLowerCase();
+  if (mod === "listening") {
+    if (g.type === "match") return "Matching";
+    if (g.type === "map") return "Map Labelling";
+    if (g.type === "mcq") return instr.includes("two") ? "Two Choices" : "One Choice";
+    if (instr.includes("form")) return "Form Completion";
+    if (instr.includes("note")) return "Note Completion";
+    if (instr.includes("summary")) return "Summary Completion";
+    if (instr.includes("sentence")) return "Sentence Completion";
+    if (instr.includes("table")) return "Table Completion";
+    if (instr.includes("flow")) return "Flow-chart Completion";
+    return "Completion";
+  }
+  if (g.type === "headings") return "Matching Headings";
+  if (g.type === "tfng") return "True / False / Not Given";
+  if (g.type === "ynng") return "Yes / No / Not Given";
+  if (g.type === "matchinginfo") return "Matching Information";
+  if (g.type === "mcq") return "Multiple Choice";
+  if (g.type === "short") return "Short Answer Questions";
+  if (instr.includes("summary")) return "Summary Completion";
+  if (instr.includes("sentence")) return "Sentence Completion";
+  if (instr.includes("note")) return "Note Completion";
+  if (instr.includes("table")) return "Table Completion";
+  return "Completion";
+}
 function openParts(id) {
   const test = CONTENT[id];
   if (!test) return;
+  const cat = CATALOGUE.find(c => c.id === id) || {};
+  const mod = cat.module || (test.sections ? "listening" : "reading");
   const parts = test.sections || test.passages;
-  $("#pp-title").textContent = test.title + " - Specific Part Practice";
-  $("#pp-body").innerHTML = parts.map(p => `
-    <div><h4 style="margin:14px 0 8px;color:var(--green)">Part ${p.no} · Questions ${p.range[0]}-${p.range[1]}</h4>
-    ${p.groups.map(g => `<div class="pgroup"><div><b>${TYPE_NAMES[g.type] || g.type}</b> · Questions ${g.range[0]}-${g.range[1]}<small>${TYPE_EXPLAIN[g.type] || ""} (${g.range[1] - g.range[0] + 1} questions)</small></div>
-      <button class="btn-main2" data-start="${id}|${p.no}">Start Part Practice</button></div>`).join("")}</div>`).join("");
-  $$("#pp-body [data-start]").forEach(b => b.addEventListener("click", () => {
-    const [t, part] = b.dataset.start.split("|");
-    location.href = `exam.html?test=${t}&part=${part}`;
-  }));
+  $("#pp-title").textContent = displayTitle(cat);
+  const rows = parts.flatMap(p => p.groups.map(g =>
+    `<button class="pp-row" data-open="exam.html?test=${id}&range=${g.range[0]}-${g.range[1]}"><span>Questions ${g.range[0]}-${g.range[1]}</span><b>${groupLabel(mod, g)}</b></button>`)).join("");
+  const partRows = parts.map(p =>
+    `<button class="pp-row" data-open="exam.html?test=${id}&part=${p.no}"><span>Part ${p.no}</span><b>Questions ${p.range[0]}-${p.range[1]}</b></button>`).join("");
+  $("#pp-body").innerHTML = `<p class="pp-note">Choose a section to practice (opens in a new tab):</p>${rows}<p class="pp-note" style="margin-top:20px">Or practice a whole part:</p>${partRows}`;
+  $$("#pp-body [data-open]").forEach(b => b.addEventListener("click", () => window.open(b.dataset.open, "_blank")));
   $("#partpanel").hidden = false;
 }
 $("#pp-close").addEventListener("click", () => $("#partpanel").hidden = true);

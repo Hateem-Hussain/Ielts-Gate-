@@ -21,10 +21,14 @@ const CONTENT = { "listening-1": LISTENING_1, "reading-1": READING_1, "listening
 const TEST = CONTENT[att.test_id];
 const CAT = CATALOGUE.find(c => c.id === att.test_id) || {};
 const MODULE = att.module;
+const RANGE_M = att.part_id && att.part_id.startsWith("range-") ? att.part_id.slice(6).split("-").map(Number) : null;
 const answers = att.answers || {};
-const partsOf = () => MODULE === "listening"
-  ? TEST.sections.filter(s => !att.part_id || s.no === +att.part_id.replace("part-", ""))
-  : TEST.passages.filter(p => !att.part_id || p.no === +att.part_id.replace("part-", ""));
+const partsOf = () => {
+  const all = MODULE === "listening" ? TEST.sections : TEST.passages;
+  if (RANGE_M) return all.filter(p => p.range[1] >= RANGE_M[0] && p.range[0] <= RANGE_M[1])
+    .map(p => ({ ...p, questions: p.questions.filter(q => q.n >= RANGE_M[0] && q.n <= RANGE_M[1]) }));
+  return all.filter(p => !att.part_id || p.no === +att.part_id.replace("part-", ""));
+};
 const allQuestions = () => partsOf().flatMap(p => p.questions);
 const norm = v => String(v == null ? "" : v).toLowerCase().replace(/[£.,;:!?'"]/g, "").replace(/\s+/g, " ").trim();
 function isCorrect(q) {
@@ -52,7 +56,7 @@ const TYPE_NAMES = { mcq: "Multiple Choice", text: "Completion", map: "Map Label
 /* summary */
 const qs = allQuestions();
 const d = new Date(att.submitted_at);
-$("#r-title").textContent = `${TEST.title}${att.part_id ? " - Part " + att.part_id.replace("part-", "") + " Practice" : ""} · Result`;
+$("#r-title").textContent = `${TEST.title}${att.part_id ? (RANGE_M ? " - Questions " + RANGE_M[0] + "-" + RANGE_M[1] + " Practice" : " - Part " + att.part_id.replace("part-", "") + " Practice") : ""} · Result`;
 $("#r-meta").innerHTML = `
   <div>Student: <b>${att.student_name || "Student"}</b></div>
   <div>Test: <b>${TEST.title}</b></div>
@@ -66,7 +70,7 @@ $("#r-time").textContent = `${Math.floor(att.time_taken_seconds / 60)}m ${att.ti
 $("#r-correct").textContent = `✓ ${att.correct} correct`;
 $("#r-wrong").textContent = `✗ ${att.incorrect} incorrect`;
 $("#r-blank").textContent = `- ${att.unanswered} unanswered`;
-if (att.part_id) document.querySelector(".fineprint").textContent = "Part Practice result - a band score is given for complete tests only. " + document.querySelector(".fineprint").textContent;
+if (att.part_id) document.querySelector(".fineprint").textContent = (RANGE_M ? "Section Practice result" : "Part Practice result") + " - a band score is given for complete tests only. " + document.querySelector(".fineprint").textContent;
 $("#r-sections").innerHTML = (att.section_performance || []).map(x =>
   `<div class="secperf"><span>Part ${x.part}</span><b>${x.correct} / ${x.total}</b></div>`).join("");
 $("#src-name").textContent = MODULE === "listening" ? "transcript" : "passage";
