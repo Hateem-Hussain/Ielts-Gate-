@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>AI Speaking Test Demo - Hateem IELTS Learning</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Arial, Helvetica, sans-serif; background: #f2f2f0; color: #1b1b23; padding: 24px 14px 60px; }
+  .wrap { max-width: 760px; margin: 0 auto; }
+  h1 { font-size: 26px; margin-bottom: 6px; }
+  h1 span { color: #E31E24; }
+  .sub { color: rgba(27,27,35,.75); font-size: 14.5px; margin-bottom: 20px; line-height: 1.5; }
+  .card { background: #fff; border: 1px solid rgba(27,27,35,.15); border-radius: 14px; padding: 18px; margin-bottom: 16px; box-shadow: 0 2px 10px rgba(27,27,35,.05); }
+  .card h2 { font-size: 16px; margin-bottom: 10px; }
+  label { display: block; font-size: 13px; font-weight: 700; margin: 10px 0 5px; }
+  input[type="password"], input[type="text"], select { width: 100%; padding: 11px 12px; border: 1.5px solid rgba(27,27,35,.25); border-radius: 9px; font-size: 14.5px; background: #fff; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+  button { border: none; cursor: pointer; font-weight: 700; font-size: 15px; border-radius: 10px; padding: 12px 20px; }
+  .btn-red { background: #E31E24; color: #fff; }
+  .btn-red:hover { background: #C8151B; }
+  .btn-dark { background: #1b1b23; color: #fff; }
+  .btn-line { background: #fff; color: #1b1b23; border: 1.5px solid rgba(27,27,35,.3); }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+  #status { font-size: 14px; font-weight: 700; margin-top: 12px; }
+  #status .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #bbb; margin-right: 7px; vertical-align: middle; }
+  #status.on .dot { background: #1faa55; }
+  #status.speaking .dot { background: #E31E24; }
+  #transcript { max-height: 380px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+  .msg { padding: 10px 13px; border-radius: 11px; font-size: 14.5px; line-height: 1.55; max-width: 92%; white-space: pre-wrap; }
+  .msg .who { display: block; font-size: 11.5px; font-weight: 800; letter-spacing: .4px; margin-bottom: 3px; text-transform: uppercase; }
+  .msg.examiner { background: #fdecec; align-self: flex-start; }
+  .msg.examiner .who { color: #E31E24; }
+  .msg.you { background: #eef3ee; align-self: flex-end; }
+  .msg.you .who { color: #2e7d46; }
+  .empty { color: rgba(27,27,35,.55); font-size: 14px; }
+  #report { font-size: 14.5px; line-height: 1.65; white-space: pre-wrap; }
+  .note { font-size: 13px; color: rgba(27,27,35,.65); line-height: 1.55; margin-top: 10px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>AI Speaking Test <span>Demo</span></h1>
+  <p class="sub">This is a short demo of the real-time AI examiner. The examiner will ask you questions out loud, listen to your answers, repeat a question if you ask, and give you a band score with your mistakes at the end. Use headphones for the best result.</p>
+
+  <div class="card">
+    <h2>Step 1 - Your Gemini API key</h2>
+    <label for="apikey">API key (stays only in your browser)</label>
+    <input type="password" id="apikey" placeholder="Paste your Google AI Studio API key here" autocomplete="off">
+    <div class="row">
+      <button class="btn-line" id="savekey" type="button">Save key in this browser</button>
+    </div>
+    <label for="model">Examiner model</label>
+    <select id="model">
+      <option value="gemini-3.8-live" selected>Gemini 3.8 Live (recommended)</option>
+      <option value="gemini-3.1-flash-live-preview">Gemini 3.1 Flash Live</option>
+      <option value="gemini-2.5-flash-native-audio-latest">Gemini 2.5 Flash Native Audio</option>
+    </select>
+    <p class="note">Demo note: the key is stored only in this browser on this device. It is never sent anywhere except to Google. The real website version will keep the key safely on the server.</p>
+  </div>
+
+  <div class="card">
+    <h2>Step 2 - Start the test</h2>
+    <div class="row">
+      <button class="btn-red" id="start" type="button">Start Speaking Test</button>
+      <button class="btn-dark" id="finish" type="button" disabled>End Test and Get Report</button>
+    </div>
+    <div id="status"><span class="dot"></span><span id="statustext">Not connected</span></div>
+    <p class="note">During the test you can say "Please repeat the question" at any time, and you can start speaking while the examiner is talking - the examiner will stop and listen.</p>
+  </div>
+
+  <div class="card">
+    <h2>Live conversation</h2>
+    <div id="transcript"><p class="empty">Nothing yet. Start the test and the conversation will appear here, word by word.</p></div>
+  </div>
+
+  <div class="card" id="reportcard" hidden>
+    <h2>Your report</h2>
+    <div id="report"></div>
+  </div>
+</div>
+<script src="speaking-demo.js"></script>
+</body>
+</html>
