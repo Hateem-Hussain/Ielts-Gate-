@@ -22,7 +22,7 @@ if (window.ASSET_DATA) {
       btn.textContent = (s.user.name || s.user.email) + " ▾";
       const menu = document.createElement("div");
       menu.className = "profilemenu"; menu.hidden = true;
-      menu.innerHTML = `<a href="tests.html">Mock Tests</a><a href="app.html">My Progress</a>`;
+      menu.innerHTML = `<a href="tests.html">Mock Tests</a><a href="progress.html">My Progress</a>`;
       const out = document.createElement("button");
       out.textContent = "Logout";
       out.addEventListener("click", () => { localStorage.removeItem("engnovate_session"); location.reload(); });
@@ -34,7 +34,7 @@ if (window.ASSET_DATA) {
     }
   }
 })();
-// WhatsApp buttons — number comes from config.js only (never hardcoded here).
+// WhatsApp buttons - number comes from config.js only (never hardcoded here).
 function openWhatsApp() {
   const cfg = window.ENGNOVATE_CONFIG || {};
   if (cfg.WHATSAPP_NUMBER) {

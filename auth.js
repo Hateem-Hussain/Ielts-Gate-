@@ -1,4 +1,4 @@
-// Engnovate auth — Supabase Auth (REST) when the publishable key is set in
+// Engnovate auth - Supabase Auth (REST) when the publishable key is set in
 // config.js; otherwise a clearly-labelled demo mode using this browser only.
 "use strict";
 const CFG = window.ENGNOVATE_CONFIG || {};
@@ -20,7 +20,7 @@ function goNext() {
 /* ---------- tabs ---------- */
 const TITLES = {
   login: ["Welcome back", "Login to continue your mock tests. Tests are only available to registered students."],
-  signup: ["Create your free account", "Sign up once — then every attempt, score and review is saved to your account."],
+  signup: ["Create your free account", "Sign up once - then every attempt, score and review is saved to your account."],
   forgot: ["Reset your password", "Enter your account email and we will send you a reset link."]
 };
 function showTab(name) {
@@ -62,7 +62,7 @@ $("form-signup").addEventListener("submit", async e => {
   try {
     if (LIVE) {
       const d = await sb("/auth/v1/signup", { email, password: pass, data: { full_name: name } });
-      if (d.access_token) { setSession({ access_token: d.access_token, user: { id: d.user.id, email, name } }); msg("Account created — taking you to your tests...", true); setTimeout(goNext, 700); }
+      if (d.access_token) { setSession({ access_token: d.access_token, user: { id: d.user.id, email, name } }); msg("Account created - taking you to your tests...", true); setTimeout(goNext, 700); }
       else msg("Account created. Please check your email to confirm, then login.", true);
     } else {
       const u = demoUsers();
@@ -70,7 +70,7 @@ $("form-signup").addEventListener("submit", async e => {
       u[email] = { name, pass };
       demoSave(u);
       setSession({ demo: true, user: { email, name } });
-      msg("Account created (demo mode) — taking you to your tests...", true);
+      msg("Account created (demo mode) - taking you to your tests...", true);
       setTimeout(goNext, 700);
     }
   } catch (err) { msg(err.message, false); }
@@ -89,7 +89,7 @@ $("form-login").addEventListener("submit", async e => {
       if (!u[email] || u[email].pass !== pass) throw new Error("Email or password is not correct.");
       setSession({ demo: true, user: { email, name: u[email].name } });
     }
-    msg("Logged in — taking you to your tests...", true);
+    msg("Logged in - taking you to your tests...", true);
     setTimeout(goNext, 600);
   } catch (err) { msg(err.message, false); }
 });
@@ -105,7 +105,7 @@ $("form-forgot").addEventListener("submit", async e => {
     } else {
       const u = demoUsers();
       if (!u[email]) throw new Error("No account found with this email (demo mode).");
-      msg("Demo mode: no email can be sent. Your demo password is the one you signed up with — try Login.", true);
+      msg("Demo mode: no email can be sent. Your demo password is the one you signed up with - try Login.", true);
     }
   } catch (err) { msg(err.message, false); }
 });
@@ -126,7 +126,7 @@ $("form-forgot").addEventListener("submit", async e => {
           headers: { "apikey": CFG.SUPABASE_ANON_KEY, "Content-Type": "application/json", "Authorization": "Bearer " + h.get("access_token") },
           body: JSON.stringify({ password: $("rp-pass").value })
         });
-        if (!res.ok) throw new Error("Could not save the new password. The link may have expired — request a new one.");
+        if (!res.ok) throw new Error("Could not save the new password. The link may have expired - request a new one.");
         msg("Password updated. You can now login.", true);
         setTimeout(() => showTab("login"), 900);
       } catch (err) { msg(err.message, false); }

@@ -38,3 +38,10 @@
 .mtab svg { width: 16px; height: 16px; vertical-align: -3px; margin-right: 5px; }
 
 .modal[hidden] { display: none !important; }
+
+.prov-section { margin-bottom: 42px; }
+.prov-head h2 { color: var(--green); font-size: 24px; margin: 0 0 4px; }
+.prov-head p { color: var(--muted); margin: 0 0 18px; font-size: 14.5px; }
+.loadmore-link { display: inline-block; text-decoration: none; }
+.backrow { margin: 0 0 14px; }
+.backlink { display: inline-block; padding: 8px 16px; border: 1.5px solid var(--green); border-radius: 999px; color: var(--green); font-weight: 600; font-size: 14px; text-decoration: none; background: #fff; }

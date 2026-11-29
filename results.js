@@ -1,4 +1,4 @@
-// Results page — a separate route. Loads one saved attempt by ID and
+// Results page - a separate route. Loads one saved attempt by ID and
 // renders the summary, question-by-question analysis and detailed review.
 // Refresh-safe: everything comes from the saved attempt record + test data.
 "use strict";
@@ -17,7 +17,7 @@ if (!att) {
     <a class="btn-line" href="tests.html">Go to Mock Tests</a></div>`;
   throw new Error("attempt not found");
 }
-const CONTENT = { "listening-1": LISTENING_1, "reading-1": READING_1, "listening-pers-1": LISTENING_P1, "reading-pers-1": READING_P1, "listening-2": LISTENING_2, "reading-2": READING_2, "listening-3": LISTENING_3, "listening-idp-1": LISTENING_IDP_1, "listening-4": LISTENING_4, "listening-idp-2": LISTENING_IDP_2 };
+const CONTENT = { "listening-1": LISTENING_1, "reading-1": READING_1, "listening-pers-1": LISTENING_P1, "reading-pers-1": READING_P1, "listening-2": LISTENING_2, "reading-2": READING_2, "listening-3": LISTENING_3, "listening-idp-1": LISTENING_IDP_1, "listening-4": LISTENING_4, "listening-idp-2": LISTENING_IDP_2, "listening-5": LISTENING_5, "listening-6": LISTENING_6, "listening-7": LISTENING_7, "listening-8": LISTENING_8, "listening-idp-3": LISTENING_IDP_3 };
 const TEST = CONTENT[att.test_id];
 const CAT = CATALOGUE.find(c => c.id === att.test_id) || {};
 const MODULE = att.module;
@@ -52,21 +52,21 @@ const TYPE_NAMES = { mcq: "Multiple Choice", text: "Completion", map: "Map Label
 /* summary */
 const qs = allQuestions();
 const d = new Date(att.submitted_at);
-$("#r-title").textContent = `${TEST.title}${att.part_id ? " — Part " + att.part_id.replace("part-", "") + " Practice" : ""} · Result`;
+$("#r-title").textContent = `${TEST.title}${att.part_id ? " - Part " + att.part_id.replace("part-", "") + " Practice" : ""} · Result`;
 $("#r-meta").innerHTML = `
   <div>Student: <b>${att.student_name || "Student"}</b></div>
   <div>Test: <b>${TEST.title}</b></div>
-  <div>Provider: <b>${CAT.provider || att.provider || "—"}</b></div>
+  <div>Provider: <b>${CAT.provider || att.provider || "-"}</b></div>
   <div>Module: <b>${MODULE === "listening" ? "Listening" : "Reading"}</b></div>
   <div>Date: <b>${d.toLocaleDateString()} · ${d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</b></div>
   <div>Attempt: <b>#${att.attempt_number || 1}</b></div>`;
 $("#r-score").textContent = `${att.correct}/${att.total}`;
-$("#r-band").textContent = att.band ? att.band.toFixed(1) : "—";
+$("#r-band").textContent = att.band ? att.band.toFixed(1) : "-";
 $("#r-time").textContent = `${Math.floor(att.time_taken_seconds / 60)}m ${att.time_taken_seconds % 60}s`;
 $("#r-correct").textContent = `✓ ${att.correct} correct`;
 $("#r-wrong").textContent = `✗ ${att.incorrect} incorrect`;
-$("#r-blank").textContent = `– ${att.unanswered} unanswered`;
-if (att.part_id) document.querySelector(".fineprint").textContent = "Part Practice result — a band score is given for complete tests only. " + document.querySelector(".fineprint").textContent;
+$("#r-blank").textContent = `- ${att.unanswered} unanswered`;
+if (att.part_id) document.querySelector(".fineprint").textContent = "Part Practice result - a band score is given for complete tests only. " + document.querySelector(".fineprint").textContent;
 $("#r-sections").innerHTML = (att.section_performance || []).map(x =>
   `<div class="secperf"><span>Part ${x.part}</span><b>${x.correct} / ${x.total}</b></div>`).join("");
 $("#src-name").textContent = MODULE === "listening" ? "transcript" : "passage";
@@ -85,7 +85,7 @@ $("#qlist").innerHTML = qs.map(q => {
 /* detailed review */
 $("#rv-questions").innerHTML = qs.map(q => {
   const c = isCorrect(q);
-  const st = c === true ? `<span class="st-ok">✓ Correct</span>` : c === null ? `<span class="st-skip">– Not answered</span>` : `<span class="st-bad">✗ Incorrect</span>`;
+  const st = c === true ? `<span class="st-ok">✓ Correct</span>` : c === null ? `<span class="st-skip">- Not answered</span>` : `<span class="st-bad">✗ Incorrect</span>`;
   return `<div class="rv-q" data-q="${q.n}"><b>Question ${q.n}</b> · ${st}
     <p>${q.q || q.label || ""}</p>
     <p>Your answer: <b>${answerText(q, answers[q.n])}</b><br>Correct answer: <b>${correctText(q)}</b></p>
@@ -93,11 +93,11 @@ $("#rv-questions").innerHTML = qs.map(q => {
 }).join("");
 if (MODULE === "listening") {
   $("#rv-source").innerHTML = `<h4>Transcript</h4>` + partsOf().map(sec => `
-    <h4>Section ${sec.no} — Questions ${sec.range[0]}–${sec.range[1]}</h4>
+    <h4>Section ${sec.no} - Questions ${sec.range[0]}-${sec.range[1]}</h4>
     ${sec.segments.map((sg, i) => sg.text ? `<div class="seg" id="seg-${sec.no}-${i}">${sg.text}</div>` : "").join("")}`).join("");
 } else {
   $("#rv-source").innerHTML = partsOf().map(p => `
-    <h4>Part ${p.no} — ${p.title}</h4>
+    <h4>Part ${p.no} - ${p.title}</h4>
     ${p.paras.map((para, i) => `<p id="para-${p.no}-${i}"><b>${para.tag}</b> · ${para.text}</p>`).join("")}`).join("");
 }
 function selectReviewQ(n) {
@@ -128,7 +128,7 @@ function openTrap(n) {
     <p><b>Question ${n}:</b> ${q.q || q.label || ""}</p>
     <p>Correct answer: <b>${correctText(q)}</b><br>Your answer: <b>${answerText(q, answers[q.n])}</b></p>
     <p>${q.trap}</p>
-    <p style="color:#666;font-size:13.5px">Tip: read the trap, then find the exact line in the ${MODULE === "listening" ? "transcript" : "passage"} — the answer is always there, in the speaker's or writer's own words.</p>`;
+    <p style="color:#666;font-size:13.5px">Tip: read the trap, then find the exact line in the ${MODULE === "listening" ? "transcript" : "passage"} - the answer is always there, in the speaker's or writer's own words.</p>`;
   $("#trapmodal").hidden = false;
 }
 $("#trap-close").addEventListener("click", () => $("#trapmodal").hidden = true);

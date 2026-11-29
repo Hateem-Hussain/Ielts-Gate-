@@ -1,0 +1,21 @@
+.sumgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 22px; }
+.sumcard { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+.sumcard .num { font-size: 30px; font-weight: 800; color: var(--green); line-height: 1.1; }
+.sumcard .lbl { color: var(--muted); font-size: 13.5px; margin-top: 4px; }
+.pcard { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 22px 24px; margin-bottom: 22px; }
+.pcard h3 { margin: 0 0 6px; color: var(--green-dark); font-size: 19px; }
+.pnote { color: var(--muted); font-size: 14px; margin: 0 0 16px; }
+.statrow { display: grid; grid-template-columns: 210px 1fr 52px; align-items: center; gap: 12px; margin-bottom: 10px; font-size: 14.5px; }
+.statrow .sname { color: #43554c; font-weight: 600; }
+.bar { background: #eef1ea; border-radius: 999px; height: 12px; overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--green); border-radius: 999px; }
+.bar i.weak { background: #c4552d; }
+.bar i.mid { background: #d9a441; }
+.statrow .spct { text-align: right; font-weight: 700; color: var(--green-dark); }
+.statgroup { font-weight: 700; color: var(--green); margin: 16px 0 10px; font-size: 15px; }
+.tips ul { margin: 6px 0 0; padding-left: 20px; line-height: 1.75; color: #43554c; font-size: 15px; }
+.recentrow { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 14.5px; }
+.recentrow:last-child { border-bottom: 0; }
+.recentrow .rmeta { color: var(--muted); font-size: 13px; }
+.recentrow a { color: var(--green); font-weight: 700; text-decoration: none; }
+@media (max-width: 900px) { .sumgrid { grid-template-columns: 1fr 1fr; } .statrow { grid-template-columns: 130px 1fr 46px; } }

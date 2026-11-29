@@ -1,4 +1,4 @@
-// Engnovate exam engine — status screen, Listening (Section 19 segment
+// Engnovate exam engine - status screen, Listening (Section 19 segment
 // sequence), Reading, results, detailed review with highlight + traps.
 "use strict";
 const $ = s => document.querySelector(s);
@@ -6,7 +6,7 @@ const $$ = s => Array.from(document.querySelectorAll(s));
 const params = new URLSearchParams(location.search);
 let TEST_ID = params.get("test") || (location.hash === "#reading" ? "reading-1" : "listening-1");
 const PART = params.get("part") ? parseInt(params.get("part"), 10) : null;
-const CONTENT = { "listening-1": LISTENING_1, "reading-1": READING_1, "listening-pers-1": LISTENING_P1, "reading-pers-1": READING_P1, "listening-2": LISTENING_2, "reading-2": READING_2, "listening-3": LISTENING_3, "listening-idp-1": LISTENING_IDP_1, "listening-4": LISTENING_4, "listening-idp-2": LISTENING_IDP_2 };
+const CONTENT = { "listening-1": LISTENING_1, "reading-1": READING_1, "listening-pers-1": LISTENING_P1, "reading-pers-1": READING_P1, "listening-2": LISTENING_2, "reading-2": READING_2, "listening-3": LISTENING_3, "listening-idp-1": LISTENING_IDP_1, "listening-4": LISTENING_4, "listening-idp-2": LISTENING_IDP_2, "listening-5": LISTENING_5, "listening-6": LISTENING_6, "listening-7": LISTENING_7, "listening-8": LISTENING_8, "listening-idp-3": LISTENING_IDP_3 };
 const CAT = CATALOGUE.find(c => c.id === TEST_ID) || {};
 const TEST = CONTENT[TEST_ID] || LISTENING_1;
 const MODULE = CAT.module || "listening";
@@ -34,24 +34,24 @@ function statusCard(id) {
   const cat = CATALOGUE.find(c => c.id === id) || {};
   const info = MODULE_INFO[cat.module || "listening"];
   const active = id === TEST_ID;
-  const partNote = active && PART ? `<div class="modtiming"><b>Part Practice — Part ${PART} only</b></div>` : "";
+  const partNote = active && PART ? `<div class="modtiming"><b>Part Practice - Part ${PART} only</b></div>` : "";
   return `<div class="modcard">
     <div class="modcard-head"><div><h2>${info.name}</h2><div class="modstatus not">Not completed</div><div class="modtiming">Timing: ${active && PART ? (MODULE === "listening" ? 12 : 20) : info.mins} minutes</div>${partNote}</div></div>
     ${active ? `<details class="infobox" open><summary>Test information. <b>Confirmed below.</b></summary>
-      <div class="infobody">${PART ? `Part Practice — Part ${PART} only, ${partsOf()[0].questions.length} questions from this test.` : info.desc}<br>Answers are saved as you go. You cannot return after you press Finish test.</div>
+      <div class="infobody">${PART ? `Part Practice - Part ${PART} only, ${partsOf()[0].questions.length} questions from this test.` : info.desc}<br>Answers are saved as you go. You cannot return after you press Finish test.</div>
       <label class="confirmrow"><input type="checkbox" id="st-confirm"> I confirm I am ready to start.</label>
       <button class="startbtn" id="st-start" disabled>→ Start ${info.name}</button></details>`
     : `<button class="openbtn" data-open="${id}">Open ${info.name} instead</button>`}
   </div>`;
 }
 function buildStatus() {
-  $("#st-title").textContent = PART ? `${TEST.title} — Part ${PART} Practice` : TEST.title.replace(" Test 1", " Mock Test");
+  $("#st-title").textContent = PART ? `${TEST.title} - Part ${PART} Practice` : TEST.title.replace(" Test 1", " Mock Test");
   $("#st-cand").textContent = studentName();
   const otherDefault = MODULE === "listening" ? "reading-1" : "listening-1";
   $("#st-cards").innerHTML =
     statusCard(TEST_ID) + statusCard(otherDefault) +
     `<div class="modcard"><div class="modcard-head"><div><h2>Writing</h2><div class="modstatus not">Not completed</div><div class="modtiming">Timing: 60 minutes</div></div></div>
-     <div class="modtiming" style="margin-top:10px;color:#999">Coming Soon — the Writing screen is ready, tests open in the Writing phase.</div></div>`;
+     <div class="modtiming" style="margin-top:10px;color:#999">Coming Soon - the Writing screen is ready, tests open in the Writing phase.</div></div>`;
   $$("[data-open]").forEach(b => b.addEventListener("click", () => {
     location.href = `exam.html?test=${b.dataset.open}${PART ? "&part=" + PART : ""}`;
   }));
@@ -98,10 +98,10 @@ function showPart(no) {
   const p = partsOf().find(x => x.no === no);
   $("#p-title").textContent = "Part " + no;
   if (MODULE === "listening") {
-    $("#p-sub").textContent = `Listen and answer questions ${p.range[0]} – ${p.range[1]}.`;
+    $("#p-sub").textContent = `Listen and answer questions ${p.range[0]} - ${p.range[1]}.`;
     $("#test-body").innerHTML = `<div class="qscroll">${renderGroups(p)}</div>`;
   } else {
-    $("#p-sub").textContent = `Read the text below and answer questions ${p.range[0]} – ${p.range[1]}.`;
+    $("#p-sub").textContent = `Read the text below and answer questions ${p.range[0]} - ${p.range[1]}.`;
     $("#test-body").innerHTML = `<div class="split">
       <div class="rp-pane"><h4>${p.title}</h4>${p.paras.map((para, i) => `<p><span class="para-tag">${para.tag}</span><br>${para.text}</p>`).join("")}</div>
       <div class="rq-pane">${renderGroups(p)}</div></div>`;
@@ -117,7 +117,7 @@ function restoreInput(el, val) {
 function renderGroups(part) {
   return part.groups.map(g => {
     const qs = part.questions.filter(q => q.n >= g.range[0] && q.n <= g.range[1]);
-    let html = `<h3>Questions ${g.range[0]} – ${g.range[1]}</h3><p class="qinstr">${g.instr}</p>`;
+    let html = `<h3>Questions ${g.range[0]} - ${g.range[1]}</h3><p class="qinstr">${g.instr}</p>`;
     if (g.type === "text" && g.formTitle) {
       html += `<div class="formbox"><h4>${g.formTitle}</h4>` + qs.map(q => `
         <div class="frow qitem" id="q-${q.n}"><span><span class="fnum">${q.n}</span>${q.label || q.q}</span>
@@ -205,7 +205,7 @@ function startTest() {
   $("#t-next").addEventListener("click", () => gotoQ(Math.min(partsOf()[partsOf().length - 1].range[1], currentQ + 1)));
   $("#t-finish").addEventListener("click", () => finishTest(false));
   if (MODULE === "listening") {
-    $("#a-progresswrap").title = MODE === "practice" ? "Drag to forward or rewind (Practice Mode)" : "Exam Simulation Mode — the recording plays once, without pause or rewind";
+    $("#a-progresswrap").title = MODE === "practice" ? "Drag to forward or rewind (Practice Mode)" : "Exam Simulation Mode - the recording plays once, without pause or rewind";
     $("#audioctl").style.display = "";
     initAudio();
     startTimer(PART ? 12 : 30);
@@ -260,7 +260,7 @@ function drawProgress() {
 }
 function setSectionUI(secNo) {
   const sec = TEST.sections.find(s => s.no === secNo);
-  if (sec) $("#a-section").textContent = `Section ${secNo} · Questions ${sec.range[0]}–${sec.range[1]}`;
+  if (sec) $("#a-section").textContent = `Section ${secNo} · Questions ${sec.range[0]}-${sec.range[1]}`;
   if (secNo !== currentPart && !PART) showPart(secNo);
   if (secNo !== currentPart && PART) { /* part practice: single section */ }
   $$("#bottombar .qnum").forEach(b => b.classList.toggle("playing", partOfQ(+b.dataset.q) === secNo));
@@ -273,7 +273,7 @@ function playSegment() {
   if (sg.t === "pause" || sg.t === "gap") {
     pauseLeft = sg.sec;
     if (sg.t === "pause") {
-      $("#a-status").textContent = MODE === "practice" ? "Preparation time — look at the questions" : "Preparation time";
+      $("#a-status").textContent = MODE === "practice" ? "Preparation time - look at the questions" : "Preparation time";
       $("#prepchip").hidden = MODE !== "practice";
       $("#prep-left").textContent = pauseLeft;
     }
@@ -290,7 +290,7 @@ function playSegment() {
   $("#prepchip").hidden = true;
   $("#a-status").textContent = "Audio is playing";
   // Speak "IELTS" as one word ("eye-elts"), not spelled out letter by
-  // letter. Only the spoken text changes — the transcript keeps "IELTS".
+  // letter. Only the spoken text changes - the transcript keeps "IELTS".
   const u = new SpeechSynthesisUtterance(sg.text.replace(/\bIELTS\b/g, "eye-elts"));
   const v = voiceFor(sg.sp || "narrator"); if (v) u.voice = v;
   u.lang = "en-GB";
@@ -337,7 +337,7 @@ function initAudio() {
   if (MODE === "exam") {
     ["a-play", "a-back", "a-fwd", "a-speed", "a-vol"].forEach(id => $("#" + id).disabled = true);
     $("#a-progresswrap").classList.add("locked");
-    $("#a-status").textContent = "Exam Mode — audio plays once";
+    $("#a-status").textContent = "Exam Mode - audio plays once";
     setTimeout(() => { playing = true; playSegment(); }, 600);
   }
   $("#a-play").addEventListener("click", () => { if (MODE === "exam") return; playing ? pauseAudio() : startAudio(); });
@@ -405,7 +405,7 @@ async function doFinish() {
   if (!saved) {
     finished = false;
     fbtn.disabled = false; fbtn.textContent = "Finish test";
-    toast("Submission failed — your answers are safe. Please check your connection and press Finish again.");
+    toast("Submission failed - your answers are safe. Please check your connection and press Finish again.");
     return;
   }
   try { localStorage.removeItem(`engnovate_draft_${TEST_ID}${PART ? "_p" + PART : ""}`); } catch {}

@@ -1,11 +1,11 @@
-// Engnovate site configuration — change values HERE only, nowhere else.
+// Engnovate site configuration - change values HERE only, nowhere else.
 window.ENGNOVATE_CONFIG = {
   // WhatsApp contact number in full international format, digits only
   // (example: "923001234567"). Leave "" until the number is finalised.
   WHATSAPP_NUMBER: "",
   WHATSAPP_MESSAGE: "Hello Engnovate, I want to know more about IELTS mock tests.",
   // Supabase (public values, safe in the browser). Paste the publishable key
-  // here when it is added — the same value as Vercel's SUPABASE_ANON_KEY.
+  // here when it is added - the same value as Vercel's SUPABASE_ANON_KEY.
   SUPABASE_URL: "https://mvvgwevokfjlvqluycds.supabase.co",
   SUPABASE_ANON_KEY: ""
 };
