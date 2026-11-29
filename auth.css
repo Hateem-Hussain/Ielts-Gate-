@@ -68,7 +68,7 @@ body {
 .container.active .form-box.login { opacity: 1; pointer-events: auto; }
 .form-box form { width: 100%; max-width: 340px; text-align: center; }
 .form-box h1 { font-size: 31px; font-weight: 700; margin: 0 0 26px; color: #22242a; }
-.form-sub { color: #8a8f98; font-size: 13.5px; margin: -14px 0 20px; }
+.form-sub { color: #666c75; font-size: 13.5px; margin: -14px 0 20px; }
 
 /* ---------- inputs ---------- */
 .input-box { position: relative; margin-bottom: 18px; }
@@ -82,7 +82,7 @@ body {
   font-size: 14.5px;
   color: #22242a;
 }
-.input-box input::placeholder { color: #9aa0ab; }
+.input-box input::placeholder { color: #787f89; }
 .input-box input:focus { outline: none; border-color: #E31E24; background: #fff; }
 .input-box svg {
   position: absolute;
@@ -91,7 +91,7 @@ body {
   transform: translateY(-50%);
   width: 19px;
   height: 19px;
-  color: #8a8f98;
+  color: #666c75;
   pointer-events: none;
 }
 
@@ -124,7 +124,7 @@ body {
   cursor: pointer;
 }
 .forgot-link:hover { text-decoration: underline; }
-.social-note { color: #8a8f98; font-size: 13px; margin: 20px 0 12px; }
+.social-note { color: #666c75; font-size: 13px; margin: 20px 0 12px; }
 .socials { display: flex; gap: 12px; justify-content: center; }
 .social-btn {
   width: 42px;

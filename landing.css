@@ -5,10 +5,10 @@
   --green: #e31e24;
   --green-dark: #b30f16;
   --ink: #1b1b23;
-  --muted: rgba(27,27,35,.66);
-  --cream: #ffffff;
+  --muted: rgba(27,27,35,.8);
+  --cream: #f2f2f0;
   --band: #faf5ec;
-  --line: rgba(27,27,35,.12);
+  --line: rgba(27,27,35,.2);
   --gold: #ffb400;
 }
 * { box-sizing: border-box; }
