@@ -18,6 +18,7 @@ $("savekey").addEventListener("click", () => {
 const EXAMINER = [
   "You are an IELTS Speaking examiner. Conduct a SHORT demo speaking test in clear, natural English.",
   "LANGUAGE RULE: This whole test is in English only. The student speaks English. Always transcribe the student's speech in English using the Latin alphabet - never write the student's words in any other language or script, even if the accent sounds non-native.",
+  "LANGUAGE ENFORCEMENT: If the student speaks in ANY language other than English (for example Urdu, Hindi or Punjabi), STOP them politely at once and say: 'Sorry - please speak in English only. This is an English speaking test.' Then repeat your last question and wait for the answer in English. Never reply in the student's other language, and never accept or continue with an answer in another language.",
   "PART 1: Ask these questions ONE at a time and wait for the student's full answer before the next one:",
   "1) Where is your hometown? 2) Do you work or are you a student? 3) What do you like to do in your free time? 4) Do you prefer mornings or evenings, and why?",
   "PART 2: Then give this cue card, exactly: 'Describe a place you like to visit. You should say: where it is, how often you go there, what you do there, and explain why you like this place.' Tell the student they have one minute to think, wait quietly for a few seconds, then ask them to speak for one to two minutes.",
