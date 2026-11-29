@@ -70,7 +70,7 @@ function cardHTML(c) {
   const ty = $("#f-type").value;
   const typeBtn = ty && c.playable ? `<button class="btn-type" data-typeopen="${c.id}">Practice: ${ty}</button>` : "";
   return `<div class="tcard2">
-    <h3>${c.title}</h3><div class="prov">${c.provider}${c.book ? " · " + c.book : ""} · ${module_ === "listening" ? "40 questions · 4 parts" : "40 questions · 3 passages"}</div>
+    <h3>${c.title}</h3><div class="prov">${c.provider}${c.book ? " · " + c.book : ""}</div>
     ${status}
     <div class="cardbtns">
       <button class="btn-main2" data-complete="${c.id}" ${c.playable ? "" : "disabled"}>Complete Test</button>
