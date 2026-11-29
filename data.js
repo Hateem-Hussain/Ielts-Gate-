@@ -98,6 +98,12 @@ const CATALOGUE = [
   { id: "reading-idp-6", module: "reading", tab: "other", provider: "IDP-style Practice", book: "", testNo: 6, title: "Reading Test 6", playable: true },
   { id: "reading-pers-6", module: "reading", tab: "personalized", provider: "Engnovate Original", book: "", testNo: 6, title: "Personalized Reading 6", playable: true },
   { id: "reading-pers-7", module: "reading", tab: "personalized", provider: "Engnovate Original", book: "", testNo: 7, title: "Personalized Reading 7", playable: true },
+  { id: "reading-9", module: "reading", tab: "cambridge", provider: "Cambridge-style Practice", book: "Book 24", testNo: 1, title: "Reading Test 1", playable: true },
+  { id: "reading-10", module: "reading", tab: "cambridge", provider: "Cambridge-style Practice", book: "Book 24", testNo: 2, title: "Reading Test 2", playable: true },
+  { id: "reading-idp-7", module: "reading", tab: "other", provider: "IDP-style Practice", book: "", testNo: 7, title: "Reading Test 7", playable: true },
+  { id: "reading-idp-8", module: "reading", tab: "other", provider: "IDP-style Practice", book: "", testNo: 8, title: "Reading Test 8", playable: true },
+  { id: "reading-pers-8", module: "reading", tab: "personalized", provider: "Engnovate Original", book: "", testNo: 8, title: "Personalized Reading 8", playable: true },
+  { id: "reading-pers-9", module: "reading", tab: "personalized", provider: "Engnovate Original", book: "", testNo: 9, title: "Personalized Reading 9", playable: true },
   { id: "listening-pers-4", module: "listening", tab: "personalized", provider: "Engnovate Original", book: "", testNo: 4, title: "Personalized Listening 4", playable: true },
   { id: "listening-pers-5", module: "listening", tab: "personalized", provider: "Engnovate Original", book: "", testNo: 5, title: "Personalized Listening 5", playable: true },
   { id: "listening-pers-2", module: "listening", tab: "personalized", provider: "Engnovate Original", book: "", testNo: 2, title: "Personalized Listening 2", playable: true },
@@ -13949,6 +13955,900 @@ const READING_P7 = {
         { n: 38, type: "short", q: "Which soft fruit are engineers teaching robots to pick?", a: ["strawberries"], trap: "Strawberries are the fruit named in paragraph D. Other soft fruit is not mentioned by name.", anchor: { p: 3, quote: "teaching robots to pick strawberries" } },
         { n: 39, type: "short", q: "What do farmers ask who will own, regarding information collected by the machines?", a: ["data"], trap: "The question farmers ask is who owns the data the machines collect. 'Information' is the idea, but the word used in the text is data.", anchor: { p: 4, quote: "who owns the data that the machines collect" } },
         { n: 40, type: "short", q: "By how much did the targeted approach reduce chemical use in some trials?", a: ["40 per cent"], trap: "The figure given is 'as much as 40 per cent'. No other percentage appears in the passage.", anchor: { p: 2, quote: "reduced chemical use by as much as 40 per cent" } }
+      ]
+    }
+  ]
+};
+
+const READING_9 = {
+  id: "reading-9",
+  title: "Reading Test 1",
+  passages: [
+    {
+      no: 1, range: [1, 13], title: "The History of Glass",
+      paras: [
+        { tag: "A", text: "Glass was not invented so much as discovered. Long before anyone learned to make it, volcanic eruptions produced a natural glass called obsidian, which early people chipped into sharp tools and arrowheads. The first glass made by human hands appeared in Mesopotamia and Egypt around 1500 BC, but it was a luxury material, used for colourful beads and small ornaments for the rich." },
+        { tag: "B", text: "The earliest glassmakers shaped their vessels by a slow method known as core-forming. Molten glass was wound, thread by thread, around a core of sand and clay shaped like the inside of the finished pot. When the glass cooled, the core was scraped out. The process took hours, so glass objects stayed small, rare and expensive." },
+        { tag: "C", text: "Everything changed around 50 BC, when glassblowing was invented on the coast of Syria. A worker could now blow a bubble of molten glass at the end of a long iron tube and shape it in minutes. Vessels became bigger, thinner and far cheaper to produce, and workshops using the new technique spread quickly across the Roman Empire." },
+        { tag: "D", text: "Under Roman rule, glass stopped being a luxury. Ordinary families drank from glass cups, stored oil in glass bottles and, for the first time, fitted glass panes in their windows. Roman glassmakers also learned to remove the natural green colour of glass by adding manganese, so that wealthy customers could buy vessels that were almost completely clear." },
+        { tag: "E", text: "When the Roman Empire collapsed, glassmaking skills faded in much of Europe, but one city kept them alive. On the island of Murano, near Venice, craftsmen produced the finest glass in the world. Their knowledge was so valuable that the city's rulers guarded it fiercely: glassmakers were forbidden to leave the island, and anyone who revealed its secrets faced severe punishment." },
+        { tag: "F", text: "Industrial methods later made glass cheap enough for everyone, but the last great breakthrough came in the 1950s, when the float process was developed in England. Molten glass floated on a bath of liquid tin emerges in perfectly flat sheets, ideal for modern buildings. Today the same material appears in phone screens, telescope lenses and fibre-optic cables carrying internet data." }
+      ],
+      headings: [
+        "i. A volcanic beginning and a luxury trade",
+        "ii. Glass produced without any human skill",
+        "iii. Hours of work around a core of sand",
+        "iv. A tube of iron transforms the trade",
+        "v. Panes of glass for wealthy homes only",
+        "vi. From palaces to ordinary homes",
+        "vii. The island craftsmen were forbidden to leave",
+        "viii. Floating glass into perfect sheets",
+        "ix. The material the Romans failed to understand"
+      ],
+      groups: [
+        { range: [1, 6], type: "headings", instr: "Choose the correct heading for each paragraph from the list of headings." },
+        { range: [7, 10], type: "tfng", instr: "Do the following statements agree with the information given in the text? Write TRUE, FALSE or NOT GIVEN." },
+        { range: [11, 13], type: "text", instr: "Complete the summary below. Choose ONE WORD from the text for each answer." }
+      ],
+      questions: [
+        { n: 1, type: "headings", q: "Paragraph A", a: 0, trap: "Heading ii (glass without human skill) fits only the obsidian half of the paragraph. The paragraph also covers the first handmade glass as a luxury, so heading i is the one that covers both halves.", anchor: { p: 0 } },
+        { n: 2, type: "headings", q: "Paragraph B", a: 2, trap: "The whole paragraph describes core-forming: molten glass wound around a core of sand, taking hours. That is heading iii.", anchor: { p: 1 } },
+        { n: 3, type: "headings", q: "Paragraph C", a: 3, trap: "The turning point is glassblowing with a long iron tube - heading iv. The Roman Empire is only where the technique spread, not the main idea.", anchor: { p: 2 } },
+        { n: 4, type: "headings", q: "Paragraph D", a: 5, trap: "Heading v claims window glass was for wealthy homes only, but the text says ordinary families fitted glass panes. The main idea is glass moving from palaces to ordinary homes (vi).", anchor: { p: 3 } },
+        { n: 5, type: "headings", q: "Paragraph E", a: 6, trap: "Murano's craftsmen produced the finest glass and were forbidden to leave the island - heading vii captures the secrecy that defines the paragraph.", anchor: { p: 4 } },
+        { n: 6, type: "headings", q: "Paragraph F", a: 7, trap: "The float process and its perfectly flat sheets are the centre of the paragraph (viii). Phone screens and cables are just examples at the end.", anchor: { p: 5 } },
+        { n: 7, type: "tfng", q: "The first glass objects made by people were windows.", a: "FALSE", trap: "Paragraph A says the first handmade glass was used for beads and small ornaments. Window panes arrived much later, in Roman times.", anchor: { p: 0, quote: "used for colourful beads and small ornaments" } },
+        { n: 8, type: "tfng", q: "Glassblowing was invented in Syria.", a: "TRUE", trap: "Stated directly in paragraph C. Check the place carefully: Syria, not Egypt or Rome.", anchor: { p: 2, quote: "glassblowing was invented on the coast of Syria" } },
+        { n: 9, type: "tfng", q: "Venetian glassmakers were free to work anywhere in Europe.", a: "FALSE", trap: "The opposite is true: Murano glassmakers were forbidden to leave the island at all, let alone work abroad.", anchor: { p: 4, quote: "glassmakers were forbidden to leave the island" } },
+        { n: 10, type: "tfng", q: "Core-forming workshops employed large numbers of workers.", a: "NOT GIVEN", trap: "Paragraph B describes the method and how long it took, but never says how many workers a workshop employed. If the text is silent, the answer is NOT GIVEN.", anchor: { p: 1 } },
+        { n: 11, type: "text", q: "Summary: Early glass vessels were shaped around a core of ______ and clay.", a: ["sand"], trap: "The summary copies the wording of paragraph B - the core was made of sand and clay, and 'clay' is already given.", anchor: { p: 1, quote: "around a core of sand and clay" } },
+        { n: 12, type: "text", q: "In Roman times, glass lost its natural green colour when ______ was added to it.", a: ["manganese"], trap: "Paragraph D names the substance directly: manganese. Nothing else in the paragraph can complete the sentence.", anchor: { p: 3, quote: "by adding manganese" } },
+        { n: 13, type: "text", q: "The float process, developed in England, produces perfectly ______ sheets of glass.", a: ["flat"], trap: "Paragraph F describes the result of floating glass on liquid tin as 'perfectly flat sheets' - copy the adjective exactly.", anchor: { p: 5, quote: "perfectly flat sheets" } }
+      ]
+    },
+    {
+      no: 2, range: [14, 26], title: "The Power of Habit",
+      paras: [
+        { tag: "A", text: "Much of what we do each day is not really chosen. Researchers estimate that about 40 per cent of what people do each day is repeated automatically, in the same situations, without conscious thought. These patterns are habits, and they exist because they are useful: handing repeated actions to habit lets the brain save energy for decisions that really matter. It is why you can drive home along a familiar road and arrive with almost no memory of the journey." },
+        { tag: "B", text: "Psychologists describe every habit as a loop of three parts. First comes the cue, a signal that tells the brain to begin: the cue might be nothing more than the time on the clock, a place, or a feeling of boredom. The cue triggers the routine, the action itself, and the routine ends with a reward that teaches the brain the loop is worth repeating. An afternoon biscuit, for example, may begin simply because the clock reaches three." },
+        { tag: "C", text: "The same system that makes habits useful also makes them stubborn. Brain scans show that the brain never actually deletes a habit; the old pathway stays in place even after years of disuse. Under stress, the brain falls back on it, which is why a smoker who quit a decade ago may suddenly crave a cigarette. The practical lesson is hopeful, however: an old habit cannot be erased, but it can be replaced by a new loop built on the same cue." },
+        { tag: "D", text: "Building a better habit works best when the change is small. One popular method is 'habit stacking': attaching the new behaviour to a routine you already have, such as doing press-ups after brushing your teeth. Changing your surroundings also works better than relying on willpower - runners who keep their shoes by the door exercise more often. And forget the claim that habits form in 21 days: one study found a new behaviour took an average of 66 days to feel automatic, and sometimes as many as 254." },
+        { tag: "E", text: "Habits are not only personal. Companies design their products to create cues - a buzzing phone, a red notification badge - that pull users back into profitable routines. The writer's view is that habits are neither good nor bad in themselves; they are tools, and like all tools they can serve the person who holds them or someone else. Once people can see the loop, they can begin to redesign it, and that awareness is the best defence against habits designed by others." }
+      ],
+      groups: [
+        { range: [14, 18], type: "matchinginfo", instr: "Which paragraph contains the following information? Choose the correct letter, A-E." },
+        { range: [19, 22], type: "mcq", instr: "Choose the correct answer." },
+        { range: [23, 26], type: "ynng", instr: "Do the following statements agree with the views of the writer? Write YES, NO or NOT GIVEN." }
+      ],
+      questions: [
+        { n: 14, type: "matchinginfo", q: "a reason why giving up a bad habit is so difficult", a: "C", trap: "Paragraph C explains that the brain never deletes a habit, so the old pathway is always there to fall back on. Paragraph D is about building new habits, not why the old ones resist.", anchor: { p: 2, quote: "the brain never actually deletes a habit" } },
+        { n: 15, type: "matchinginfo", q: "the proportion of daily behaviour that happens automatically", a: "A", trap: "Only paragraph A gives a figure: about 40 per cent. Percentages also appear in D (days, not proportions of behaviour), which is the distractor.", anchor: { p: 0, quote: "about 40 per cent of what people do each day" } },
+        { n: 16, type: "matchinginfo", q: "a method of building a new habit onto an existing routine", a: "D", trap: "Habit stacking is defined in paragraph D. Routines are mentioned in B as part of the loop, but no building method is given there.", anchor: { p: 3, quote: "attaching the new behaviour to a routine you already have" } },
+        { n: 17, type: "matchinginfo", q: "an example of a signal that can start a habit", a: "B", trap: "Paragraph B lists cues, including the time on the clock. Paragraph E also mentions cues (a buzzing phone), but those are cues designed by companies; the general examples of signals are in B.", anchor: { p: 1, quote: "the cue might be nothing more than the time on the clock" } },
+        { n: 18, type: "matchinginfo", q: "a warning about how businesses exploit habit science", a: "E", trap: "Only paragraph E discusses companies designing cues to pull users back. The biscuit example in B is personal, not commercial.", anchor: { p: 4, quote: "Companies design their products to create cues" } },
+        { n: 19, type: "mcq", q: "According to paragraph A, habits are useful because they", opts: ["make people more intelligent.", "allow the brain to save energy.", "prevent people from making mistakes."], a: 1, trap: "The text says habits let the brain save energy for decisions that matter. Intelligence and mistakes are never mentioned.", anchor: { p: 0, quote: "lets the brain save energy for decisions that really matter" } },
+        { n: 20, type: "mcq", q: "In the habit loop, the reward is", opts: ["the signal that starts the behaviour.", "the action performed in the middle.", "the result that teaches the brain to repeat the loop."], a: 2, trap: "The first two options describe the cue and the routine. The reward comes last and teaches the brain the loop is worth repeating.", anchor: { p: 1, quote: "a reward that teaches the brain the loop is worth repeating" } },
+        { n: 21, type: "mcq", q: "The study mentioned in paragraph D found that a new behaviour took, on average, how long to become automatic?", opts: ["21 days", "66 days", "254 days"], a: 1, trap: "21 days is the popular claim the writer tells us to forget, and 254 days was the slowest case. The average was 66 days.", anchor: { p: 3, quote: "an average of 66 days" } },
+        { n: 22, type: "mcq", q: "The writer's main conclusion about habits is that they", opts: ["should all be eliminated.", "are tools that can serve different purposes.", "cannot be understood by ordinary people."], a: 1, trap: "The writer calls habits 'tools' that are neither good nor bad in themselves. Elimination is impossible anyway (paragraph C), and the whole passage aims to make the science understandable.", anchor: { p: 4, quote: "they are tools" } },
+        { n: 23, type: "ynng", q: "Willpower is the most effective tool for changing a habit.", a: "NO", trap: "The writer says changing your surroundings works better than relying on willpower - the opposite of the statement.", anchor: { p: 3, quote: "works better than relying on willpower" } },
+        { n: 24, type: "ynng", q: "Once a habit has been replaced, the old habit is gone forever.", a: "NO", trap: "Paragraph C is clear: the brain never deletes a habit, and the old pathway stays in place even after years.", anchor: { p: 2, quote: "the brain never actually deletes a habit" } },
+        { n: 25, type: "ynng", q: "People who understand the habit loop are better able to change their own behaviour.", a: "YES", trap: "The writer ends by saying that once people can see the loop, they can begin to redesign it - awareness leads to change.", anchor: { p: 4, quote: "they can begin to redesign it" } },
+        { n: 26, type: "ynng", q: "Schools should teach children how habits are formed.", a: "NOT GIVEN", trap: "Schools and children are never mentioned anywhere in the passage. The idea sounds reasonable, but the writer does not express a view on it.", anchor: { p: 4 } }
+      ]
+    },
+    {
+      no: 3, range: [27, 40], title: "Ancient Roads of Rome",
+      paras: [
+        { tag: "A", text: "Rome's roads were built first of all for war. They allowed Roman legions to march quickly to any trouble spot, carrying their own supplies. The most famous, the Appian Way, was begun in 312 BC and ran from Rome to Capua in the south; only later was it extended to the port of Brindisi. At its greatest extent, the network included some 80,000 kilometres of paved road, linking Britain to Mesopotamia." },
+        { tag: "B", text: "The secret of the roads' strength was depth. Builders dug a trench and filled it layer upon layer of stone: large rocks at the bottom, then smaller stones and gravel, and finally tight-fitting paving slabs on top. The surface curved gently from the centre, so rainwater drained away into ditches at the sides instead of soaking the foundations. Built this way, a road could carry marching armies and heavy wagons for centuries with little repair." },
+        { tag: "C", text: "Travel on the roads was organised with Roman efficiency. Milestones stood at regular intervals, telling travellers the distance to the nearest towns, and posting stations offered fresh horses, food and a bed. An ordinary traveller might cover 40 kilometres in a day, but a courier using relay horses could cover 100 kilometres in a single day. Even our word 'mile' is a Roman souvenir: it comes from mille passus, Latin for a thousand paces, the distance the markers measured." },
+        { tag: "D", text: "Peace brought a second career for the roads. Wagons carried grain, wine and olive oil to the cities, and Roman law, Roman coins and the Latin language travelled along them into every province. Towns grew rich where roads crossed. Yet the network had a dark side: in the empire's final years, invading armies marched along them towards Rome itself, moving as fast as the legions once had." },
+        { tag: "E", text: "After the empire fell, nobody maintained the roads, and many crumbled into muddy tracks. Even so, their lines survived: many modern highways still follow the Roman lines across Europe, and several English roads keep their Roman routes today. When British engineers such as Telford began building serious roads in the eighteenth century, they studied the Roman remains and copied the Roman recipe of layered stone almost exactly." }
+      ],
+      groups: [
+        { range: [27, 30], type: "text", instr: "Complete the sentences below. Choose ONE WORD from the text for each answer." },
+        { range: [31, 35], type: "mcq", instr: "Choose the correct answer." },
+        { range: [36, 40], type: "short", instr: "Answer the questions below. Choose ONE WORD AND/OR A NUMBER from the text for each answer." }
+      ],
+      questions: [
+        { n: 27, type: "text", q: "The earliest Roman roads were built so that ______ could reach trouble spots quickly.", a: ["legions"], trap: "Paragraph A gives the military purpose directly: the roads allowed Roman legions to march quickly. 'Armies' is the idea, but 'legions' is the word in the text.", anchor: { p: 0, quote: "They allowed Roman legions to march quickly" } },
+        { n: 28, type: "text", q: "Road surfaces curved gently so that ______ drained away into ditches at the sides.", a: ["rainwater"], trap: "Paragraph B uses the single word 'rainwater'. The ditches are mentioned in the question itself, so they cannot be the answer.", anchor: { p: 1, quote: "so rainwater drained away into ditches" } },
+        { n: 29, type: "text", q: "The word 'mile' comes from the Latin term for a thousand ______.", a: ["paces"], trap: "Mille passus means a thousand paces. 'Steps' means the same in everyday English, but the text's word is 'paces' - copy it exactly.", anchor: { p: 2, quote: "Latin for a thousand paces" } },
+        { n: 30, type: "text", q: "At posting stations, travellers could obtain fresh ______ as well as food and a bed.", a: ["horses"], trap: "Paragraph C lists fresh horses, food and a bed. Food and a bed are already in the question - horses is the missing item.", anchor: { p: 2, quote: "posting stations offered fresh horses" } },
+        { n: 31, type: "mcq", q: "The Appian Way was originally built to connect Rome with", opts: ["Brindisi.", "Capua.", "Britain."], a: 1, trap: "Brindisi is the trap: the road was extended there only later. Originally it ran from Rome to Capua. Britain was part of the wider network, not this road.", anchor: { p: 0, quote: "ran from Rome to Capua in the south" } },
+        { n: 32, type: "mcq", q: "Roman roads survived for centuries mainly because they", opts: ["were repaired every year.", "were built in deep layers of stone.", "were used by very few people."], a: 1, trap: "The text credits depth - layer upon layer of stone - and says the roads needed little repair, which rules out the first option.", anchor: { p: 1, quote: "filled it layer upon layer of stone" } },
+        { n: 33, type: "mcq", q: "Using relay horses, a Roman courier could travel in a single day about", opts: ["40 kilometres.", "100 kilometres.", "312 kilometres."], a: 1, trap: "40 kilometres was the ordinary traveller's distance; the courier with relay horses managed 100. The number 312 belongs to the year 312 BC in paragraph A.", anchor: { p: 2, quote: "could cover 100 kilometres in a single day" } },
+        { n: 34, type: "mcq", q: "The writer says the road network harmed the empire in its final years because", opts: ["it cost too much to maintain.", "invading armies used it to reach Rome.", "traders refused to travel on it."], a: 1, trap: "The 'dark side' in paragraph D is that invaders marched along the roads towards Rome. Maintenance cost and traders are not mentioned as problems.", anchor: { p: 3, quote: "invading armies marched along them towards Rome" } },
+        { n: 35, type: "mcq", q: "Eighteenth-century British road builders", opts: ["ignored Roman methods completely.", "copied the Roman system of layered stone.", "built roads only where the Romans had not."], a: 1, trap: "Telford and others studied Roman remains and copied the layered recipe almost exactly - the opposite of ignoring it.", anchor: { p: 4, quote: "copied the Roman recipe of layered stone" } },
+        { n: 36, type: "short", q: "How many kilometres of paved road did the Roman network include at its greatest extent?", a: ["80,000", "80000"], trap: "Paragraph A gives the figure directly: some 80,000 kilometres. Do not be distracted by the daily distances in paragraph C.", anchor: { p: 0, quote: "some 80,000 kilometres of paved road" } },
+        { n: 37, type: "short", q: "In what year did the building of the Appian Way begin?", a: ["312 BC"], trap: "The Appian Way 'was begun in 312 BC'. The other date-like numbers in the passage are distances, not years.", anchor: { p: 0, quote: "was begun in 312 BC" } },
+        { n: 38, type: "short", q: "What were the distance markers placed along the roads called?", a: ["milestones"], trap: "Paragraph C names them in its first sentence. They told travellers distances to the nearest towns.", anchor: { p: 2, quote: "Milestones stood at regular intervals" } },
+        { n: 39, type: "short", q: "Which language spread along the roads together with Roman law and coins?", a: ["Latin"], trap: "Paragraph D lists three travellers: Roman law, Roman coins and the Latin language. The question already names two of them.", anchor: { p: 3, quote: "the Latin language travelled along them" } },
+        { n: 40, type: "short", q: "What still follow the lines of Roman roads in many parts of Europe?", a: ["highways"], trap: "Paragraph E says many modern highways still follow the Roman lines. English roads are mentioned too, but the question asks about Europe as a whole.", anchor: { p: 4, quote: "many modern highways still follow the Roman lines" } }
+      ]
+    }
+  ]
+};
+
+const READING_10 = {
+  id: "reading-10",
+  title: "Reading Test 2",
+  passages: [
+    {
+      no: 1, range: [1, 13], title: "The Story of the Kite",
+      paras: [
+        { tag: "A", text: "The kite was invented in China more than 2,000 years ago. The earliest kites were built from a frame of bamboo covered with silk, and they were serious tools, not toys. Soldiers flew them to send signals across battlefields and to measure the distance to enemy walls. Some generals even used large kites to frighten the enemy with strange noises in the night sky." },
+        { tag: "B", text: "From China, the kite travelled west along trade routes into Korea, Japan and India, and each country gave it new meanings. In Japan, kites were flown during religious festivals, where people believed they carried prayers up to the gods and gave thanks for good harvests. Brightly painted kites also appeared in ceremonies and celebrations, and designs passed down through families became a form of folk art." },
+        { tag: "C", text: "Centuries later, scientists in Europe and America found serious uses for the kite. In 1752, Benjamin Franklin famously flew a kite in a thunderstorm to show that lightning is a form of electricity. Weather scientists lifted instruments on kites to measure the upper air, and the Wright brothers tested their wing designs on large kites before they built the first aeroplane." },
+        { tag: "D", text: "The materials of the kite have changed completely. Paper replaced silk because it was cheaper, although it tore more easily. In the twentieth century, nylon cloth and frames of carbon fibre made kites far lighter and stronger than before. Modern sport kites can be steered with two or four lines, and skilled fliers perform loops and dives in competitions around the world." },
+        { tag: "E", text: "Kites have also gone to war in modern times. During the First World War, trains of large kites lifted observers high above the battlefield to watch enemy positions. In the Second World War, kites served as targets for gun practice, and small box kites carried radio aerials for sailors in life rafts, greatly improving their chances of rescue." },
+        { tag: "F", text: "Today the kite has found new jobs for an old invention. Huge festivals in Asia, Europe and America fill the sky with dragons, octopuses and geometric shapes. Giant kites pull surfers across the sea, and engineers are testing kites that can pull ships or fly in circles to generate electricity. The child's toy of ancient China has become a tool of the future." }
+      ],
+      headings: [
+        "i. Experiments that changed science",
+        "ii. Why kites disappeared from Europe",
+        "iii. Silk, paper and carbon fibre",
+        "iv. An army tool from ancient China",
+        "v. Kites at war in modern times",
+        "vi. Prayers and paintings across Asia",
+        "vii. The most expensive kite ever sold",
+        "viii. New jobs for an old invention",
+        "ix. How to build a better kite"
+      ],
+      groups: [
+        { range: [1, 6], type: "headings", instr: "Choose the correct heading for each paragraph from the list of headings." },
+        { range: [7, 10], type: "tfng", instr: "Do the following statements agree with the information given in the text? Write TRUE, FALSE or NOT GIVEN." },
+        { range: [11, 13], type: "text", instr: "Complete the summary below. Choose ONE WORD from the text for each answer." }
+      ],
+      questions: [
+        { n: 1, type: "headings", q: "Paragraph A", a: 3, trap: "Paragraph A is about the kite's Chinese origin and its use by soldiers - signals, measuring distances, frightening the enemy. That is heading iv, not a heading about toys.", anchor: { p: 0 } },
+        { n: 2, type: "headings", q: "Paragraph B", a: 5, trap: "The paragraph is about the kite spreading across Asia and gaining religious and artistic meanings - prayers at festivals and painted designs. Heading vi covers both halves.", anchor: { p: 1 } },
+        { n: 3, type: "headings", q: "Paragraph C", a: 0, trap: "Franklin's electricity experiment, weather instruments and the Wright brothers' wing tests are all science. Heading i is the only one about experiments; the aeroplane detail is just one of three examples.", anchor: { p: 2 } },
+        { n: 4, type: "headings", q: "Paragraph D", a: 2, trap: "Silk, then paper, then nylon and carbon fibre - the whole paragraph is a list of materials, which is exactly heading iii.", anchor: { p: 3 } },
+        { n: 5, type: "headings", q: "Paragraph E", a: 4, trap: "Both world wars are described here, so heading v fits. Do not confuse this with paragraph A: A is about ancient armies, E is about modern warfare.", anchor: { p: 4 } },
+        { n: 6, type: "headings", q: "Paragraph F", a: 7, trap: "Festivals are mentioned, but the main idea is new uses - pulling surfers and ships, generating electricity. Heading viii ('New jobs for an old invention') covers the whole paragraph.", anchor: { p: 5 } },
+        { n: 7, type: "tfng", q: "Kites were first made in China more than 2,000 years ago.", a: "TRUE", trap: "Stated directly in the first sentence of paragraph A. Check the number carefully: more than 2,000 years, not 200.", anchor: { p: 0, quote: "more than 2,000 years ago" } },
+        { n: 8, type: "tfng", q: "In Japan, kites were only ever used as children's toys.", a: "FALSE", trap: "Paragraph B says Japanese kites were flown at religious festivals to carry prayers - a serious ceremonial use, not children's play. The word 'only' makes the statement false.", anchor: { p: 1, quote: "were flown during religious festivals" } },
+        { n: 9, type: "tfng", q: "Benjamin Franklin used a kite to show that lightning is a form of electricity.", a: "TRUE", trap: "Paragraph C states this directly, with the date 1752. The trap is to doubt a famous story - but here the text confirms it.", anchor: { p: 2, quote: "lightning is a form of electricity" } },
+        { n: 10, type: "tfng", q: "Chinese kite festivals attract more visitors than festivals in other countries.", a: "NOT GIVEN", trap: "Paragraph F mentions festivals in Asia, Europe and America, but never compares visitor numbers between countries. No comparison in the text means NOT GIVEN.", anchor: { p: 5 } },
+        { n: 11, type: "text", q: "Summary: The earliest Chinese kites were made from a frame of bamboo covered with ______.", a: ["silk"], trap: "Paragraph A gives the two materials together: bamboo and silk. The summary already uses bamboo, so the missing word is silk.", anchor: { p: 0, quote: "a frame of bamboo covered with silk" } },
+        { n: 12, type: "text", q: "During the First World War, large kites lifted ______ high above the battlefield to watch enemy positions.", a: ["observers"], trap: "The word is in paragraph E. Sailors and life rafts belong to the Second World War sentence - read which war the summary asks about.", anchor: { p: 4, quote: "lifted observers high above the battlefield" } },
+        { n: 13, type: "text", q: "Modern kite frames are often made of carbon ______.", a: ["fibre"], trap: "Paragraph D says 'frames of carbon fibre'. Note the British spelling in the text: fibre, not fiber.", anchor: { p: 3, quote: "frames of carbon fibre" } }
+      ]
+    },
+    {
+      no: 2, range: [14, 26], title: "How Antibiotics Work",
+      paras: [
+        { tag: "A", text: "Antibiotics are among the most powerful medicines ever discovered. They kill bacteria, or stop them from multiplying, and they have turned diseases that once killed millions, such as pneumonia, into illnesses that can be cured in days. But antibiotics have one strict limit: they have no effect on viruses, which is why they cannot cure a cold or flu. The story began in 1928, when Alexander Fleming noticed by chance that a mould growing on a dirty dish in his laboratory had killed the bacteria around it. That mould produced penicillin, the first true antibiotic." },
+        { tag: "B", text: "Antibiotics attack bacteria in several different ways. Some, including penicillin, attack the wall that surrounds each bacterial cell. Without a complete wall, the cell takes in too much water, the wall breaks and the cell bursts. Others work inside the cell, stopping the bacteria from making the proteins they need in order to grow and multiply. Because human cells have no walls and make proteins differently, these medicines can kill bacteria while leaving our own cells largely unharmed." },
+        { tag: "C", text: "The great threat to this success is resistance. Bacteria reproduce so quickly that new generations appear within hours, and a few individuals may survive an antibiotic by chance. Those survivors multiply, and soon a whole population can resist the drug. This process is natural, but the overuse of antibiotics in medicine and farming has made it happen far faster. As a result, common infections are becoming harder to treat, and a small number of infections already respond to no known antibiotic at all." },
+        { tag: "D", text: "Doctors and patients both have a part to play. Patients must finish the whole course of antibiotics, even when they feel better, because stopping early leaves the strongest bacteria alive. Antibiotics should never be shared or kept for later. The answer is not to stop using antibiotics, but to use them only when they are truly needed. Many hospitals now use quick tests that identify the exact bacteria before doctors prescribe, so the right drug is given the first time." },
+        { tag: "E", text: "Meanwhile, the search for new antibiotics has slowed badly. Only a handful of truly new antibiotics have appeared since the 1980s, because developing them is expensive and they are used for only a few days at a time. Scientists are now searching in new places: in soil samples, in deep-sea mud, and even inside the human nose. Others are returning to an older idea, using phages - viruses that attack bacteria - as living medicines against resistant infections." }
+      ],
+      groups: [
+        { range: [14, 18], type: "matchinginfo", instr: "Which paragraph contains the following information? Choose the correct letter, A-E." },
+        { range: [19, 22], type: "mcq", instr: "Choose the correct answer." },
+        { range: [23, 26], type: "ynng", instr: "Do the following statements agree with the views of the writer? Write YES, NO or NOT GIVEN." }
+      ],
+      questions: [
+        { n: 14, type: "matchinginfo", q: "the reason antibiotics cannot cure a cold", a: "A", trap: "Paragraph A explains the limit: antibiotics have no effect on viruses, and colds are caused by viruses. Other paragraphs mention diseases, but only A gives this reason.", anchor: { p: 0, quote: "they have no effect on viruses" } },
+        { n: 15, type: "matchinginfo", q: "an explanation of how some antibiotics destroy bacteria", a: "B", trap: "Paragraph B describes the attack on the cell wall in detail. Paragraph A says antibiotics kill bacteria, but the explanation of HOW is in B.", anchor: { p: 1, quote: "the wall breaks and the cell bursts" } },
+        { n: 16, type: "matchinginfo", q: "a warning that some infections can no longer be treated", a: "C", trap: "Paragraph C ends with infections that respond to no known antibiotic. Paragraph E is about searching for new drugs - related, but the warning itself is in C.", anchor: { p: 2, quote: "respond to no known antibiotic" } },
+        { n: 17, type: "matchinginfo", q: "advice for patients who are given antibiotics", a: "D", trap: "Finishing the course and never sharing medicine is advice for patients, in paragraph D. Paragraph C describes a problem; D gives the behaviour expected of patients.", anchor: { p: 3, quote: "finish the whole course" } },
+        { n: 18, type: "matchinginfo", q: "a possible source of future medicines in the sea", a: "E", trap: "Paragraph E lists the new searching places, including deep-sea mud. Soil is also mentioned, but the sea source points to E - and only E talks about the search at all.", anchor: { p: 4, quote: "deep-sea mud" } },
+        { n: 19, type: "mcq", q: "Penicillin was discovered", opts: ["by accident in a laboratory.", "by farmers in Scotland.", "during the Second World War."], a: 0, trap: "Fleming 'noticed by chance' what the mould had done - an accident. The war and farming options are invented; penicillin's date in the text is 1928, before the war.", anchor: { p: 0, quote: "noticed by chance" } },
+        { n: 20, type: "mcq", q: "Antibiotics that attack the cell wall cause bacteria to", opts: ["stop making proteins.", "burst and die.", "become resistant."], a: 1, trap: "Stopping proteins is the OTHER method in paragraph B, and resistance is paragraph C's topic. For wall-attacking antibiotics, the text says the cell bursts.", anchor: { p: 1, quote: "the wall breaks and the cell bursts" } },
+        { n: 21, type: "mcq", q: "Resistance is spreading faster mainly because", opts: ["antibiotics are used too much.", "bacteria are becoming larger.", "doctors have stopped prescribing antibiotics."], a: 0, trap: "Paragraph C says resistance is natural but overuse in medicine and farming made it faster. Size is never mentioned, and doctors have not stopped prescribing.", anchor: { p: 2, quote: "the overuse of antibiotics in medicine and farming" } },
+        { n: 22, type: "mcq", q: "Many hospitals now use tests to", opts: ["invent new antibiotics.", "identify the exact bacteria before prescribing.", "check whether patients finished the course."], a: 1, trap: "The tests in paragraph D identify the bacteria so the right drug is given first time. Inventing new drugs is paragraph E's topic, not the hospitals' tests.", anchor: { p: 3, quote: "tests that identify the exact bacteria" } },
+        { n: 23, type: "ynng", q: "Patients should keep taking antibiotics until the course is finished, even if they feel better.", a: "YES", trap: "Paragraph D says exactly this, and gives the reason: stopping early leaves the strongest bacteria alive. The writer clearly supports it - YES.", anchor: { p: 3, quote: "finish the whole course" } },
+        { n: 24, type: "ynng", q: "Phages are already used in hospitals all over the world.", a: "NOT GIVEN", trap: "Paragraph E says scientists are studying phages as living medicines. Research is not the same as worldwide hospital use, and the writer never says where phages are used today - NOT GIVEN.", anchor: { p: 4 } },
+        { n: 25, type: "ynng", q: "The best response to resistance is to stop using antibiotics completely.", a: "NO", trap: "The writer says the opposite in paragraph D: 'The answer is not to stop using antibiotics, but to use them only when they are truly needed.' That directly contradicts the statement - NO.", anchor: { p: 3, quote: "not to stop using antibiotics" } },
+        { n: 26, type: "ynng", q: "New antibiotics are appearing as quickly as old ones stop working.", a: "NO", trap: "Paragraph E says only a handful of truly new antibiotics have appeared since the 1980s, while paragraph C shows resistance growing. Slow supply against growing resistance contradicts the statement - NO.", anchor: { p: 4, quote: "Only a handful of truly new antibiotics" } }
+      ]
+    },
+    {
+      no: 3, range: [27, 40], title: "Islands That Are Disappearing",
+      paras: [
+        { tag: "A", text: "Some countries are so low that a strong tide can flood their capital city. Tuvalu, a Pacific nation of about 11,000 people, is nowhere higher than a few metres above the sea: its highest point rises only about 4.6 metres above the water. The Maldives and the Marshall Islands face the same danger. Around the world, the sea level is rising by about 3.6 millimetres a year, and for nations built on flat coral islands, even a small rise is a serious threat." },
+        { tag: "B", text: "The most immediate damage comes from salt. During storms and very high tides, salt water soaks into the soil, making it impossible to grow traditional crops such as taro, the islands' main food. Salt also reaches the drinking water. Rain collects under each island in a thin layer of fresh water, called a lens, which floats on the denser sea water below. When the sea pushes in, the lens shrinks and wells turn salty." },
+        { tag: "C", text: "Some islanders are already planning to move. Kiribati has bought land in Fiji, twenty times larger than its own capital island, as a possible future home for its people. Its former president called this policy 'migration with dignity': people should move as skilled workers, not as helpless refugees. Yet many islanders refuse to leave at all, saying that their identity is tied to their land and their ancestors' graves." },
+        { tag: "D", text: "Other governments are fighting to stay. Engineers have built sea walls around the most threatened coasts, but a single kilometre of wall can cost more than these small countries earn in a year. The Maldives has taken a bolder step, building a whole artificial island called Hulhumale near the capital. The new island was built two metres above sea level, higher than any natural island in the country, and thousands of people already live there." },
+        { tag: "E", text: "Behind the engineering lies a legal puzzle. Lawyers ask a strange question: can a country still be a country if its land is gone? Would it keep its seat at the United Nations, and its valuable fishing waters? Tuvalu has begun an extraordinary answer: it is scanning its islands in 3D and recording its songs and stories, its laws and government documents, to build a digital copy of the nation that could keep its culture, language and government working even if the physical islands disappear." }
+      ],
+      groups: [
+        { range: [27, 30], type: "text", instr: "Complete the sentences below. Choose ONE WORD from the text for each answer." },
+        { range: [31, 35], type: "mcq", instr: "Choose the correct answer." },
+        { range: [36, 40], type: "short", instr: "Answer the questions below. Choose ONE WORD AND/OR A NUMBER from the text for each answer." }
+      ],
+      questions: [
+        { n: 27, type: "text", q: "The highest point of Tuvalu rises only about ______ metres above the sea.", a: ["4.6"], trap: "The number is in paragraph A: 4.6 metres. Do not use 3.6 - that is the yearly sea-level rise, a different fact in the same paragraph.", anchor: { p: 0, quote: "rises only about 4.6 metres" } },
+        { n: 28, type: "text", q: "Drinking water on the islands is stored under the ground in a thin layer of fresh water called a ______.", a: ["lens"], trap: "Paragraph B gives the technical word: a lens. 'Wells' appear in the same paragraph, but wells are where people collect the water, not the layer itself.", anchor: { p: 1, quote: "a thin layer of fresh water, called a lens" } },
+        { n: 29, type: "text", q: "Kiribati has bought land in ______ as a possible future home for its people.", a: ["Fiji"], trap: "Paragraph C: the land was bought in Fiji. Tuvalu and the Maldives are other countries in the text - match the country to the action.", anchor: { p: 2, quote: "bought land in Fiji" } },
+        { n: 30, type: "text", q: "The Maldives has built a new artificial island called ______.", a: ["Hulhumale"], trap: "The name is in paragraph D. Copy the spelling exactly: Hulhumale. It is the only named artificial island in the text.", anchor: { p: 3, quote: "artificial island called Hulhumale" } },
+        { n: 31, type: "mcq", q: "Salt water damages island farming mainly because it", opts: ["soaks into the soil and stops crops growing.", "covers houses during storms.", "drives fish away from the lagoons."], a: 0, trap: "Paragraph B: salt water soaks into the soil, making it impossible to grow crops. Houses and fish are not mentioned in connection with farming damage.", anchor: { p: 1, quote: "salt water soaks into the soil" } },
+        { n: 32, type: "mcq", q: "Kiribati's former president described the move abroad as", opts: ["a defeat for his people.", "migration with dignity.", "a temporary working holiday."], a: 1, trap: "The phrase in paragraph C is 'migration with dignity' - people moving as skilled workers, not refugees. 'Defeat' is the opposite of the president's message.", anchor: { p: 2, quote: "migration with dignity" } },
+        { n: 33, type: "mcq", q: "Sea walls are a difficult solution for island nations because they", opts: ["make the sea rise faster.", "are not allowed under international law.", "cost more than these countries can afford."], a: 2, trap: "Paragraph D gives the cost problem: one kilometre of wall can cost more than the country earns in a year. Law is paragraph E's topic, not a problem with walls.", anchor: { p: 3, quote: "can cost more than these small countries earn in a year" } },
+        { n: 34, type: "mcq", q: "Tuvalu is building a digital copy of the nation in order to", opts: ["keep its culture and government alive if the land disappears.", "sell virtual land to tourists.", "teach islanders computer skills."], a: 0, trap: "Paragraph E: the digital nation could keep culture, language and government working. Tourism and computer lessons are never mentioned.", anchor: { p: 4, quote: "keep its culture, language and government working" } },
+        { n: 35, type: "mcq", q: "According to the writer, the strangest unanswered question is whether", opts: ["the sea will rise faster than predicted.", "a country can exist without any land.", "other nations will accept island refugees."], a: 1, trap: "Paragraph E calls it 'a strange question': can a country still be a country if its land is gone? The other options are real concerns, but they are not the question the writer highlights.", anchor: { p: 4, quote: "can a country still be a country if its land is gone" } },
+        { n: 36, type: "short", q: "By how much does the sea level rise each year?", a: ["3.6 millimetres"], trap: "Paragraph A: about 3.6 millimetres a year. Do not confuse it with 4.6 metres, which is the height of Tuvalu's highest point.", anchor: { p: 0, quote: "3.6 millimetres a year" } },
+        { n: 37, type: "short", q: "Which traditional crop is named as the islands' main food?", a: ["taro"], trap: "Paragraph B calls taro 'the islands' main food'. It is the only crop named in the passage.", anchor: { p: 1, quote: "traditional crops such as taro" } },
+        { n: 38, type: "short", q: "How many people live in Tuvalu?", a: ["11,000"], trap: "Paragraph A says 'about 11,000 people'. Copy the number with its comma exactly as printed.", anchor: { p: 0, quote: "about 11,000 people" } },
+        { n: 39, type: "short", q: "How high above sea level was the artificial island of Hulhumale built?", a: ["two metres"], trap: "Paragraph D: 'built two metres above sea level'. The answer is in words in the text - copy the words, not a figure.", anchor: { p: 3, quote: "two metres above sea level" } },
+        { n: 40, type: "short", q: "Which traditional art forms is Tuvalu recording for its digital nation? Name one.", a: ["songs", "stories"], trap: "Paragraph E lists 'its songs and stories' among the things being recorded. Laws and government documents are also recorded, but they are not art forms - the question asks for one of the two creative items.", anchor: { p: 4, quote: "recording its songs and stories" } }
+      ]
+    }
+  ]
+};
+
+const READING_IDP_7 = {
+  id: "reading-idp-7",
+  title: "Reading Test 7",
+  passages: [
+    {
+      no: 1,
+      range: [1, 13],
+      title: "A History of the Watch",
+      paras: [
+        { tag: "A", text: "For most of human history, telling the time was not something an individual could do. Sundials only worked in sunshine, and water clocks were heavy, expensive machines found in palaces and temples. Most ordinary people simply listened for the church bell or the town clock, and planned their day around its chimes." },
+        { tag: "B", text: "The invention that changed everything was the coiled spring, developed in the early fifteenth century. By about 1510, the German locksmith Peter Henlein was making small spring-driven clocks that could be carried from place to place. These early portable timepieces, nicknamed 'Nuremberg eggs' because of their rounded shape, were wildly inaccurate, sometimes losing several hours a day. Yet owners treasured them as luxury objects that showed off their wealth." },
+        { tag: "C", text: "For clocks that stayed in one place, accuracy arrived in 1656, when the Dutch scientist Christiaan Huygens built the first pendulum clock, which lost only about fifteen seconds a day. Watches could not use a pendulum, however, and they remained unreliable until 1675, when Huygens added a spiral balance spring that controlled the heartbeat of the watch far more steadily." },
+        { tag: "D", text: "The greatest test of accuracy came at sea. Sailors could not work out their longitude, their east-west position, without knowing the exact time, and pendulum clocks were useless on a rolling ship. The British government offered a large prize, and the Yorkshire clockmaker John Harrison spent forty years building a series of marine timekeepers. His fourth, H4, finished in 1759, crossed the Atlantic in 1761 and lost only about five seconds on the whole voyage." },
+        { tag: "E", text: "In the nineteenth century, factories in Switzerland and the United States began making watch parts by machine, and prices fell sharply. Railway workers, whose trains had to run to a timetable, became major customers for reliable pocket watches. Wristwatches existed, but most men considered them feminine and impractical - until the First World War, when soldiers found a watch strapped to the wrist far easier to use in the trenches than one buried in a pocket." },
+        { tag: "F", text: "In 1969, the Japanese company Seiko launched the first quartz watch, which used a vibrating crystal instead of springs and gears. Quartz watches were cheaper and far more accurate, and the Swiss industry lost thousands of jobs in the 'quartz crisis'. Yet mechanical watches did not disappear: today they sell as luxury objects, while millions of people check the time on smartwatches and phones - devices the early watchmakers could never have imagined." }
+      ],
+      headings: [
+        "i. A prize for solving a problem at sea",
+        "ii. The first watches were made in Japan",
+        "iii. Time that belonged to the town",
+        "iv. A luxury that kept poor time",
+        "v. Two inventions that steadied the clock",
+        "vi. Watches for everyone, and a move to the wrist",
+        "vii. The quartz crisis destroys the watch industry",
+        "viii. A crystal replaces the spring",
+        "ix. Harrison worked alone for forty years"
+      ],
+      groups: [
+        { range: [1, 6], type: "headings", instr: "Choose the correct heading for each paragraph from the list of headings." },
+        { range: [7, 10], type: "tfng", instr: "Do the following statements agree with the information given in the text? Write TRUE, FALSE or NOT GIVEN." },
+        { range: [11, 13], type: "text", instr: "Complete the summary below. Choose ONE WORD from the text for each answer." }
+      ],
+      questions: [
+        { n: 1, type: "headings", q: "Paragraph A", a: 2, trap: "Paragraph A describes a time when nobody owned a watch - the church bell and town clock told everyone the time (iii). Sundials and water clocks are mentioned, but they are details, not the main idea.", anchor: { p: 0 } },
+        { n: 2, type: "headings", q: "Paragraph B", a: 3, trap: "Henlein's 'Nuremberg eggs' were treasured luxuries, but they kept terrible time - heading iv covers both points. Heading ii is a distractor: the first portable watches were German, not Japanese.", anchor: { p: 1 } },
+        { n: 3, type: "headings", q: "Paragraph C", a: 4, trap: "Two separate improvements are described: the pendulum in 1656 and the balance spring in 1675. Together they 'steadied the clock', which is heading v.", anchor: { p: 2 } },
+        { n: 4, type: "headings", q: "Paragraph D", a: 0, trap: "The paragraph centres on the government prize and the longitude problem at sea (i). Heading ix focuses only on Harrison working for forty years, which is a detail, not the main idea.", anchor: { p: 3 } },
+        { n: 5, type: "headings", q: "Paragraph E", a: 5, trap: "Machine production made watches cheap enough for railway workers, and the war then moved the watch from the pocket to the wrist - heading vi covers both changes.", anchor: { p: 4 } },
+        { n: 6, type: "headings", q: "Paragraph F", a: 7, trap: "The key event is quartz technology: a vibrating crystal replacing springs and gears (viii). Heading vii claims the industry was destroyed, but the paragraph says mechanical watches survived.", anchor: { p: 5 } },
+        { n: 7, type: "tfng", q: "The first pendulum clock was built in 1656.", a: "TRUE", trap: "Stated directly in paragraph C: 1656, Huygens, the first pendulum clock. Check the year carefully - it is not 1675, which is the balance spring.", anchor: { p: 2, quote: "in 1656, when the Dutch scientist Christiaan Huygens built the first pendulum clock" } },
+        { n: 8, type: "tfng", q: "Peter Henlein's portable timepieces were highly accurate.", a: "FALSE", trap: "The text says the opposite: the timepieces were 'wildly inaccurate', sometimes losing several hours a day.", anchor: { p: 1, quote: "were wildly inaccurate" } },
+        { n: 9, type: "tfng", q: "John Harrison's first marine timekeeper crossed the Atlantic in 1761.", a: "FALSE", trap: "The timekeeper that crossed the Atlantic was Harrison's FOURTH, H4 - not his first. The statement swaps the number.", anchor: { p: 3, quote: "His fourth, H4, finished in 1759" } },
+        { n: 10, type: "tfng", q: "Peter Henlein became rich by selling his portable timepieces.", a: "NOT GIVEN", trap: "The text says the watches showed off their OWNERS' wealth. It says nothing about Henlein's own wealth, so this is NOT GIVEN.", anchor: { p: 1 } },
+        { n: 11, type: "text", q: "Summary: The first portable timepieces were driven by a coiled ______, an invention of the early fifteenth century.", a: ["spring"], trap: "The summary follows paragraph B: the coiled spring is the invention that made portable timepieces possible.", anchor: { p: 1, quote: "The invention that changed everything was the coiled spring" } },
+        { n: 12, type: "text", q: "Summary: They were wildly ______, sometimes losing several hours in a day, yet owners treasured them as luxury objects.", a: ["inaccurate"], trap: "The passage uses the exact phrase 'wildly inaccurate'. Do not write 'unreliable' - that word is used later, about different watches.", anchor: { p: 1, quote: "were wildly inaccurate" } },
+        { n: 13, type: "text", q: "Summary: At sea, Harrison's timekeepers helped sailors work out their ______, which required knowing the exact time.", a: ["longitude"], trap: "Paragraph D defines longitude as the east-west position that sailors could not work out without knowing the exact time.", anchor: { p: 3, quote: "could not work out their longitude" } }
+      ]
+    },
+    {
+      no: 2,
+      range: [14, 26],
+      title: "How Volcanoes Form",
+      paras: [
+        { tag: "A", text: "A volcano is an opening in the Earth's crust through which molten rock, gases and ash escape from below the surface. While it is still underground, the molten rock is called magma; once it reaches the surface, it becomes lava. Most volcanoes are found where the giant slabs of rock that form the Earth's outer shell, known as tectonic plates, meet and push against each other." },
+        { tag: "B", text: "Where one plate slides beneath another, in a process called subduction, the lower plate is forced deep into the hot interior and begins to melt. The new magma is lighter than the rock around it, so it slowly rises and collects in underground chambers. The most famous belt of such volcanoes is the Ring of Fire, which circles the Pacific Ocean and contains about three quarters of the world's active volcanoes." },
+        { tag: "C", text: "Not all volcanoes sit on plate boundaries. Some, like those of Hawaii, grow above 'hotspots', columns of unusually hot rock that rise from deep inside the Earth and burn through the plate above them. Others form where plates are pulling apart rather than colliding: along the Mid-Atlantic Ridge, the ocean floor is slowly splitting, and magma wells up to fill the gap." },
+        { tag: "D", text: "An eruption begins when pressure in the magma chamber grows too great. Magma contains dissolved gases, rather like the fizz in a bottle of sparkling drink, and as it rises, the gases form bubbles that push it upwards ever faster. If the magma is thick and sticky, the gases cannot escape easily, and the eruption can be violently explosive, as at Mount St Helens in 1980. Thin, runny magma lets the gases escape gently, producing the slow rivers of lava for which Hawaii is famous." },
+        { tag: "E", text: "Volcanoes are not purely destructive. Weathered volcanic ash makes exceptionally fertile soil, and volcanic heat can be used to generate electricity. Even so, eruptions remain hard to predict exactly. Scientists monitor active volcanoes with instruments that measure tiny earthquakes and swelling of the ground, and they check the gases escaping from the crater, but they can rarely say precisely which day an eruption will begin." }
+      ],
+      groups: [
+        { range: [14, 18], type: "matchinginfo", instr: "Which paragraph contains the following information? Choose the correct letter, A-E." },
+        { range: [19, 22], type: "mcq", instr: "Choose the correct answer." },
+        { range: [23, 26], type: "ynng", instr: "Do the following statements agree with the views of the writer? Write YES, NO or NOT GIVEN." }
+      ],
+      questions: [
+        { n: 14, type: "matchinginfo", q: "a comparison between volcanic gases and a familiar drink", a: "D", trap: "Only paragraph D compares the gases in magma to the fizz in a bottle of sparkling drink. Gases are mentioned in other paragraphs, but the comparison is only here.", anchor: { p: 3, quote: "rather like the fizz in a bottle of sparkling drink" } },
+        { n: 15, type: "matchinginfo", q: "the proportion of the world's active volcanoes found in one region", a: "B", trap: "The proportion 'about three quarters' appears in paragraph B, about the Ring of Fire. Paragraph C names regions but gives no proportion.", anchor: { p: 1, quote: "about three quarters of the world's active volcanoes" } },
+        { n: 16, type: "matchinginfo", q: "a way in which volcanoes can benefit farmers", a: "E", trap: "Paragraph E says weathered volcanic ash makes exceptionally fertile soil - a direct benefit to farmers. Paragraph D mentions farming nowhere; its lava is destructive.", anchor: { p: 4, quote: "makes exceptionally fertile soil" } },
+        { n: 17, type: "matchinginfo", q: "an explanation of why newly formed magma rises towards the surface", a: "B", trap: "Paragraph B explains that new magma is lighter than the rock around it, so it rises. Paragraph C describes hotspots, which is a different mechanism.", anchor: { p: 1, quote: "The new magma is lighter than the rock around it" } },
+        { n: 18, type: "matchinginfo", q: "a location where two plates are moving away from each other", a: "C", trap: "Paragraph C names the Mid-Atlantic Ridge, where the ocean floor is splitting apart. Paragraph B describes plates colliding - the opposite movement.", anchor: { p: 2, quote: "along the Mid-Atlantic Ridge, the ocean floor is slowly splitting" } },
+        { n: 19, type: "mcq", q: "According to the text, magma becomes lava when it", opts: ["cools and hardens underground.", "reaches the surface.", "mixes with dissolved gases."], a: 1, trap: "Paragraph A gives the exact rule: magma underground, lava at the surface. Cooling and gases appear elsewhere in the text but do not change the name.", anchor: { p: 0, quote: "once it reaches the surface, it becomes lava" } },
+        { n: 20, type: "mcq", q: "In a subduction zone, magma forms because", opts: ["two plates pull apart.", "the lower plate melts as it sinks.", "a hotspot burns through the plate."], a: 1, trap: "In subduction, the LOWER plate is forced down and melts (paragraph B). Pulling apart belongs to paragraph C, and hotspots are a separate idea in the same paragraph.", anchor: { p: 1, quote: "the lower plate is forced deep into the hot interior and begins to melt" } },
+        { n: 21, type: "mcq", q: "The volcanoes of Hawaii are unusual because they", opts: ["do not stand on a plate boundary.", "lie along the Mid-Atlantic Ridge.", "erupt only once every century."], a: 0, trap: "Hawaii's volcanoes grow above hotspots, away from plate boundaries. The Mid-Atlantic Ridge is a different example in the same paragraph, and eruption frequency is never stated.", anchor: { p: 2, quote: "Not all volcanoes sit on plate boundaries. Some, like those of Hawaii" } },
+        { n: 22, type: "mcq", q: "Explosive eruptions happen mainly when", opts: ["the magma chamber is almost empty.", "the magma is too thick for gases to escape.", "the lava is thin and runny."], a: 1, trap: "Thick, sticky magma traps the gases, so pressure builds until it explodes (paragraph D). Thin, runny magma produces gentle eruptions - the opposite.", anchor: { p: 3, quote: "If the magma is thick and sticky, the gases cannot escape easily" } },
+        { n: 23, type: "ynng", q: "Volcanoes bring people some advantages as well as dangers.", a: "YES", trap: "The writer opens paragraph E by saying volcanoes are 'not purely destructive' and then lists benefits - a clear YES.", anchor: { p: 4, quote: "Volcanoes are not purely destructive" } },
+        { n: 24, type: "ynng", q: "Scientists will soon be able to announce the exact day of an eruption.", a: "NO", trap: "The writer says scientists can 'rarely say precisely which day an eruption will begin' - the opposite of the statement, so NO.", anchor: { p: 4, quote: "they can rarely say precisely which day an eruption will begin" } },
+        { n: 25, type: "ynng", q: "The Ring of Fire is the most dangerous volcanic region on Earth.", a: "NOT GIVEN", trap: "The text calls the Ring of Fire the most FAMOUS belt and gives its share of the world's volcanoes, but never calls it the most dangerous. NOT GIVEN.", anchor: { p: 1 } },
+        { n: 26, type: "ynng", q: "All volcanoes are located where tectonic plates meet.", a: "NO", trap: "The writer says MOST volcanoes are at plate boundaries, and paragraph C states plainly that not all volcanoes sit on them. The word 'all' makes the statement wrong: NO.", anchor: { p: 2, quote: "Not all volcanoes sit on plate boundaries" } }
+      ]
+    },
+    {
+      no: 3,
+      range: [27, 40],
+      title: "Tourism in Antarctica",
+      paras: [
+        { tag: "A", text: "A century ago, the only people who visited Antarctica were explorers and scientists risking their lives in one of the harshest environments on Earth. Tourism began in 1966, when the Swedish-American explorer Lars-Eric Lindblad took a small group of paying passengers south on a chartered ship. For decades afterwards, visitor numbers stayed low, limited by the cost and difficulty of the journey." },
+        { tag: "B", text: "Today the picture is very different. In a recent season, more than 100,000 tourists travelled to the white continent, most of them on cruise ships. Almost all visits take place between November and March, the southern summer, when the sea ice melts and daylight lasts nearly twenty-four hours. The great majority of ships head for the Antarctic Peninsula, the part of the continent closest to South America." },
+        { tag: "C", text: "Antarctica has no government of its own, so tourism is controlled by international agreement and by the tour operators themselves. The Antarctic Treaty protects the continent's environment, and most companies belong to IAATO, an industry body that sets strict rules. No more than 100 passengers may go ashore at any one landing site at a time, visitors must have their boots washed before and after each landing, and nothing - not even a stone - may be taken home as a souvenir." },
+        { tag: "D", text: "Not everyone welcomes the growth. Environmental groups worry that large numbers of visitors disturb breeding penguins and seals, and that a serious accident - such as an oil spill from a damaged ship - would be almost impossible to clean up in such a remote place. There are also concerns about the carbon emissions produced by flying passengers to South America and sailing them south from there." },
+        { tag: "E", text: "Supporters of tourism reply that the impact of each visitor is tiny, because the rules are so strict. They also argue that people who have seen Antarctica for themselves become powerful ambassadors for its protection when they go home. Some tour companies, moreover, carry scientists free of charge and help to fund their research projects on the continent." },
+        { tag: "F", text: "The debate is likely to grow sharper. Some travellers are motivated by 'last chance tourism', the wish to see the ice before climate change alters it for ever, which, critics note, adds to the very problem they fear. Ships carrying more than 500 passengers are already forbidden to land anyone in Antarctica, and there are calls to limit total visitor numbers each season. For now, though, demand continues to rise." }
+      ],
+      groups: [
+        { range: [27, 30], type: "text", instr: "Complete the sentences below. Choose ONE WORD from the text for each answer." },
+        { range: [31, 35], type: "mcq", instr: "Choose the correct answer." },
+        { range: [36, 40], type: "short", instr: "Answer the questions below. Choose ONE WORD AND/OR A NUMBER from the text for each answer." }
+      ],
+      questions: [
+        { n: 27, type: "text", q: "The first tourists travelled to Antarctica on a chartered ______.", a: ["ship"], trap: "Paragraph A says the group travelled 'on a chartered ship'. The word 'expedition' describes the journey in general, but the vehicle named is a ship.", anchor: { p: 0, quote: "took a small group of paying passengers south on a chartered ship" } },
+        { n: 28, type: "text", q: "Almost all visits to Antarctica take place during the southern ______.", a: ["summer"], trap: "Visits happen between November and March, which is the southern SUMMER - the opposite season to the northern hemisphere. This reversal is a classic trap.", anchor: { p: 1, quote: "the southern summer, when the sea ice melts" } },
+        { n: 29, type: "text", q: "Before and after each landing, visitors must have their ______ washed.", a: ["boots"], trap: "The rule is about boots specifically, washed before AND after each landing. It is not about clothes or equipment in general.", anchor: { p: 2, quote: "visitors must have their boots washed before and after each landing" } },
+        { n: 30, type: "text", q: "Environmental groups fear that an oil ______ in Antarctica would be almost impossible to clean up.", a: ["spill"], trap: "The exact phrase in paragraph D is 'an oil spill from a damaged ship'. Only one word completes the sentence: 'spill'.", anchor: { p: 3, quote: "an oil spill from a damaged ship" } },
+        { n: 31, type: "mcq", q: "According to the text, most tourists in Antarctica", opts: ["visit during the southern winter.", "travel to the Antarctic Peninsula.", "remain on the continent for several weeks."], a: 1, trap: "Most ships head for the Antarctic Peninsula (paragraph B). Visits are in the summer, not the winter, and 'twenty-four hours' describes the daylight, not the length of anyone's stay.", anchor: { p: 1, quote: "The great majority of ships head for the Antarctic Peninsula" } },
+        { n: 32, type: "mcq", q: "IAATO is described in the text as", opts: ["an international treaty.", "a government department.", "an industry body for tour companies."], a: 2, trap: "IAATO is an industry body made up of the companies themselves. The international agreement in the same paragraph is the Antarctic Treaty - a different thing.", anchor: { p: 2, quote: "most companies belong to IAATO, an industry body that sets strict rules" } },
+        { n: 33, type: "mcq", q: "Environmental groups are particularly concerned about", opts: ["the disturbance caused to breeding animals.", "the cost of washing visitors' boots.", "the number of research stations on the continent."], a: 0, trap: "The first worry named in paragraph D is that visitors disturb breeding penguins and seals. Boot washing is a rule, not a concern, and research stations are not mentioned as a problem.", anchor: { p: 3, quote: "visitors disturb breeding penguins and seals" } },
+        { n: 34, type: "mcq", q: "Supporters of tourism argue that visitors", opts: ["pay for all scientific research in Antarctica.", "will defend Antarctica after returning home.", "cause no disturbance to wildlife at all."], a: 1, trap: "Supporters say visitors become 'ambassadors for its protection' when they go home. Companies only help to fund SOME research, and 'no disturbance at all' is stronger than anything the supporters claim.", anchor: { p: 4, quote: "become powerful ambassadors for its protection when they go home" } },
+        { n: 35, type: "mcq", q: "Ships carrying more than 500 passengers", opts: ["are not allowed to land passengers in Antarctica.", "must pay a special environmental fee.", "may only visit outside the summer season."], a: 0, trap: "The text says such ships are 'already forbidden to land anyone' in Antarctica. Fees and winter visits are not mentioned.", anchor: { p: 5, quote: "Ships carrying more than 500 passengers are already forbidden to land anyone in Antarctica" } },
+        { n: 36, type: "short", q: "In which year did tourism in Antarctica begin?", a: ["1966"], trap: "Tourism began in 1966, when Lindblad took the first paying passengers. The 'century ago' phrase refers to explorers and scientists, not tourists.", anchor: { p: 0, quote: "Tourism began in 1966" } },
+        { n: 37, type: "short", q: "What is the maximum number of passengers allowed ashore at one landing site at a time?", a: ["100"], trap: "The landing limit is 100 passengers at one site at a time. The figure 500 concerns the size of ship, not the landing group - do not mix them up.", anchor: { p: 2, quote: "No more than 100 passengers may go ashore" } },
+        { n: 38, type: "short", q: "To which continent do passengers fly before sailing south to Antarctica?", a: ["south america"], trap: "Paragraph D says the emissions come from flying passengers to South America and sailing them south from there. Antarctica is the destination, not the continent they fly to first.", anchor: { p: 3, quote: "flying passengers to South America and sailing them south" } },
+        { n: 39, type: "short", q: "Which group of people do some tour companies carry free of charge?", a: ["scientists"], trap: "Some companies 'carry scientists free of charge' and help fund their research. Tourists pay; scientists are the ones carried free.", anchor: { p: 4, quote: "carry scientists free of charge" } },
+        { n: 40, type: "short", q: "What name is given to tourism motivated by the wish to see a place before it changes for ever?", a: ["last chance tourism"], trap: "The passage gives the exact label 'last chance tourism', in quotation marks, for this motivation. Copy the full three-word phrase.", anchor: { p: 5, quote: "motivated by 'last chance tourism'" } }
+      ]
+    }
+  ]
+};
+
+const READING_IDP_8 = {
+  id: "reading-idp-8",
+  title: "Reading Test 8",
+  passages: [
+    {
+      no: 1,
+      range: [1, 13],
+      title: "The World's First Photographs",
+      paras: [
+        {
+          tag: "A",
+          text: "Before photography, the only way to record a scene was to draw or paint it. In the early nineteenth century, inventors across Europe raced to fix an image using light itself. The camera obscura - a dark box that projected a scene onto a surface - had been known for centuries, but the picture vanished the moment the light changed. What nobody had found was a way to make the image stay."
+        },
+        {
+          tag: "B",
+          text: "The first success came in France. In 1826 or 1827, Joseph Nicephore Niepce coated a metal plate with a type of tar called bitumen and placed it in a camera obscura facing out of his window. The exposure took at least eight hours, and the result was a faint view of rooftops and a barn - the oldest photograph that still survives today."
+        },
+        {
+          tag: "C",
+          text: "Niepce's partner, Louis Daguerre, continued the work after Niepce died in 1833. In 1839 Daguerre announced the daguerreotype: an image on a silver-coated copper plate. The pictures were astonishingly sharp, but each one was unique - there was no negative, so copies could not be made. Daguerreotypes also required the sitter to stay perfectly still for several minutes."
+        },
+        {
+          tag: "D",
+          text: "In England, William Henry Fox Talbot took a different path. His calotype process, announced in 1841, used paper coated with silver salts to make a negative, from which many positive prints could be produced. Talbot's pictures were softer and less detailed than Daguerre's, but his negative-positive idea became the basis of all later film photography."
+        },
+        {
+          tag: "E",
+          text: "Photography quickly became a business. Studios opened in every large town, and a portrait that once required a painter for days could now be had in minutes for a modest fee. However, early photography was not cheap for the photographer: cameras were huge, chemicals were dangerous, and outdoor photographers travelled with a portable darkroom, often in a horse-drawn van."
+        },
+        {
+          tag: "F",
+          text: "The final step towards modern photography came in 1888, when George Eastman launched the Kodak camera. It came loaded with a roll of film long enough for 100 pictures, and when the roll was finished, the customer posted the whole camera back to the factory. Eastman's slogan promised, 'You press the button, we do the rest.' Photography was no longer a craft for specialists - it belonged to everyone."
+        }
+      ],
+      headings: [
+        "i. A negative that allowed many prints",
+        "ii. The race to fix an image with light",
+        "iii. A promise that put photography in everyone's hands",
+        "iv. The oldest surviving photograph",
+        "v. Portraits painted by famous artists",
+        "vi. A business with heavy equipment and risks",
+        "vii. Brilliant images that existed only once",
+        "viii. The invention of the colour photograph",
+        "ix. Why the camera obscura was forgotten"
+      ],
+      groups: [
+        { range: [1, 6], type: "headings", instr: "Choose the correct heading for each paragraph from the list of headings." },
+        { range: [7, 10], type: "tfng", instr: "Do the following statements agree with the information given in the text? Write TRUE, FALSE or NOT GIVEN." },
+        { range: [11, 13], type: "text", instr: "Complete the summary below. Choose ONE WORD from the text for each answer." }
+      ],
+      questions: [
+        {
+          n: 1, type: "headings", q: "Paragraph A", a: 1,
+          trap: "Paragraph A is about the contest to make a light image permanent - heading ii. Heading ix is a trap: the camera obscura is described as useful and well known, not forgotten.",
+          anchor: { p: 0 }
+        },
+        {
+          n: 2, type: "headings", q: "Paragraph B", a: 3,
+          trap: "The key fact is that Niepce's faint picture is 'the oldest photograph that still survives today' - heading iv. The eight-hour exposure is a detail, not the main idea.",
+          anchor: { p: 1 }
+        },
+        {
+          n: 3, type: "headings", q: "Paragraph C", a: 6,
+          trap: "Daguerreotypes were sharp but unique, with no negative and no copies - heading vii. Do not choose a heading about sharpness alone; the paragraph stresses that each image existed only once.",
+          anchor: { p: 2 }
+        },
+        {
+          n: 4, type: "headings", q: "Paragraph D", a: 0,
+          trap: "Talbot's whole contribution is the negative that allowed many prints - heading i. His pictures being softer than Daguerre's is a contrast detail, not the main point.",
+          anchor: { p: 3 }
+        },
+        {
+          n: 5, type: "headings", q: "Paragraph E", a: 5,
+          trap: "Studios, fees, huge cameras, dangerous chemicals and travelling darkrooms - photography as a trade with heavy equipment and risks, heading vi. Heading v is about painted portraits, which the paragraph only mentions as the old alternative.",
+          anchor: { p: 4 }
+        },
+        {
+          n: 6, type: "headings", q: "Paragraph F", a: 2,
+          trap: "Eastman's slogan 'You press the button, we do the rest' put photography in everyone's hands - heading iii. Heading viii (colour photograph) is never mentioned anywhere in the passage.",
+          anchor: { p: 5 }
+        },
+        {
+          n: 7, type: "tfng", q: "Niepce's first photograph took at least eight hours to make.", a: "TRUE",
+          trap: "Stated directly in paragraph B: 'The exposure took at least eight hours.' Check the number carefully - it is eight hours, not eight minutes.",
+          anchor: { p: 1, quote: "The exposure took at least eight hours" }
+        },
+        {
+          n: 8, type: "tfng", q: "Daguerreotypes could be copied many times from a negative.", a: "FALSE",
+          trap: "The text says the opposite: 'there was no negative, so copies could not be made.' Copying from a negative was Talbot's method, not Daguerre's - the two men are swapped in the statement.",
+          anchor: { p: 2, quote: "there was no negative, so copies could not be made" }
+        },
+        {
+          n: 9, type: "tfng", q: "Talbot made a large amount of money from selling his photographs.", a: "NOT GIVEN",
+          trap: "Paragraph D describes Talbot's process and its influence, but says nothing about his income. Money appears in paragraph E (studio fees) - a different topic, so the statement is NOT GIVEN.",
+          anchor: { p: 3 }
+        },
+        {
+          n: 10, type: "tfng", q: "The first Kodak camera held enough film for 100 pictures.", a: "TRUE",
+          trap: "Paragraph F: the camera 'came loaded with a roll of film long enough for 100 pictures.' The statement copies the fact almost exactly.",
+          anchor: { p: 5, quote: "a roll of film long enough for 100 pictures" }
+        },
+        {
+          n: 11, type: "text", q: "Summary: Daguerre's process produced a picture on a copper plate coated with ______.", a: ["silver"],
+          trap: "Paragraph C calls it 'a silver-coated copper plate'. Talbot also used silver, but on paper - the summary's words 'copper plate' point to Daguerre's sentence.",
+          anchor: { p: 2, quote: "an image on a silver-coated copper plate" }
+        },
+        {
+          n: 12, type: "text", q: "Unlike Daguerre, Talbot made a ______ from which many positive prints could be produced.", a: ["negative"],
+          trap: "Paragraph D: he used coated paper 'to make a negative, from which many positive prints could be produced'. The summary follows the same sentence pattern.",
+          anchor: { p: 3, quote: "to make a negative, from which many positive prints could be produced" }
+        },
+        {
+          n: 13, type: "text", q: "When the film was finished, Eastman's customers posted the whole ______ back to the factory.", a: ["camera"],
+          trap: "Paragraph F says the customer 'posted the whole camera back to the factory' - surprisingly, the camera itself was returned, not just the film.",
+          anchor: { p: 5, quote: "the customer posted the whole camera back to the factory" }
+        }
+      ]
+    },
+    {
+      no: 2,
+      range: [14, 26],
+      title: "The Science of Weather Forecasting",
+      paras: [
+        {
+          tag: "A",
+          text: "For most of history, predicting the weather meant watching the sky and remembering old sayings. Farmers and sailors noticed patterns - red skies, changes in the wind, the behaviour of animals - and passed their rules down through generations. Some rules had a real basis, but many were little better than guesses, and a wrong forecast could mean a lost harvest or a ship in danger."
+        },
+        {
+          tag: "B",
+          text: "The scientific era began with instruments. The barometer, invented in the seventeenth century, showed that falling air pressure usually meant storms were coming. Then, in the nineteenth century, the electric telegraph allowed observers across a country to send weather reports to a central office within minutes. For the first time, forecasters could draw maps of weather as it moved and warn people in its path."
+        },
+        {
+          tag: "C",
+          text: "The man often called the father of modern forecasting is the British admiral Robert FitzRoy. After a storm wrecked more than 300 ships around Britain in 1859, FitzRoy set up a network of coastal stations and began issuing storm warnings to ports. In 1861 his office published the first public weather forecasts in a newspaper, The Times. Not everyone welcomed them: some scientists complained that prediction was not proper science."
+        },
+        {
+          tag: "D",
+          text: "The greatest leap came from computers. In 1950, a team in the United States used one of the first electronic computers to calculate a forecast from the equations of physics, a method called numerical weather prediction. Today's supercomputers divide the atmosphere into millions of boxes and calculate how each box will change, step by step. Satellites and ocean buoys feed them fresh measurements every few minutes."
+        },
+        {
+          tag: "E",
+          text: "Modern forecasts are remarkably accurate for the next few days: a three-day forecast today is about as reliable as a one-day forecast was thirty years ago. Beyond a week, however, accuracy falls quickly, because tiny errors in the starting measurements grow rapidly - the famous 'butterfly effect'. Forecasters therefore run each forecast many times with slightly different starting points, to see how much the results agree."
+        }
+      ],
+      groups: [
+        { range: [14, 18], type: "matchinginfo", instr: "Which paragraph contains the following information? Choose the correct letter, A-E." },
+        { range: [19, 22], type: "mcq", instr: "Choose the correct answer." },
+        { range: [23, 26], type: "ynng", instr: "Do the following statements agree with the views of the writer? Write YES, NO or NOT GIVEN." }
+      ],
+      questions: [
+        {
+          n: 14, type: "matchinginfo", q: "an explanation of why long-range forecasts go wrong", a: "E",
+          trap: "Only paragraph E explains the cause: tiny errors in the starting measurements grow rapidly. Paragraph D is about how forecasts are calculated, not why distant ones fail.",
+          anchor: { p: 4, quote: "tiny errors in the starting measurements grow rapidly" }
+        },
+        {
+          n: 15, type: "matchinginfo", q: "a disaster that led to official storm warnings", a: "C",
+          trap: "The 1859 storm that wrecked more than 300 ships pushed FitzRoy to set up warnings - paragraph C. Paragraph A mentions ships in danger, but no single disaster and no warnings.",
+          anchor: { p: 2, quote: "a storm wrecked more than 300 ships" }
+        },
+        {
+          n: 16, type: "matchinginfo", q: "the use of a new invention to send weather information quickly", a: "B",
+          trap: "The electric telegraph let observers send reports 'within minutes' - paragraph B. Computers in D also process information, but they calculate forecasts rather than carry reports between observers.",
+          anchor: { p: 1, quote: "the electric telegraph allowed observers" }
+        },
+        {
+          n: 17, type: "matchinginfo", q: "a comparison showing how much forecasts have improved", a: "E",
+          trap: "Paragraph E compares a three-day forecast today with a one-day forecast thirty years ago. Paragraph D describes powerful computers, but makes no then-and-now comparison of accuracy.",
+          anchor: { p: 4, quote: "a three-day forecast today is about as reliable as a one-day forecast was thirty years ago" }
+        },
+        {
+          n: 18, type: "matchinginfo", q: "methods used by people who worked outdoors in the past", a: "A",
+          trap: "Farmers and sailors watching the sky and remembering sayings - paragraph A. Sailors appear again in C (ships and ports), but their own forecasting methods are only described in A.",
+          anchor: { p: 0, quote: "Farmers and sailors noticed patterns" }
+        },
+        {
+          n: 19, type: "mcq", q: "The barometer helped forecasters because it",
+          opts: ["measured the speed of the wind.", "showed changes in air pressure.", "recorded the temperature of the sea."],
+          a: 1,
+          trap: "Paragraph B: the barometer 'showed that falling air pressure usually meant storms were coming'. Wind is mentioned in paragraph A (old sayings), and sea temperature is never measured anywhere in the text.",
+          anchor: { p: 1, quote: "falling air pressure usually meant storms were coming" }
+        },
+        {
+          n: 20, type: "mcq", q: "Some scientists criticised FitzRoy's public forecasts because they",
+          opts: ["were often wrong about storms.", "appeared in a newspaper.", "did not seem like real science."],
+          a: 2,
+          trap: "The complaint was that 'prediction was not proper science'. The newspaper detail (The Times) is where the forecasts appeared, not the reason for the criticism - a classic true-detail, wrong-reason trap.",
+          anchor: { p: 2, quote: "some scientists complained that prediction was not proper science" }
+        },
+        {
+          n: 21, type: "mcq", q: "Numerical weather prediction involves",
+          opts: ["using physics equations to calculate the weather.", "asking sailors to report conditions.", "comparing today's weather with past years."],
+          a: 0,
+          trap: "Paragraph D defines it directly: calculating 'a forecast from the equations of physics'. Sailors reporting conditions belongs to the older telegraph era in B, not to the computer method.",
+          anchor: { p: 3, quote: "calculate a forecast from the equations of physics" }
+        },
+        {
+          n: 22, type: "mcq", q: "Forecasters run the same forecast many times in order to",
+          opts: ["save time on supercomputers.", "check how consistent the results are.", "warn the public more quickly."],
+          a: 1,
+          trap: "Paragraph E: they run it repeatedly 'to see how much the results agree'. Running a forecast many times takes MORE computer time, not less - the first option reverses the logic.",
+          anchor: { p: 4, quote: "to see how much the results agree" }
+        },
+        {
+          n: 23, type: "ynng", q: "Weather forecasts will one day be perfectly accurate a month ahead.", a: "NO",
+          trap: "The writer presents the butterfly effect as a basic limit: beyond a week, 'accuracy falls quickly' because small errors grow. That view contradicts the idea of perfect month-ahead forecasts - so NO, not YES.",
+          anchor: { p: 4, quote: "Beyond a week, however, accuracy falls quickly" }
+        },
+        {
+          n: 24, type: "ynng", q: "All traditional weather rules were based on real patterns.", a: "NO",
+          trap: "Paragraph A says only SOME rules had a real basis, while 'many were little better than guesses'. The word 'All' in the statement is what makes it contradict the writer - NO.",
+          anchor: { p: 0, quote: "many were little better than guesses" }
+        },
+        {
+          n: 25, type: "ynng", q: "FitzRoy's warnings prevented any more ships from being wrecked.", a: "NOT GIVEN",
+          trap: "The text says FitzRoy 'began issuing storm warnings to ports' after the 1859 wreck, but it never says whether wrecks stopped afterwards. A likely outcome is not a stated one - NOT GIVEN.",
+          anchor: { p: 2 }
+        },
+        {
+          n: 26, type: "ynng", q: "Today's forecasts depend on measurements from both space and the sea.", a: "YES",
+          trap: "Paragraph D: 'Satellites and ocean buoys feed them fresh measurements' - satellites are the space source, buoys the sea source. Both halves of the statement are supported - YES.",
+          anchor: { p: 3, quote: "Satellites and ocean buoys feed them fresh measurements" }
+        }
+      ]
+    },
+    {
+      no: 3,
+      range: [27, 40],
+      title: "Working in a Team",
+      paras: [
+        {
+          tag: "A",
+          text: "Almost every job advertisement today asks for a 'team player', and most workplaces organise their staff into teams. The reason is simple: a well-run team can solve problems that no individual could manage alone, combining different skills and viewpoints. But putting people in a group does not automatically create a team, and badly managed groups often achieve less than the same people working separately."
+        },
+        {
+          tag: "B",
+          text: "Research suggests that size matters. Teams of around five to seven people usually work best: large enough to include the skills a task needs, but small enough for everyone to speak and be heard. In groups of twelve or more, some members stop contributing - a pattern psychologists call social loafing - while a few confident voices take over the discussion."
+        },
+        {
+          tag: "C",
+          text: "The roles inside a team matter as much as its size. The British researcher Meredith Belbin argued that successful teams need a balance of characters: someone to generate ideas, someone to judge them coolly, and someone who makes sure the work is actually finished. Problems begin when a team has too many of one type - four idea-generators, for example, may produce endless suggestions and complete nothing."
+        },
+        {
+          tag: "D",
+          text: "Disagreement, surprisingly, is a sign of health. Teams whose members never argue tend to make poor decisions, because nobody challenges a weak plan before it is too late. Psychologists call this groupthink. The best teams separate argument about ideas from argument about people: they attack the plan, never the person, and the leader invites the quietest member to speak first."
+        },
+        {
+          tag: "E",
+          text: "Technology has changed where teams meet, but not what they need. Video calls allow a designer in London to work daily with engineers in three other countries, yet remote teams fail for the same old reasons: unclear goals and poor communication. Successful remote teams agree on fixed meeting times, write down decisions, and spend their first meetings getting to know each other as people, not just as names on a screen."
+        },
+        {
+          tag: "F",
+          text: "So what is the manager's real job? Not to give orders, the research suggests, but to build the conditions in which a team can work: a clear shared goal, the right mix of people, and permission to disagree honestly. Teams are not found; they are made - and they are made by leaders who understand that their task is the group, not the glory."
+        }
+      ],
+      groups: [
+        { range: [27, 30], type: "text", instr: "Complete the sentences below. Choose ONE WORD from the text for each answer." },
+        { range: [31, 35], type: "mcq", instr: "Choose the correct answer." },
+        { range: [36, 40], type: "short", instr: "Answer the questions below. Choose ONE WORD AND/OR A NUMBER from the text for each answer." }
+      ],
+      questions: [
+        {
+          n: 27, type: "text", q: "A badly managed group may achieve less than the same people working ______.", a: ["separately"],
+          trap: "Paragraph A ends with the comparison: badly managed groups 'achieve less than the same people working separately'. The completion copies that sentence almost exactly.",
+          anchor: { p: 0, quote: "the same people working separately" }
+        },
+        {
+          n: 28, type: "text", q: "In large groups, some members stop contributing - a pattern psychologists call social ______.", a: ["loafing"],
+          trap: "The term in paragraph B is 'social loafing'. Groupthink also names a group problem, but that is the failure to argue in paragraph D - a different pattern.",
+          anchor: { p: 1, quote: "a pattern psychologists call social loafing" }
+        },
+        {
+          n: 29, type: "text", q: "According to Belbin, a balanced team needs someone who makes sure the work is actually ______.", a: ["finished"],
+          trap: "Paragraph C lists three characters: ideas, judging, and 'someone who makes sure the work is actually finished'. The missing word is the last word of that phrase.",
+          anchor: { p: 2, quote: "makes sure the work is actually finished" }
+        },
+        {
+          n: 30, type: "text", q: "Teams whose members never argue may suffer from ______.", a: ["groupthink"],
+          trap: "Paragraph D: teams that never argue make poor decisions, and 'Psychologists call this groupthink'. Social loafing (B) is about not contributing, not about failing to challenge ideas.",
+          anchor: { p: 3, quote: "Psychologists call this groupthink" }
+        },
+        {
+          n: 31, type: "mcq", q: "Teams of five to seven people work well because they are",
+          opts: ["small enough for all members to contribute.", "led by confident speakers.", "free from disagreement."],
+          a: 0,
+          trap: "Paragraph B: the size is 'small enough for everyone to speak and be heard'. Confident voices taking over is described as a PROBLEM in larger groups, and disagreement is called healthy in D - both distractors reverse the text.",
+          anchor: { p: 1, quote: "small enough for everyone to speak and be heard" }
+        },
+        {
+          n: 32, type: "mcq", q: "A team with too many idea-generators may",
+          opts: ["finish work too quickly.", "produce ideas but complete nothing.", "argue about people instead of plans."],
+          a: 1,
+          trap: "Paragraph C: four idea-generators 'may produce endless suggestions and complete nothing'. Arguing about people belongs to paragraph D's discussion of unhealthy teams, not to Belbin's balance problem.",
+          anchor: { p: 2, quote: "may produce endless suggestions and complete nothing" }
+        },
+        {
+          n: 33, type: "mcq", q: "In healthy teams, members",
+          opts: ["avoid challenging the leader's plan.", "criticise ideas rather than people.", "let the quietest member make decisions."],
+          a: 1,
+          trap: "Paragraph D: 'they attack the plan, never the person'. The quietest member is invited to SPEAK first, not to decide - the third option stretches a real detail into a false one.",
+          anchor: { p: 3, quote: "they attack the plan, never the person" }
+        },
+        {
+          n: 34, type: "mcq", q: "Remote teams most often fail because of",
+          opts: ["time differences between countries.", "unclear goals and weak communication.", "a lack of video technology."],
+          a: 1,
+          trap: "Paragraph E names 'the same old reasons: unclear goals and poor communication'. Video calls exist and work in the text, and time differences are never mentioned at all.",
+          anchor: { p: 4, quote: "unclear goals and poor communication" }
+        },
+        {
+          n: 35, type: "mcq", q: "The writer concludes that a manager's main task is to",
+          opts: ["give clear orders to the team.", "create the right conditions for the team.", "choose the most talented individuals."],
+          a: 1,
+          trap: "Paragraph F opens by rejecting the first option: 'Not to give orders... but to build the conditions in which a team can work.' Choosing people is only one part of those conditions, not the main task itself.",
+          anchor: { p: 5, quote: "to build the conditions in which a team can work" }
+        },
+        {
+          n: 36, type: "short", q: "What is the largest number of people in an ideal team, according to the text?", a: ["seven", "7"],
+          trap: "Paragraph B says teams of 'around five to seven people usually work best' - the largest ideal number is seven. Twelve is the size at which problems start, not an ideal.",
+          anchor: { p: 1, quote: "Teams of around five to seven people usually work best" }
+        },
+        {
+          n: 37, type: "short", q: "Which researcher argued that successful teams need a balance of characters?", a: ["Belbin", "Meredith Belbin"],
+          trap: "Only one researcher is named in the whole passage: 'The British researcher Meredith Belbin'. The surname alone is enough, exactly as printed.",
+          anchor: { p: 2, quote: "The British researcher Meredith Belbin argued" }
+        },
+        {
+          n: 38, type: "short", q: "In the example in the text, how many idea-generators may produce suggestions but complete nothing?", a: ["four", "4"],
+          trap: "Paragraph C gives the example directly: 'four idea-generators, for example'. Do not answer with the team sizes from paragraph B - the question asks about this example.",
+          anchor: { p: 2, quote: "four idea-generators, for example" }
+        },
+        {
+          n: 39, type: "short", q: "In the remote-team example, in which city does the designer work?", a: ["London"],
+          trap: "Paragraph E: 'a designer in London to work daily with engineers in three other countries'. The engineers' cities are never named - London is the only city given.",
+          anchor: { p: 4, quote: "a designer in London" }
+        },
+        {
+          n: 40, type: "short", q: "According to the final paragraph, teams are not found; they are ______.", a: ["made"],
+          trap: "The closing line of the passage is 'Teams are not found; they are made'. The question copies the sentence word for word - the answer is its final key word.",
+          anchor: { p: 5, quote: "Teams are not found; they are made" }
+        }
+      ]
+    }
+  ]
+};
+
+const READING_P8 = {
+  id: "reading-pers-8",
+  title: "Personalized Reading 8",
+  passages: [
+    {
+      no: 1, range: [1, 13], title: "The History of the Toothbrush",
+      paras: [
+        { tag: "A", text: "Long before brushes existed, people still cared about clean teeth. The ancient Egyptians chewed the ends of small sticks until the fibres opened like a tiny brush, and similar chew sticks were used in Babylon and India. The Greeks and Romans preferred to rub their teeth with rough cloth and powders made from crushed shells." },
+        { tag: "B", text: "The first brush with bristles was made in China during the Tang dynasty, around the year 619. Craftsmen fixed stiff hairs from the necks of pigs into handles of bamboo or bone. These brushes cleaned far better than cloth, and travellers slowly carried the idea along trade routes to other parts of Asia." },
+        { tag: "C", text: "Brushes reached Europe in the seventeenth century, but few Europeans used them. A good brush was handmade and expensive, so it remained a luxury of the rich. Most ordinary people continued to clean their teeth with a cloth dipped in salt or soot, and many did nothing at all." },
+        { tag: "D", text: "The man who changed this was an Englishman, William Addis. While in prison in 1780, he saved a small bone from his meal, drilled holes in it and fixed bristles into them. After his release he began making brushes in large numbers, and his company grew quickly. By the end of the nineteenth century, factory-made brushes were cheap enough for ordinary families." },
+        { tag: "E", text: "In 1938, the first nylon bristles appeared, replacing animal hair, which could hold bacteria and took days to dry. Sixteen years later, in 1954, the first successful electric toothbrush was sold in Switzerland. Around the same time, dentists began advising everyone to brush twice a day, a habit that spread across the world." },
+        { tag: "F", text: "Today the toothbrush has created a new problem: waste. Several billion plastic brushes are thrown away every year, and each one takes centuries to break down. In response, shops now sell brushes with bamboo handles and replaceable heads - a return, in some ways, to the natural materials of the past. Dentists, however, remind us that how we brush matters more than what we brush with." }
+      ],
+      headings: [
+        "i. A prison idea that reached every home",
+        "ii. Cleaning teeth in the ancient world",
+        "iii. The brush becomes a plastic problem",
+        "iv. Why the Chinese stopped using bristles",
+        "v. A Chinese invention",
+        "vi. New materials, new habits",
+        "vii. A luxury only the rich could afford",
+        "viii. Dentists disagree about electric brushes",
+        "ix. The first brushes made in factories in China"
+      ],
+      groups: [
+        { range: [1, 6], type: "headings", instr: "Choose the correct heading for each paragraph from the list of headings." },
+        { range: [7, 10], type: "tfng", instr: "Do the following statements agree with the information given in the text? Write TRUE, FALSE or NOT GIVEN." },
+        { range: [11, 13], type: "text", instr: "Complete the summary below. Choose ONE WORD from the text for each answer." }
+      ],
+      questions: [
+        { n: 1, type: "headings", q: "Paragraph A", a: 1, trap: "Paragraph A describes chew sticks, cloth and powders in Egypt, Babylon, Greece and Rome - cleaning methods of the ancient world (ii). Heading ix mentions factories in China, which belong to a much later idea and never appear in this paragraph.", anchor: { p: 0 } },
+        { n: 2, type: "headings", q: "Paragraph B", a: 4, trap: "The paragraph is about one thing: the first bristle brush, made in China (v). Heading iv claims the Chinese STOPPED using bristles - the text says the opposite, they invented them.", anchor: { p: 1 } },
+        { n: 3, type: "headings", q: "Paragraph C", a: 6, trap: "Brushes existed in Europe but were handmade, expensive and used only by the rich - a luxury (vii). Most people used cloth, so this is not a paragraph about the brush spreading to everyone.", anchor: { p: 2 } },
+        { n: 4, type: "headings", q: "Paragraph D", a: 0, trap: "Addis got the idea in prison and then made brushes in large numbers, so his prison idea reached every home (i). Heading ix says the first factory brushes were made in China - the factories were Addis's, in England.", anchor: { p: 3 } },
+        { n: 5, type: "headings", q: "Paragraph E", a: 5, trap: "Nylon bristles, the electric brush and the twice-a-day habit are all new materials and new habits (vi). Heading viii invents a disagreement between dentists - the text says dentists agreed on the advice.", anchor: { p: 4 } },
+        { n: 6, type: "headings", q: "Paragraph F", a: 2, trap: "The final paragraph is about billions of plastic brushes being thrown away - the brush as a plastic problem (iii). Bamboo handles are mentioned, but only as a response to the waste problem.", anchor: { p: 5 } },
+        { n: 7, type: "tfng", q: "The first bristle brushes were made in Europe.", a: "FALSE", trap: "Paragraph B states clearly that the first brush with bristles was made in China. Brushes only REACHED Europe many centuries later.", anchor: { p: 1, quote: "The first brush with bristles was made in China" } },
+        { n: 8, type: "tfng", q: "Addis designed his first toothbrush while he was in prison.", a: "TRUE", trap: "Stated directly in paragraph D: he saved a bone from his meal and made the brush while in prison in 1780.", anchor: { p: 3, quote: "While in prison in 1780" } },
+        { n: 9, type: "tfng", q: "Nylon bristles dried more slowly than animal hair.", a: "FALSE", trap: "The slow drying belongs to animal hair, which 'took days to dry'. Nylon replaced it partly because of these faults - the statement swaps the two materials.", anchor: { p: 4, quote: "which could hold bacteria and took days to dry" } },
+        { n: 10, type: "tfng", q: "Most dentists use bamboo toothbrushes themselves.", a: "NOT GIVEN", trap: "The text says shops sell bamboo brushes and that dentists talk about brushing technique - but it never says which brush dentists use themselves. Plausible is not the same as stated.", anchor: { p: 5 } },
+        { n: 11, type: "text", q: "The first bristle brushes used hairs taken from ______.", a: ["pigs"], trap: "Paragraph B: stiff hairs from the necks of pigs. Bamboo and bone are the HANDLE materials in the same sentence - the question asks about the hairs.", anchor: { p: 1, quote: "hairs from the necks of pigs" } },
+        { n: 12, type: "text", q: "Before factory production, most Europeans cleaned their teeth with a cloth dipped in salt or ______.", a: ["soot"], trap: "Paragraph C lists two things on the cloth: salt or soot. Salt is already in the question, so the missing word is soot.", anchor: { p: 2, quote: "a cloth dipped in salt or soot" } },
+        { n: 13, type: "text", q: "Modern plastic brushes can take ______ to break down after they are thrown away.", a: ["centuries"], trap: "Paragraph F: each brush 'takes centuries to break down'. The billion figure in the same paragraph counts the brushes, not the time.", anchor: { p: 5, quote: "each one takes centuries to break down" } }
+      ]
+    },
+    {
+      no: 2, range: [14, 26], title: "Why We Love Stories",
+      paras: [
+        { tag: "A", text: "Every culture on Earth has its stories. Long before writing existed, people gathered around fires to hear tales of heroes, animals and gods, and some of the oldest cave paintings seem to show scenes from hunts - pictures that tell a story without words. Even today, small children beg for a story before they can read one themselves. Storytelling, many researchers argue, is as basic a need as food and sleep: it is simply what human brains do." },
+        { tag: "B", text: "Modern brain science shows how deeply stories affect us. When volunteers listened to a story inside a scanner, areas of the brain used for sight, movement and touch became active, as if the events were happening to them. In one study, the brain patterns of listeners began to match those of the storyteller, rising and falling at the same moments. A dry list of facts produces nothing like this response." },
+        { tag: "C", text: "Stories are also powerful tools for memory. In one experiment, students who heard facts inside a story remembered far more of the story than of the same facts presented as a list a week later. The reason, researchers think, is that stories link events together through cause and effect, giving the brain a path to follow. Teachers have used this trick for centuries, hiding lessons inside tales." },
+        { tag: "D", text: "Stories may also train our social skills. Psychologists have found that people who regularly read fiction are better at judging what other people were feeling in photographs and short tests. A novel lets us practise being someone else - a king, a thief, a frightened child - without any real danger. Even everyday gossip, some scientists argue, is storytelling that holds groups together by sharing who did what, and why." },
+        { tag: "E", text: "It might seem that short videos and phone screens would kill the long story. Yet people still watch television series for hours and buy more novels than ever. The need for stories, it seems, is built into us, and no new technology has removed it. But we should choose our stories with care: a false story, well told, can mislead as well as teach, and it can spread faster than the truth." }
+      ],
+      groups: [
+        { range: [14, 18], type: "matchinginfo", instr: "Which paragraph contains the following information? Choose the correct letter, A-E." },
+        { range: [19, 22], type: "mcq", instr: "Choose the correct answer." },
+        { range: [23, 26], type: "ynng", instr: "Do the following statements agree with the views of the writer? Write YES, NO or NOT GIVEN." }
+      ],
+      questions: [
+        { n: 14, type: "matchinginfo", q: "a study showing that listeners' brains behaved like the storyteller's", a: "B", trap: "Paragraph B describes listeners' brain patterns matching the storyteller's. Experiments also appear in C and D, but neither involves a storyteller's brain.", anchor: { p: 1, quote: "the brain patterns of listeners began to match those of the storyteller" } },
+        { n: 15, type: "matchinginfo", q: "a comparison between remembering a story and remembering a list", a: "C", trap: "Only paragraph C compares the same facts given as a story and as a list. A list is also mentioned at the end of B, but no memory comparison is made there.", anchor: { p: 2, quote: "remembered far more of the story than of the same facts presented as a list" } },
+        { n: 16, type: "matchinginfo", q: "a warning that stories can also do harm", a: "E", trap: "The warning about false stories is in the final paragraph. Danger appears in D too, but there it is about the ABSENCE of danger in novels - the opposite idea.", anchor: { p: 4, quote: "can mislead as well as teach" } },
+        { n: 17, type: "matchinginfo", q: "evidence that fiction can help people understand others", a: "D", trap: "Paragraph D reports that regular fiction readers judge other people's feelings better. Understanding appears in C as well, but that is about understanding facts, not people.", anchor: { p: 3, quote: "better at judging what other people were feeling" } },
+        { n: 18, type: "matchinginfo", q: "the earliest pictures that tell a story", a: "A", trap: "The cave paintings are in paragraph A. Photographs appear in D, but those are modern test materials, not early pictures.", anchor: { p: 0, quote: "some of the oldest cave paintings seem to show scenes from hunts" } },
+        { n: 19, type: "mcq", q: "The writer says stories are found", opts: ["only in societies with writing.", "in every human culture.", "mainly among children."], a: 1, trap: "The passage opens by saying every culture has stories, and stresses that they existed long before writing. Children are one example, not the main group.", anchor: { p: 0, quote: "Every culture on Earth has its stories" } },
+        { n: 20, type: "mcq", q: "When people listen to a story, their brains", opts: ["switch off the areas used for movement.", "react as if they were taking part in the events.", "stop following the words of the story."], a: 1, trap: "Paragraph B says the movement and touch areas BECAME active - the first option is the exact opposite. The brains follow the story more, not less.", anchor: { p: 1, quote: "as if the events were happening to them" } },
+        { n: 21, type: "mcq", q: "According to the passage, stories help memory because they", opts: ["are usually very short.", "connect events through causes and effects.", "contain lists of facts."], a: 1, trap: "The cause-and-effect chain is the explanation given in C. Lists of facts are what stories were compared AGAINST - the weaker method, not the reason stories work.", anchor: { p: 2, quote: "stories link events together through cause and effect" } },
+        { n: 22, type: "mcq", q: "The writer believes the continuing popularity of long stories shows that", opts: ["screens have failed completely.", "the human need for stories remains strong.", "novels are better than films."], a: 1, trap: "Paragraph E argues the need is built into us. Screens are said not to have killed stories, but not to have 'failed completely' - and television series, a screen form, are part of the evidence.", anchor: { p: 4, quote: "The need for stories, it seems, is built into us" } },
+        { n: 23, type: "ynng", q: "Storytelling is a basic human need.", a: "YES", trap: "Paragraph A reports that researchers see storytelling as 'as basic a need as food and sleep', and the writer presents this approvingly - it is the article's central claim.", anchor: { p: 0, quote: "as basic a need as food and sleep" } },
+        { n: 24, type: "ynng", q: "All stories are good for society.", a: "NO", trap: "The writer warns in E that a false story can mislead and spread faster than the truth. That directly contradicts the claim that ALL stories are good.", anchor: { p: 4, quote: "can mislead as well as teach" } },
+        { n: 25, type: "ynng", q: "Children should be read a story every night.", a: "NOT GIVEN", trap: "Children begging for stories are mentioned in A, but the writer never recommends a nightly routine for parents. A description is not a recommendation.", anchor: { p: 0 } },
+        { n: 26, type: "ynng", q: "Fiction is more useful than non-fiction for understanding other people.", a: "NOT GIVEN", trap: "Paragraph D says fiction readers judge feelings better, but the writer never compares fiction with non-fiction. The comparison in the statement is invented.", anchor: { p: 3 } }
+      ]
+    },
+    {
+      no: 3, range: [27, 40], title: "The Future of Trains",
+      paras: [
+        { tag: "A", text: "After decades in which the car and the plane seemed to win, trains are growing again. Passenger numbers are rising in many countries, and governments are investing in rail as a cleaner way to travel. The reason is simple: a train journey creates far fewer emissions than the same journey by car or plane, while carrying hundreds of people at once." },
+        { tag: "B", text: "Speed is part of the attraction. Japan's maglev test train reached 603 kilometres per hour in tests, floating above its track on magnets. China has built more than 40,000 kilometres of high-speed line in less than twenty years, more than the rest of the world combined. European trains are slower, but new lines are cutting journey times between capital cities every year." },
+        { tag: "C", text: "At the other end of the speed scale, the sleeper train has returned. Night trains were dying out ten years ago, but bookings on Austrian night trains have doubled since 2019, and new routes are opening across Europe. Passengers say they enjoy falling asleep in one country and waking in the centre of another city, without an airport queue in between." },
+        { tag: "D", text: "New technology is changing what a train can be. The first hydrogen passenger trains entered service in Germany in 2022, releasing only water as they travel. Battery trains are being tested on short rural lines where electric wires would be too expensive to install. Meanwhile, driverless trains already carry passengers in dozens of cities, guided entirely by computers." },
+        { tag: "E", text: "Big problems remain, however, and the largest is cost. Building a high-speed line through hills and cities is extremely expensive, and in Britain, the cost of a planned high-speed line rose so sharply that parts of the project were cancelled. In many countries, tickets on fast trains cost more than seats on budget flights, which limits who can use them." },
+        { tag: "F", text: "What about the more dramatic ideas, such as tubes that fire passengers through vacuum tunnels at aircraft speeds? Tests continue, but no such system carries passengers today, and many engineers doubt it ever will at a fair price. Most experts believe the real future is less exciting but more certain: faster, cheaper and more frequent ordinary trains, arriving on time." }
+      ],
+      groups: [
+        { range: [27, 30], type: "text", instr: "Complete the sentences below. Choose ONE WORD from the text for each answer." },
+        { range: [31, 35], type: "mcq", instr: "Choose the correct answer." },
+        { range: [36, 40], type: "short", instr: "Answer the questions below. Choose ONE WORD AND/OR A NUMBER from the text for each answer." }
+      ],
+      questions: [
+        { n: 27, type: "text", q: "A train journey creates far fewer ______ than the same journey by car.", a: ["emissions"], trap: "Paragraph A uses the word emissions for what trains produce less of. Carbon and pollution are the general topic, but the word in the text is emissions.", anchor: { p: 0, quote: "creates far fewer emissions than the same journey by car" } },
+        { n: 28, type: "text", q: "China's high-speed network is more than 40,000 ______ long.", a: ["kilometres"], trap: "The measurement word in paragraph B is kilometres. The other unit in the paragraph, kilometres per hour, measures the maglev's speed, not the network's length.", anchor: { p: 1, quote: "more than 40,000 kilometres of high-speed line" } },
+        { n: 29, type: "text", q: "Many night-train passengers enjoy waking up in the ______ of a city.", a: ["centre"], trap: "Paragraph C: passengers wake 'in the centre of another city'. Country is the other place word in the sentence, but you fall asleep in one country - you wake in the centre.", anchor: { p: 2, quote: "waking in the centre of another city" } },
+        { n: 30, type: "text", q: "The first hydrogen passenger trains entered service in ______ in 2022.", a: ["germany"], trap: "Germany is named in paragraph D. Japan and China appear in B, but for the maglev and the high-speed network, not for hydrogen trains.", anchor: { p: 3, quote: "entered service in Germany in 2022" } },
+        { n: 31, type: "mcq", q: "According to paragraph A, rail travel is growing again because", opts: ["trains are always cheaper than planes.", "governments and passengers want a cleaner way to travel.", "cars are banned in many city centres."], a: 1, trap: "Paragraph E actually says fast trains can cost MORE than budget flights, so cheapness is wrong. The growth reason in A is investment in rail as a cleaner way to travel.", anchor: { p: 0, quote: "investing in rail as a cleaner way to travel" } },
+        { n: 32, type: "mcq", q: "The Japanese maglev is mentioned as an example of", opts: ["a train that runs without a driver.", "how fast trains may one day travel.", "the cheapest way to build a railway."], a: 1, trap: "Driverless trains belong to paragraph D, and cost in E is about expense, not cheapness. The maglev illustrates speed: 603 kilometres per hour in tests.", anchor: { p: 1, quote: "reached 603 kilometres per hour in tests" } },
+        { n: 33, type: "mcq", q: "Why are night trains popular again?", opts: ["They are faster than planes.", "Passengers can sleep through the journey and arrive in a city centre.", "They are free for young travellers."], a: 1, trap: "Night trains are described as the slow end of the scale, so speed is wrong. The attraction is sleeping through the journey and waking in a city centre, avoiding airports.", anchor: { p: 2, quote: "falling asleep in one country and waking in the centre of another city" } },
+        { n: 34, type: "mcq", q: "The example of Britain shows that new rail projects can", opts: ["cost far more than expected.", "be finished ahead of schedule.", "attract too many passengers."], a: 0, trap: "In Britain the cost rose so sharply that parts were cancelled - the opposite of finishing early or cheaply. Passenger numbers are a positive point made in A, not a problem in E.", anchor: { p: 4, quote: "the cost of a planned high-speed line rose so sharply" } },
+        { n: 35, type: "mcq", q: "Most experts believe the future of rail lies in", opts: ["vacuum tubes carrying passengers at aircraft speeds.", "improving ordinary trains.", "replacing planes on all routes."], a: 1, trap: "The vacuum tube is the eye-catching distractor, but the text says no such system carries passengers and experts doubt it. Their stated future is faster, cheaper, more frequent ordinary trains.", anchor: { p: 5, quote: "faster, cheaper and more frequent ordinary trains" } },
+        { n: 36, type: "short", q: "How fast did the Japanese maglev travel in tests?", a: ["603 kilometres per hour"], trap: "603 kilometres per hour is the maglev figure in B. The 40,000 in the same paragraph is a length, not a speed - check the unit before you answer.", anchor: { p: 1, quote: "reached 603 kilometres per hour in tests" } },
+        { n: 37, type: "short", q: "In which country did hydrogen passenger trains first enter service?", a: ["germany"], trap: "Germany, in paragraph D. Austria is the night-train country in C - match the technology to the country, not just any country you remember.", anchor: { p: 3, quote: "entered service in Germany in 2022" } },
+        { n: 38, type: "short", q: "Since which year have bookings on Austrian night trains doubled?", a: ["2019"], trap: "2019 is the night-train year in C. 2022 belongs to the hydrogen trains in D - each date in the text belongs to exactly one fact.", anchor: { p: 2, quote: "bookings on Austrian night trains have doubled since 2019" } },
+        { n: 39, type: "short", q: "On what kind of lines are battery trains being tested?", a: ["short rural lines", "rural lines"], trap: "Paragraph D: battery trains are tested on short rural lines where wires are too expensive. High-speed lines are a different topic, in B and E.", anchor: { p: 3, quote: "Battery trains are being tested on short rural lines" } },
+        { n: 40, type: "short", q: "How many kilometres of high-speed line has China built?", a: ["40,000", "more than 40,000"], trap: "More than 40,000 kilometres, in paragraph B. Do not confuse it with the maglev's 603 or the twenty years in the same paragraph.", anchor: { p: 1, quote: "more than 40,000 kilometres of high-speed line" } }
+      ]
+    }
+  ]
+};
+
+const READING_P9 = {
+  id: "reading-pers-9",
+  title: "Personalized Reading 9",
+  passages: [
+    {
+      no: 1, range: [1, 13], title: "The Story of the Teddy Bear",
+      paras: [
+        { tag: "A", text: "In November 1902, the American president Theodore Roosevelt went on a hunting trip in Mississippi. For days he found nothing to shoot. On the final day, his guides caught a young bear and tied it to a tree so that the president could kill it easily. Roosevelt refused, saying it was unsporting to shoot a helpless animal, and ordered the bear to be set free." },
+        { tag: "B", text: "A newspaper cartoonist, Clifford Berryman, drew a picture of the scene for the Washington Post. The cartoon showed the president turning away from a small, frightened bear. It was printed all over the country, and readers quickly gave the bear a name taken from the president's own: 'Teddy', short for Theodore." },
+        { tag: "C", text: "In Brooklyn, a shopkeeper called Morris Michtom and his wife Rose saw the cartoon and made two stuffed bears from cloth and buttons. They placed the toys in their shop window with a sign reading 'Teddy's bear'. The toys sold out within days, and the couple wrote to the president asking permission to use his name. He agreed." },
+        { tag: "D", text: "At almost the same time, in Germany, a toy maker called Margarete Steiff was producing stuffed animals in her small factory. Her nephew Richard designed a toy bear with arms and legs that could move. The first bears were shown at a toy fair in Leipzig in 1903, where an American buyer ordered three thousand of them at once." },
+        { tag: "E", text: "Within a few years, teddy bears were being made in factories across Europe and America, and almost every child seemed to own one. The earliest bears look quite different from modern ones: they had long arms, humps on their backs and noses stitched from black thread. Today, one of the first Steiff bears can sell for more than a hundred thousand pounds at auction." },
+        { tag: "F", text: "More than a century later, the teddy bear remains one of the world's most popular toys. Psychologists say that soft toys help young children feel safe when they are away from their parents, and many adults keep their childhood bears for the memories they hold. The bear that began as a president's act of kindness has become a symbol of comfort everywhere." }
+      ],
+      headings: ["i. A toy that frightened children", "ii. A cartoon gives the bear its name", "iii. The bear that escaped from a zoo", "iv. A president refuses to shoot", "v. Why the teddy bear is still loved", "vi. A German design crosses the Atlantic", "vii. How the teddy bear got its stuffing", "viii. A shop window success in Brooklyn", "ix. Early bears become valuable objects"],
+      groups: [
+        { range: [1, 6], type: "headings", instr: "Choose the correct heading for each paragraph from the list of headings." },
+        { range: [7, 10], type: "tfng", instr: "Do the following statements agree with the information given in the text? Write TRUE, FALSE or NOT GIVEN." },
+        { range: [11, 13], type: "text", instr: "Complete the summary below. Choose ONE WORD from the text for each answer." }
+      ],
+      questions: [
+        { n: 1, type: "headings", q: "Paragraph A", a: 3, trap: "Paragraph A tells how Roosevelt refused to shoot the tied bear and set it free - heading iv. The zoo heading (iii) is a distractor: no zoo is mentioned anywhere.", anchor: { p: 0, quote: "Roosevelt refused, saying it was unsporting to shoot a helpless animal" } },
+        { n: 2, type: "headings", q: "Paragraph B", a: 1, trap: "The paragraph is about Berryman's cartoon and how readers took the name 'Teddy' from it - heading ii. The stuffing heading (vii) is never discussed in the passage.", anchor: { p: 1, quote: "drew a picture of the scene for the Washington Post" } },
+        { n: 3, type: "headings", q: "Paragraph C", a: 7, trap: "The Michtoms put the bears in their Brooklyn shop window and sold out within days - heading viii. The paragraph is about selling success, not about how the bears were stuffed (vii).", anchor: { p: 2, quote: "placed the toys in their shop window" } },
+        { n: 4, type: "headings", q: "Paragraph D", a: 5, trap: "A German design by Steiff's nephew was ordered in thousands by an American buyer - the design effectively crossed the Atlantic, heading vi.", anchor: { p: 3, quote: "an American buyer ordered three thousand of them at once" } },
+        { n: 5, type: "headings", q: "Paragraph E", a: 8, trap: "The paragraph ends with an early Steiff bear selling for over a hundred thousand pounds - heading ix is about early bears becoming valuable. Their odd appearance is only a supporting detail.", anchor: { p: 4, quote: "can sell for more than a hundred thousand pounds at auction" } },
+        { n: 6, type: "headings", q: "Paragraph F", a: 4, trap: "The final paragraph explains why people still love teddy bears - comfort for children and memories for adults - heading v.", anchor: { p: 5, quote: "the teddy bear remains one of the world's most popular toys" } },
+        { n: 7, type: "tfng", q: "Roosevelt shot the bear that his guides had caught.", a: "FALSE", trap: "The guides caught the bear, but Roosevelt refused to shoot it and ordered it to be set free. The statement says the opposite.", anchor: { p: 0, quote: "Roosevelt refused" } },
+        { n: 8, type: "tfng", q: "Clifford Berryman drew his cartoon for the Washington Post.", a: "TRUE", trap: "Stated directly in paragraph B. Check the newspaper name carefully - it is the Washington Post.", anchor: { p: 1, quote: "drew a picture of the scene for the Washington Post" } },
+        { n: 9, type: "tfng", q: "Morris Michtom and his wife made their stuffed bears before they saw the cartoon.", a: "FALSE", trap: "The text says they saw the cartoon and then made the bears. The order in the statement is reversed.", anchor: { p: 2, quote: "saw the cartoon and made two stuffed bears" } },
+        { n: 10, type: "tfng", q: "Margarete Steiff's factory was located in Leipzig.", a: "NOT GIVEN", trap: "Leipzig is named only as the place of the toy fair where the bears were shown. The town of Steiff's factory is never given.", anchor: { p: 3, quote: "shown at a toy fair in Leipzig in 1903" } },
+        { n: 11, type: "text", q: "The Michtoms put their stuffed bears in their shop ______.", a: ["window"], trap: "Paragraph C: they 'placed the toys in their shop window'. The answer is the exact word from the text.", anchor: { p: 2, quote: "placed the toys in their shop window" } },
+        { n: 12, type: "text", q: "An American buyer at the Leipzig fair ordered ______ thousand bears.", a: ["three"], trap: "The buyer 'ordered three thousand of them at once'. Other numbers in the passage (1902, 1903) are dates, not quantities.", anchor: { p: 3, quote: "ordered three thousand of them at once" } },
+        { n: 13, type: "text", q: "The earliest teddy bears had ______ on their backs.", a: ["humps"], trap: "Paragraph E lists long arms, humps on their backs and stitched noses. Only 'humps' fits 'on their backs'.", anchor: { p: 4, quote: "humps on their backs" } }
+      ]
+    },
+    {
+      no: 2, range: [14, 26], title: "The Science of Ice",
+      paras: [
+        { tag: "A", text: "Ice is one of the few substances that take up more space when they freeze. When water turns to ice, its molecules arrange themselves into an open pattern full of empty spaces, so a piece of ice weighs less than the same amount of liquid water. That is why ice floats, and why frozen lakes form a lid of ice on the surface while fish survive in the water below." },
+        { tag: "B", text: "Most of the world's ice is locked up in the great ice sheets of Antarctica and Greenland. When pieces break away and fall into the sea, they become icebergs. Because icebergs are made from snow that fell as fresh water, some engineers have suggested towing them to dry countries as a source of drinking water, although no one has yet managed to do this successfully." },
+        { tag: "C", text: "Not all ice is white and easy to see. On winter roads, a thin, transparent layer called black ice can form overnight. Drivers cannot see it against the dark road surface, and cars may slide without warning. In some northern countries, grit and salt are spread on the roads to melt the ice and give tyres a better grip." },
+        { tag: "D", text: "Scientists can learn about the Earth's past climate by drilling deep into old ice. In Greenland and Antarctica, they pull up long tubes of ice, called ice cores, which contain tiny bubbles of air trapped hundreds of thousands of years ago. By studying these bubbles, researchers can measure how much carbon dioxide was in the atmosphere long before humans began burning coal and oil." },
+        { tag: "E", text: "In my view, ice is far more than a problem for drivers or a threat to ships. It is a storehouse of information about our planet, and we are only beginning to read it properly. However, I do not share the optimism of those who believe the ice sheets are safe: the speed at which they are shrinking should worry us all. Protecting them, I believe, is one of the most urgent tasks of this century." }
+      ],
+      groups: [
+        { range: [14, 18], type: "matchinginfo", instr: "Which paragraph contains the following information? Choose the correct letter, A-E." },
+        { range: [19, 22], type: "mcq", instr: "Choose the correct answer." },
+        { range: [23, 26], type: "ynng", instr: "Do the following statements agree with the views of the writer? Write YES, NO or NOT GIVEN." }
+      ],
+      questions: [
+        { n: 14, type: "matchinginfo", q: "an explanation of why ice floats", a: "A", trap: "Paragraph A explains that ice takes up more space and weighs less than liquid water - 'That is why ice floats'. Other paragraphs mention ice floating only in passing.", anchor: { p: 0, quote: "That is why ice floats" } },
+        { n: 15, type: "matchinginfo", q: "a plan to move ice to places that need water", a: "B", trap: "Only paragraph B mentions engineers suggesting that icebergs be towed to dry countries. Note the plan has not yet succeeded - but the plan itself is described here.", anchor: { p: 1, quote: "some engineers have suggested towing them to dry countries" } },
+        { n: 16, type: "matchinginfo", q: "a danger that drivers cannot see", a: "C", trap: "Paragraph C describes black ice, which drivers cannot see against the dark road. Paragraph E mentions ice as a problem for drivers, but the invisible danger is in C.", anchor: { p: 2, quote: "Drivers cannot see it against the dark road surface" } },
+        { n: 17, type: "matchinginfo", q: "evidence of the air from long ago", a: "D", trap: "Paragraph D describes air bubbles trapped in ice hundreds of thousands of years ago. Paragraph B also deals with very old ice, but it contains no air evidence.", anchor: { p: 3, quote: "tiny bubbles of air trapped hundreds of thousands of years ago" } },
+        { n: 18, type: "matchinginfo", q: "a substance used to make roads safer", a: "C", trap: "Grit and salt are spread on roads in paragraph C. Salt is the substance; paragraph A talks about water and lakes, not road safety.", anchor: { p: 2, quote: "grit and salt are spread on the roads" } },
+        { n: 19, type: "mcq", q: "When water freezes, it", opts: ["becomes heavier than liquid water.", "takes up more space than before.", "loses all of its empty spaces."], a: 1, trap: "Paragraph A says ice takes up MORE space and has an open pattern full of empty spaces, so it weighs less, not more. Both other options reverse the facts.", anchor: { p: 0, quote: "take up more space when they freeze" } },
+        { n: 20, type: "mcq", q: "Icebergs could be useful because they", opts: ["contain fresh water.", "are easy to move by ship.", "can be sold to dry countries."], a: 0, trap: "Icebergs are made from snow that fell as fresh water - that is their value. The text says nobody has yet managed to tow them, so they are not easy to move, and selling is never mentioned.", anchor: { p: 1, quote: "made from snow that fell as fresh water" } },
+        { n: 21, type: "mcq", q: "Black ice is dangerous mainly because", opts: ["it forms only at night.", "it is very thick.", "drivers cannot see it."], a: 2, trap: "The text stresses that black ice is thin and transparent, so drivers cannot see it. It forms overnight, but invisibility is the danger the writer highlights.", anchor: { p: 2, quote: "Drivers cannot see it against the dark road surface" } },
+        { n: 22, type: "mcq", q: "Ice cores can tell scientists about", opts: ["the age of the oldest fish.", "past levels of carbon dioxide.", "the history of coal mining."], a: 1, trap: "By studying the air bubbles, researchers can measure how much carbon dioxide was in the atmosphere long ago. Coal is mentioned only as something humans burned later.", anchor: { p: 3, quote: "measure how much carbon dioxide was in the atmosphere" } },
+        { n: 23, type: "ynng", q: "The writer regards ice as a valuable source of information about the Earth.", a: "YES", trap: "Paragraph E calls ice 'a storehouse of information about our planet' - the writer clearly holds this view.", anchor: { p: 4, quote: "It is a storehouse of information about our planet" } },
+        { n: 24, type: "ynng", q: "The writer has personally drilled ice cores in Greenland.", a: "NOT GIVEN", trap: "Paragraph D says scientists drill ice cores in Greenland and Antarctica. The writer never says he or she has done this personally.", anchor: { p: 3, quote: "Scientists can learn about the Earth's past climate by drilling deep into old ice" } },
+        { n: 25, type: "ynng", q: "The writer is confident that the ice sheets are safe.", a: "NO", trap: "The writer says 'I do not share the optimism of those who believe the ice sheets are safe' - the opposite of the statement.", anchor: { p: 4, quote: "I do not share the optimism of those who believe the ice sheets are safe" } },
+        { n: 26, type: "ynng", q: "The writer believes protecting the ice sheets is an urgent task.", a: "YES", trap: "Paragraph E ends by calling protection 'one of the most urgent tasks of this century' - a direct match with the statement.", anchor: { p: 4, quote: "one of the most urgent tasks of this century" } }
+      ]
+    },
+    {
+      no: 3, range: [27, 40], title: "The Benefits of Walking",
+      paras: [
+        { tag: "A", text: "Walking is the simplest form of exercise in the world. It needs no special equipment, no gym membership and no training, yet doctors say it can improve almost every part of our health. A brisk walk of just thirty minutes a day can lower the risk of heart disease, strengthen bones and lift a person's mood." },
+        { tag: "B", text: "Walking also appears to be good for the brain. In one well-known study, adults who walked for forty minutes three times a week grew the part of the brain linked to memory by about two percent in a year. The group that only did stretching exercises, by contrast, saw that same area shrink slightly. Researchers believe that walking increases the flow of blood to the brain." },
+        { tag: "C", text: "Some cities are now designed to make walking easier. In Copenhagen, for example, wide pavements and safe crossings have encouraged thousands of people to leave their cars at home. Children who walk to school tend to arrive more alert and ready to learn, and they also get daily exercise without noticing it." },
+        { tag: "D", text: "Walking can be a social activity too. Walking groups have appeared in towns and villages across Britain, bringing together people who might otherwise spend the day alone. Doctors sometimes prescribe group walks for patients with mild depression, because gentle exercise combined with conversation often works better than either one on its own. Some groups walk in silence through forests; others chat for the whole route." },
+        { tag: "E", text: "The famous target of ten thousand steps a day did not come from science at all: it was invented by a Japanese company in the 1960s to sell a step-counting device. Recent research suggests that health benefits begin at around seven thousand steps, and increase only slowly after that. The best advice, it seems, is simply to walk a little more today than you did yesterday." }
+      ],
+      groups: [
+        { range: [27, 30], type: "text", instr: "Complete the sentences below. Choose ONE WORD from the text for each answer." },
+        { range: [31, 35], type: "mcq", instr: "Choose the correct answer." },
+        { range: [36, 40], type: "short", instr: "Answer the questions below. Choose ONE WORD AND/OR A NUMBER from the text for each answer." }
+      ],
+      questions: [
+        { n: 27, type: "text", q: "A daily walk of thirty minutes can lower the risk of ______ disease.", a: ["heart"], trap: "Paragraph A: a brisk walk can 'lower the risk of heart disease'. Bones and mood are mentioned too, but only 'heart' goes with 'disease'.", anchor: { p: 0, quote: "lower the risk of heart disease" } },
+        { n: 28, type: "text", q: "In the study, the memory area of the brain grew by about two ______ in a year.", a: ["percent"], trap: "The walkers' memory area grew 'by about two percent in a year'. The stretching group saw the same area shrink - do not mix the two groups.", anchor: { p: 1, quote: "by about two percent in a year" } },
+        { n: 29, type: "text", q: "Children who walk to school arrive more ______ and ready to learn.", a: ["alert"], trap: "Paragraph C copies the sentence almost exactly: children 'arrive more alert and ready to learn'. The answer is copied word for word.", anchor: { p: 2, quote: "arrive more alert and ready to learn" } },
+        { n: 30, type: "text", q: "Doctors sometimes prescribe group walks for patients with mild ______.", a: ["depression"], trap: "Paragraph D: doctors prescribe group walks 'for patients with mild depression'. The word 'mild' in the question points straight to it.", anchor: { p: 3, quote: "patients with mild depression" } },
+        { n: 31, type: "mcq", q: "In paragraph A, the writer says walking", opts: ["requires special equipment.", "can improve health in many ways.", "is only useful for older people."], a: 1, trap: "The writer says walking needs NO special equipment and can improve almost every part of our health. Age limits are never mentioned.", anchor: { p: 0, quote: "can improve almost every part of our health" } },
+        { n: 32, type: "mcq", q: "In the study, the group that did stretching exercises", opts: ["grew the memory area of the brain.", "walked three times a week.", "saw the memory area become smaller."], a: 2, trap: "Growth and walking three times a week both belong to the walking group. The stretching group 'saw that same area shrink slightly' - shrink means become smaller.", anchor: { p: 1, quote: "saw that same area shrink slightly" } },
+        { n: 33, type: "mcq", q: "Copenhagen has encouraged walking by providing", opts: ["free cars for families.", "wide pavements and safe crossings.", "gyms in every school."], a: 1, trap: "Paragraph C names wide pavements and safe crossings. Cars are what people left at home - the opposite of the first option.", anchor: { p: 2, quote: "wide pavements and safe crossings have encouraged thousands of people" } },
+        { n: 34, type: "mcq", q: "Walking groups are helpful for lonely people because they", opts: ["always walk in silence.", "bring people together.", "are led by doctors."], a: 1, trap: "The groups bring together people who might otherwise spend the day alone. Only SOME groups walk in silence, and doctors prescribe the walks but do not lead them.", anchor: { p: 3, quote: "bringing together people who might otherwise spend the day alone" } },
+        { n: 35, type: "mcq", q: "The ten thousand steps target originally came from", opts: ["a scientific study.", "doctors in Japan.", "an advertising idea to sell a device."], a: 2, trap: "The target 'did not come from science at all' - a Japanese company invented it to sell a step-counting device. Japan is mentioned, but the people were a company, not doctors.", anchor: { p: 4, quote: "invented by a Japanese company in the 1960s to sell a step-counting device" } },
+        { n: 36, type: "short", q: "How many minutes did the walkers in the study walk each time?", a: ["forty", "40"], trap: "The walkers 'walked for forty minutes three times a week'. Thirty minutes appears in paragraph A, but that is the daily walk, not the study.", anchor: { p: 1, quote: "walked for forty minutes three times a week" } },
+        { n: 37, type: "short", q: "How many times a week did the study group walk?", a: ["three", "3"], trap: "Same sentence: forty minutes, three times a week. Match the number to the question - frequency, not length.", anchor: { p: 1, quote: "walked for forty minutes three times a week" } },
+        { n: 38, type: "short", q: "In which city have wide pavements encouraged people to leave their cars at home?", a: ["Copenhagen"], trap: "Copenhagen is the only city named, introduced with 'for example' in paragraph C.", anchor: { p: 2, quote: "In Copenhagen, for example, wide pavements" } },
+        { n: 39, type: "short", q: "In which decade was the step-counting device sold?", a: ["1960s"], trap: "The device was sold in the 1960s. Do not confuse this with the ten thousand steps figure in the same paragraph.", anchor: { p: 4, quote: "in the 1960s to sell a step-counting device" } },
+        { n: 40, type: "short", q: "At around how many thousand steps a day do health benefits begin?", a: ["seven", "7"], trap: "Benefits begin at around seven thousand steps - not the famous ten thousand, which came from advertising.", anchor: { p: 4, quote: "health benefits begin at around seven thousand steps" } }
       ]
     }
   ]
