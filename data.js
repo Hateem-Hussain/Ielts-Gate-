@@ -30,6 +30,12 @@ const CATALOGUE = [
   { id: "listening-10", module: "listening", tab: "cambridge", provider: "Cambridge-style Practice", book: "Book 24", testNo: 2, title: "Listening Test 2", playable: true },
   { id: "listening-idp-4", module: "listening", tab: "other", provider: "IDP-style Practice", book: "", testNo: 4, title: "Listening Test 4", playable: true },
   { id: "listening-idp-5", module: "listening", tab: "other", provider: "IDP-style Practice", book: "", testNo: 5, title: "Listening Test 5", playable: true },
+  { id: "listening-11", module: "listening", tab: "cambridge", provider: "Cambridge-style Practice", book: "Book 24", testNo: 3, title: "Listening Test 3", playable: true },
+  { id: "listening-12", module: "listening", tab: "cambridge", provider: "Cambridge-style Practice", book: "Book 24", testNo: 4, title: "Listening Test 4", playable: true },
+  { id: "listening-idp-6", module: "listening", tab: "other", provider: "IDP-style Practice", book: "", testNo: 6, title: "Listening Test 6", playable: true },
+  { id: "listening-idp-7", module: "listening", tab: "other", provider: "IDP-style Practice", book: "", testNo: 7, title: "Listening Test 7", playable: true },
+  { id: "listening-pers-4", module: "listening", tab: "personalized", provider: "Engnovate Original", book: "", testNo: 4, title: "Personalized Listening 4", playable: true },
+  { id: "listening-pers-5", module: "listening", tab: "personalized", provider: "Engnovate Original", book: "", testNo: 5, title: "Personalized Listening 5", playable: true },
   { id: "listening-pers-2", module: "listening", tab: "personalized", provider: "Engnovate Original", book: "", testNo: 2, title: "Personalized Listening 2", playable: true },
   { id: "listening-pers-3", module: "listening", tab: "personalized", provider: "Engnovate Original", book: "", testNo: 3, title: "Personalized Listening 3", playable: true },
   { id: "listening-pers-1", module: "listening", tab: "personalized", provider: "Engnovate Original", book: "", testNo: 1, title: "Personalized Listening 1", playable: true },
@@ -3234,6 +3240,967 @@ const LISTENING_P3 = {
         { t: "speech", sp: "m", text: "Today, about forty per cent of the world's people live in river basins. Rivers provide drinking water and transport, as well as electricity from hydroelectric power stations." },
         { t: "speech", sp: "m", text: "Sadly, pollution is a growing problem. In some rivers, plastic waste is now a greater danger to wildlife than fishing." },
         { t: "speech", sp: "m", text: "To conclude: rivers shaped our earliest cities and civilisations, and protecting them is one of the great challenges of this century. Thank you." },
+        { t: "announce", text: "That is the end of Section 4. You now have some time to check all your answers." },
+        { t: "pause", sec: 30 }
+      ]
+    }
+  ]
+};
+
+const LISTENING_11 = {
+  id: "listening-11",
+  title: "Listening Test 3",
+  sections: [
+    {
+      no: 1, range: [1, 10], title: "Booking a venue for a wedding reception",
+      groups: [
+        { range: [1, 4], type: "mcq", instr: "Choose the correct answer." },
+        { range: [5, 10], type: "text", instr: "Complete the booking form below. Write ONE WORD AND/OR A NUMBER for each answer.", formTitle: "Wedding Reception - Booking Form" }
+      ],
+      questions: [
+        { n: 1, type: "mcq", q: "The wedding reception will take place in", opts: ["June.", "July.", "August."], a: 1, trap: "June is fully booked and August is free but many guests are on holiday then. The Saturday they take is in July.", anchor: 5 },
+        { n: 2, type: "mcq", q: "How many guests are expected at the reception?", opts: ["80.", "100.", "120."], a: 1, trap: "120 people were invited and 80 was the first estimate, but about 100 are actually coming.", anchor: 8 },
+        { n: 3, type: "mcq", q: "The couple choose the package that includes", opts: ["food only.", "food and music.", "food, music and decoration."], a: 1, trap: "They will do their own decoration, so the full package is refused. Food and music is the package they choose.", anchor: 10 },
+        { n: 4, type: "mcq", q: "The reception will start at", opts: ["3 p.m.", "4 p.m.", "5 p.m."], a: 1, trap: "The ceremony finishes at 3 and photographs take an hour, so the reception starts at 4. Five would be too late for the meal.", anchor: 11 },
+        { n: 5, type: "text", label: "Bride's surname:", a: ["okafor"], trap: "Okafor is spelled O-K-A-F-O-R in the conversation. Copy the spelling exactly.", anchor: 13 },
+        { n: 6, type: "text", label: "Deposit (£):", a: ["500", "£500"], trap: "The full cost is three thousand pounds, but the deposit she must pay now is five hundred.", anchor: 14 },
+        { n: 7, type: "text", label: "Colour of the chair covers:", a: ["gold"], trap: "White is included in the price and silver is popular, but the couple choose gold to match the flowers.", anchor: 15 },
+        { n: 8, type: "text", label: "Cake flavour:", a: ["lemon"], trap: "Chocolate and fruit cakes are also offered. She picks lemon because chocolate is too heavy after a big meal.", anchor: 17 },
+        { n: 9, type: "text", label: "Reception ends at ______ p.m.", a: ["11", "11.00", "11:00"], trap: "Guests leave by half past eleven, but the music stops and the reception itself ends at eleven.", anchor: 18 },
+        { n: 10, type: "text", label: "Best contact number:", a: ["07700 900 318", "07700900318"], trap: "Her home number is given first, but she says the best contact number is her mobile. The form asks for the best number.", anchor: 19 }
+      ],
+      segments: [
+        { t: "announce", text: "Now turn to Section 1." },
+        { t: "instruct", text: "You will hear a conversation between a woman and the manager of a hall about booking a wedding reception. Before you listen, you have some time to look at Questions 1 to 10." },
+        { t: "pause", sec: 35 },
+        { t: "instruct", text: "Now listen carefully and answer Questions 1 to 10." },
+        { t: "speech", sp: "f", text: "Hello, I would like to book your hall for my wedding reception. We first hoped for a date in June, because the weather is usually good then." },
+        { t: "speech", sp: "m", text: "June is fully booked, I am afraid. August is free, but many guests are on holiday then. We do have one Saturday left in July - the nineteenth." },
+        { t: "speech", sp: "f", text: "July the nineteenth is perfect. We will take it." },
+        { t: "speech", sp: "m", text: "And how many guests are you expecting?" },
+        { t: "speech", sp: "f", text: "We invited 120 people. Our first estimate was only 80, but family from abroad have replied, so about 100 are coming." },
+        { t: "speech", sp: "m", text: "We have three packages: food only; food and music; or everything, including decoration." },
+        { t: "speech", sp: "f", text: "We will do our own decoration with my sisters, so food and music, please." },
+        { t: "speech", sp: "m", text: "The ceremony finishes at three, and photographs usually take about an hour, so most couples start the reception at four. Five would be too late for the meal." },
+        { t: "speech", sp: "f", text: "Four o'clock, then. Now, my details." },
+        { t: "speech", sp: "f", text: "My surname is Okafor. That is O, K, A, F, O, R." },
+        { t: "speech", sp: "m", text: "Thank you. The full cost is three thousand pounds, but the deposit you pay today is five hundred pounds." },
+        { t: "speech", sp: "f", text: "For the chair covers: white is included, and silver is very popular, but we would like gold, to match the flowers." },
+        { t: "speech", sp: "m", text: "Our baker offers chocolate, fruit or lemon cake." },
+        { t: "speech", sp: "f", text: "Lemon, please. Chocolate is too heavy after a big meal." },
+        { t: "speech", sp: "m", text: "One last thing about times: the music must stop at eleven, and guests leave by half past eleven, so the reception ends at eleven." },
+        { t: "speech", sp: "f", text: "My home number is 01632 960 240, but the best contact number is my mobile: 07700 900 318." },
+        { t: "announce", text: "That is the end of Section 1. You now have some time to check your answers." },
+        { t: "pause", sec: 30 }
+      ]
+    },
+    {
+      no: 2, range: [11, 20], title: "A talk about a historic castle",
+      groups: [
+        { range: [11, 15], type: "mcq", instr: "Choose the correct answer." },
+        { range: [16, 20], type: "match", instr: "Which part of the castle does each statement describe? Choose A (the North Tower), B (the Chapel) or C (the Kitchen) next to Questions 16-20." }
+      ],
+      questions: [
+        { n: 11, type: "mcq", q: "Harrow Castle was built in", opts: ["1080.", "1180.", "1280."], a: 1, trap: "A wooden fort stood here in 1080 and a stone tower was added in 1280, but the castle itself was built in 1180.", anchor: 4 },
+        { n: 12, type: "mcq", q: "The castle is most famous for", opts: ["its gardens.", "its library.", "its ghost story."], a: 2, trap: "The gardens and the library are mentioned with praise, but the castle is most famous for its ghost story.", anchor: 5 },
+        { n: 13, type: "mcq", q: "The Great Hall is now used as", opts: ["a cafe.", "a museum.", "a concert room."], a: 2, trap: "It was a cafe in the past and a museum was planned, but today it is used as a concert room.", anchor: 6 },
+        { n: 14, type: "mcq", q: "The castle closes for winter in", opts: ["October.", "November.", "January."], a: 2, trap: "Some guidebooks wrongly say November, and October is the busiest month. The castle closes in January.", anchor: 7 },
+        { n: 15, type: "mcq", q: "A standard adult ticket costs", opts: ["£9.", "£11.", "£14."], a: 2, trap: "Nine pounds is the child price and eleven is the group price per person. The standard adult ticket is fourteen pounds.", anchor: 8 },
+        { n: 16, type: "match", q: "The oldest part of the castle", opts: ["the North Tower", "the Chapel", "the Kitchen"], a: 0, trap: "The North Tower was built with the first walls, so it is the oldest part.", anchor: 10 },
+        { n: 17, type: "match", q: "The place where weddings are held today", opts: ["the North Tower", "the Chapel", "the Kitchen"], a: 1, trap: "The Chapel, restored in 1900, is where weddings are held today.", anchor: 11 },
+        { n: 18, type: "match", q: "The place where bread was baked for 300 years", opts: ["the North Tower", "the Chapel", "the Kitchen"], a: 2, trap: "Bread was baked in the great oven of the Kitchen for three hundred years.", anchor: 12 },
+        { n: 19, type: "match", q: "The place with the best view of the river", opts: ["the North Tower", "the Chapel", "the Kitchen"], a: 0, trap: "The Chapel roof is closed to visitors. For the best river view, you climb the North Tower.", anchor: 13 },
+        { n: 20, type: "match", q: "The place with a secret room for the family treasure", opts: ["the North Tower", "the Chapel", "the Kitchen"], a: 2, trap: "The secret room where the family treasure was hidden is in the Kitchen, not in the tower as most visitors guess.", anchor: 14 }
+      ],
+      segments: [
+        { t: "announce", text: "Now turn to Section 2." },
+        { t: "instruct", text: "You will hear a talk about a historic castle. Before you listen, you have some time to look at Questions 11 to 20." },
+        { t: "pause", sec: 35 },
+        { t: "instruct", text: "Now listen carefully and answer Questions 11 to 20." },
+        { t: "speech", sp: "m", text: "Welcome to Harrow Castle. A wooden fort stood on this hill in 1080, and a stone tower was added in 1280, but the castle itself was built in 1180, nearly 850 years ago." },
+        { t: "speech", sp: "m", text: "Our gardens are beautiful and our library is one of the largest in any castle, but the castle is most famous for its ghost story - the Grey Lady, who walks the stairs at night." },
+        { t: "speech", sp: "m", text: "The Great Hall was a cafe for many years, and we once planned to make it a museum. Today it is used as a concert room, with music every weekend." },
+        { t: "speech", sp: "m", text: "Some guidebooks say we close in November - that is wrong. October is our busiest month, and the castle closes for winter in January." },
+        { t: "speech", sp: "m", text: "Tickets: children pay nine pounds, and groups pay eleven pounds per person. A standard adult ticket costs fourteen pounds." },
+        { t: "speech", sp: "m", text: "Now, some parts of the castle you should not miss." },
+        { t: "speech", sp: "m", text: "The North Tower is the oldest part of the castle - it was built with the very first walls." },
+        { t: "speech", sp: "m", text: "The Chapel was restored in 1900, and it is where weddings are held today." },
+        { t: "speech", sp: "m", text: "In the Kitchen you can still see the great oven where bread was baked for three hundred years." },
+        { t: "speech", sp: "m", text: "For the best view of the river, climb the North Tower. The Chapel roof, I am sorry to say, is closed to visitors." },
+        { t: "speech", sp: "m", text: "And few people know that the Kitchen hides a secret room, where the family treasure was kept safe in wartime." },
+        { t: "announce", text: "That is the end of Section 2. You now have some time to check your answers." },
+        { t: "pause", sec: 30 }
+      ]
+    },
+    {
+      no: 3, range: [21, 30], title: "Two students discuss a marketing project",
+      groups: [
+        { range: [21, 25], type: "mcq", instr: "Choose the correct answer." },
+        { range: [26, 30], type: "match", instr: "Who is responsible for each job? Choose A (Priya), B (Tom) or C (Priya and Tom) next to Questions 26-30." }
+      ],
+      questions: [
+        { n: 21, type: "mcq", q: "Their marketing project is about promoting", opts: ["a new coffee shop.", "a sports club.", "a music festival."], a: 2, trap: "The coffee shop was their first idea and Tom wanted the sports club, but they agreed on the town music festival.", anchor: 4 },
+        { n: 22, type: "mcq", q: "Their survey found that most people hear about events through", opts: ["posters.", "social media.", "local radio."], a: 1, trap: "Posters were seen by very few people and local radio reached mainly older people. Most people, 70 percent, use social media.", anchor: 5 },
+        { n: 23, type: "mcq", q: "The budget for their project is", opts: ["£200.", "£300.", "£500."], a: 1, trap: "They asked for five hundred and Tom first wrote two hundred in the plan. The university gave them three hundred.", anchor: 6 },
+        { n: 24, type: "mcq", q: "They will present their project on", opts: ["Monday.", "Wednesday.", "Friday."], a: 1, trap: "Monday's room is booked and Friday is the teacher's day off, so the presentation is on Wednesday.", anchor: 7 },
+        { n: 25, type: "mcq", q: "Their main problem now is", opts: ["finding a designer.", "the cost of printing.", "the short deadline."], a: 2, trap: "Printing is cheap and their designer is ready. The real problem is the short deadline - only ten days left.", anchor: 8 },
+        { n: 26, type: "match", q: "Designing the posters", opts: ["Priya", "Tom", "Priya and Tom"], a: 0, trap: "Priya designs the posters because drawing is her strength.", anchor: 10 },
+        { n: 27, type: "match", q: "Writing the social media posts", opts: ["Priya", "Tom", "Priya and Tom"], a: 1, trap: "Tom writes the social media posts - words are his side of the project.", anchor: 11 },
+        { n: 28, type: "match", q: "Interviewing festival visitors", opts: ["Priya", "Tom", "Priya and Tom"], a: 2, trap: "The interviews are a shared job: one asks the questions and the other films.", anchor: 12 },
+        { n: 29, type: "match", q: "Counting the survey answers", opts: ["Priya", "Tom", "Priya and Tom"], a: 1, trap: "Tom counted the first surveys, so he will finish counting the survey answers.", anchor: 13 },
+        { n: 30, type: "match", q: "Booking the presentation room", opts: ["Priya", "Tom", "Priya and Tom"], a: 0, trap: "Priya has already emailed about the room, so booking it is her job.", anchor: 14 }
+      ],
+      segments: [
+        { t: "announce", text: "Now turn to Section 3." },
+        { t: "instruct", text: "You will hear two students, Priya and Tom, discussing their marketing project. Before you listen, you have some time to look at Questions 21 to 30." },
+        { t: "pause", sec: 35 },
+        { t: "instruct", text: "Now listen carefully and answer Questions 21 to 30." },
+        { t: "speech", sp: "f2", text: "So, our marketing project. We first thought of the new coffee shop, and Tom, you wanted the sports club - but we agreed in the end: we are promoting the town music festival." },
+        { t: "speech", sp: "m2", text: "And the survey results are clear. Posters were seen by very few people, and local radio reached mainly older listeners. Most people - 70 percent - hear about events through social media." },
+        { t: "speech", sp: "f2", text: "Money: we asked the university for five hundred pounds. Tom, you first wrote two hundred in the plan, remember? In fact they gave us three hundred pounds." },
+        { t: "speech", sp: "m2", text: "And the presentation: we planned Monday, but the room is booked all day. Friday is our teacher's day off, so our presentation is on Wednesday." },
+        { t: "speech", sp: "f2", text: "Printing is cheap, and our designer is ready to start. The real problem is the short deadline - we have only ten days left." },
+        { t: "speech", sp: "m2", text: "Then let us divide the jobs between us." },
+        { t: "speech", sp: "f2", text: "I will design the posters - drawing is my strength." },
+        { t: "speech", sp: "m2", text: "And I will write the social media posts. Words are my side of the project." },
+        { t: "speech", sp: "f2", text: "The interviews with festival visitors we should do together - one of us asking questions, the other filming." },
+        { t: "speech", sp: "m2", text: "I counted the first surveys, so I will finish counting the survey answers too." },
+        { t: "speech", sp: "f2", text: "And I have already emailed about the room, so booking the presentation room is my job." },
+        { t: "announce", text: "That is the end of Section 3. You now have some time to check your answers." },
+        { t: "pause", sec: 30 }
+      ]
+    },
+    {
+      no: 4, range: [31, 40], title: "Lecture: The Moon",
+      groups: [
+        { range: [31, 40], type: "text", instr: "Complete the notes below. Write ONE WORD AND/OR A NUMBER for each answer.", formTitle: "The Moon - Lecture Notes" }
+      ],
+      questions: [
+        { n: 31, type: "text", label: "The Moon is about ______ kilometres from Earth.", a: ["384,000", "384000"], trap: "Some books round the distance down, but the lecture gives the measured figure: 384,000 kilometres.", anchor: 4 },
+        { n: 32, type: "text", label: "The Moon's surface is covered in a fine layer of ______.", a: ["dust"], trap: "The layer is dust, made by billions of years of falling space rocks. Sand is the word students often guess, but the lecture says dust.", anchor: 5 },
+        { n: 33, type: "text", label: "The first person to walk on the Moon was Neil ______.", a: ["armstrong"], trap: "Buzz Aldrin landed with him and is named in the lecture, but the first person to step onto the Moon was Neil Armstrong.", anchor: 6 },
+        { n: 34, type: "text", label: "In total, ______ astronauts have walked on the Moon.", a: ["12", "twelve"], trap: "Twenty-four astronauts flew to the Moon, but only 12 of them walked on its surface.", anchor: 7 },
+        { n: 35, type: "text", label: "The Moon has almost no ______, so there is no wind or weather.", a: ["atmosphere"], trap: "The note follows the lecture's word: atmosphere. Without it, there can be no wind or weather.", anchor: 8 },
+        { n: 36, type: "text", label: "Astronauts' footprints on the Moon may last for ______ of years.", a: ["millions"], trap: "Not thousands or hundreds of years - with no wind or rain to erase them, the footprints may last for millions of years.", anchor: 9 },
+        { n: 37, type: "text", label: "The dark areas on the Moon are ancient plains of ______.", a: ["lava"], trap: "They were once called seas, but they are not water. They are ancient plains of lava.", anchor: 10 },
+        { n: 38, type: "text", label: "The cycle from one full Moon to the next takes about ______ days.", a: ["29.5"], trap: "A calendar month is about 30 or 31 days, but the Moon's own cycle is 29.5 days.", anchor: 11 },
+        { n: 39, type: "text", label: "The Moon is slowly moving ______ from the Earth.", a: ["away"], trap: "It is moving away, by about four centimetres a year - not towards the Earth, as some students expect.", anchor: 12 },
+        { n: 40, type: "text", label: "Future missions may build a base near the Moon's south ______.", a: ["pole"], trap: "The base is planned for the south pole, where ice has been found in dark craters - not the north pole.", anchor: 13 }
+      ],
+      segments: [
+        { t: "announce", text: "Now turn to Section 4." },
+        { t: "instruct", text: "You will hear a lecture about the Moon. Before you listen, you have some time to look at Questions 31 to 40." },
+        { t: "pause", sec: 35 },
+        { t: "instruct", text: "Now listen carefully and answer Questions 31 to 40." },
+        { t: "speech", sp: "m", text: "Tonight we look at our nearest neighbour in space. The Moon is, on average, 384,000 kilometres from the Earth - much further than most people imagine." },
+        { t: "speech", sp: "m", text: "Its surface is covered in a fine layer of dust, created by billions of years of falling space rocks breaking up the ground." },
+        { t: "speech", sp: "m", text: "In July 1969, Neil Armstrong became the first person to walk on the Moon. His partner Buzz Aldrin followed him onto the surface about twenty minutes later." },
+        { t: "speech", sp: "m", text: "Between 1969 and 1972, twenty-four astronauts flew to the Moon, but in total only 12 astronauts walked on its surface." },
+        { t: "speech", sp: "m", text: "The Moon has almost no atmosphere. That is why there is no wind there, and no weather of any kind." },
+        { t: "speech", sp: "m", text: "And because there is no wind or rain to erase them, the astronauts' footprints may last for millions of years." },
+        { t: "speech", sp: "m", text: "Look up at the Moon and you see dark areas. People once called them seas, but they hold no water: they are ancient plains of lava." },
+        { t: "speech", sp: "m", text: "The Moon also gives us our calendar rhythms. The cycle from one full Moon to the next takes about 29.5 days." },
+        { t: "speech", sp: "m", text: "Very precise measurements show that the Moon is slowly moving away from the Earth, by about four centimetres every year." },
+        { t: "speech", sp: "m", text: "Finally, the future. New missions plan to build a base near the Moon's south pole, where ice has been found inside dark craters. Thank you." },
+        { t: "announce", text: "That is the end of Section 4. You now have some time to check all your answers." },
+        { t: "pause", sec: 30 }
+      ]
+    }
+  ]
+};
+
+const LISTENING_12 = {
+  id: "listening-12",
+  title: "Listening Test 4",
+  sections: [
+    {
+      no: 1, range: [1, 10], title: "Arranging a pet-sitting service",
+      groups: [
+        { range: [1, 4], type: "mcq", instr: "Choose the correct answer." },
+        { range: [5, 10], type: "text", instr: "Complete the booking form below. Write ONE WORD AND/OR A NUMBER for each answer.", formTitle: "PetCare Sitters - Booking Form" }
+      ],
+      questions: [
+        { n: 1, type: "mcq", q: "Why does the woman need a pet-sitter?", opts: ["Her neighbour has moved away.", "Her sister is going on holiday.", "She is moving house."], a: 0, trap: "The sister is mentioned, but she lives too far away - she is not going on holiday. Moving house describes the neighbour, not the customer.", anchor: 4 },
+        { n: 2, type: "mcq", q: "Which service does the woman choose?", opts: ["The dog stays at the sitter's house.", "The sitter visits her home.", "The dog stays with her sister."], a: 1, trap: "Staying at the sitter's house is described first and sounds attractive, but she rejects it because her dog gets nervous in strange houses.", anchor: 6 },
+        { n: 3, type: "mcq", q: "How often will the sitter visit each day?", opts: ["Once a day.", "Twice a day.", "Three times a day."], a: 1, trap: "One visit is 'not enough' and three is 'too many' - she settles on two, morning and evening.", anchor: 8 },
+        { n: 4, type: "mcq", q: "How long is the woman's holiday?", opts: ["One week.", "Two weeks.", "Three weeks."], a: 1, trap: "She gives the dates, the 12th to the 26th of July, which is two weeks - count the dates rather than guessing.", anchor: 10 },
+        { n: 5, type: "text", label: "Customer's surname:", a: ["ellison"], trap: "The name is spelled out letter by letter: E-L-L-I-S-O-N, with a double L.", anchor: 11 },
+        { n: 6, type: "text", label: "Dog's breed:", a: ["spaniel"], trap: "The dog's name, Biscuit, is given in the same sentence - the form asks for the breed, not the name.", anchor: 13 },
+        { n: 7, type: "text", label: "Dog's age:", a: ["4", "four"], trap: "His birthday was in March, but that is not his age - he is four years old.", anchor: 15 },
+        { n: 8, type: "text", label: "Medicine: one ______ every morning.", a: ["tablet"], trap: "The tablets are kept in the kitchen drawer, but the medicine itself is a tablet - the drawer is just where it is stored.", anchor: 17 },
+        { n: 9, type: "text", label: "Evening food: a tin of ______.", a: ["meat"], trap: "Chicken is mentioned, but only to say the sitter must NOT give it to the dog because it makes him ill.", anchor: 19 },
+        { n: 10, type: "text", label: "Mobile number:", a: ["07700 900 318", "07700900318"], trap: "She mentions a hotel number as well, but says the mobile is the best number - that is the one the form needs.", anchor: 21 }
+      ],
+      segments: [
+        { t: "announce", text: "Now turn to Section 1." },
+        { t: "instruct", text: "You will hear a woman phoning a pet-sitting company to arrange care for her dog. Before you listen, you have some time to look at Questions 1 to 10." },
+        { t: "pause", sec: 35 },
+        { t: "instruct", text: "Now listen carefully and answer Questions 1 to 10." },
+        { t: "speech", sp: "f", text: "Hello. I am going away on holiday next month, and I need someone to look after my dog. My neighbour used to feed him, but she has moved to another town, and my sister lives too far away to help." },
+        { t: "speech", sp: "m", text: "Of course, we can help. We offer two services. A sitter can visit your home twice a day, or your dog can stay at the sitter's house, which many owners prefer." },
+        { t: "speech", sp: "f", text: "I think visits to my home are better. He gets nervous in strange houses, and it is cheaper too. So your sitter will come to my house." },
+        { t: "speech", sp: "m", text: "Certainly. How many visits a day would you like? We can do one, two or three visits." },
+        { t: "speech", sp: "f", text: "One visit is not enough, and three is too many. Two visits a day, please - morning and evening." },
+        { t: "speech", sp: "m", text: "And how long will you be away?" },
+        { t: "speech", sp: "f", text: "We leave on the 12th of July and come back on the 26th, so that is two weeks." },
+        { t: "speech", sp: "f", text: "Can I take some details first? Actually, let me give you my name. It is Sarah Ellison. That is E-L-L-I-S-O-N." },
+        { t: "speech", sp: "m", text: "Thank you. And what about the dog - his name and breed?" },
+        { t: "speech", sp: "f", text: "His name is Biscuit. He is a spaniel." },
+        { t: "speech", sp: "m", text: "How old is Biscuit?" },
+        { t: "speech", sp: "f", text: "He is four years old. He had his birthday in March." },
+        { t: "speech", sp: "m", text: "Does he need any medicine while you are away?" },
+        { t: "speech", sp: "f", text: "Yes, he takes one tablet every morning for his skin. The tablets are in the kitchen drawer." },
+        { t: "speech", sp: "m", text: "And what food should the sitter give him?" },
+        { t: "speech", sp: "f", text: "He has dry food in the morning and a tin of meat in the evening. Please do not give him chicken - it makes him ill." },
+        { t: "speech", sp: "m", text: "Finally, what is the best phone number for you while you are away?" },
+        { t: "speech", sp: "f", text: "My mobile is 07700 900 318. I will also have a hotel number, but the mobile is the best one to use." },
+        { t: "announce", text: "That is the end of Section 1. You now have some time to check your answers." },
+        { t: "pause", sec: 30 }
+      ]
+    },
+    {
+      no: 2, range: [11, 20], title: "A talk about a harbour festival",
+      groups: [
+        { range: [11, 15], type: "mcq", instr: "Choose the correct answer." },
+        { range: [16, 20], type: "match", instr: "On which day does each activity take place? Choose A (Friday), B (Saturday) or C (Sunday) next to Questions 16-20." }
+      ],
+      questions: [
+        { n: 11, type: "mcq", q: "The harbour festival was first held in", opts: ["1965.", "1975.", "1995."], a: 1, trap: "1965 is when the lifeboat station opened. The festival began ten years later, in 1975 - the 1990s are when it grew, not when it started.", anchor: 4 },
+        { n: 12, type: "mcq", q: "This year, the festival lasts for", opts: ["one day.", "three days.", "four days."], a: 1, trap: "It used to last one day, and the organisers hope for four days next year - but this year it runs for three days, Friday to Sunday.", anchor: 5 },
+        { n: 13, type: "mcq", q: "The main event on Saturday is", opts: ["a cooking competition.", "a boat race.", "a firework display."], a: 1, trap: "The cooking competition is on Friday and the fireworks are on Sunday night. Saturday's highlight is the boat race.", anchor: 6 },
+        { n: 14, type: "mcq", q: "How much does an adult ticket cost?", opts: ["£5", "£6", "£15"], a: 1, trap: "Fifteen pounds is the family ticket, not the adult ticket. An adult pays six pounds, and children under 12 are free.", anchor: 7 },
+        { n: 15, type: "mcq", q: "The speaker recommends that visitors travel by", opts: ["car, parking near the harbour.", "park-and-ride bus.", "train, then a long walk."], a: 1, trap: "Parking near the harbour is described as very limited, and the station is a ten-minute walk, not a long one. The recommendation is the park-and-ride bus.", anchor: 8 },
+        { n: 16, type: "match", q: "The cooking competition", opts: ["Friday", "Saturday", "Sunday"], a: 0, trap: "The cooking competition is in the main tent on Friday evening - not on Saturday, the busiest day.", anchor: 10 },
+        { n: 17, type: "match", q: "Sailing lessons for children", opts: ["Friday", "Saturday", "Sunday"], a: 1, trap: "The sailing lessons are on Saturday morning, on the same day as the boat race.", anchor: 11 },
+        { n: 18, type: "match", q: "The sandcastle competition", opts: ["Friday", "Saturday", "Sunday"], a: 2, trap: "The sandcastle competition is a Sunday family event, just before the closing fireworks.", anchor: 12 },
+        { n: 19, type: "match", q: "The craft market", opts: ["Friday", "Saturday", "Sunday"], a: 0, trap: "The market hall is being repaired at the weekend, so this year the craft market runs on Friday only.", anchor: 13 },
+        { n: 20, type: "match", q: "The vintage boat exhibition", opts: ["Friday", "Saturday", "Sunday"], a: 1, trap: "The exhibition of old boats is on Saturday afternoon, next to the lighthouse.", anchor: 14 }
+      ],
+      segments: [
+        { t: "announce", text: "Now turn to Section 2." },
+        { t: "instruct", text: "You will hear a talk about a harbour festival in a seaside town. Before you listen, you have some time to look at Questions 11 to 20." },
+        { t: "pause", sec: 35 },
+        { t: "instruct", text: "Now listen carefully and answer Questions 11 to 20." },
+        { t: "speech", sp: "f", text: "Welcome to the Harbour Festival. Our town's lifeboat station opened in 1965, and the festival itself began ten years later, in 1975, as a small boat show. It grew much bigger during the 1990s." },
+        { t: "speech", sp: "f", text: "In the early years the festival lasted just one day, and next year we hope to extend it to four days. This year, however, it runs for three days, from Friday to Sunday." },
+        { t: "speech", sp: "f", text: "The highlight of Saturday is the boat race across the harbour. There is also a cooking competition on Friday, and the festival closes with a firework display on Sunday night." },
+        { t: "speech", sp: "f", text: "Entry is free for children under 12. Adults pay six pounds, and a family ticket, which covers two adults and their children, costs fifteen pounds." },
+        { t: "speech", sp: "f", text: "Parking near the harbour is very limited, so we ask visitors to use the park-and-ride buses from the sports centre. The train station is also only a ten-minute walk away." },
+        { t: "speech", sp: "f", text: "Now let me tell you what happens on each day of the festival." },
+        { t: "speech", sp: "f", text: "On Friday evening, the cooking competition takes place in the main tent, and local bands play on the harbour stage." },
+        { t: "speech", sp: "f", text: "Saturday is our busiest day. As well as the boat race, there are sailing lessons for children in the morning." },
+        { t: "speech", sp: "f", text: "On Sunday, families can enjoy the sandcastle competition on the beach, and the festival ends with fireworks in the evening." },
+        { t: "speech", sp: "f", text: "The craft market runs on Friday only this year, because the market hall is being repaired at the weekend." },
+        { t: "speech", sp: "f", text: "And if you love old boats, the vintage boat exhibition is on Saturday afternoon, next to the lighthouse." },
+        { t: "announce", text: "That is the end of Section 2. You now have some time to check your answers." },
+        { t: "pause", sec: 30 }
+      ]
+    },
+    {
+      no: 3, range: [21, 30], title: "Discussing a field trip",
+      groups: [
+        { range: [21, 25], type: "mcq", instr: "Choose the correct answer." },
+        { range: [26, 30], type: "match", instr: "Who is responsible for each task? Choose A (the tutor), B (the student) or C (the school secretary) next to Questions 26-30." }
+      ],
+      questions: [
+        { n: 21, type: "mcq", q: "Where will the field trip go this term?", opts: ["The river valley.", "The coast.", "The mountains."], a: 1, trap: "The river valley was last year's trip, and the mountains were rejected because the journey is too long. The students voted for the coast.", anchor: 5 },
+        { n: 22, type: "mcq", q: "When will the field trip take place?", opts: ["Friday 12 May.", "Thursday 18 May.", "Thursday 25 May."], a: 1, trap: "The 12th was the original plan, but the coach company was fully booked. The 25th is too close to the exams, so the trip is on Thursday 18 May.", anchor: 6 },
+        { n: 23, type: "mcq", q: "What is the main purpose of the trip?", opts: ["To study coastal erosion.", "To collect data on tourism.", "To visit the lighthouse."], a: 0, trap: "Tourism data is for next term's project, and there is no time to go inside the lighthouse. The main task is studying coastal erosion.", anchor: 7 },
+        { n: 24, type: "mcq", q: "What must students bring themselves?", opts: ["Clipboards.", "Waterproof jackets.", "Measuring equipment."], a: 1, trap: "The school provides the clipboards and the measuring equipment. Students must bring their own waterproof jackets and boots.", anchor: 8 },
+        { n: 25, type: "mcq", q: "How much does the trip cost per student?", opts: ["£8", "£10", "£12"], a: 0, trap: "Ten pounds was last year's price. This year the coach is cheaper, so the cost is eight pounds - and lunch is extra, not included.", anchor: 9 },
+        { n: 26, type: "match", q: "Booking the coach", opts: ["the tutor", "the student", "the school secretary"], a: 0, trap: "The tutor books the coach himself because he has the company details.", anchor: 10 },
+        { n: 27, type: "match", q: "Collecting the permission forms", opts: ["the tutor", "the student", "the school secretary"], a: 1, trap: "The student offers to collect the forms from the class - the secretary only sends the letter to parents.", anchor: 11 },
+        { n: 28, type: "match", q: "Sending the letter to parents", opts: ["the tutor", "the student", "the school secretary"], a: 2, trap: "Trip letters are always handled by the school secretary, not by the tutor or the student.", anchor: 12 },
+        { n: 29, type: "match", q: "Preparing the worksheets", opts: ["the tutor", "the student", "the school secretary"], a: 0, trap: "The student offers to help, but the tutor says he will prepare the worksheets himself because he wants to include new diagrams.", anchor: 13 },
+        { n: 30, type: "match", q: "Bringing the first aid kit", opts: ["the tutor", "the student", "the school secretary"], a: 1, trap: "The student volunteers to bring the first aid kit and check the register on the day.", anchor: 14 }
+      ],
+      segments: [
+        { t: "announce", text: "Now turn to Section 3." },
+        { t: "instruct", text: "You will hear a student talking to her tutor about a geography field trip. Before you listen, you have some time to look at Questions 21 to 30." },
+        { t: "pause", sec: 35 },
+        { t: "instruct", text: "Now listen carefully and answer Questions 21 to 30." },
+        { t: "speech", sp: "f2", text: "I wanted to talk about our geography field trip. Are we visiting the river valley or the coast this term?" },
+        { t: "speech", sp: "m", text: "We decided on the coast in the end. The river valley trip was last year's, and the mountains were considered, but the journey is too long. The students voted for the coast this time." },
+        { t: "speech", sp: "m", text: "The trip is on Thursday the 18th of May. We originally planned Friday the 12th, but the coach company was fully booked that day, and the 25th was too close to the exams." },
+        { t: "speech", sp: "m", text: "The main task on the trip is to study coastal erosion. You will also notice things about tourism, but that data is for next term's project. We pass the lighthouse, though there is no time to go inside it." },
+        { t: "speech", sp: "m", text: "You must bring a waterproof jacket and strong walking boots. The school will provide clipboards and all the measuring equipment." },
+        { t: "speech", sp: "m", text: "The cost is eight pounds per student, which covers the coach. Last year it was ten pounds, but the coach is cheaper this year. Lunch is not included, so bring a packed lunch or money for the cafe." },
+        { t: "speech", sp: "m", text: "Now let us divide the jobs. I will book the coach myself, because I have the company details." },
+        { t: "speech", sp: "f2", text: "I can collect the permission forms from the class and give them to you by Friday." },
+        { t: "speech", sp: "m", text: "Thank you. The school secretary will send the letter to parents - she always handles the trip letters." },
+        { t: "speech", sp: "m", text: "I will also prepare the worksheets myself, as I want to include the new erosion diagrams." },
+        { t: "speech", sp: "f2", text: "Then I will bring the first aid kit on the day, and I can check the register before we leave." },
+        { t: "announce", text: "That is the end of Section 3. You now have some time to check your answers." },
+        { t: "pause", sec: 30 }
+      ]
+    },
+    {
+      no: 4, range: [31, 40], title: "The history of printing",
+      groups: [
+        { range: [31, 40], type: "text", instr: "Complete the notes below. Write ONE WORD ONLY for each answer.", formTitle: "The History of Printing - Lecture Notes" }
+      ],
+      questions: [
+        { n: 31, type: "text", label: "The earliest printed books were made in ______.", a: ["china"], trap: "The lecture begins by saying printing did NOT begin in Europe - the earliest printed books were made in China.", anchor: 4 },
+        { n: 32, type: "text", label: "Bi Sheng's movable type was made of ______.", a: ["clay"], trap: "Wood was used for the carved blocks. Bi Sheng's movable letters were made of clay, which broke easily.", anchor: 5 },
+        { n: 33, type: "text", label: "Gutenberg made his letters from ______.", a: ["metal"], trap: "Gutenberg is contrasted with Bi Sheng: clay in China, metal in Germany.", anchor: 6 },
+        { n: 34, type: "text", label: "Gutenberg printed about ______ copies of his Bible.", a: ["180"], trap: "Some people say 200 copies, but the lecturer says the records show about 180.", anchor: 7 },
+        { n: 35, type: "text", label: "The first English printing press was set up in London in ______.", a: ["1476"], trap: "The year 1440 belongs to Gutenberg in Germany. Caxton's London press came later, in 1476.", anchor: 8 },
+        { n: 36, type: "text", label: "By 1500, there were printing workshops in more than ______ European cities.", a: ["250"], trap: "Fifty years earlier there were only a handful of workshops - by 1500 the number was more than 250 cities.", anchor: 9 },
+        { n: 37, type: "text", label: "Before printing, a handwritten book could cost as much as a ______.", a: ["house"], trap: "The comparison is with a house, because a scribe might spend a whole year copying one book.", anchor: 10 },
+        { n: 38, type: "text", label: "The first steam press could print ______ pages in an hour.", a: ["1100", "1,100"], trap: "A hand press managed only 200 pages an hour. The steam press reached 1,100 - do not mix up the two numbers.", anchor: 11 },
+        { n: 39, type: "text", label: "Offset printing used ______ rollers to transfer the image onto paper.", a: ["rubber"], trap: "The rollers in offset printing were made of rubber - metal belongs to the earlier letterpress story.", anchor: 12 },
+        { n: 40, type: "text", label: "The press was the first machine to mass-produce ______.", a: ["ideas"], trap: "The closing quotation says the press mass-produced ideas - not books, which is the obvious but wrong guess.", anchor: 13 }
+      ],
+      segments: [
+        { t: "announce", text: "Now turn to Section 4." },
+        { t: "instruct", text: "You will hear a lecture about the history of printing. Before you listen, you have some time to look at Questions 31 to 40." },
+        { t: "pause", sec: 35 },
+        { t: "instruct", text: "Now listen carefully and answer Questions 31 to 40." },
+        { t: "speech", sp: "m", text: "Printing did not begin in Europe. The earliest printed books were made in China, using carved blocks of wood, many centuries before printing reached the West." },
+        { t: "speech", sp: "m", text: "In the eleventh century, a Chinese craftsman named Bi Sheng invented movable type. His letters were made of clay, which broke rather easily." },
+        { t: "speech", sp: "m", text: "In Europe, Johannes Gutenberg developed his famous press in Germany in about 1440. Unlike Bi Sheng, Gutenberg made his letters from metal." },
+        { t: "speech", sp: "m", text: "Gutenberg's most famous book was a Bible. Some people say he printed 200 copies, but the records show it was about 180 copies." },
+        { t: "speech", sp: "m", text: "Printing soon reached England. William Caxton set up the first English printing press in London in 1476." },
+        { t: "speech", sp: "m", text: "The new presses spread quickly. By the year 1500, there were printing workshops in more than 250 cities across Europe. Fifty years earlier, there had been only a handful." },
+        { t: "speech", sp: "m", text: "We should remember what books cost before printing. A single handwritten book could cost as much as a house, because a scribe might spend a whole year copying it." },
+        { t: "speech", sp: "m", text: "In 1843, the steam-powered press was introduced, and newspapers became cheap. A hand press managed only 200 pages an hour, but the first steam press could print 1,100 pages an hour." },
+        { t: "speech", sp: "m", text: "In the twentieth century, offset printing became the standard method for books and magazines. It used rubber rollers to transfer the image onto the paper." },
+        { t: "speech", sp: "m", text: "Today, digital printing allows a single copy of a book to be printed on demand. But the great change came with the press itself. As one historian said, the printing press was the first machine that mass-produced ideas. Thank you." },
+        { t: "announce", text: "That is the end of Section 4. You now have some time to check all your answers." },
+        { t: "pause", sec: 30 }
+      ]
+    }
+  ]
+};
+
+const LISTENING_IDP_6 = {
+  id: "listening-idp-6",
+  title: "Listening Test 6",
+  sections: [
+    {
+      no: 1, range: [1, 10], title: "Booking a dentist appointment",
+      groups: [
+        { range: [1, 4], type: "mcq", instr: "Choose the correct answer." },
+        { range: [5, 10], type: "text", instr: "Complete the appointment form below. Write ONE WORD AND/OR A NUMBER for each answer.", formTitle: "BrightSmile Dental Practice - Appointment Form" }
+      ],
+      questions: [
+        { n: 1, type: "mcq", q: "The man wants an appointment for", opts: ["emergency treatment.", "a routine check-up.", "teeth whitening."], a: 1, trap: "He has no pain, so it is not an emergency, and although he mentions whitening, he says it can wait. He clearly asks for a routine check-up.", anchor: 4 },
+        { n: 2, type: "mcq", q: "Which day does the man finally choose for his appointment?", opts: ["Monday", "Tuesday", "Wednesday"], a: 2, trap: "Tuesday is fully booked and Monday is difficult because he starts work early across town. He settles on Wednesday afternoon.", anchor: 8 },
+        { n: 3, type: "mcq", q: "How long will the appointment usually last?", opts: ["15 minutes", "30 minutes", "45 minutes"], a: 1, trap: "Forty-five minutes is only needed if X-rays are taken, which is unusual. A standard first check-up takes about thirty minutes.", anchor: 9 },
+        { n: 4, type: "mcq", q: "What must the man bring to the appointment?", opts: ["his medical card", "his old dental records", "his passport"], a: 0, trap: "He offers to bring his records and his passport, but the receptionist says neither is needed. The practice will request the records itself; he only needs his medical card.", anchor: 11 },
+        { n: 5, type: "text", label: "Surname:", a: ["ellison"], trap: "The patient spells his surname out letter by letter: E-L-L-I-S-O-N.", anchor: 12 },
+        { n: 6, type: "text", label: "Appointment time:", a: ["2.15", "2:15", "two fifteen"], trap: "The receptionist confirms the final time as two fifteen. The other times mentioned belong to different days and different dentists.", anchor: 13 },
+        { n: 7, type: "text", label: "Dentist's name: Dr", a: ["khan"], trap: "Two dentists are mentioned during the call, but the confirmation at the end names Dr Khan as his dentist.", anchor: 13 },
+        { n: 8, type: "text", label: "Treatment room number:", a: ["3", "three"], trap: "Room 5 is the hygienist's room. His check-up is in Room 3, so do not be caught by the first number you hear.", anchor: 14 },
+        { n: 9, type: "text", label: "Cost of check-up (£):", a: ["28", "£28", "twenty-eight"], trap: "The hygienist costs forty pounds, but he is not booked with her. The check-up itself costs twenty-eight pounds.", anchor: 15 },
+        { n: 10, type: "text", label: "Please arrive ______ minutes early.", a: ["10", "ten"], trap: "Five minutes is mentioned but rejected as not quite enough for a first visit. He is asked to arrive ten minutes early.", anchor: 16 }
+      ],
+      segments: [
+        { t: "announce", text: "Now turn to Section 1." },
+        { t: "instruct", text: "You will hear a man booking an appointment at a dental practice. Before you listen, you have some time to look at Questions 1 to 10." },
+        { t: "pause", sec: 35 },
+        { t: "instruct", text: "Now listen carefully and answer Questions 1 to 10." },
+        { t: "speech", sp: "m", text: "Good morning. I would like to book a routine check-up, please. I have just moved to the city, so I need to register with a new dentist." },
+        { t: "speech", sp: "f", text: "Of course. Is it an emergency? Are you in any pain at the moment?" },
+        { t: "speech", sp: "m", text: "No, nothing hurts at all. I did think about having my teeth whitened too, but that can wait - the check-up is what matters." },
+        { t: "speech", sp: "f", text: "Let me see what we have. Tuesday is fully booked, I am afraid. Dr Khan has a space on Monday at nine, or on Wednesday at two fifteen." },
+        { t: "speech", sp: "m", text: "Monday is difficult for me - I start work at eight thirty on the other side of town. Wednesday afternoon would suit me much better." },
+        { t: "speech", sp: "f", text: "Wednesday it is, then. A first check-up usually takes about thirty minutes. If we need to take X-rays it may take forty-five minutes, but that is unusual." },
+        { t: "speech", sp: "m", text: "Shall I bring my old dental records with me, or my passport for identification?" },
+        { t: "speech", sp: "f", text: "Neither, thank you. We will request your records from your previous dentist ourselves. Just bring your medical card, please." },
+        { t: "speech", sp: "m", text: "Certainly. My name is David Ellison - that is E-L-L-I-S-O-N." },
+        { t: "speech", sp: "f", text: "Thank you, Mr Ellison. Let me confirm the details: Wednesday the twelfth of June at two fifteen, with Dr Khan." },
+        { t: "speech", sp: "f", text: "Please come to reception on the ground floor. Your appointment is in Room 3 - Room 5 is the hygienist's room, so do not go there by mistake." },
+        { t: "speech", sp: "f", text: "The check-up costs twenty-eight pounds. The hygienist would be forty pounds, but you are not booked with her today." },
+        { t: "speech", sp: "f", text: "Finally, please arrive ten minutes early so you can complete your forms. Five minutes is not quite enough on a first visit." },
+        { t: "announce", text: "That is the end of Section 1. You now have some time to check your answers." },
+        { t: "pause", sec: 30 }
+      ]
+    },
+    {
+      no: 2, range: [11, 20], title: "A talk about a nature reserve",
+      groups: [
+        { range: [11, 15], type: "mcq", instr: "Choose the correct answer." },
+        { range: [16, 20], type: "match", instr: "Which place in the reserve is best for each of the following visitors? Choose the correct answer, A, B or C, next to Questions 16-20." }
+      ],
+      questions: [
+        { n: 11, type: "mcq", q: "Marshfield Nature Reserve was opened in", opts: ["1988.", "1998.", "2008."], a: 1, trap: "The oldest tree was planted in 1988 and the new hide was built in 2008, but the reserve itself was created in 1998.", anchor: 4 },
+        { n: 12, type: "mcq", q: "The reserve is closed", opts: ["on Mondays.", "in January.", "on public holidays."], a: 0, trap: "It stays open in January and on public holidays, unlike some reserves. The one day it closes is Monday.", anchor: 5 },
+        { n: 13, type: "mcq", q: "Visitors can hire", opts: ["bicycles.", "binoculars.", "boats."], a: 1, trap: "Bicycles are not allowed on the paths and there are no boats on the lake. The only things for hire are binoculars.", anchor: 6 },
+        { n: 14, type: "mcq", q: "The guided walks start at", opts: ["10 a.m.", "11 a.m.", "12 noon."], a: 1, trap: "The gates open at ten and lunch is served from twelve, but the guided walks themselves leave at eleven.", anchor: 7 },
+        { n: 15, type: "mcq", q: "School groups must", opts: ["pay an entry fee.", "book at least two weeks ahead.", "bring their own lunch."], a: 1, trap: "Entry is free for school groups and the cafe can provide their lunch. The only requirement is booking at least two weeks ahead.", anchor: 8 },
+        { n: 16, type: "match", q: "Visitors who want to learn about the animals before going out", opts: ["the visitor centre", "the lake", "the woodland"], a: 0, trap: "The films about local wildlife are shown in the visitor centre cinema, which is designed for learning before you explore.", anchor: 10 },
+        { n: 17, type: "match", q: "Visitors who want to watch the sunset", opts: ["the visitor centre", "the lake", "the woodland"], a: 1, trap: "The benches for watching the sunset are beside the lake. The woodland is too shaded in the evening.", anchor: 11 },
+        { n: 18, type: "match", q: "Children who want to search for insects", opts: ["the visitor centre", "the lake", "the woodland"], a: 2, trap: "Children search under logs for insects and beetles along the woodland path, not near the water.", anchor: 12 },
+        { n: 19, type: "match", q: "Photographers who want pictures of birds at dawn", opts: ["the visitor centre", "the lake", "the woodland"], a: 1, trap: "The herons feed at the lake at dawn, so that is where the photographers go, not into the woodland.", anchor: 13 },
+        { n: 20, type: "match", q: "Visitors who want to buy a gift before leaving", opts: ["the visitor centre", "the lake", "the woodland"], a: 0, trap: "The shop selling local honey and guidebooks is in the visitor centre. There are no shops at the lake or in the woodland.", anchor: 14 }
+      ],
+      segments: [
+        { t: "announce", text: "Now turn to Section 2." },
+        { t: "instruct", text: "You will hear a talk about a nature reserve. Before you listen, you have some time to look at Questions 11 to 20." },
+        { t: "pause", sec: 35 },
+        { t: "instruct", text: "Now listen carefully and answer Questions 11 to 20." },
+        { t: "speech", sp: "f", text: "Welcome to Marshfield Nature Reserve. The reserve was created in 1998, although our oldest tree was planted back in 1988, and our newest bird hide was built in 2008." },
+        { t: "speech", sp: "f", text: "We are open every day except Mondays. Unlike some reserves, we stay open throughout January, and we are open on public holidays as well." },
+        { t: "speech", sp: "f", text: "At the visitor centre you can hire binoculars for two pounds a day. Please note that bicycles are not allowed on the paths, and there are no boats on the lake, because it is a protected area for birds." },
+        { t: "speech", sp: "f", text: "The gates open at ten in the morning. Our guided walks leave the visitor centre at eleven each day, and the cafe serves lunch from twelve noon." },
+        { t: "speech", sp: "f", text: "Entry is free for school groups, and our cafe can provide lunch for them. However, groups must book at least two weeks ahead, as we are very popular in the summer term." },
+        { t: "speech", sp: "f", text: "Now let me tell you about the three main areas of the reserve, and what each one is best for." },
+        { t: "speech", sp: "f", text: "First, the visitor centre has a small cinema showing films about local wildlife. It is ideal for visitors who want to learn about the animals before going out to look for them." },
+        { t: "speech", sp: "f", text: "The lake is a peaceful place, and many visitors simply sit on the benches there in the evening to watch the sunset over the water." },
+        { t: "speech", sp: "f", text: "Along the woodland path, children love searching under the old logs for insects and beetles. It is our most popular area for young naturalists." },
+        { t: "speech", sp: "f", text: "Photographers come to the lake at dawn, when the herons are feeding in the shallow water. The early light there is wonderful." },
+        { t: "speech", sp: "f", text: "Finally, before you leave, the visitor centre shop sells local honey and guidebooks. It is a good place to buy a gift to take home." },
+        { t: "announce", text: "That is the end of Section 2. You now have some time to check your answers." },
+        { t: "pause", sec: 30 }
+      ]
+    },
+    {
+      no: 3, range: [21, 30], title: "Planning a revision timetable",
+      groups: [
+        { range: [21, 25], type: "mcq", instr: "Choose the correct answer." },
+        { range: [26, 30], type: "match", instr: "Who will do each of the following tasks? Choose the correct answer, A, B or C, next to Questions 26-30." }
+      ],
+      questions: [
+        { n: 21, type: "mcq", q: "Their exams begin in", opts: ["two weeks.", "three weeks.", "four weeks."], a: 1, trap: "Two weeks is when they started revising last term, which was too late. This time the exams begin in three weeks.", anchor: 4 },
+        { n: 22, type: "mcq", q: "Which subject will they revise first?", opts: ["biology", "maths", "history"], a: 2, trap: "Maths is Tom's weakest subject and biology is Priya's, but they start with history because it is the first exam, on the Monday.", anchor: 6 },
+        { n: 23, type: "mcq", q: "How long will each revision session be?", opts: ["30 minutes", "45 minutes", "60 minutes"], a: 1, trap: "Tom suggests a full hour and thirty minutes is dismissed as too short for a past paper. They agree on forty-five minutes with a break.", anchor: 8 },
+        { n: 24, type: "mcq", q: "What will they mainly use for their revision?", opts: ["textbooks", "past papers", "online videos"], a: 1, trap: "Videos are mentioned as useful for single topics and notes for a first read, but at this stage they agree past papers under timed conditions matter most.", anchor: 10 },
+        { n: 25, type: "mcq", q: "What will they do at the end of each session?", opts: ["write a summary", "test each other", "watch a video"], a: 1, trap: "Priya suggests testing each other instead of writing summaries. Watching a video is not part of the end-of-session plan.", anchor: 11 },
+        { n: 26, type: "match", q: "booking the library room", opts: ["Priya", "Tom", "both students"], a: 0, trap: "Priya offers to book the room herself because she passes the library every morning. Tom does not share this job.", anchor: 13 },
+        { n: 27, type: "match", q: "printing the past papers", opts: ["Priya", "Tom", "both students"], a: 1, trap: "Tom will do the printing because his uncle's shop has a printer they can use free of charge.", anchor: 14 },
+        { n: 28, type: "match", q: "making flashcards", opts: ["Priya", "Tom", "both students"], a: 2, trap: "This is a shared job: Priya makes the biology cards and Tom makes the maths ones, and then they swap them.", anchor: 15 },
+        { n: 29, type: "match", q: "creating the shared timetable document", opts: ["Priya", "Tom", "both students"], a: 1, trap: "Although the timetable is shared, Tom alone will create the document and send it to Priya that evening.", anchor: 16 },
+        { n: 30, type: "match", q: "asking the teacher for old notes", opts: ["Priya", "Tom", "both students"], a: 0, trap: "Priya takes this job at the end of the conversation. Tom is not involved in asking Mr Carter.", anchor: 17 }
+      ],
+      segments: [
+        { t: "announce", text: "Now turn to Section 3." },
+        { t: "instruct", text: "You will hear two students planning a revision timetable for their exams. Before you listen, you have some time to look at Questions 21 to 30." },
+        { t: "pause", sec: 35 },
+        { t: "instruct", text: "Now listen carefully and answer Questions 21 to 30." },
+        { t: "speech", sp: "f2", text: "Right, Tom, our exams start in three weeks, so we really need a proper revision timetable this time." },
+        { t: "speech", sp: "m2", text: "Agreed. Last term we only started revising two weeks before the exams, and that was far too late." },
+        { t: "speech", sp: "f2", text: "Maths is your weakest subject, Tom, and biology is mine. But let us start with history, actually - it is the first exam, on the Monday. Maths is on the Thursday and biology is last." },
+        { t: "speech", sp: "m2", text: "Good idea. And we will revise in the library - the silent room on the top floor. The cafe is comfortable, but we always end up chatting there." },
+        { t: "speech", sp: "f2", text: "How long should each session be? I can concentrate for an hour, but research says forty-five minutes with a break works better. Thirty minutes is too short to finish a past paper. Let us do forty-five." },
+        { t: "speech", sp: "m2", text: "Fine. Should we just use our notes, then? There are some good videos online too." },
+        { t: "speech", sp: "f2", text: "Videos are fine for one difficult topic, and notes are good for a first read. But at this stage, past papers under timed conditions are the most useful thing we can do." },
+        { t: "speech", sp: "f2", text: "One more thing - instead of writing summaries at the end of each session, let us test each other. Reading alone is not enough." },
+        { t: "speech", sp: "m2", text: "Agreed. And we will take Sundays off completely - rest matters too." },
+        { t: "speech", sp: "f2", text: "Now, the jobs. I will book the library room for next week, since I pass it every morning on my way in." },
+        { t: "speech", sp: "m2", text: "And I will print the past papers - my uncle's shop has a printer we can use free of charge." },
+        { t: "speech", sp: "f2", text: "For the flashcards, we should both make them. I will make the biology ones and you make the maths ones, and then we swap." },
+        { t: "speech", sp: "m2", text: "I will also create the shared timetable document and send it to you tonight." },
+        { t: "speech", sp: "f2", text: "Finally, I will ask Mr Carter if we can borrow his history notes from last year." },
+        { t: "announce", text: "That is the end of Section 3. You now have some time to check your answers." },
+        { t: "pause", sec: 30 }
+      ]
+    },
+    {
+      no: 4, range: [31, 40], title: "A lecture on whales",
+      groups: [
+        { range: [31, 40], type: "text", instr: "Complete the notes below. Write ONE WORD ONLY for each answer.", formTitle: "Whales - Lecture Notes" }
+      ],
+      questions: [
+        { n: 31, type: "text", label: "A blue whale can weigh up to ______ tonnes.", a: ["150"], trap: "Twenty-five is the number of elephants used in the comparison, not the weight. The whale itself weighs up to 150 tonnes.", anchor: 4 },
+        { n: 32, type: "text", label: "Blue whales mainly eat tiny creatures called ______.", a: ["krill"], trap: "The lecture stresses the surprise: the largest animal eats almost nothing but krill, not fish.", anchor: 5 },
+        { n: 33, type: "text", label: "The sperm whale belongs to the group of ______ whales.", a: ["toothed"], trap: "Baleen whales, like the blue whale, filter their food. The sperm whale is given as the example of a toothed whale.", anchor: 6 },
+        { n: 34, type: "text", label: "Humpback whale songs can last up to ______ minutes.", a: ["30", "thirty"], trap: "The songs can be heard many kilometres away, but the length asked for here is up to thirty minutes.", anchor: 7 },
+        { n: 35, type: "text", label: "Grey whales migrate to the warm lagoons of ______.", a: ["mexico"], trap: "The Arctic is where their feeding grounds are - where they travel FROM. The calves are born in the lagoons of Mexico.", anchor: 8 },
+        { n: 36, type: "text", label: "Each whale can be identified by the pattern on its ______.", a: ["fluke"], trap: "The fingerprint is only a comparison. The actual body part photographed by scientists is the tail, called the fluke.", anchor: 9 },
+        { n: 37, type: "text", label: "Hunting blue whales was finally banned in ______.", a: ["1966"], trap: "The twentieth century is the period when numbers fell, but the exact year of the ban is 1966.", anchor: 10 },
+        { n: 38, type: "text", label: "The greatest modern threat to whales is ______ from ships.", a: ["noise"], trap: "Hunting is described as the old danger. The lecture says the greatest modern threat is noise from ships, which blocks communication.", anchor: 11 },
+        { n: 39, type: "text", label: "Tiny plants in the sea produce much of the ______ we breathe.", a: ["oxygen"], trap: "Iron is what the whale waste provides for the plants. What the plants then produce for us is oxygen.", anchor: 12 },
+        { n: 40, type: "text", label: "Whales store large amounts of ______ in their bodies.", a: ["carbon"], trap: "Climate change is the problem they help fight. The substance stored in their bodies is carbon.", anchor: 13 }
+      ],
+      segments: [
+        { t: "announce", text: "Now turn to Section 4." },
+        { t: "instruct", text: "You will hear a lecture about whales. Before you listen, you have some time to look at Questions 31 to 40." },
+        { t: "pause", sec: 35 },
+        { t: "instruct", text: "Now listen carefully and answer Questions 31 to 40." },
+        { t: "speech", sp: "m", text: "The blue whale is the largest animal that has ever lived on Earth. An adult can weigh as much as 150 tonnes - roughly the same as twenty-five elephants." },
+        { t: "speech", sp: "m", text: "Despite its enormous size, the blue whale feeds almost entirely on tiny creatures called krill. A single whale can eat four tonnes of krill in one day." },
+        { t: "speech", sp: "m", text: "Whales are divided into two main groups. Baleen whales, like the blue whale, filter food from the water, while toothed whales, such as the sperm whale, hunt fish and squid." },
+        { t: "speech", sp: "m", text: "The humpback whale is famous for its long, complex songs, which the males sing during the breeding season. These songs can last for up to thirty minutes, and they can be heard many kilometres away." },
+        { t: "speech", sp: "m", text: "Many whales travel enormous distances each year. Grey whales migrate thousands of kilometres from their feeding grounds in the Arctic to the warm lagoons of Mexico, where the calves are born." },
+        { t: "speech", sp: "m", text: "A whale's tail is called its fluke, and the pattern on each fluke is unique, like a human fingerprint. Scientists use photographs of flukes to identify individual whales." },
+        { t: "speech", sp: "m", text: "In the twentieth century, commercial whaling reduced some whale populations by more than ninety per cent. The hunting of blue whales was finally banned in 1966." },
+        { t: "speech", sp: "m", text: "Since the ban, numbers have slowly recovered, but whales still face dangers. The greatest modern threat is not hunting but noise from ships, which makes it hard for whales to communicate with each other." },
+        { t: "speech", sp: "m", text: "Whales also help the oceans in a surprising way. Their waste provides iron for tiny plants in the water, and these plants produce a large share of the oxygen we breathe." },
+        { t: "speech", sp: "m", text: "To conclude, protecting whales is not only about saving one species. Because they store huge amounts of carbon in their bodies, whales play an important part in fighting climate change." },
+        { t: "announce", text: "That is the end of Section 4. You now have some time to check all your answers." },
+        { t: "pause", sec: 30 }
+      ]
+    }
+  ]
+};
+
+const LISTENING_IDP_7 = {
+  id: "listening-idp-7",
+  title: "Listening Test 7",
+  sections: [
+    {
+      no: 1, range: [1, 10], title: "Opening a bank account",
+      groups: [
+        { range: [1, 4], type: "mcq", instr: "Choose the correct answer." },
+        { range: [5, 10], type: "text", instr: "Complete the form below. Write ONE WORD AND/OR A NUMBER for each answer.", formTitle: "Northgate Bank - New Account Form" }
+      ],
+      questions: [
+        { n: 1, type: "mcq", q: "Daniel wants to open an account because", opts: ["he is a student.", "he has just started a new job.", "he is moving abroad."], a: 1, trap: "Daniel finished being a student two years ago and is not moving abroad. His new employer pays salaries into bank accounts, so the job is the real reason.", anchor: 5 },
+        { n: 2, type: "mcq", q: "Which account does Daniel choose?", opts: ["the Basic account", "the Everyday account", "the Premium account"], a: 1, trap: "The Basic account has no debit card and the Premium account includes travel insurance he does not need. He chooses the Everyday account for the debit card.", anchor: 7 },
+        { n: 3, type: "mcq", q: "What has Daniel forgotten to bring?", opts: ["his passport", "his driving licence", "a letter with his address"], a: 2, trap: "He has his passport and his driving licence with him. Only the address letter was left at home.", anchor: 9 },
+        { n: 4, type: "mcq", q: "How will Daniel provide the address letter?", opts: ["He will bring it tomorrow.", "He will email a photo of it today.", "He will post it to the bank."], a: 1, trap: "Bringing it tomorrow and posting it are both mentioned, but he decides to email a photo this afternoon because it is faster.", anchor: 11 },
+        { n: 5, type: "text", label: "Full name:", a: ["daniel reeves", "reeves"], trap: "The surname is spelled R-E-E-V-E-S in the recording, so Reeves is the correct spelling.", anchor: 13 },
+        { n: 6, type: "text", label: "Date of birth:", a: ["14 march 1999", "14th march 1999", "14 march"], trap: "Daniel first says the fourth, then corrects himself - the fourteenth of March, 1999. Always listen for the correction.", anchor: 15 },
+        { n: 7, type: "text", label: "Mobile number ends in:", a: ["472"], trap: "His old number ended in 319, but he changed it. The new number ends in 472.", anchor: 17 },
+        { n: 8, type: "text", label: "First deposit (£):", a: ["50", "£50"], trap: "He has two hundred pounds in his wallet, but most of that is for rent. He pays in fifty pounds today.", anchor: 19 },
+        { n: 9, type: "text", label: "Bank card arrives in ___ working days.", a: ["five", "5"], trap: "The PIN arrives after three days, but the card itself takes five working days. The two numbers are easy to swap.", anchor: 20 },
+        { n: 10, type: "text", label: "Sort code:", a: ["40-22-17", "402217"], trap: "The long number 88342117 is his account number. The sort code is 40-22-17.", anchor: 22 }
+      ],
+      segments: [
+        { t: "announce", text: "Now turn to Section 1." },
+        { t: "instruct", text: "You will hear a conversation between a man and a bank clerk about opening a bank account. Before you listen, you have some time to look at Questions 1 to 10." },
+        { t: "pause", sec: 35 },
+        { t: "instruct", text: "Now listen carefully and answer Questions 1 to 10." },
+        { t: "speech", sp: "f", text: "Good morning, welcome to Northgate Bank. How can I help you today?" },
+        { t: "speech", sp: "m", text: "I would like to open an account, please. I have just started a new job, and my employer pays all salaries into bank accounts. I finished being a student two years ago, and I am not moving abroad." },
+        { t: "speech", sp: "f", text: "We have three accounts. The Basic account is free, but it has no debit card. The Everyday account costs two pounds a month and includes a debit card. The Premium account costs ten pounds a month and includes travel insurance." },
+        { t: "speech", sp: "m", text: "The Everyday one, please. I need a debit card, but I do not travel much, so the insurance is not worth ten pounds a month." },
+        { t: "speech", sp: "f", text: "Fine. To open the account, I need your passport and a recent letter with your address on it." },
+        { t: "speech", sp: "m", text: "I have my passport here, and my driving licence too, but I am afraid I left the address letter at home." },
+        { t: "speech", sp: "f", text: "No problem. You can bring the letter tomorrow, or email us a photo of it today, or post it to us." },
+        { t: "speech", sp: "m", text: "I will email a photo of it this afternoon. That is faster than coming back tomorrow, and posting it would take days." },
+        { t: "speech", sp: "f", text: "Good. Now, some details for the form. Your full name, please?" },
+        { t: "speech", sp: "m", text: "Daniel Reeves. That is R-E-E-V-E-S." },
+        { t: "speech", sp: "f", text: "Thank you. And your date of birth?" },
+        { t: "speech", sp: "m", text: "The fourth of - no, sorry, the fourteenth of March, nineteen ninety-nine." },
+        { t: "speech", sp: "f", text: "And a mobile number we can contact you on?" },
+        { t: "speech", sp: "m", text: "My old number ended in three one nine, but I changed it last month. The new one is oh seven seven double zero, nine zero zero, four seven two. So it ends in four seven two." },
+        { t: "speech", sp: "f", text: "How much would you like to pay in today to open the account?" },
+        { t: "speech", sp: "m", text: "I have two hundred pounds in my wallet, but most of that is for my rent. I will pay in fifty pounds today." },
+        { t: "speech", sp: "f", text: "Your card and PIN will arrive by post, separately. The PIN usually arrives after three days, and the card itself takes five working days." },
+        { t: "speech", sp: "m", text: "Five days for the card, three for the PIN. That is fine." },
+        { t: "speech", sp: "f", text: "And here are your numbers. Your account number is eight eight three four two one one seven, and your sort code is forty twenty-two seventeen - written as 40-22-17." },
+        { t: "announce", text: "That is the end of Section 1. You now have some time to check your answers." },
+        { t: "pause", sec: 30 }
+      ]
+    },
+    {
+      no: 2, range: [11, 20], title: "A talk about a food bank",
+      groups: [
+        { range: [11, 15], type: "mcq", instr: "Choose the correct answer." },
+        { range: [16, 20], type: "match", instr: "What happens to each food item at the food bank? Choose A, B or C next to Questions 16 to 20." }
+      ],
+      questions: [
+        { n: 11, type: "mcq", q: "The food bank first opened in", opts: ["2015.", "2018.", "2021."], a: 1, trap: "The idea began in 2015 and the bank moved to a bigger building in 2021, but it first opened its doors in 2018.", anchor: 4 },
+        { n: 12, type: "mcq", q: "The food bank is open", opts: ["every day.", "on three days each week.", "at weekends only."], a: 1, trap: "It is open on Tuesdays, Thursdays and Saturdays - three days a week, not every day and not weekends only.", anchor: 5 },
+        { n: 13, type: "mcq", q: "To use the food bank, people must", opts: ["be members.", "walk in and register.", "be referred by a doctor, school or council."], a: 2, trap: "There is no membership and people cannot simply walk in. A referral from a doctor, a school or the council is needed.", anchor: 6 },
+        { n: 14, type: "mcq", q: "Most of the food bank's food comes from", opts: ["supermarkets.", "local farms.", "restaurants."], a: 0, trap: "Farms give vegetables in summer and restaurants help at Christmas, but supermarkets provide most of the food all year.", anchor: 7 },
+        { n: 15, type: "mcq", q: "The food bank's biggest current need is", opts: ["more money.", "a bigger building.", "volunteers on Saturdays."], a: 2, trap: "Money and a bigger building are both mentioned as helpful, but the speaker says the biggest need is Saturday volunteers.", anchor: 8 },
+        { n: 16, type: "match", q: "Fresh bread", opts: ["Given out on the same day", "Frozen and stored", "Sent to the community cafe"], a: 0, trap: "Bread arrives every morning and is given out the same day. It is never frozen - that is the meat.", anchor: 10 },
+        { n: 17, type: "match", q: "Meat", opts: ["Given out on the same day", "Frozen and stored", "Sent to the community cafe"], a: 1, trap: "Meat is frozen and stored, sometimes for up to a month - unlike the bread, which goes out the same day.", anchor: 11 },
+        { n: 18, type: "match", q: "Slightly soft vegetables", opts: ["Given out on the same day", "Frozen and stored", "Sent to the community cafe"], a: 2, trap: "Soft vegetables are not thrown away and not frozen. They go to the community cafe and are made into soup.", anchor: 12 },
+        { n: 19, type: "match", q: "Milk close to its date", opts: ["Given out on the same day", "Frozen and stored", "Sent to the community cafe"], a: 1, trap: "Milk near its date is frozen and stored for later weeks - the same treatment as the meat, not the cafe.", anchor: 13 },
+        { n: 20, type: "match", q: "Cakes and pastries", opts: ["Given out on the same day", "Frozen and stored", "Sent to the community cafe"], a: 0, trap: "Cakes and pastries are given out on the same day, at the afternoon session - like the bread, not frozen like the milk.", anchor: 14 }
+      ],
+      segments: [
+        { t: "announce", text: "Now turn to Section 2." },
+        { t: "instruct", text: "You will hear a talk about a food bank in a local community. Before you listen, you have some time to look at Questions 11 to 20." },
+        { t: "pause", sec: 35 },
+        { t: "instruct", text: "Now listen carefully and answer Questions 11 to 20." },
+        { t: "speech", sp: "f", text: "Welcome, everyone. Our food bank began as an idea in 2015, we first opened our doors in 2018, and in 2021 we moved into this bigger building, where we are today." },
+        { t: "speech", sp: "f", text: "We are open on three days each week - Tuesdays, Thursdays and Saturdays. We are not open every day, and not at weekends only, as some people think." },
+        { t: "speech", sp: "f", text: "To use the food bank, you must be referred by a doctor, a school or the council. There is no membership system, and I am afraid people cannot simply walk in and register." },
+        { t: "speech", sp: "f", text: "Where does our food come from? Local farms give us vegetables in the summer, and restaurants give cooked food at Christmas, but most of our food, all through the year, comes from supermarkets." },
+        { t: "speech", sp: "f", text: "People often ask if we need more money, or a bigger building. Both would help, of course, but our biggest need at the moment is volunteers on Saturdays, when we are busiest." },
+        { t: "speech", sp: "f", text: "Now let me explain what happens to the different foods when they arrive." },
+        { t: "speech", sp: "f", text: "Fresh bread is collected every morning from two bakeries, and it is given out on the same day. It is never frozen." },
+        { t: "speech", sp: "f", text: "Meat is different. Meat is frozen and stored, sometimes for up to a month, until a family needs it." },
+        { t: "speech", sp: "f", text: "Vegetables that are slightly soft are never wasted. They are sent to the community cafe next door, where the cooks turn them into soup." },
+        { t: "speech", sp: "f", text: "Milk that is close to its date is also frozen and stored, ready for later weeks." },
+        { t: "speech", sp: "f", text: "And cakes and pastries from the supermarket are given out on the same day, at our afternoon session." },
+        { t: "announce", text: "That is the end of Section 2. You now have some time to check your answers." },
+        { t: "pause", sec: 30 }
+      ]
+    },
+    {
+      no: 3, range: [21, 30], title: "Discussing a school play",
+      groups: [
+        { range: [21, 25], type: "mcq", instr: "Choose the correct answer." },
+        { range: [26, 30], type: "match", instr: "Who is responsible for each job? Choose A, B or C next to Questions 26 to 30." }
+      ],
+      questions: [
+        { n: 21, type: "mcq", q: "This year's school play is", opts: ["Romeo and Juliet.", "Macbeth.", "A Midsummer Night's Dream."], a: 2, trap: "Romeo and Juliet was last year's play and Macbeth was the year before. This year it is A Midsummer Night's Dream.", anchor: 4 },
+        { n: 22, type: "mcq", q: "Rehearsals take place", opts: ["at lunchtime.", "after school on Wednesdays.", "on Saturday mornings."], a: 1, trap: "Lunchtime is too short and nobody wants Saturday mornings. Rehearsals are after school on Wednesdays.", anchor: 5 },
+        { n: 23, type: "mcq", q: "In the play, Priya is playing", opts: ["the director.", "the stage manager.", "Titania, the queen of the fairies."], a: 2, trap: "Priya directed last year and Tom is the stage manager this time. Priya is acting - she plays Titania.", anchor: 6 },
+        { n: 24, type: "mcq", q: "The performance will be on", opts: ["12 June.", "19 June.", "26 June."], a: 1, trap: "The twelfth clashes with exams and the twenty-sixth is too late. They settle on the nineteenth of June.", anchor: 7 },
+        { n: 25, type: "mcq", q: "Tickets for the play cost", opts: ["£5 for everyone.", "£3 for everyone.", "£3 for adults and free for students."], a: 2, trap: "Five pounds was the price of the school concert, not the play. Play tickets are three pounds for adults, and students are free.", anchor: 8 },
+        { n: 26, type: "match", q: "Building the scenery", opts: ["Priya", "Tom", "Mrs Lane"], a: 1, trap: "Tom is building and painting the forest scenery himself. Priya only helped choose the colours.", anchor: 10 },
+        { n: 27, type: "match", q: "Costumes", opts: ["Priya", "Tom", "Mrs Lane"], a: 0, trap: "Priya is in charge of costumes and has already measured everyone. Tom is too busy with the scenery.", anchor: 11 },
+        { n: 28, type: "match", q: "Selling the tickets", opts: ["Priya", "Tom", "Mrs Lane"], a: 2, trap: "Neither student sells the tickets. Mrs Lane, the teacher, sells them at the school office, as usual.", anchor: 12 },
+        { n: 29, type: "match", q: "The music", opts: ["Priya", "Tom", "Mrs Lane"], a: 0, trap: "The music is Priya's second job, because she plays the piano. Tom cannot play an instrument.", anchor: 13 },
+        { n: 30, type: "match", q: "The lighting", opts: ["Priya", "Tom", "Mrs Lane"], a: 1, trap: "Tom's brother offered to help with the lights, but Tom himself is responsible for the lighting.", anchor: 14 }
+      ],
+      segments: [
+        { t: "announce", text: "Now turn to Section 3." },
+        { t: "instruct", text: "You will hear two students and their teacher discussing this year's school play. Before you listen, you have some time to look at Questions 21 to 30." },
+        { t: "pause", sec: 35 },
+        { t: "instruct", text: "Now listen carefully and answer Questions 21 to 30." },
+        { t: "speech", sp: "f2", text: "I am so excited about this year's play. Last year we did Romeo and Juliet, and the year before that it was Macbeth, but this year we are doing A Midsummer Night's Dream." },
+        { t: "speech", sp: "m2", text: "It is a lot of work, though. Lunchtime rehearsals are too short, and nobody wants to come in on Saturday mornings, so rehearsals are after school on Wednesdays, as agreed." },
+        { t: "speech", sp: "f2", text: "And my part is wonderful. I directed last year's play, and Tom, you are the stage manager this time, but this year I am acting - I am playing Titania, the queen of the fairies." },
+        { t: "speech", sp: "m2", text: "We still need to fix the date. The hall is free on the twelfth of June, but that clashes with exams, and the twenty-sixth is too late, so we have settled on the nineteenth of June." },
+        { t: "speech", sp: "f", text: "That is right, Tom. And to answer your question about tickets, Priya: they are three pounds for adults, and students get in free. Five pounds was the price for the school concert, not for this play." },
+        { t: "speech", sp: "f2", text: "Good. Now, let us go through the jobs list, so everyone knows their task." },
+        { t: "speech", sp: "m2", text: "First, the scenery. I am building the forest scenery and painting the trees myself. Priya helped me choose the colours, but the building is my job." },
+        { t: "speech", sp: "f2", text: "And costumes are mine. I am in charge of all the costumes, and I have already measured everyone in the cast." },
+        { t: "speech", sp: "f", text: "Tickets are my responsibility. I will sell the tickets at the school office, as usual." },
+        { t: "speech", sp: "m2", text: "The music is also yours, Priya, because you play the piano for the fairy scenes. I cannot play an instrument at all." },
+        { t: "speech", sp: "f", text: "Finally, the lighting. Tom, your brother kindly offered to help, but the lighting is your job, Tom - you are responsible for it on the night." },
+        { t: "announce", text: "That is the end of Section 3. You now have some time to check your answers." },
+        { t: "pause", sec: 30 }
+      ]
+    },
+    {
+      no: 4, range: [31, 40], title: "Lecture: Famous mountains",
+      groups: [
+        { range: [31, 40], type: "text", instr: "Complete the notes below. Write ONE WORD AND/OR A NUMBER for each answer.", formTitle: "Famous Mountains - Lecture Notes" }
+      ],
+      questions: [
+        { n: 31, type: "text", label: "Mount Everest stands on the border of Nepal and ______.", a: ["china"], trap: "India is close to Everest, but the mountain stands on the border between Nepal and China, not India.", anchor: 4 },
+        { n: 32, type: "text", label: "Height of Everest (metres):", a: ["8849", "8,849"], trap: "Older books give 8,848 metres, but the newest measurement is 8,849 metres. The lecture stresses the updated figure.", anchor: 5 },
+        { n: 33, type: "text", label: "Everest was first climbed in the year ______.", a: ["1953"], trap: "A serious attempt in 1952 failed just below the summit. The first successful climb was in 1953.", anchor: 6 },
+        { n: 34, type: "text", label: "The world's second highest mountain is ______.", a: ["k2"], trap: "Kangchenjunga is the third highest. K2 is second, and it is described as more dangerous than Everest.", anchor: 7 },
+        { n: 35, type: "text", label: "The highest mountain in the Alps is ______.", a: ["mont blanc"], trap: "The Matterhorn is the most famous shape in the Alps, but the highest mountain there is Mont Blanc.", anchor: 8 },
+        { n: 36, type: "text", label: "Kilimanjaro is in ______.", a: ["tanzania"], trap: "Kilimanjaro stands very close to Kenya, and you can see it from Kenya, but the mountain itself is in Tanzania.", anchor: 9 },
+        { n: 37, type: "text", label: "Kilimanjaro's height is about ______ metres.", a: ["5895", "5,895"], trap: "The lecture compares it with Mont Blanc at about 4,808 metres. Kilimanjaro's own figure is about 5,895 metres - do not swap them.", anchor: 10 },
+        { n: 38, type: "text", label: "The highest mountain outside Asia is ______.", a: ["aconcagua"], trap: "Mount Denali is the highest in North America, but the highest mountain outside Asia is Aconcagua, in Argentina.", anchor: 11 },
+        { n: 39, type: "text", label: "Mount Fuji is in ______.", a: ["japan"], trap: "The lecture mentions climbers from Korea and China visiting Fuji, but the mountain is in Japan.", anchor: 12 },
+        { n: 40, type: "text", label: "Ben Nevis, Britain's highest mountain, is in ______.", a: ["scotland"], trap: "Snowdon is in Wales and Scafell Pike is in England. Ben Nevis, the highest of the three, is in Scotland.", anchor: 13 }
+      ],
+      segments: [
+        { t: "announce", text: "Now turn to Section 4." },
+        { t: "instruct", text: "You will hear a lecture about famous mountains around the world. Before you listen, you have some time to look at Questions 31 to 40." },
+        { t: "pause", sec: 35 },
+        { t: "instruct", text: "Now listen carefully and answer Questions 31 to 40." },
+        { t: "speech", sp: "m", text: "Good morning. Today we look at famous mountains, starting with the highest of all, Mount Everest. Everest stands on the border between Nepal and China. India is not far away, but the mountain itself sits on that Nepal-China border." },
+        { t: "speech", sp: "m", text: "How high is Everest? Older books will tell you eight thousand, eight hundred and forty-eight metres, but the newest measurement, agreed by both countries, is eight thousand, eight hundred and forty-nine metres." },
+        { t: "speech", sp: "m", text: "Everest was first climbed in nineteen fifty-three, by Edmund Hillary and Tenzing Norgay. A serious attempt the year before, in nineteen fifty-two, had failed just below the summit." },
+        { t: "speech", sp: "m", text: "The world's second highest mountain is K2. K2 is slightly lower than Everest, but climbers consider it far more dangerous. The third highest is Kangchenjunga." },
+        { t: "speech", sp: "m", text: "Moving to Europe, the highest mountain in the Alps is Mont Blanc. The Matterhorn has the most famous shape in the Alps, but Mont Blanc is higher." },
+        { t: "speech", sp: "m", text: "In Africa, the highest mountain is Kilimanjaro. Kilimanjaro is in Tanzania, very close to the border with Kenya - you can see it clearly from Kenya, but it stands on the Tanzanian side." },
+        { t: "speech", sp: "m", text: "Kilimanjaro rises to about five thousand, eight hundred and ninety-five metres. Compare that with Mont Blanc, at about four thousand, eight hundred and eight metres." },
+        { t: "speech", sp: "m", text: "The highest mountain outside Asia is Aconcagua, in Argentina, part of the Andes. Mount Denali is higher than any other mountain in North America, but Aconcagua beats it." },
+        { t: "speech", sp: "m", text: "Mount Fuji is in Japan. Every summer it is climbed by thousands of people, including visitors from Korea and China, but of course the mountain itself is Japanese." },
+        { t: "speech", sp: "m", text: "Finally, Britain's highest mountain is Ben Nevis, which stands in Scotland. Snowdon is in Wales and Scafell Pike is in England, but Ben Nevis is the highest of the three, and its weather can change in minutes." },
+        { t: "announce", text: "That is the end of Section 4. You now have some time to check all your answers." },
+        { t: "pause", sec: 30 }
+      ]
+    }
+  ]
+};
+
+const LISTENING_P4 = {
+  id: "listening-pers-4",
+  title: "Personalized Listening 4",
+  sections: [
+    {
+      no: 1, range: [1, 10], title: "Registering at a health clinic",
+      groups: [
+        { range: [1, 4], type: "mcq", instr: "Choose the correct answer." },
+        { range: [5, 10], type: "text", instr: "Complete the registration form below. Write ONE WORD AND/OR A NUMBER for each answer.", formTitle: "Riverside Health Clinic - New Patient Registration" }
+      ],
+      questions: [
+        { n: 1, type: "mcq", q: "Why has the man come to the clinic today?", opts: ["to register as a new patient", "to register his daughter", "to collect a prescription"], a: 0, trap: "His daughter and a prescription are both mentioned, but she is registered at a different clinic and he collects the prescription from his old surgery. He has come to register himself.", anchor: 4 },
+        { n: 2, type: "mcq", q: "What must the man bring to register?", opts: ["his passport", "proof of address", "his medical card"], a: 1, trap: "The receptionist says a passport is not necessary and medical cards are no longer used. The one document needed is proof of address.", anchor: 5 },
+        { n: 3, type: "mcq", q: "The first doctor's appointment available is on", opts: ["Tuesday.", "Thursday.", "Saturday."], a: 1, trap: "Tuesday is completely full and Saturday has only a nurse clinic. The first doctor's appointment is on Thursday.", anchor: 6 },
+        { n: 4, type: "mcq", q: "Which doctor will the man see?", opts: ["Dr Brown", "Dr Patel", "Dr Ellis"], a: 1, trap: "Dr Brown is retiring and Dr Ellis only sees children. New adult patients are given to Dr Patel.", anchor: 7 },
+        { n: 5, type: "text", label: "Surname:", a: ["kowalski"], trap: "The surname is spelled out letter by letter: K-O-W-A-L-S-K-I. Write exactly what you hear spelled.", anchor: 8 },
+        { n: 6, type: "text", label: "Date of birth: ______ March 1986", a: ["14", "14th", "fourteenth"], trap: "He says 'the fourteenth of March'. The year 1986 is already printed on the form, so only the day is missing.", anchor: 9 },
+        { n: 7, type: "text", label: "Address: 22 ______ Lane", a: ["mill"], trap: "Church Street is mentioned, but that was his old address. The new address is 22 Mill Lane.", anchor: 10 },
+        { n: 8, type: "text", label: "First appointment time: ______ a.m.", a: ["9.40", "9:40"], trap: "He must arrive at nine thirty to complete the forms, but the appointment itself is at nine forty. The later time is the appointment time.", anchor: 11 },
+        { n: 9, type: "text", label: "Bring a list of current ______.", a: ["medication", "medicine", "medicines"], trap: "The list she asks for is of the medication he takes now. Forms are mentioned in the same part of the conversation, but he completes those at the clinic.", anchor: 12 },
+        { n: 10, type: "text", label: "The clinic opens at ______ on weekdays.", a: ["8", "8.00", "8:00", "eight"], trap: "The phone lines open earlier, at seven thirty, but the clinic itself opens at eight. The question asks about the clinic, not the phones.", anchor: 12 }
+      ],
+      segments: [
+        { t: "announce", text: "Now turn to Section 1." },
+        { t: "instruct", text: "You will hear a conversation between a man and a receptionist at a health clinic. Before you listen, you have some time to look at Questions 1 to 10." },
+        { t: "pause", sec: 35 },
+        { t: "instruct", text: "Now listen carefully and answer Questions 1 to 10." },
+        { t: "speech", sp: "m", text: "Hello, I would like to register as a new patient here. My daughter is registered at a clinic near her school, and I still collect my repeat prescription from my old surgery, but I have just moved house, and this clinic is much closer now." },
+        { t: "speech", sp: "f", text: "Of course, we can register you today. I need just one document from you. A passport is not necessary, and we do not use medical cards any more. Please bring proof of address, for example a bank letter with your name and new address on it." },
+        { t: "speech", sp: "f", text: "Now, appointments for new patients. Tuesday is completely full, and on Saturday we only run a nurse clinic. The first doctor's appointment I can offer you is on Thursday morning." },
+        { t: "speech", sp: "f", text: "You will be with Dr Patel. Dr Brown is retiring next month, so he is not taking new patients, and Dr Ellis only sees children." },
+        { t: "speech", sp: "m", text: "That is fine. My surname is Kowalski. That is K-O-W-A-L-S-K-I." },
+        { t: "speech", sp: "m", text: "My date of birth is the fourteenth of March, nineteen eighty-six." },
+        { t: "speech", sp: "m", text: "My new address is 22 Mill Lane. We used to live on Church Street, but that was the old house." },
+        { t: "speech", sp: "f", text: "Thank you. Your first appointment is at nine forty on Thursday. Please arrive at nine thirty, so you have time to complete the forms." },
+        { t: "speech", sp: "f", text: "Also, please bring a list of any medication you take at the moment. And do note that the clinic opens at eight o'clock on weekdays, although the phone lines open earlier, at seven thirty." },
+        { t: "announce", text: "That is the end of Section 1. You now have some time to check your answers." },
+        { t: "pause", sec: 30 }
+      ]
+    },
+    {
+      no: 2, range: [11, 20], title: "A talk about a new skate park",
+      groups: [
+        { range: [11, 15], type: "mcq", instr: "Choose the correct answer." },
+        { range: [16, 20], type: "match", instr: "What is each area of the park mainly for? Choose A (for experienced skaters), B (for beginners and young children) or C (for watching other skaters) next to Questions 16-20." }
+      ],
+      questions: [
+        { n: 11, type: "mcq", q: "The skate park was built", opts: ["on the site of an old factory.", "on an old car park.", "next to the sports centre."], a: 1, trap: "The old factory site is now flats, and the sports centre was only in the first plan. The park was actually built on an old car park.", anchor: 4 },
+        { n: 12, type: "mcq", q: "The park stays open until", opts: ["9 p.m.", "10 p.m.", "11 p.m."], a: 1, trap: "Nine o'clock was the original plan, but the council agreed to extend it. With floodlights, the park now stays open until ten.", anchor: 5 },
+        { n: 13, type: "mcq", q: "How much does it cost to skate at the park?", opts: ["nothing - it is free", "three pounds", "five pounds"], a: 0, trap: "Five pounds is the cost of hiring a board, and the cafe charges for food. Skating itself is completely free.", anchor: 6 },
+        { n: 14, type: "mcq", q: "Children under ______ must be with an adult.", opts: ["ten", "twelve", "sixteen"], a: 1, trap: "Teenagers may come alone, so sixteen is wrong, and ten is never mentioned as the limit. The rule is under twelve.", anchor: 7 },
+        { n: 15, type: "mcq", q: "The first skating competition will be held in", opts: ["June.", "July.", "August."], a: 2, trap: "The first posters said June, but they were wrong and have been reprinted. The competition will be in August.", anchor: 8 },
+        { n: 16, type: "match", q: "The bowl", opts: ["for experienced skaters", "for beginners and young children", "for watching other skaters"], a: 0, trap: "The bowl has deep, curved walls and is described as the place where experienced skaters practise. Beginners are told to watch from the side.", anchor: 10 },
+        { n: 17, type: "match", q: "The beginners' area", opts: ["for experienced skaters", "for beginners and young children", "for watching other skaters"], a: 1, trap: "This area has low, gentle ramps and was made for young children and anyone new to skating.", anchor: 11 },
+        { n: 18, type: "match", q: "The viewing platform", opts: ["for experienced skaters", "for beginners and young children", "for watching other skaters"], a: 2, trap: "The platform is above the bowl and is called the best place to watch the action - nobody skates there.", anchor: 12 },
+        { n: 19, type: "match", q: "The cafe terrace", opts: ["for experienced skaters", "for beginners and young children", "for watching other skaters"], a: 2, trap: "The terrace is for sitting and watching - it gives a clear view of the whole park. Food is sold there, but its purpose in the talk is watching.", anchor: 12 },
+        { n: 20, type: "match", q: "The pump track", opts: ["for experienced skaters", "for beginners and young children", "for watching other skaters"], a: 1, trap: "The pump track is a loop of small bumps, described as perfect for beginners building confidence before the ramps.", anchor: 13 }
+      ],
+      segments: [
+        { t: "announce", text: "Now turn to Section 2." },
+        { t: "instruct", text: "You will hear a talk about a new skate park in a town. Before you listen, you have some time to look at Questions 11 to 20." },
+        { t: "pause", sec: 35 },
+        { t: "instruct", text: "Now listen carefully and answer Questions 11 to 20." },
+        { t: "speech", sp: "f", text: "Welcome, everyone, to the opening of our new skate park. Many people think it stands where the old factory was, but that site is now flats. The park was built on an old car park, just behind the library - not next to the sports centre, as the first plan suggested." },
+        { t: "speech", sp: "f", text: "The park opens at eight in the morning. The original plan was to close at nine in the evening, but the council agreed to extend this, and with our new floodlights skaters can now stay until ten at night." },
+        { t: "speech", sp: "f", text: "And the best news: entry is completely free. The cafe charges for food and drinks, of course, and hiring a board costs five pounds, but skating itself costs nothing at all." },
+        { t: "speech", sp: "f", text: "One safety rule: children under twelve must be with an adult at all times. Teenagers can come alone, and there is no upper age limit - our oldest regular skater is seventy-four." },
+        { t: "speech", sp: "f", text: "Finally, our first skating competition. The first posters said June, but that was a mistake and they have been reprinted. The competition will be held in August, and we hope many of you will enter." },
+        { t: "instruct", text: "Now let me describe the different areas of the park." },
+        { t: "speech", sp: "f", text: "First, the bowl, with its deep, curved walls. This is where our experienced skaters practise. Beginners should watch them from the side before trying anything like it." },
+        { t: "speech", sp: "f", text: "Next to the bowl is the beginners' area. It has low, gentle ramps, and it was made for young children and anyone who is new to skating." },
+        { t: "speech", sp: "f", text: "Above the bowl is the viewing platform, the best place to watch all the action. The cafe terrace next to it also gives a clear view of the whole park, so parents often sit there." },
+        { t: "speech", sp: "f", text: "And finally, the pump track - a loop of small bumps. It is perfect for beginners who want to build confidence before they try the ramps." },
+        { t: "announce", text: "That is the end of Section 2. You now have some time to check your answers." },
+        { t: "pause", sec: 30 }
+      ]
+    },
+    {
+      no: 3, range: [21, 30], title: "Discussing a robot competition",
+      groups: [
+        { range: [21, 25], type: "mcq", instr: "Choose the correct answer." },
+        { range: [26, 30], type: "match", instr: "Who is responsible for each job? Choose A (Priya), B (Tom) or C (Sara) next to Questions 26-30." }
+      ],
+      questions: [
+        { n: 21, type: "mcq", q: "In this year's competition, each robot must", opts: ["climb a ramp.", "carry a ball to a box.", "cross a pool of water."], a: 1, trap: "Climbing a ramp was last year's challenge and water is only a guess about next year. This year the robot must carry a ball across the course and drop it in a box.", anchor: 4 },
+        { n: 22, type: "mcq", q: "The competition takes place on", opts: ["the 8th of November.", "the 15th of November.", "the 22nd of November."], a: 1, trap: "Three November dates are given: registration closes on the 8th and the practice session is on the 22nd. The competition itself is on the 15th.", anchor: 5 },
+        { n: 23, type: "mcq", q: "What is the main problem with the team's robot?", opts: ["the wheels", "the battery", "the arm"], a: 1, trap: "The wheels grip well and the arm works perfectly. The problem is the battery, which runs out before the end of the course.", anchor: 6 },
+        { n: 24, type: "mcq", q: "They decide to make the new arm out of", opts: ["wood.", "plastic.", "aluminium."], a: 2, trap: "Wood is cheap and plastic is light, but they agree with their teacher's suggestion: aluminium, because it is both strong and light.", anchor: 7 },
+        { n: 25, type: "mcq", q: "During the competition, Tom will", opts: ["drive the robot.", "answer the judges' questions.", "film the team."], a: 1, trap: "Priya will drive the robot and Sara will film. Tom is given the talking job because he is better at explaining.", anchor: 8 },
+        { n: 26, type: "match", q: "Designing the poster", opts: ["Priya", "Tom", "Sara"], a: 0, trap: "Priya says she will design the poster because art is her thing. Tom only offers to print things later, which is not mentioned as his job.", anchor: 11 },
+        { n: 27, type: "match", q: "Buying new batteries", opts: ["Priya", "Tom", "Sara"], a: 1, trap: "Tom says he will buy the new batteries on his way home. Priya found the problem, but buying them is Tom's job.", anchor: 10 },
+        { n: 28, type: "match", q: "Writing the team report", opts: ["Priya", "Tom", "Sara"], a: 1, trap: "Tom also takes the report, because he is the one who took the notes during their meetings.", anchor: 10 },
+        { n: 29, type: "match", q: "Booking the school minibus", opts: ["Priya", "Tom", "Sara"], a: 2, trap: "Sara has offered to book the minibus through her mother, who works in the school office. Neither Priya nor Tom books it.", anchor: 11 },
+        { n: 30, type: "match", q: "Testing the robot on Saturday", opts: ["Priya", "Tom", "Sara"], a: 0, trap: "Tom is away on Saturday and Sara has football, so Priya says the Saturday testing is her job.", anchor: 12 }
+      ],
+      segments: [
+        { t: "announce", text: "Now turn to Section 3." },
+        { t: "instruct", text: "You will hear two students, Priya and Tom, discussing a robot competition they are entering. Before you listen, you have some time to look at Questions 21 to 30." },
+        { t: "pause", sec: 35 },
+        { t: "instruct", text: "Now listen carefully and answer Questions 21 to 30." },
+        { t: "speech", sp: "f2", text: "So, this year's challenge is clear: our robot has to carry a ball across the course and drop it in a box. Last year the robots had to climb a ramp, and Tom, you think next year might involve water, but this year it is carrying." },
+        { t: "speech", sp: "m2", text: "Right. And the dates: registration closes on the eighth of November, and we get a practice session on the twenty-second. But the competition itself is on the fifteenth, so we have less time than I thought." },
+        { t: "speech", sp: "f2", text: "Then we must fix the robot quickly. The wheels grip well now, and the arm works perfectly. The real problem is the battery - it runs out before the end of the course." },
+        { t: "speech", sp: "m2", text: "Agreed. For the new arm, we could use wood, which is cheap, or plastic, which is light. But Mr Carter suggested aluminium, and I think he is right - it is strong and light at the same time." },
+        { t: "speech", sp: "f2", text: "Aluminium, then. On the day itself, I will drive the robot during the rounds. You are better at explaining, Tom, so you should answer the judges' questions. And Sara can film the team." },
+        { t: "instruct", text: "Now they talk about who will do each job before the competition." },
+        { t: "speech", sp: "m2", text: "Jobs, then. I will buy the new batteries on my way home today. And I will also write the team report, since I am the one who took the notes at all our meetings." },
+        { t: "speech", sp: "f2", text: "Good. I will design the poster - art is my thing. And Sara has offered to book the school minibus through her mum, who works in the office." },
+        { t: "speech", sp: "f2", text: "Testing on Saturday is me again, I am afraid. Tom, you are away this weekend, and Sara has football, so I will test the robot on my own." },
+        { t: "announce", text: "That is the end of Section 3. You now have some time to check your answers." },
+        { t: "pause", sec: 30 }
+      ]
+    },
+    {
+      no: 4, range: [31, 40], title: "Lecture: Forests",
+      groups: [
+        { range: [31, 40], type: "text", instr: "Complete the notes below. Write ONE WORD ONLY for each answer.", formTitle: "Forests - Lecture Notes" }
+      ],
+      questions: [
+        { n: 31, type: "text", label: "Forests cover about ______ percent of the Earth's land.", a: ["30", "thirty"], trap: "Forty percent is the figure for two centuries ago. Today the figure given is about thirty percent.", anchor: 4 },
+        { n: 32, type: "text", label: "The largest forest in the world is the ______ forest.", a: ["boreal"], trap: "Many people name the Amazon, but the lecturer says the boreal forest is larger. The note asks for the largest, not the most famous.", anchor: 5 },
+        { n: 33, type: "text", label: "Trees take in a gas called carbon ______.", a: ["dioxide"], trap: "The gas is carbon dioxide. Oxygen is the gas trees give out - the opposite direction, mentioned in the next part of the lecture.", anchor: 6 },
+        { n: 34, type: "text", label: "A single large tree can produce enough ______ for four people for a day.", a: ["oxygen"], trap: "Oxygen is what the tree produces for four people. Carbon dioxide is what it takes in, so the two gases must not be swapped.", anchor: 7 },
+        { n: 35, type: "text", label: "The oldest living tree is more than ______ years old.", a: ["5000", "5,000", "five thousand"], trap: "The pyramids are about four thousand five hundred years old, but the tree is older - more than five thousand years.", anchor: 8 },
+        { n: 36, type: "text", label: "About ______ percent of all land species live in forests.", a: ["80", "eighty"], trap: "Eighty percent is the share of land species living in forests. Thirty percent, from earlier, was the share of land covered by forests - two different figures.", anchor: 9 },
+        { n: 37, type: "text", label: "When trees are cut down, the soil is washed away by ______.", a: ["rain"], trap: "Rivers are mentioned in many forest stories, but here the soil is washed away by heavy rain once the roots are gone.", anchor: 10 },
+        { n: 38, type: "text", label: "Planting new trees is called ______.", a: ["reforestation"], trap: "The lecturer gives the technical word: reforestation. 'Planting' alone is the everyday description, not the term in the note.", anchor: 11 },
+        { n: 39, type: "text", label: "Bamboo is not a tree but a type of ______.", a: ["grass"], trap: "Bamboo looks like a tree and grows as fast as one, but the lecturer says it is actually a grass.", anchor: 12 },
+        { n: 40, type: "text", label: "The lecturer calls forests the ______ of the Earth.", a: ["lungs"], trap: "The famous closing phrase is 'the lungs of the Earth'. Heart is a similar body word but it is not the one used.", anchor: 13 }
+      ],
+      segments: [
+        { t: "announce", text: "Now turn to Section 4." },
+        { t: "instruct", text: "You will hear a lecture about forests and why they matter. Before you listen, you have some time to look at Questions 31 to 40." },
+        { t: "pause", sec: 35 },
+        { t: "instruct", text: "Now listen carefully and answer Questions 31 to 40." },
+        { t: "speech", sp: "m", text: "Good morning. Today I want to talk about forests. Forests today cover about thirty percent of the land surface of the Earth. Two centuries ago, the figure was nearer forty percent, so we have lost a great deal." },
+        { t: "speech", sp: "m", text: "The largest forest on Earth is the boreal forest, the great northern forest that stretches across Russia and Canada. Many people name the Amazon first, but the boreal forest is in fact larger." },
+        { t: "speech", sp: "m", text: "Forests matter to the air we breathe. Trees take in a gas called carbon dioxide, and they use it to grow. A healthy forest can store enormous amounts of it." },
+        { t: "speech", sp: "m", text: "At the same time, trees give out oxygen. A single large tree can produce enough oxygen in one day for four people. In this way, forests clean the air in both directions." },
+        { t: "speech", sp: "m", text: "Some individual trees are astonishingly old. The oldest known living tree, a pine in California, is more than five thousand years old - older even than the pyramids of Egypt, which are about four thousand five hundred years old." },
+        { t: "speech", sp: "m", text: "Forests are also homes. About eighty percent of all the species that live on land live in forests - in the trees, under them, and in the forest soil." },
+        { t: "speech", sp: "m", text: "When trees are cut down, the damage is fast. Without roots to hold the soil in place, the soil is washed away by heavy rain, and the land can become useless for farming." },
+        { t: "speech", sp: "m", text: "There is hope, however. Planting new trees - a process known as reforestation - can bring damaged land back to life, and many countries now plant more trees than they cut." },
+        { t: "speech", sp: "m", text: "A final surprise: the fastest-growing plant in the forest is bamboo, which can grow nearly a metre in a day. Yet bamboo is not a tree at all - it is a type of grass." },
+        { t: "speech", sp: "m", text: "I will finish by repeating a famous phrase. Forests take in the gas we do not want and give out the gas we need. That is why we call them the lungs of the Earth. Thank you." },
+        { t: "announce", text: "That is the end of Section 4. You now have some time to check all your answers." },
+        { t: "pause", sec: 30 }
+      ]
+    }
+  ]
+};
+
+const LISTENING_P5 = {
+  id: "listening-pers-5",
+  title: "Personalized Listening 5",
+  sections: [
+    {
+      no: 1, range: [1, 10], title: "Booking a session at a photography studio",
+      groups: [
+        { range: [1, 4], type: "mcq", instr: "Choose the correct answer." },
+        { range: [5, 10], type: "text", instr: "Complete the booking form below. Write ONE WORD AND/OR A NUMBER for each answer.", formTitle: "Bright Lens Studio - Session Booking" }
+      ],
+      questions: [
+        { n: 1, type: "mcq", q: "Daniel wants to book the session mainly for", opts: ["a family portrait.", "wedding photographs.", "passport photos."], a: 0, trap: "The wedding was last year and the passports are already fine. His real purpose is a family portrait with the children.", anchor: 5 },
+        { n: 2, type: "mcq", q: "The session will take place on", opts: ["Saturday morning.", "Saturday afternoon.", "Sunday morning."], a: 1, trap: "Saturday morning is fully booked and the studio is closed on Sundays. Saturday afternoon is the free slot.", anchor: 6 },
+        { n: 3, type: "mcq", q: "The standard package includes", opts: ["ten printed photos.", "fifteen printed photos.", "twenty printed photos."], a: 1, trap: "Ten prints come with the basic package and twenty with the premium one. The standard package includes fifteen.", anchor: 7 },
+        { n: 4, type: "mcq", q: "Daniel is asked to bring", opts: ["the children's birth certificates.", "a favourite toy for the children.", "payment in cash only."], a: 1, trap: "No documents are needed and cards are accepted as well as cash. The one thing he must bring is a favourite toy, to help the children smile.", anchor: 8 },
+        { n: 5, type: "text", label: "Customer's surname:", a: ["okafor"], trap: "Okafor is spelled out letter by letter: O-K-A-F-O-R. Copy the spelling exactly.", anchor: 9 },
+        { n: 6, type: "text", label: "Number of children in the portrait:", a: ["3", "three"], trap: "Five people will be in the portrait in total, but two of them are the parents. The number of children is three.", anchor: 10 },
+        { n: 7, type: "text", label: "Session starts at ______ p.m.", a: ["2.30", "2:30"], trap: "He must arrive by two fifteen, which is only the arrival time. The session itself starts at two thirty.", anchor: 11 },
+        { n: 8, type: "text", label: "Cost of the standard package (£):", a: ["85", "£85"], trap: "One hundred and twenty pounds is the premium package. Daniel chose the standard package at eighty-five pounds.", anchor: 12 },
+        { n: 9, type: "text", label: "Photos will be ready in ______ days.", a: ["4", "four"], trap: "A week is the usual time mentioned first, but for the standard package the studio promises four days.", anchor: 13 },
+        { n: 10, type: "text", label: "The studio will send the proofs by ______.", a: ["email"], trap: "Proofs are not sent by post. They go by email so the family can choose at home.", anchor: 14 }
+      ],
+      segments: [
+        { t: "announce", text: "Now turn to Section 1." },
+        { t: "instruct", text: "You will hear a conversation between a customer and a receptionist at a photography studio. Before you listen, you have some time to look at Questions 1 to 10." },
+        { t: "pause", sec: 35 },
+        { t: "instruct", text: "Now listen carefully and answer Questions 1 to 10." },
+        { t: "speech", sp: "f", text: "Bright Lens Studio, good morning. How can I help you?" },
+        { t: "speech", sp: "m", text: "Hello, I would like to book a session. We do not need wedding photographs - that was last year - and our passports are fine. We want a family portrait with our children." },
+        { t: "speech", sp: "f", text: "Saturday morning is fully booked, I am afraid, and we are closed on Sundays. But Saturday afternoon is free, at two o'clock onwards." },
+        { t: "speech", sp: "f", text: "For packages: the basic package gives you ten printed photos. The standard package, which most families choose, includes fifteen printed photos. Twenty prints come with the premium package." },
+        { t: "speech", sp: "f", text: "You do not need any documents, such as birth certificates, and we take cards as well as cash. But please bring a favourite toy - it really helps small children smile for the camera." },
+        { t: "speech", sp: "m", text: "Of course. My name is Daniel Okafor. That is O, K, A, F, O, R." },
+        { t: "speech", sp: "m", text: "There will be five of us in the portrait in total - my wife and I, and our three children." },
+        { t: "speech", sp: "f", text: "Please arrive by two fifteen, and the session itself starts at two thirty." },
+        { t: "speech", sp: "f", text: "The standard package costs eighty-five pounds. The premium package is one hundred and twenty pounds, but you chose the standard one." },
+        { t: "speech", sp: "f", text: "Prints are usually ready in a week, but for the standard package we promise four days." },
+        { t: "speech", sp: "f", text: "We will send the proofs by email, not by post, so you can choose your favourites at home." },
+        { t: "announce", text: "That is the end of Section 1. You now have some time to check your answers." },
+        { t: "pause", sec: 30 }
+      ]
+    },
+    {
+      no: 2, range: [11, 20], title: "A talk about the city tram system",
+      groups: [
+        { range: [11, 15], type: "mcq", instr: "Choose the correct answer." },
+        { range: [16, 20], type: "match", instr: "Which line serves each place? Choose A (the Red line), B (the Blue line) or C (the Green line) next to Questions 16-20." }
+      ],
+      questions: [
+        { n: 11, type: "mcq", q: "The modern electric tram network opened in", opts: ["1890.", "1920.", "1960."], a: 1, trap: "Trams of some kind appeared in 1890, but they were horse-drawn. The modern electric network opened in 1920; 1960 was an extension.", anchor: 4 },
+        { n: 12, type: "mcq", q: "The network now has", opts: ["four lines.", "five lines.", "six lines."], a: 1, trap: "There were four lines until last year and a sixth is only planned. The network now has five lines.", anchor: 5 },
+        { n: 13, type: "mcq", q: "A day ticket costs", opts: ["£2.20.", "£4.50.", "£15."], a: 1, trap: "Two pounds twenty is a single journey and fifteen pounds is a weekly pass. The day ticket is four pounds fifty.", anchor: 6 },
+        { n: 14, type: "mcq", q: "On weekdays, tram services end at", opts: ["10 p.m.", "11 p.m.", "midnight."], a: 2, trap: "Eleven o'clock was the old timetable. Services now end at midnight on weekdays.", anchor: 7 },
+        { n: 15, type: "mcq", q: "The speaker says the easiest way to pay is by", opts: ["cash to the driver.", "travel card or phone app.", "paper ticket."], a: 1, trap: "Drivers no longer take cash and paper tickets are being phased out. A travel card or the phone app is the easy way.", anchor: 8 },
+        { n: 16, type: "match", q: "The airport", opts: ["the Red line", "the Blue line", "the Green line"], a: 0, trap: "The Red line runs from the airport through the city centre. The other lines are described later - do not guess from the first line you hear.", anchor: 10 },
+        { n: 17, type: "match", q: "The beach", opts: ["the Red line", "the Blue line", "the Green line"], a: 1, trap: "The Blue line follows the river, past the harbour, and ends at the beach.", anchor: 11 },
+        { n: 18, type: "match", q: "The hospital", opts: ["the Red line", "the Blue line", "the Green line"], a: 2, trap: "The Green line goes north to the hospital and the stadium. The Red line's famous stop is the university, not the hospital.", anchor: 12 },
+        { n: 19, type: "match", q: "The university", opts: ["the Red line", "the Blue line", "the Green line"], a: 0, trap: "The speaker warns that students often take the Blue line by mistake. The university is the last stop on the Red line.", anchor: 13 },
+        { n: 20, type: "match", q: "The football stadium", opts: ["the Red line", "the Blue line", "the Green line"], a: 2, trap: "Stadium crowds use the Green line on match days, with extra trams. The hospital on the same line is the distractor pairing.", anchor: 14 }
+      ],
+      segments: [
+        { t: "announce", text: "Now turn to Section 2." },
+        { t: "instruct", text: "You will hear a talk about the tram system in a city. Before you listen, you have some time to look at Questions 11 to 20." },
+        { t: "pause", sec: 35 },
+        { t: "instruct", text: "Now listen carefully and answer Questions 11 to 20." },
+        { t: "speech", sp: "f", text: "Welcome to this talk on our city tram system. Horse-drawn trams first appeared here in 1890, but the modern electric network opened in 1920. A big extension was added in 1960." },
+        { t: "speech", sp: "f", text: "Today the network has five lines. There were only four until last year, and a sixth line is planned for next year." },
+        { t: "speech", sp: "f", text: "For prices: a single journey costs two pounds twenty. A day ticket costs four pounds fifty, which is much better value, and a weekly pass is fifteen pounds." },
+        { t: "speech", sp: "f", text: "The first tram leaves at five thirty in the morning. And please note, services end at midnight on weekdays - not eleven o'clock, as the old timetable said." },
+        { t: "speech", sp: "f", text: "Drivers do not take cash any more, and paper tickets are being phased out. The easiest way to pay is with a travel card or the phone app." },
+        { t: "speech", sp: "f", text: "Now let me describe three of our lines and where they go." },
+        { t: "speech", sp: "f", text: "The Red line runs from the airport through the city centre, and out to the university." },
+        { t: "speech", sp: "f", text: "The Blue line follows the river. It stops at the harbour and continues all the way to the beach." },
+        { t: "speech", sp: "f", text: "The Green line goes north, to the hospital and the football stadium." },
+        { t: "speech", sp: "f", text: "If you want the university, remember it is the last stop on the Red line. Students often take the Blue line by mistake, so be careful." },
+        { t: "speech", sp: "f", text: "And the stadium crowds use the Green line on match days, when we run extra trams in the evening." },
+        { t: "announce", text: "That is the end of Section 2. You now have some time to check your answers." },
+        { t: "pause", sec: 30 }
+      ]
+    },
+    {
+      no: 3, range: [21, 30], title: "Discussing a healthy eating campaign",
+      groups: [
+        { range: [21, 25], type: "mcq", instr: "Choose the correct answer." },
+        { range: [26, 30], type: "match", instr: "Who suggested each idea? Choose A (Priya), B (Tom) or C (Mrs Lane) next to Questions 26-30." }
+      ],
+      questions: [
+        { n: 21, type: "mcq", q: "The healthy eating campaign is aimed at", opts: ["primary school children.", "teenagers at their school.", "elderly people."], a: 1, trap: "The primary school has its own project and the elderly group was last term's topic. This campaign is for teenagers at their school.", anchor: 4 },
+        { n: 22, type: "mcq", q: "The main message of the campaign is to", opts: ["eat less sugar.", "never eat snacks.", "cook every meal at home."], a: 0, trap: "They are not banning snacks completely, and cooking every meal at home is called impossible. The agreed message is: eat less sugar.", anchor: 5 },
+        { n: 23, type: "mcq", q: "The campaign will launch", opts: ["next Monday.", "in two weeks.", "at the end of term."], a: 1, trap: "Next Monday is what the head teacher wants, but it is too soon, and the end of term is too late. They launch in two weeks.", anchor: 6 },
+        { n: 24, type: "mcq", q: "They will collect students' opinions by", opts: ["a vote at a school assembly.", "an online survey.", "interviews in the canteen."], a: 1, trap: "Canteen interviews would take too long and an assembly vote is too public. An online survey is quick and anonymous.", anchor: 7 },
+        { n: 25, type: "mcq", q: "Their biggest problem is", opts: ["a small budget.", "finding a designer.", "getting permission."], a: 0, trap: "Permission is already granted and a cousin will design the posters free of charge. The real problem is the small budget of forty pounds.", anchor: 8 },
+        { n: 26, type: "match", q: "A fruit tasting stall in the canteen", opts: ["Priya", "Tom", "Mrs Lane"], a: 1, trap: "Tom says clearly that the fruit tasting stall was his idea. Priya's ideas come later in the conversation.", anchor: 9 },
+        { n: 27, type: "match", q: "A poster competition for younger students", opts: ["Priya", "Tom", "Mrs Lane"], a: 0, trap: "The poster competition was Priya's idea. Do not confuse it with the posters her cousin will design - designing is not suggesting.", anchor: 10 },
+        { n: 28, type: "match", q: "A cooking demonstration in the hall", opts: ["Priya", "Tom", "Mrs Lane"], a: 2, trap: "The cooking demonstration was Mrs Lane's suggestion - she offered to invite a chef. Neither student claims it.", anchor: 11 },
+        { n: 29, type: "match", q: "Recipe cards to take home", opts: ["Priya", "Tom", "Mrs Lane"], a: 0, trap: "Tom tries to sound involved, but Priya corrects him: the recipe cards were her idea, not his.", anchor: 12 },
+        { n: 30, type: "match", q: "A healthy breakfast morning", opts: ["Priya", "Tom", "Mrs Lane"], a: 2, trap: "The final idea, the healthy breakfast morning, came from Mrs Lane, like the cooking demonstration.", anchor: 13 }
+      ],
+      segments: [
+        { t: "announce", text: "Now turn to Section 3." },
+        { t: "instruct", text: "You will hear two students, Priya and Tom, planning a healthy eating campaign at their school. Before you listen, you have some time to look at Questions 21 to 30." },
+        { t: "pause", sec: 35 },
+        { t: "instruct", text: "Now listen carefully and answer Questions 21 to 30." },
+        { t: "speech", sp: "f2", text: "Our healthy eating campaign is for teenagers at our school. The primary school is doing its own project, and the elderly people's group was last term's topic, not this one." },
+        { t: "speech", sp: "m2", text: "And we agreed the main message is simple: eat less sugar. We are not saying never eat snacks, and cooking every meal at home is impossible for most families." },
+        { t: "speech", sp: "f2", text: "The head teacher wants to launch next Monday, but that is too soon. We launch in two weeks, on the first of May. The end of term would be far too late." },
+        { t: "speech", sp: "m2", text: "For opinions: interviews in the canteen would take too long, and a vote at a school assembly is too public. An online survey is quick and anonymous." },
+        { t: "speech", sp: "f2", text: "Permission is already granted, and my cousin will design the posters free of charge. Our real problem is the small budget - we have only forty pounds for everything." },
+        { t: "speech", sp: "m2", text: "Now, the ideas list. The fruit tasting stall in the canteen was my idea - I suggested it last week." },
+        { t: "speech", sp: "f2", text: "And the poster competition for younger students was my idea, Tom." },
+        { t: "speech", sp: "m2", text: "The cooking demonstration in the hall was Mrs Lane's suggestion - she offered to invite a chef to lead it." },
+        { t: "speech", sp: "f2", text: "And the recipe cards to take home - that was my idea too, Tom, not yours." },
+        { t: "speech", sp: "m2", text: "Fair enough. The final idea, a healthy breakfast morning before school, came from Mrs Lane as well." },
+        { t: "announce", text: "That is the end of Section 3. You now have some time to check your answers." },
+        { t: "pause", sec: 30 }
+      ]
+    },
+    {
+      no: 4, range: [31, 40], title: "Lecture: The planets",
+      groups: [
+        { range: [31, 40], type: "text", instr: "Complete the notes below. Write ONE WORD ONLY for each answer.", formTitle: "The Planets - Lecture Notes" }
+      ],
+      questions: [
+        { n: 31, type: "text", label: "There are ______ planets in our solar system.", a: ["eight", "8"], trap: "Pluto was counted as the ninth planet until 2006, but it is now a dwarf planet. The number of true planets is eight.", anchor: 4 },
+        { n: 32, type: "text", label: "The largest planet is ______.", a: ["jupiter"], trap: "Saturn is famous for its rings, but it is only the second largest. Jupiter is the largest planet.", anchor: 5 },
+        { n: 33, type: "text", label: "The planet closest to the Sun is ______.", a: ["mercury"], trap: "Venus is the second planet and the hottest, but the closest to the Sun is Mercury.", anchor: 6 },
+        { n: 34, type: "text", label: "Venus is very hot because of its thick ______.", a: ["atmosphere"], trap: "The thick atmosphere traps the heat. Mercury, the contrast case, has almost no atmosphere at all.", anchor: 7 },
+        { n: 35, type: "text", label: "A day on Venus is longer than its ______.", a: ["year"], trap: "Venus spins so slowly that its day is longer than its year. It sounds impossible, but the lecture states it clearly.", anchor: 8 },
+        { n: 36, type: "text", label: "Mars is called the ______ planet.", a: ["red"], trap: "Mars is the red planet, because of its rust-coloured dust. Colour words for other planets are not given - listen for this exact phrase.", anchor: 9 },
+        { n: 37, type: "text", label: "The rings of Saturn are made mostly of ______.", a: ["ice"], trap: "The rings look solid and contain some rock, but they are made mostly of ice.", anchor: 10 },
+        { n: 38, type: "text", label: "The Great Red Spot on Jupiter is a giant ______.", a: ["storm"], trap: "It is not a mountain or an ocean. The Great Red Spot is a giant storm, bigger than the Earth.", anchor: 11 },
+        { n: 39, type: "text", label: "Neptune was found by using ______ before it was seen.", a: ["mathematics", "maths"], trap: "Neptune was calculated first and seen later. The tool used before any telescope was mathematics.", anchor: 12 },
+        { n: 40, type: "text", label: "The lecturer calls the planets our solar ______.", a: ["family"], trap: "The closing line of the lecture: the eight planets are one family travelling around one star. Listen to the very end.", anchor: 13 }
+      ],
+      segments: [
+        { t: "announce", text: "Now turn to Section 4." },
+        { t: "instruct", text: "You will hear a lecture about the planets in our solar system. Before you listen, you have some time to look at Questions 31 to 40." },
+        { t: "pause", sec: 35 },
+        { t: "instruct", text: "Now listen carefully and answer Questions 31 to 40." },
+        { t: "speech", sp: "m", text: "Good morning. There are eight planets in our solar system. Pluto was counted as the ninth planet until 2006, but it is now classed as a dwarf planet." },
+        { t: "speech", sp: "m", text: "The largest planet is Jupiter. Saturn, famous for its rings, is the second largest of all." },
+        { t: "speech", sp: "m", text: "The planet closest to the Sun is Mercury. Venus comes second - and yet Venus is the hottest planet of all." },
+        { t: "speech", sp: "m", text: "Why is Venus hotter? Its thick atmosphere traps the heat, like a heavy blanket. Mercury, by contrast, has almost no atmosphere at all." },
+        { t: "speech", sp: "m", text: "Here is a strange fact: Venus turns so slowly that a day on Venus is longer than its year. It travels around the Sun faster than it spins." },
+        { t: "speech", sp: "m", text: "Mars is called the red planet, because of the rust-coloured dust that covers its surface." },
+        { t: "speech", sp: "m", text: "Saturn's rings look solid from far away, but they are made mostly of ice - billions of frozen pieces, with some rock mixed in." },
+        { t: "speech", sp: "m", text: "On Jupiter you can see the Great Red Spot. It is not a mountain, and it is not an ocean. It is a giant storm, bigger than the Earth itself." },
+        { t: "speech", sp: "m", text: "Neptune was discovered in an unusual way. Scientists found it by using mathematics, calculating exactly where it must be, before any telescope ever saw it." },
+        { t: "speech", sp: "m", text: "So the eight planets are one family, travelling together around a single star. I like to call them our solar family. Thank you." },
         { t: "announce", text: "That is the end of Section 4. You now have some time to check all your answers." },
         { t: "pause", sec: 30 }
       ]
