@@ -4,10 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AI Speaking Test - Hateem IELTS Learning</title>
+<link rel="stylesheet" href="landing.css">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: Arial, Helvetica, sans-serif; background: #f2f2f0; color: #1b1b23; padding: 24px 14px 60px; }
-  .wrap { max-width: 760px; margin: 0 auto; }
+  body { font-family: Arial, Helvetica, sans-serif; background: #f2f2f0; color: #1b1b23; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 18px 14px 60px; }
+  .backbtn { display: inline-block; font-weight: 700; font-size: 14.5px; color: #1b1b23; background: #fff; border: 1.5px solid rgba(27,27,35,.3); border-radius: 999px; padding: 9px 18px; margin-bottom: 16px; }
+  .backbtn:hover { border-color: #E31E24; color: #E31E24; }
+  details.howto { margin-top: 14px; border-top: 1px dashed rgba(27,27,35,.2); padding-top: 12px; }
+  details.howto summary { cursor: pointer; font-weight: 700; font-size: 14.5px; color: #E31E24; }
+  details.howto ul.tick { margin-top: 8px; }
   h1 { font-size: 26px; margin-bottom: 6px; }
   h1 span { color: #E31E24; }
   .sub { color: rgba(27,27,35,.75); font-size: 14.5px; margin-bottom: 20px; line-height: 1.5; }
@@ -62,35 +68,57 @@
   .partrow:last-child { border-bottom: none; }
   .parttag { flex: none; background: #1b1b23; color: #fff; font-size: 11px; font-weight: 800; border-radius: 6px; padding: 3px 8px; height: fit-content; letter-spacing: .4px; }
   .qalist { display: flex; flex-direction: column; gap: 10px; }
-  @media print { .noprint { display: none !important; } body { padding: 0; background: #fff; } .card { box-shadow: none; border: none; } }
+  @media print { .noprint, .nav, .backbtn { display: none !important; } body { background: #fff; } .wrap { padding: 0; } .card { box-shadow: none; border: none; } }
   .note { font-size: 13px; color: rgba(27,27,35,.65); line-height: 1.55; margin-top: 10px; }
   [hidden] { display: none !important; }
 </style>
 </head>
 <body>
+
+<header class="nav">
+  <a class="brandmark" href="index.html">
+    <span class="cap"><svg viewBox="0.5 2.5 23 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 2 9l10 5 10-5-10-5Z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/><path d="M22 9v5"/></svg></span>
+    <span class="brandtext"><b>HATEEM IELTS</b><small>LEARNING</small></span>
+  </a>
+  <form class="navsearch" action="tests.html" method="get" role="search">
+    <input type="search" name="q" placeholder="Search mock tests..." aria-label="Search mock tests">
+    <button type="submit">Search</button>
+  </form>
+  <nav class="links">
+    <a href="index.html">Home</a>
+    <a href="tests.html" class="active">Mock Tests</a>
+    <a href="tools.html">Tools</a>
+    <a href="blog.html">Blog</a>
+    <a href="index.html#contact">Contact Us</a>
+  </nav>
+  <div class="navauth">
+    <a class="btn ghost" href="auth.html">Login</a>
+    <a class="btn solid" href="auth.html">Sign Up Free</a>
+  </div>
+</header>
+
 <div class="wrap">
+  <a class="backbtn" href="tests.html">&larr; Back to Mock Tests</a>
   <h1>AI Speaking <span>Test</span></h1>
-  <p class="sub">Speak live with an AI examiner, just like the real IELTS Speaking test. The examiner asks you questions out loud - Part 1, Part 2 and Part 3 - listens to your answers, and at the end gives you a band score, your mistakes with corrections, and a full report. Every test has new questions. Use headphones for the best result.</p>
+  <p class="sub">Talk live with an AI examiner - Parts 1, 2 and 3 - and get your band score and a full report at the end. Use headphones.</p>
 
   <div class="card noprint">
-    <h2>Before you start - get your free API key</h2>
-    <p class="note" style="margin: 0 0 10px;">This test runs on Google Gemini, the AI behind the examiner. You need your own free API key from Google. It takes about 2 minutes:</p>
+    <h2>First, get your free API key (2 minutes)</h2>
     <ol class="steps">
-      <li>Open Google AI Studio: <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a></li>
-      <li>Sign in with your Google account (your Gmail).</li>
-      <li>Click <b>Create API key</b>. If Google asks you to choose or create a project, pick any project or make a new one - any name is fine.</li>
-      <li>Copy the key that appears. It is a long line of letters and numbers.</li>
-      <li>Come back to this page, paste the key in Step 1 below, and press <b>Save key in this browser</b>.</li>
+      <li>Open <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> and sign in with your Gmail.</li>
+      <li>Click <b>Create API key</b> and copy the key.</li>
+      <li>Paste it in Step 1 below and press <b>Save key</b>.</li>
     </ol>
-    <p class="note">The key is free. It stays only in your own browser on this device - we never see it, and it is never sent to our server. Your browser talks directly to Google.</p>
-    <h2 style="margin-top: 18px;">How the test works</h2>
-    <ul class="tick">
-      <li>The examiner speaks first and asks one question at a time: Part 1 questions about familiar topics, then a Part 2 cue card (speak for 1 to 2 minutes), then Part 3 discussion questions.</li>
-      <li>The questions are new in every test, for every student.</li>
-      <li>Speak in English only. If you speak another language, the examiner will stop you politely and ask you to continue in English.</li>
-      <li>You can start speaking while the examiner is talking - the examiner will stop and listen. You can also say "Please repeat the question" at any time.</li>
-      <li>When you are done, press <b>End Test and Get Report</b>. The test ends at once - the examiner stops listening and speaking - and your detailed report appears below.</li>
-    </ul>
+    <p class="note">The key is free, and it stays only in your browser - we never see it.</p>
+    <details class="howto">
+      <summary>How the test works</summary>
+      <ul class="tick">
+        <li>One question at a time: Part 1, then a Part 2 cue card (1 to 2 minutes), then Part 3.</li>
+        <li>New questions in every test. Speak in English only.</li>
+        <li>You can interrupt the examiner, and say "Please repeat the question" any time.</li>
+        <li>Press <b>End Test and Get Report</b> when you are done - your report appears below.</li>
+      </ul>
+    </details>
   </div>
 
   <div class="card noprint">
@@ -137,5 +165,6 @@
   </div>
 </div>
 <script src="speaking-demo.js"></script>
+<script src="nav-auth.js"></script>
 </body>
 </html>
