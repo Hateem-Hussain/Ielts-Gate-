@@ -168,7 +168,7 @@ img { max-width: 100%; display: block; }
 .navauth { margin-left: 0; flex: none; gap: 20px; }
 .navauth .btn.ghost { border: 0; padding: 8px 2px; color: var(--ink); font-weight: 700; font-size: 16px; background: none; }
 .navauth .btn.ghost:hover { background: none; opacity: .75; }
-.navauth .btn.solid { padding: 15px 27px; font-size: 16px; box-shadow: 0 12px 24px rgba(227,30,36,.18); }
+.navauth .btn.solid { padding: 10px 20px; font-size: 14.5px; box-shadow: 0 8px 18px rgba(227,30,36,.16); }
 @media (max-width: 1080px) { .links { display: none; } .nav { justify-content: space-between; } }
 .profilewrap { position: relative; }
 .profilebtn { background: var(--green); color: #fff; border: 0; border-radius: 999px; padding: 13px 22px; font-size: 15.5px; font-weight: 700; cursor: pointer; max-width: 300px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
