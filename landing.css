@@ -102,7 +102,7 @@ img { max-width: 100%; display: block; }
 .tile b { font-size: 19px; }
 .tile small { font-size: 13px; opacity: .85; }
 .tile.dark { background: var(--green); color: #fff; }
-.tile.light { background: #ffffff; color: var(--green-dark); }
+.tile.light { background: #ffffff; color: var(--green-dark); border: 1px solid var(--line); }
 .tile.white { background: #fff; border: 1px solid var(--line); color: var(--green-dark); }
 .tpill { margin-top: auto; align-self: flex-start; background: #fff; color: var(--green); font-size: 12.5px; font-weight: 700; padding: 6px 14px; border-radius: 999px; }
 .tile.light .tpill { background: var(--green); color: #fff; }
