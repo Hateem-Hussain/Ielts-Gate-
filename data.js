@@ -134,6 +134,12 @@ const CATALOGUE = [
   { id: "reading-idp-18", module: "reading", tab: "other", provider: "IDP-style Practice", book: "", testNo: 18, title: "Reading Test 18", playable: true },
   { id: "reading-pers-18", module: "reading", tab: "personalized", provider: "Engnovate Original", book: "", testNo: 18, title: "Personalized Reading 18", playable: true },
   { id: "reading-pers-19", module: "reading", tab: "personalized", provider: "Engnovate Original", book: "", testNo: 19, title: "Personalized Reading 19", playable: true },
+  { id: "reading-21", module: "reading", tab: "cambridge", provider: "Cambridge-style Practice", book: "Book 27", testNo: 1, title: "Reading Test 1", playable: true },
+  { id: "reading-22", module: "reading", tab: "cambridge", provider: "Cambridge-style Practice", book: "Book 27", testNo: 2, title: "Reading Test 2", playable: true },
+  { id: "reading-idp-19", module: "reading", tab: "other", provider: "IDP-style Practice", book: "", testNo: 19, title: "Reading Test 19", playable: true },
+  { id: "reading-idp-20", module: "reading", tab: "other", provider: "IDP-style Practice", book: "", testNo: 20, title: "Reading Test 20", playable: true },
+  { id: "reading-pers-20", module: "reading", tab: "personalized", provider: "Engnovate Original", book: "", testNo: 20, title: "Personalized Reading 20", playable: true },
+  { id: "reading-pers-21", module: "reading", tab: "personalized", provider: "Engnovate Original", book: "", testNo: 21, title: "Personalized Reading 21", playable: true },
   { id: "listening-pers-4", module: "listening", tab: "personalized", provider: "Engnovate Original", book: "", testNo: 4, title: "Personalized Listening 4", playable: true },
   { id: "listening-pers-5", module: "listening", tab: "personalized", provider: "Engnovate Original", book: "", testNo: 5, title: "Personalized Listening 5", playable: true },
   { id: "listening-pers-2", module: "listening", tab: "personalized", provider: "Engnovate Original", book: "", testNo: 2, title: "Personalized Listening 2", playable: true },
@@ -19818,6 +19824,708 @@ const READING_P19 = {
         { n: 38, type: "short", q: "What activity do monkeys spend hours doing to strengthen their social bonds?", a: ["grooming"], trap: "Paragraph D calls grooming 'the troop's social glue' and says monkeys spend hours doing it. Bathing also takes time, but it is not described as bonding.", anchor: { p: 3, quote: "Grooming is the troop's social glue" } },
         { n: 39, type: "short", q: "According to the long-term records, which monkeys live longer?", a: ["females"], trap: "Paragraph E: the records show that females live longer than males. The answer is the single word 'females'.", anchor: { p: 4, quote: "females live longer than males" } },
         { n: 40, type: "short", q: "High-ranking monkeys get first choice of what?", a: ["food"], trap: "Paragraph D gives high-ranking monkeys two privileges: the best places in the pool and first choice of food. The question asks about first choice, so the answer is 'food', not 'pool'.", anchor: { p: 3, quote: "first choice of food" } }
+      ]
+    }
+  ]
+};
+
+const READING_21 = {
+  id: "reading-21",
+  title: "Reading Test 1",
+  passages: [
+    {
+      no: 1,
+      range: [1, 13],
+      title: "The History of the Trumpet",
+      paras: [
+        { tag: "A", text: "Long before the trumpet became a musical instrument, people made trumpet-like sounds on objects from nature. Early peoples blew into conch shells and the horns of animals to send signals across long distances. The ancient Egyptians made long, straight trumpets from bronze and silver more than 3,000 years ago, using them in religious ceremonies and in war, not for entertainment." },
+        { tag: "B", text: "In Roman times, trumpeters announced attacks and retreats in battle. By the Middle Ages, trumpet players in Europe held a special position at royal courts. They formed guilds to protect their jobs, and in many towns only guild members could play at weddings and public ceremonies. A court trumpeter was often paid more than other musicians." },
+        { tag: "C", text: "For centuries, however, the trumpet had a serious weakness: it could only play the few notes of the natural harmonic series. Players added extra pieces of tube, called crooks, to change the instrument's key, but even skilled musicians could not play a simple scale. Composers mostly used the trumpet for fanfares and royal announcements rather than melodies." },
+        { tag: "D", text: "Everything changed in the early nineteenth century, when German instrument makers added valves to the trumpet, around 1815. A valve sends air through extra tubing, making the tube longer and the note lower. With three valves, a player could finally reach every note, and the trumpet quickly entered the orchestra as a melodic instrument." },
+        { tag: "E", text: "The modern trumpet is made mainly of brass, a metal chosen because it is easy to shape and does not rust quickly. Makers roll thin sheets of brass into tubes, join the parts with heat, and spin the wide bell into shape. A thin coat of clear lacquer often protects the surface, although some players prefer silver plate." },
+        { tag: "F", text: "Today the trumpet is heard in almost every kind of music. Jazz players such as Louis Armstrong turned it into a solo voice full of character, and Miles Davis later showed how soft it could sound. The trumpet is also the most popular brass instrument in school bands, and at military ceremonies a single trumpet still plays the Last Post." }
+      ],
+      headings: [
+        "i. A mechanical breakthrough changes everything",
+        "ii. The trumpet is invented in Egypt",
+        "iii. Signals, not songs",
+        "iv. A limited set of notes",
+        "v. Trumpeters gain special status",
+        "vi. How kings tried to ban trumpets",
+        "vii. Making the instrument from brass",
+        "viii. Repairing broken valves",
+        "ix. The trumpet in modern music"
+      ],
+      groups: [
+        { range: [1, 6], type: "headings", instr: "Choose the correct heading for each paragraph from the list of headings." },
+        { range: [7, 10], type: "tfng", instr: "Do the following statements agree with the information given in the text? Write TRUE, FALSE or NOT GIVEN." },
+        { range: [11, 13], type: "text", instr: "Complete the summary below. Choose ONE WORD from the text for each answer." }
+      ],
+      questions: [
+        { n: 1, type: "headings", q: "Paragraph A", a: 2, trap: "Paragraph A is about shells and horns used for signals and ceremonies, not music for entertainment - that is heading iii. Heading ii is wrong: Egyptians made trumpets, but the text never says the trumpet was invented there.", anchor: { p: 0 } },
+        { n: 2, type: "headings", q: "Paragraph B", a: 4, trap: "Guilds, court positions and higher pay all show the players' special status - heading v. Heading vi (kings banning trumpets) is invented; kings employed trumpeters, they did not ban them.", anchor: { p: 1 } },
+        { n: 3, type: "headings", q: "Paragraph C", a: 3, trap: "The whole paragraph is about the notes the trumpet could NOT play - only the harmonic series, no scale. That is heading iv, a limited set of notes.", anchor: { p: 2 } },
+        { n: 4, type: "headings", q: "Paragraph D", a: 0, trap: "Valves are the mechanical breakthrough of heading i. Heading viii mentions valves too, but it is about repairing them, which the paragraph never discusses.", anchor: { p: 3 } },
+        { n: 5, type: "headings", q: "Paragraph E", a: 6, trap: "Rolling sheets, joining parts and spinning the bell are all stages of making the instrument from brass - heading vii.", anchor: { p: 4 } },
+        { n: 6, type: "headings", q: "Paragraph F", a: 8, trap: "Jazz, school bands and modern ceremonies - the trumpet in modern music, heading ix. The military mention at the end is only one example, not the main idea.", anchor: { p: 5 } },
+        { n: 7, type: "tfng", q: "The earliest trumpets were made only of metal.", a: "FALSE", trap: "The earliest sounds came from conch shells and animal horns - natural materials, not metal. Metal trumpets came later, in Egypt.", anchor: { p: 0, quote: "conch shells and the horns of animals" } },
+        { n: 8, type: "tfng", q: "Medieval trumpeters formed guilds to protect their profession.", a: "TRUE", trap: "Stated directly in paragraph B: they formed guilds to protect their jobs. A job and a profession are the same idea here.", anchor: { p: 1, quote: "They formed guilds to protect their jobs" } },
+        { n: 9, type: "tfng", q: "Valves were added to the trumpet in the eighteenth century.", a: "FALSE", trap: "The text says the early nineteenth century, around 1815. The eighteenth century is the 1700s - one century too early.", anchor: { p: 3, quote: "around 1815" } },
+        { n: 10, type: "tfng", q: "Louis Armstrong wrote music for trumpet and orchestra.", a: "NOT GIVEN", trap: "Armstrong is mentioned as a jazz player who made the trumpet a solo voice. Nothing is said about him writing orchestral music - the text is silent, so NOT GIVEN.", anchor: { p: 5 } },
+        { n: 11, type: "text", q: "Summary: To change the key of an early trumpet, players added extra pieces of tube called ______.", a: ["crooks"], trap: "Paragraph C names them directly: extra pieces of tube, called crooks. Valves did a similar job but came centuries later - do not mix the two inventions.", anchor: { p: 2, quote: "called crooks" } },
+        { n: 12, type: "text", q: "The modern trumpet is made mainly of ______, a metal that is easy to shape.", a: ["brass"], trap: "Paragraph E opens with the answer. Bronze and silver belong to the ancient Egyptian trumpets in paragraph A - the question asks about the MODERN trumpet.", anchor: { p: 4, quote: "made mainly of brass" } },
+        { n: 13, type: "text", q: "At military ceremonies, a single trumpet still plays a piece called the Last ______.", a: ["post"], trap: "The full name in paragraph F is the Last Post. It is the final sentence of the passage - summary answers often hide at the very end.", anchor: { p: 5, quote: "plays the Last Post" } }
+      ]
+    },
+    {
+      no: 2,
+      range: [14, 26],
+      title: "How Spiders Spin Webs",
+      paras: [
+        { tag: "A", text: "A spider's silk begins as a liquid protein inside special glands in its abdomen. As the silk is drawn out through tiny openings called spinnerets, it hardens as soon as it meets the air, forming a thread stronger, weight for weight, than steel. A single spider can produce seven different types of silk, each suited to a different job. Not all spiders spin webs, however; hunting spiders chase their prey instead." },
+        { tag: "B", text: "To build a classic orb web, the spider must first cross a gap it cannot jump. It climbs to a high point, raises its abdomen and releases a fine thread into the wind. The wind carries the fine thread across the gap until it sticks to a branch or wall. The spider then walks across this bridge line, strengthening it, and builds a frame of threads around the edge." },
+        { tag: "C", text: "Next, the spider adds the spokes of the wheel and walks along them to the centre. It then spins a temporary spiral of dry silk, working from the centre outwards, which holds the web's shape like scaffolding. Finally, it replaces this with the sticky capture spiral, working from the outside towards the centre, and eats the temporary spiral as it goes." },
+        { tag: "D", text: "The spider then waits, either at the centre of the web or in a hiding place nearby, connected by a single signal thread. When something touches the silk, the spider reads the vibrations through its legs. Remarkably, an experienced spider can distinguish a struggling insect from a falling leaf, and it ignores the leaf completely. Large prey, such as wasps, may be cut free rather than attacked." },
+        { tag: "E", text: "A web is easily damaged by wind, rain and struggling insects. Many spiders solve this problem in a surprising way: they eat the whole web before building a new one, and in this way recover most of the protein it contains, so very little is wasted. The spider then recycles the material into fresh silk for the next web." }
+      ],
+      groups: [
+        { range: [14, 18], type: "matchinginfo", instr: "Which paragraph contains the following information? Choose the correct letter, A-E." },
+        { range: [19, 22], type: "mcq", instr: "Choose the correct answer." },
+        { range: [23, 26], type: "ynng", instr: "Do the following statements agree with the views of the writer? Write YES, NO or NOT GIVEN." }
+      ],
+      questions: [
+        { n: 14, type: "matchinginfo", q: "the different kinds of silk a spider can produce", a: "A", trap: "Paragraph A gives the number: seven different types of silk, each for a different job. Other paragraphs use silk but never describe the types.", anchor: { p: 0, quote: "seven different types of silk" } },
+        { n: 15, type: "matchinginfo", q: "how the first thread is carried across a gap", a: "B", trap: "Only paragraph B explains the crossing: the wind carries the thread. The spider releases the thread, but the WIND does the carrying.", anchor: { p: 1, quote: "The wind carries the fine thread" } },
+        { n: 16, type: "matchinginfo", q: "a spiral that is later removed", a: "C", trap: "The temporary spiral in C is eaten as the sticky spiral replaces it. Two spirals are described - the question asks for the one that is removed.", anchor: { p: 2, quote: "a temporary spiral of dry silk" } },
+        { n: 17, type: "matchinginfo", q: "how a spider knows what has touched its web", a: "D", trap: "Paragraph D: the spider reads vibrations through its legs and can tell prey from a leaf. The signal thread is mentioned here too - same paragraph, same idea.", anchor: { p: 3, quote: "reads the vibrations through its legs" } },
+        { n: 18, type: "matchinginfo", q: "why spiders eat their own webs", a: "E", trap: "Eating the web recovers protein - paragraph E. Paragraph C also mentions eating (the temporary spiral), but that is during building, not recycling a finished web.", anchor: { p: 4, quote: "recover most of the protein" } },
+        { n: 19, type: "mcq", q: "Spider silk becomes solid when", opts: ["it meets the air.", "it is mixed with water.", "the spider pulls it with its legs."], a: 0, trap: "The silk is liquid inside the glands and hardens as soon as it meets the air. Pulling is how it leaves the body, not what makes it hard.", anchor: { p: 0, quote: "hardens as soon as it meets the air" } },
+        { n: 20, type: "mcq", q: "The first line of an orb web is created when", opts: ["the spider jumps across the gap.", "the wind carries a thread across.", "the spider walks around the gap."], a: 1, trap: "The gap is one the spider CANNOT jump - that is the whole point of the wind method. The spider walks across only after the bridge line exists.", anchor: { p: 1, quote: "The wind carries the fine thread across the gap" } },
+        { n: 21, type: "mcq", q: "The sticky capture spiral is built", opts: ["from the outside towards the centre.", "from the centre towards the outside.", "before the frame threads."], a: 0, trap: "Centre-outwards describes the TEMPORARY spiral. The sticky capture spiral goes the other way: outside towards the centre. The two directions are swapped in the options.", anchor: { p: 2, quote: "working from the outside towards the centre" } },
+        { n: 22, type: "mcq", q: "Spiders eat their webs mainly in order to", opts: ["recover protein for a new web.", "hide from birds.", "make the silk stickier."], a: 0, trap: "The reason given is recycling: the spider recovers most of the protein and reuses it. Predators and stickiness are never mentioned as reasons.", anchor: { p: 4, quote: "recover most of the protein it contains" } },
+        { n: 23, type: "ynng", q: "All spiders build webs to catch their prey.", a: "NO", trap: "The writer states the opposite: not all spiders spin webs - hunting spiders chase their prey instead. 'All' in a statement is often the trap word.", anchor: { p: 0, quote: "Not all spiders spin webs" } },
+        { n: 24, type: "ynng", q: "A spider can tell the difference between prey and a falling leaf in its web.", a: "YES", trap: "Paragraph D says exactly this: an experienced spider can distinguish a struggling insect from a falling leaf, and ignores the leaf.", anchor: { p: 3, quote: "can distinguish a struggling insect from a falling leaf" } },
+        { n: 25, type: "ynng", q: "Spiders rebuild their webs every night without exception.", a: "NOT GIVEN", trap: "The text says MANY spiders eat and rebuild their webs, but it never says every night, and never says without exception. A habit of many is not a rule for all.", anchor: { p: 4 } },
+        { n: 26, type: "ynng", q: "Web-building wastes a large amount of the spider's protein.", a: "NO", trap: "The writer says the opposite: because the spider eats the old web, very little is wasted. The recycling system is presented as efficient, not wasteful.", anchor: { p: 4, quote: "very little is wasted" } }
+      ]
+    },
+    {
+      no: 3,
+      range: [27, 40],
+      title: "The Gold Rush Towns",
+      paras: [
+        { tag: "A", text: "In January 1848, a carpenter named James Marshall found gold in a river at Sutter's Mill in California. His employer tried to keep the discovery secret, but the news escaped, and thousands of people rushed to California hoping to find gold and return home rich. The miners who arrived in 1849 were called the forty-niners, and most were young men who had left families and jobs behind." },
+        { tag: "B", text: "Towns grew almost overnight wherever gold was found. San Francisco grew from about 1,000 inhabitants to 25,000 in just two years, as ships arrived daily and their crews abandoned them to run to the gold fields. Prices rose beyond belief: in the busiest camps, eggs sold for a dollar each, and a simple shovel could cost ten times its normal price." },
+        { tag: "C", text: "Life in the mining camps was rough and dangerous. The men lived in tents or wooden huts, worked in cold rivers for twelve hours a day, and ate the same poor food for months. Disease spread quickly in the crowded camps, and doctors were few and expensive. Yet there was entertainment too: travelling actors performed plays, and musicians played in the saloons." },
+        { tag: "D", text: "In the end, only a small number of miners became rich, and many went home poorer than they arrived. The surest fortunes were made by the merchants who sold the miners what they needed: picks, shovels and pans, food, boots and clothing. Levi Strauss, for example, sold the miners tough jeans that survived the hard work in the rivers." },
+        { tag: "E", text: "When the gold in an area ran out, a town could empty within a few months. Homes, shops and even churches were abandoned within months as people hurried to the next discovery. A few of these ghost towns survive. Bodie, in the hills of California, was later protected by the state, and its wooden buildings were left exactly as they were, with tables still set for meals nobody ate." },
+        { tag: "F", text: "The gold rush changed California forever. Its population grew so fast that California became a state in 1850, only two years after the discovery. Railways and roads were built to serve the new towns, and farms grew up to feed them. The rush also damaged the land: rivers filled with mud from mining, and forests were cut down. Today, the old rush towns are popular with tourists." }
+      ],
+      groups: [
+        { range: [27, 30], type: "text", instr: "Complete the sentences below. Choose ONE WORD AND/OR A NUMBER from the text for each answer." },
+        { range: [31, 35], type: "mcq", instr: "Choose the correct answer." },
+        { range: [36, 40], type: "short", instr: "Answer the questions below. Choose ONE WORD AND/OR A NUMBER from the text for each answer." }
+      ],
+      questions: [
+        { n: 27, type: "text", q: "Gold was discovered in California in ______.", a: ["1848"], trap: "January 1848 is the discovery. 1849 is the year the forty-niners arrived, and 1850 is statehood - three dates, three different events.", anchor: { p: 0, quote: "In January 1848" } },
+        { n: 28, type: "text", q: "The miners who arrived in 1849 were known as the ______.", a: ["forty-niners"], trap: "The name comes straight from the year 1849. Copy the spelling exactly, hyphen included.", anchor: { p: 0, quote: "were called the forty-niners" } },
+        { n: 29, type: "text", q: "In the busiest camps, ______ could cost a dollar each.", a: ["eggs"], trap: "Eggs sold for a dollar EACH. The shovel cost ten times its normal price, not a dollar - match the price to the item.", anchor: { p: 1, quote: "eggs sold for a dollar each" } },
+        { n: 30, type: "text", q: "When the gold ran out, homes, shops and churches were ______ within months.", a: ["abandoned"], trap: "Paragraph E uses the word abandoned. 'Empty' also appears ('could empty') but it is a verb for the town, not the word that fits this sentence.", anchor: { p: 4, quote: "were abandoned within months" } },
+        { n: 31, type: "mcq", q: "Why did thousands of people travel to California in 1849?", opts: ["To build the railway across California.", "To search for gold.", "To work as carpenters."], a: 1, trap: "They rushed there hoping to find gold. Railways came later (paragraph F), and the only carpenter in the text is Marshall himself, who found the gold.", anchor: { p: 0, quote: "rushed to California hoping to find gold" } },
+        { n: 32, type: "mcq", q: "San Francisco is given as an example of a town that", opts: ["grew in population extremely quickly.", "was built where gold was first found.", "became the capital of California."], a: 0, trap: "From about 1,000 to 25,000 people in two years - that is the growth point. Gold was found at Sutter's Mill, not in San Francisco, and no capital is mentioned.", anchor: { p: 1, quote: "grew from about 1,000 inhabitants to 25,000" } },
+        { n: 33, type: "mcq", q: "Life in the mining camps was hard mainly because", opts: ["disease spread easily and doctors were rare.", "the men were attacked by wild animals.", "snow blocked the camps all winter."], a: 0, trap: "Disease in the crowded camps, with few doctors, is the hardship the writer names. Animals and snow are never mentioned - invented difficulties.", anchor: { p: 2, quote: "Disease spread quickly in the crowded camps" } },
+        { n: 34, type: "mcq", q: "The people who most reliably became rich were", opts: ["the miners who arrived first.", "the merchants who supplied the miners.", "the doctors in the camps."], a: 1, trap: "The text says the surest fortunes were made by merchants. Most miners went home poorer, and doctors were few - neither group is described as reliably rich.", anchor: { p: 3, quote: "The surest fortunes were made by the merchants" } },
+        { n: 35, type: "mcq", q: "Bodie is unusual because", opts: ["gold is still mined there today.", "its buildings survive just as they were left.", "it is the largest ghost town in America."], a: 1, trap: "Bodie was protected and its buildings left exactly as they were. Nothing is said about mining continuing there, or about it being the largest.", anchor: { p: 4, quote: "were left exactly as they were" } },
+        { n: 36, type: "short", q: "In which year did California become a state?", a: ["1850"], trap: "1850 is statehood - two years after the 1848 discovery. Do not pick 1849, the year of the forty-niners.", anchor: { p: 5, quote: "became a state in 1850" } },
+        { n: 37, type: "short", q: "What item of clothing did Levi Strauss sell to the miners?", a: ["jeans"], trap: "One word from the text: jeans. Boots and clothing are listed among merchants' goods generally, but jeans are the item linked to Strauss by name.", anchor: { p: 3, quote: "sold the miners tough jeans" } },
+        { n: 38, type: "short", q: "How many inhabitants did San Francisco have before the gold rush?", a: ["1,000", "1000", "about 1,000"], trap: "About 1,000 BEFORE the rush; 25,000 is the number AFTER two years of growth. The question asks for the starting figure.", anchor: { p: 1, quote: "about 1,000 inhabitants" } },
+        { n: 39, type: "short", q: "Name one tool that merchants sold to the miners.", a: ["picks", "shovels", "pans"], trap: "Any one of the three tools in the list works: picks, shovels or pans. Food, boots and clothing are also sold, but they are not tools.", anchor: { p: 3, quote: "picks, shovels and pans" } },
+        { n: 40, type: "short", q: "Who visits the old rush towns today?", a: ["tourists"], trap: "The final sentence: the old towns are popular with tourists. Miners and merchants belong to the past described in the text, not to today.", anchor: { p: 5, quote: "popular with tourists" } }
+      ]
+    }
+  ]
+};
+
+const READING_22 = {
+  id: "reading-22",
+  title: "Reading Test 2",
+  passages: [
+    {
+      no: 1,
+      range: [1, 13],
+      title: "The Story of the Anchor",
+      paras: [
+        { tag: "A", text: "The first anchors were simply heavy stones tied to a rope. Sailors dropped them over the side of a boat, and the stone's weight held the vessel in place - but only in calm weather. In a strong wind or a rough sea, the stone dragged along the seabed, and the boat drifted helplessly." },
+        { tag: "B", text: "The ancient Greeks and Romans improved the design by using iron. Their anchors had arms that ended in sharp points, called flukes, which dug into the sand or mud. A wooden stock at the top made the anchor fall in the right position, so that one fluke always pointed down into the seabed." },
+        { tag: "C", text: "In the nineteenth century, shipbuilders made anchors larger and stronger to match their bigger iron ships. Heavy iron chains replaced rope, because rope rotted in seawater and could be cut by sharp rocks. The chain also added useful weight, helping the anchor to lie flat and grip the bottom." },
+        { tag: "D", text: "Older anchors had one serious fault: their projecting stock often caught on the ship's own chain or on wreckage on the seabed. In the 1880s engineers produced the stockless anchor, which had no stock at all and could be pulled up into a pipe in the ship's side, saving time and space." },
+        { tag: "E", text: "Modern anchors are designed by computer and tested in tanks of sand and water. Some are made from strong but light alloys, so a small anchor can hold a very large ship. Others are shaped like a plough, and bury themselves deeper the harder the ship pulls against them." },
+        { tag: "F", text: "Anchors are no longer used only by ships. Oil platforms and floating wind farms are held in place by huge anchors fixed to the seabed far below. Engineers also use anchors to hold floating bridges and fish farms. The simple stone on a rope has become a piece of high technology." }
+      ],
+      headings: [
+        "i. A design that removed a common problem",
+        "ii. Why iron replaced stone everywhere",
+        "iii. The earliest anchors and their limits",
+        "iv. New materials and computer design",
+        "v. Chains that were stronger than rope",
+        "vi. Points that dig into the seabed",
+        "vii. Anchors banned in busy ports",
+        "viii. Anchors used for more than ships",
+        "ix. Why sailors stopped using anchors"
+      ],
+      groups: [
+        { range: [1, 6], type: "headings", instr: "Choose the correct heading for each paragraph from the list of headings." },
+        { range: [7, 10], type: "tfng", instr: "Do the following statements agree with the information given in the text? Write TRUE, FALSE or NOT GIVEN." },
+        { range: [11, 13], type: "text", instr: "Complete the summary below. Choose ONE WORD from the text for each answer." }
+      ],
+      questions: [
+        { n: 1, type: "headings", q: "Paragraph A", a: 2, trap: "Paragraph A describes the first stone anchors AND their weakness in bad weather - heading iii covers both. Heading ii is about iron, which belongs to paragraph B.", anchor: { p: 0 } },
+        { n: 2, type: "headings", q: "Paragraph B", a: 5, trap: "The key detail is the flukes - the sharp points that dug into the seabed. That is heading vi. Heading ii mentions iron, but the paragraph is mainly about the shape, not about replacing stone.", anchor: { p: 1 } },
+        { n: 3, type: "headings", q: "Paragraph C", a: 4, trap: "The paragraph's main point is the move from rope to heavy iron chains - heading v. Bigger anchors are mentioned, but only as background to the chain change.", anchor: { p: 2 } },
+        { n: 4, type: "headings", q: "Paragraph D", a: 0, trap: "The stockless anchor was created to solve the problem of the stock catching on chains and wreckage - a design that removed a common problem, heading i.", anchor: { p: 3 } },
+        { n: 5, type: "headings", q: "Paragraph E", a: 3, trap: "Computers, test tanks and light alloys are all modern design methods and materials - heading iv. The plough shape is only one detail inside the paragraph.", anchor: { p: 4 } },
+        { n: 6, type: "headings", q: "Paragraph F", a: 7, trap: "Oil platforms, wind farms, bridges and fish farms are all uses beyond ships - heading viii. Heading ix is false: sailors never stopped using anchors.", anchor: { p: 5 } },
+        { n: 7, type: "tfng", q: "The first anchors worked well in all kinds of weather.", a: "FALSE", trap: "The text says the stone held the boat only in calm weather, and dragged in wind or rough seas - the opposite of the statement.", anchor: { p: 0, quote: "but only in calm weather" } },
+        { n: 8, type: "tfng", q: "Greek and Roman anchors were made of wood.", a: "FALSE", trap: "Only the stock was wooden. The anchors themselves were iron - a part-whole swap is a classic FALSE trap.", anchor: { p: 1, quote: "improved the design by using iron" } },
+        { n: 9, type: "tfng", q: "Iron chains were used because rope could be damaged in the sea.", a: "TRUE", trap: "Stated directly: rope rotted in seawater and could be cut by sharp rocks, so chains replaced it.", anchor: { p: 2, quote: "rope rotted in seawater and could be cut by sharp rocks" } },
+        { n: 10, type: "tfng", q: "The stockless anchor was invented in Germany.", a: "NOT GIVEN", trap: "The text gives the decade - the 1880s - but never names a country. A date is given; a place is not, so the answer is NOT GIVEN.", anchor: { p: 3 } },
+        { n: 11, type: "text", q: "Summary: The stockless anchor had no stock, and it could be pulled up into a ______ in the side of the ship.", a: ["pipe"], trap: "Paragraph D says it 'could be pulled up into a pipe in the ship's side'. The summary keeps the same sentence pattern - find the matching words.", anchor: { p: 3, quote: "pulled up into a pipe in the ship's side" } },
+        { n: 12, type: "text", q: "Some modern anchors are shaped like a ______, and bury themselves deeper the harder the ship pulls.", a: ["plough"], trap: "The exact phrase in paragraph E is 'shaped like a plough'. Other shapes in the text, such as arms and flukes, belong to ancient anchors.", anchor: { p: 4, quote: "shaped like a plough" } },
+        { n: 13, type: "text", q: "Floating wind farms are held in place by huge anchors fixed to the ______ far below.", a: ["seabed"], trap: "Paragraph F: 'fixed to the seabed far below'. The word 'seabed' appears in other paragraphs too, but only here with wind farms.", anchor: { p: 5, quote: "fixed to the seabed far below" } }
+      ]
+    },
+    {
+      no: 2,
+      range: [14, 26],
+      title: "The Science of Sweating",
+      paras: [
+        { tag: "A", text: "Sweating looks simple, but it is one of the body's cleverest inventions. When muscles work, they produce heat, and the body's temperature begins to rise. Sweat glands push water onto the skin, and as this water evaporates, it carries heat away, cooling the body like a wet cloth in a breeze." },
+        { tag: "B", text: "An adult has between two and four million sweat glands, spread over almost the whole body. On a hot day, a person can lose more than a litre of sweat in an hour, and athletes in hard training may lose twice that. The palms and the soles of the feet have the highest number of glands." },
+        { tag: "C", text: "Fresh sweat itself has almost no smell. The odour appears later, when bacteria living on the skin feed on the sweat and release waste chemicals. There are two kinds of sweat gland: one produces watery sweat for cooling, while the other, found mainly under the arms, produces a thicker fluid that bacteria particularly like." },
+        { tag: "D", text: "Sweat is not controlled by temperature alone. Fear, pain and embarrassment can all trigger sweating, especially on the palms, which is why a nervous person's handshake may feel damp. Most other mammals cannot sweat over their whole body; dogs, for example, cool themselves mainly by panting." },
+        { tag: "E", text: "Sweating protects us, but it also creates a risk. Losing large amounts of water and salt can cause dizziness, cramps and, in extreme cases, collapse. Doctors therefore advise people working in hot conditions to drink regularly and to replace the salts they lose, not just the water." }
+      ],
+      groups: [
+        { range: [14, 18], type: "matchinginfo", instr: "Which paragraph contains the following information? Choose the correct letter, A-E." },
+        { range: [19, 22], type: "mcq", instr: "Choose the correct answer." },
+        { range: [23, 26], type: "ynng", instr: "Do the following statements agree with the views of the writer? Write YES, NO or NOT GIVEN." }
+      ],
+      questions: [
+        { n: 14, type: "matchinginfo", q: "a comparison with an everyday object that explains how sweating cools the body", a: "A", trap: "Only paragraph A compares cooling to 'a wet cloth in a breeze'. Other paragraphs discuss sweat, but none uses a comparison with an object.", anchor: { p: 0, quote: "cooling the body like a wet cloth in a breeze" } },
+        { n: 15, type: "matchinginfo", q: "the parts of the body with the most sweat glands", a: "B", trap: "Paragraph B ends with the palms and soles having the highest number of glands. Palms are also mentioned in D, but for a different reason - emotional sweating.", anchor: { p: 1, quote: "The palms and the soles of the feet have the highest number of glands" } },
+        { n: 16, type: "matchinginfo", q: "an explanation of why sweat starts to smell", a: "C", trap: "The smell is explained only in C: bacteria feed on sweat and release waste chemicals. Paragraph C also mentions two kinds of gland, but the smell explanation is the key match.", anchor: { p: 2, quote: "when bacteria living on the skin feed on the sweat" } },
+        { n: 17, type: "matchinginfo", q: "a way in which dogs keep cool", a: "D", trap: "Dogs appear only in paragraph D, where they cool themselves mainly by panting. Do not be distracted by the handshake detail in the same paragraph.", anchor: { p: 3, quote: "cool themselves mainly by panting" } },
+        { n: 18, type: "matchinginfo", q: "a health danger caused by losing water and salt", a: "E", trap: "Dizziness, cramps and collapse are named only in paragraph E. Paragraph B also mentions losing sweat, but describes amounts, not dangers.", anchor: { p: 4, quote: "can cause dizziness, cramps" } },
+        { n: 19, type: "mcq", q: "The body cools down when sweat", opts: ["evaporates from the skin.", "enters the sweat glands.", "blocks the sunlight."], a: 0, trap: "Paragraph A: the water evaporates and carries heat away. Sweat leaves the glands rather than entering them, and sunlight is never mentioned.", anchor: { p: 0, quote: "as this water evaporates, it carries heat away" } },
+        { n: 20, type: "mcq", q: "On a hot day, an athlete in hard training may lose", opts: ["half a litre of sweat in an hour.", "exactly one litre of sweat in an hour.", "more than two litres of sweat in an hour."], a: 2, trap: "An ordinary person loses MORE than a litre in an hour, and athletes lose twice that - so more than two litres. The one-litre option drops the words 'more than'.", anchor: { p: 1, quote: "athletes in hard training may lose twice that" } },
+        { n: 21, type: "mcq", q: "Sweat begins to smell when", opts: ["the glands produce a thicker fluid.", "bacteria feed on it.", "it first reaches the skin."], a: 1, trap: "The thicker fluid is real, but the smell comes from bacteria feeding and releasing waste chemicals. Fresh sweat on the skin has almost no smell.", anchor: { p: 2, quote: "bacteria living on the skin feed on the sweat and release waste chemicals" } },
+        { n: 22, type: "mcq", q: "People may sweat on their palms when they", opts: ["feel nervous or embarrassed.", "drink too much water.", "sleep in a warm room."], a: 0, trap: "Paragraph D lists fear, pain and embarrassment as triggers, and gives the nervous handshake as the example. Water and sleep belong to other topics, not this paragraph.", anchor: { p: 3, quote: "Fear, pain and embarrassment can all trigger sweating" } },
+        { n: 23, type: "ynng", q: "Sweating is an effective way for the body to control its temperature.", a: "YES", trap: "The writer calls sweating one of the body's cleverest inventions and explains how evaporation carries heat away - a clearly positive view.", anchor: { p: 0, quote: "it carries heat away, cooling the body" } },
+        { n: 24, type: "ynng", q: "People working in hot conditions only need to replace the water they lose.", a: "NO", trap: "Doctors advise replacing the salts as well - 'not just the water'. The statement leaves out the salts, which contradicts the advice.", anchor: { p: 4, quote: "to replace the salts they lose, not just the water" } },
+        { n: 25, type: "ynng", q: "Sweating uses more energy than panting.", a: "NOT GIVEN", trap: "Panting is mentioned only as the way dogs cool down. The writer never compares the energy cost of the two methods, so there is no view to agree or disagree with.", anchor: { p: 3 } },
+        { n: 26, type: "ynng", q: "Fresh sweat has a strong smell.", a: "NO", trap: "The writer states the opposite: fresh sweat has almost no smell. The odour develops later, through bacteria.", anchor: { p: 2, quote: "Fresh sweat itself has almost no smell" } }
+      ]
+    },
+    {
+      no: 3,
+      range: [27, 40],
+      title: "Birds That Cannot Fly",
+      paras: [
+        { tag: "A", text: "Not all birds fly. Around sixty species of bird have lost the power of flight, and they are found on several continents. Most evolved on islands or in places where few hunting animals lived, so wings became less necessary, and over thousands of years they grew smaller and weaker." },
+        { tag: "B", text: "The ostrich is the largest living bird, standing up to 2.7 metres tall. It cannot fly, but it can run at speeds of up to 70 kilometres an hour, faster than any other two-legged animal. Its eggs are also the largest of any bird: a single egg can weigh as much as 1.4 kilograms." },
+        { tag: "C", text: "Penguins gave up the air for the sea. Their wings have become stiff flippers, useless for flying but excellent for swimming, and some species can stay underwater for more than twenty minutes. Their black and white feathers work as camouflage, hiding them from hunters above and below the water." },
+        { tag: "D", text: "The kiwi of New Zealand is about the size of a chicken, but it behaves like no other bird. It sleeps during the day and searches for food at night, finding insects by smell - its nostrils are at the end of its long beak, a feature no other bird shares." },
+        { tag: "E", text: "Flightlessness was safe only while hunting animals stayed away. When humans brought dogs, cats and rats to the birds' islands, many species were wiped out. The dodo of Mauritius, perhaps the most famous flightless bird of all, disappeared completely within a hundred years of sailors arriving." },
+        { tag: "F", text: "Today, conservation workers protect the survivors. On some islands, introduced predators have been removed completely, and birds are bred in safety and returned to the wild. These programmes are slow and expensive, but they have already saved several species from disappearing altogether." }
+      ],
+      groups: [
+        { range: [27, 30], type: "text", instr: "Complete the sentences below. Choose ONE WORD from the text for each answer." },
+        { range: [31, 35], type: "mcq", instr: "Choose the correct answer." },
+        { range: [36, 40], type: "short", instr: "Answer the questions below. Choose ONE WORD AND/OR A NUMBER from the text for each answer." }
+      ],
+      questions: [
+        { n: 27, type: "text", q: "Flightless birds often evolved in places where few ______ animals lived.", a: ["hunting"], trap: "Paragraph A says 'few hunting animals lived'. The same word 'hunting' appears in paragraph E, but the sentence pattern here matches paragraph A.", anchor: { p: 0, quote: "where few hunting animals lived" } },
+        { n: 28, type: "text", q: "A single ostrich egg can weigh as much as ______ kilograms.", a: ["1.4"], trap: "The text gives two numbers for the ostrich - 2.7 metres tall and 1.4 kilograms for an egg. Match the unit in the question: kilograms, not metres.", anchor: { p: 1, quote: "can weigh as much as 1.4 kilograms" } },
+        { n: 29, type: "text", q: "Some penguin species can stay ______ for more than twenty minutes.", a: ["underwater"], trap: "Paragraph C: 'can stay underwater for more than twenty minutes'. The question copies the sentence and drops one word - scan for 'twenty minutes' to find it.", anchor: { p: 2, quote: "can stay underwater for more than twenty minutes" } },
+        { n: 30, type: "text", q: "The kiwi finds its food using its sense of ______.", a: ["smell"], trap: "The text says 'finding insects by smell'. The question rephrases this as 'sense of' - the answer word itself is unchanged in the text.", anchor: { p: 3, quote: "finding insects by smell" } },
+        { n: 31, type: "mcq", q: "Most flightless birds developed in places where", opts: ["the climate was very cold.", "there were few hunting animals.", "food was hard to find."], a: 1, trap: "Paragraph A links flightlessness to islands and places with few hunting animals. Cold climates and scarce food are never given as reasons.", anchor: { p: 0, quote: "in places where few hunting animals lived" } },
+        { n: 32, type: "mcq", q: "The ostrich is remarkable because it", opts: ["is the fastest flying bird.", "can run faster than any other two-legged animal.", "lays the smallest eggs of any bird."], a: 1, trap: "The ostrich cannot fly at all, and its eggs are the LARGEST, not the smallest. Two options reverse facts from the paragraph; only the running claim is true.", anchor: { p: 1, quote: "faster than any other two-legged animal" } },
+        { n: 33, type: "mcq", q: "A penguin's black and white feathers help it to", opts: ["swim faster.", "stay warm in cold water.", "hide from hunters."], a: 2, trap: "The feathers are camouflage, hiding penguins from hunters above and below. The flippers, not the feathers, are for swimming, and warmth is never mentioned.", anchor: { p: 2, quote: "hiding them from hunters above and below the water" } },
+        { n: 34, type: "mcq", q: "The kiwi is unusual because it", opts: ["has nostrils at the end of its beak.", "sleeps during the night.", "eats only insects."], a: 0, trap: "The kiwi sleeps during the DAY, not the night - that option reverses the text. The nostrils at the end of the beak are the feature no other bird shares.", anchor: { p: 3, quote: "its nostrils are at the end of its long beak" } },
+        { n: 35, type: "mcq", q: "The dodo disappeared", opts: ["because its island became too cold.", "within a hundred years of sailors arriving.", "before humans reached Mauritius."], a: 1, trap: "The dodo vanished within a hundred years AFTER sailors arrived - the third option reverses the order of events, and the climate is never blamed.", anchor: { p: 4, quote: "disappeared completely within a hundred years of sailors arriving" } },
+        { n: 36, type: "short", q: "Approximately how many species of bird have lost the power of flight?", a: ["sixty"], trap: "Paragraph A opens with 'Around sixty species'. Other numbers in the passage (2.7, 70, 1.4) describe the ostrich, not species counts.", anchor: { p: 0, quote: "Around sixty species of bird have lost the power of flight" } },
+        { n: 37, type: "short", q: "How tall can an ostrich grow, in metres?", a: ["2.7"], trap: "The ostrich stands 'up to 2.7 metres tall'. Do not pick 70 - that is its running speed in kilometres an hour.", anchor: { p: 1, quote: "standing up to 2.7 metres tall" } },
+        { n: 38, type: "short", q: "What have a penguin's wings become?", a: ["flippers"], trap: "Paragraph C: 'Their wings have become stiff flippers'. The one-word answer is 'flippers' - copy it exactly from the text.", anchor: { p: 2, quote: "Their wings have become stiff flippers" } },
+        { n: 39, type: "short", q: "Name one hunting animal that humans brought to the birds' islands.", a: ["dogs", "cats", "rats"], trap: "Three are listed - dogs, cats and rats - and any one of them is correct. They are the introduced hunters that wiped out many species.", anchor: { p: 4, quote: "humans brought dogs, cats and rats" } },
+        { n: 40, type: "short", q: "On some islands, what have conservation workers removed completely?", a: ["predators", "introduced predators"], trap: "Paragraph F says 'introduced predators have been removed completely'. The question copies the ending of the sentence - the answer is the phrase just before it.", anchor: { p: 5, quote: "introduced predators have been removed completely" } }
+      ]
+    }
+  ]
+};
+
+const READING_IDP_19 = {
+  id: "reading-idp-19",
+  title: "Reading Test 19",
+  passages: [
+    {
+      no: 1,
+      range: [1, 13],
+      title: "A History of the Clock Tower",
+      paras: [
+        { tag: "A", text: "For most of human history, people told the time by the sun, by church bells and by the rhythm of work. Mechanical clocks were rare, fragile machines found only in monasteries and royal courts. When towns began to grow in the fourteenth century, merchants and workers needed a shared public time, and the clock tower was born." },
+        { tag: "B", text: "The earliest town clocks had no faces at all. They simply struck a bell every hour, so that people working in fields or markets could count the strokes. Only later did makers add a single hand and a painted dial. The word clock itself comes from the Latin word for bell, a reminder that hearing the time came before seeing it." },
+        { tag: "C", text: "Building a clock tower was a matter of civic pride. Towns competed to raise the tallest and most beautiful towers, and wealthy guilds often paid for the work. The famous tower in Prague, completed in 1410, added moving figures and a calendar dial, and crowds still gather to watch its hourly show today." },
+        { tag: "D", text: "Early tower clocks were wildly inaccurate. Some lost or gained as much as fifteen minutes a day, and a town clock keeper had to reset the clock by the sun at noon. The invention of the pendulum in 1656 changed everything: pendulum clocks kept time to within a few seconds a day, and towers across Europe were rebuilt to fit the new mechanism." },
+        { tag: "E", text: "In the nineteenth century, clock towers took on a new job. Railway stations needed exact time so that trains could run to a timetable, and the great station towers became symbols of the railway age. In London, the tower completed in 1859, whose bell is nicknamed Big Ben, set the time for the whole city, and workers set their watches by it." },
+        { tag: "F", text: "Today, almost everyone carries the exact time on a phone, yet clock towers have not disappeared. Restored towers draw tourists, and many towns still ring their bells at noon. The towers have become monuments to the age when a whole community lived by a single clock, and to the craftsmen who kept it turning." }
+      ],
+      headings: [
+        "i. A competition between towns",
+        "ii. Time you could hear, not see",
+        "iii. Clocks that only monks could use",
+        "iv. The most accurate clock in the world",
+        "v. A new mechanism brings accuracy",
+        "vi. Why growing towns needed public time",
+        "vii. Symbols of the railway age",
+        "viii. Towers survive in the age of the phone",
+        "ix. The clock keeper's daily wage"
+      ],
+      groups: [
+        { range: [1, 6], type: "headings", instr: "Choose the correct heading for each paragraph from the list of headings." },
+        { range: [7, 10], type: "tfng", instr: "Do the following statements agree with the information given in the text? Write TRUE, FALSE or NOT GIVEN." },
+        { range: [11, 13], type: "text", instr: "Complete the summary below. Choose ONE WORD from the text for each answer." }
+      ],
+      questions: [
+        { n: 1, type: "headings", q: "Paragraph A", a: 5, trap: "Paragraph A explains WHY towns needed a shared public time as they grew - heading vi. Heading iii mentions monks, but monasteries appear only as places where early clocks were found, not as the main idea.", anchor: { p: 0 } },
+        { n: 2, type: "headings", q: "Paragraph B", a: 1, trap: "The first town clocks had no faces - people HEARD the time from a bell instead of seeing it. That is heading ii, time you could hear, not see.", anchor: { p: 1 } },
+        { n: 3, type: "headings", q: "Paragraph C", a: 0, trap: "Towns competed to build the tallest and most beautiful towers - a competition between towns (i). The Prague tower is just one example inside the paragraph, not its main idea.", anchor: { p: 2 } },
+        { n: 4, type: "headings", q: "Paragraph D", a: 4, trap: "The pendulum is the new mechanism that brought accuracy (v). Heading iv claims a 'most accurate clock in the world', which the text never says about any single clock.", anchor: { p: 3 } },
+        { n: 5, type: "headings", q: "Paragraph E", a: 6, trap: "Station towers became symbols of the railway age (vii). Big Ben is mentioned, but only as an example of a station-age tower setting the time for a city.", anchor: { p: 4 } },
+        { n: 6, type: "headings", q: "Paragraph F", a: 7, trap: "Phones carry the time now, yet the towers survive as monuments and tourist sights - heading viii. Nothing in the paragraph says towers disappeared.", anchor: { p: 5 } },
+        { n: 7, type: "tfng", q: "The earliest town clocks showed the time on a dial.", a: "FALSE", trap: "The text says the earliest town clocks had no faces at all - dials were added only later. The statement describes the later clocks, not the earliest ones.", anchor: { p: 1, quote: "The earliest town clocks had no faces at all" } },
+        { n: 8, type: "tfng", q: "Wealthy guilds sometimes paid for clock towers to be built.", a: "TRUE", trap: "Stated directly in paragraph C. Check who paid: the guilds paid, while the towns competed - do not swap the two roles.", anchor: { p: 2, quote: "wealthy guilds often paid for the work" } },
+        { n: 9, type: "tfng", q: "Pendulum clocks were accurate to within a few seconds a day.", a: "TRUE", trap: "Stated directly in paragraph D. The fifteen minutes a day figure belongs to the OLD clocks, not the pendulum ones.", anchor: { p: 3, quote: "pendulum clocks kept time to within a few seconds a day" } },
+        { n: 10, type: "tfng", q: "The Prague clock tower was the tallest in Europe.", a: "NOT GIVEN", trap: "Prague's tower is called famous and has moving figures, but its height is never compared with other towers. Towns competed for height in general - that does not make Prague the tallest.", anchor: { p: 2 } },
+        { n: 11, type: "text", q: "Summary: The word clock comes from the Latin word for ______.", a: ["bell"], trap: "Paragraph B gives the origin directly. The summary copies the sentence pattern of the text, so the missing word is 'bell'.", anchor: { p: 1, quote: "comes from the Latin word for bell" } },
+        { n: 12, type: "text", q: "Before the pendulum, a clock keeper reset the town clock by the ______ at noon.", a: ["sun"], trap: "The keeper used the sun at noon to correct the clock. 'Noon' is already in the summary - the missing word is what he reset it BY.", anchor: { p: 3, quote: "reset the clock by the sun at noon" } },
+        { n: 13, type: "text", q: "In London, workers set their ______ by the tower completed in 1859.", a: ["watches"], trap: "Paragraph E ends with workers setting their watches by the tower. The bell's nickname, Big Ben, is the distractor - it is not something workers set.", anchor: { p: 4, quote: "workers set their watches by it" } }
+      ]
+    },
+    {
+      no: 2,
+      range: [14, 26],
+      title: "How Caves Form",
+      paras: [
+        { tag: "A", text: "A cave begins with rain. As rainwater falls through the air and soaks into the soil, it picks up carbon dioxide and becomes a weak acid. When this water reaches limestone, a rock made mostly of calcium carbonate, it slowly dissolves the rock along cracks and joints. Given enough time - often hundreds of thousands of years - the cracks widen into passages and chambers." },
+        { tag: "B", text: "Not all caves form in this way. Along rocky coasts, the sea itself carves caves: waves drive air and water into cracks in the cliff with enormous force, splitting the rock apart a little more with every storm. Lava can also make caves, when the surface of a lava flow hardens while hot liquid rock continues to run beneath it, leaving a hollow tube when the flow finally drains away." },
+        { tag: "C", text: "Once a cave passage is drained of water, decoration begins. Water dripping from the ceiling leaves behind tiny amounts of the mineral calcite. Drop by drop, over thousands of years, these deposits grow downward into icicle-shaped stalactites. Where the drips land, matching deposits called stalagmites grow upward from the floor. A stalactite and a stalagmite may eventually meet and join into a single column." },
+        { tag: "D", text: "Caves are not empty. Bats roost in many caves, and their droppings feed whole communities of insects and fungi that never see daylight. Some cave animals, such as the blind fish found in Mexico, have lost their eyes entirely over generations, because eyes are useless in total darkness. Scientists study these creatures to understand how life adapts to extreme conditions." },
+        { tag: "E", text: "For people, caves have always had two faces. Prehistoric communities sheltered in cave mouths and painted on their walls, leaving some of the oldest art on Earth. Modern cavers, meanwhile, explore caves for sport and science, mapping passages that in the longest systems stretch for hundreds of kilometres. Both groups, ancient and modern, are drawn by the same thing: a world hidden under our feet." }
+      ],
+      groups: [
+        { range: [14, 18], type: "matchinginfo", instr: "Which paragraph contains the following information? Choose the correct letter, A-E." },
+        { range: [19, 22], type: "mcq", instr: "Choose the correct answer." },
+        { range: [23, 26], type: "ynng", instr: "Do the following statements agree with the views of the writer? Write YES, NO or NOT GIVEN." }
+      ],
+      questions: [
+        { n: 14, type: "matchinginfo", q: "a gas that rainwater absorbs", a: "A", trap: "Carbon dioxide is picked up by rainwater in paragraph A. Gases are not named in any other paragraph.", anchor: { p: 0, quote: "it picks up carbon dioxide" } },
+        { n: 15, type: "matchinginfo", q: "caves created by the action of the sea", a: "B", trap: "Paragraph B says the sea itself carves caves along rocky coasts. Water appears in A and C too, but only B is about the sea making caves.", anchor: { p: 1, quote: "the sea itself carves caves" } },
+        { n: 16, type: "matchinginfo", q: "deposits that grow down from the ceiling", a: "C", trap: "Stalactites grow downward in paragraph C. Stalagmites in the same paragraph grow UP from the floor - direction is the key detail.", anchor: { p: 2, quote: "these deposits grow downward into icicle-shaped stalactites" } },
+        { n: 17, type: "matchinginfo", q: "an animal that has lost its sight", a: "D", trap: "The blind fish of Mexico is in paragraph D. Bats appear in the same paragraph, but the text never says bats are blind - that is outside knowledge, not the text.", anchor: { p: 3, quote: "the blind fish found in Mexico" } },
+        { n: 18, type: "matchinginfo", q: "some of the oldest art on Earth", a: "E", trap: "Prehistoric wall paintings are described in the final paragraph. Art is mentioned nowhere else in the passage.", anchor: { p: 4, quote: "leaving some of the oldest art on Earth" } },
+        { n: 19, type: "mcq", q: "Limestone dissolves because rainwater", opts: ["contains a weak acid.", "is warmer than the rock.", "moves very quickly through it."], a: 0, trap: "The rainwater becomes a weak acid after picking up carbon dioxide, and the acid dissolves the rock. Temperature and speed are never given as reasons.", anchor: { p: 0, quote: "it picks up carbon dioxide and becomes a weak acid" } },
+        { n: 20, type: "mcq", q: "Sea caves are formed by", opts: ["underground rivers flowing to the coast.", "waves forcing air and water into cracks.", "hardened lava flows near the shore."], a: 1, trap: "Waves drive air and water into cliff cracks with enormous force. Lava tubes are a different cave type in the same paragraph - a real detail used as a distractor.", anchor: { p: 1, quote: "waves drive air and water into cracks in the cliff" } },
+        { n: 21, type: "mcq", q: "A column is formed when", opts: ["a stalactite falls to the floor.", "a stalactite and a stalagmite meet and join.", "water stops dripping from the ceiling."], a: 1, trap: "The two deposits grow towards each other and join into a single column. Nothing falls, and the dripping continues while they grow.", anchor: { p: 2, quote: "may eventually meet and join into a single column" } },
+        { n: 22, type: "mcq", q: "Why have some cave fish lost their eyes?", opts: ["Their eyes were damaged by bat droppings.", "The cave water is too cold for eyes.", "Eyes serve no purpose in complete darkness."], a: 2, trap: "The text gives one reason: eyes are useless in total darkness. Bat droppings feed insects in the same paragraph, but they do not damage the fish - the details are mixed to trap you.", anchor: { p: 3, quote: "because eyes are useless in total darkness" } },
+        { n: 23, type: "ynng", q: "Caves can form in less than a hundred years.", a: "NO", trap: "The writer says the process takes 'often hundreds of thousands of years'. A claim of under a hundred years contradicts the timescale the writer gives.", anchor: { p: 0, quote: "often hundreds of thousands of years" } },
+        { n: 24, type: "ynng", q: "Cave animals are of interest to scientists.", a: "YES", trap: "Paragraph D says scientists study these creatures to understand adaptation - the writer clearly presents them as scientifically interesting.", anchor: { p: 3, quote: "Scientists study these creatures" } },
+        { n: 25, type: "ynng", q: "All caves are decorated with stalactites and stalagmites.", a: "NOT GIVEN", trap: "Decoration begins only once a passage is drained of water, and sea and lava caves are described without any decoration. But the writer never states whether ALL caves have these deposits - so it is not given, not disproved.", anchor: { p: 2 } },
+        { n: 26, type: "ynng", q: "Modern cave exploration is mainly done for scientific reasons.", a: "NO", trap: "The writer says cavers explore 'for sport and science' - two equal reasons. Calling science the MAIN reason contradicts that balance, just as picking one cause from a list does.", anchor: { p: 4, quote: "explore caves for sport and science" } }
+      ]
+    },
+    {
+      no: 3,
+      range: [27, 40],
+      title: "The World of Podcasts",
+      paras: [
+        { tag: "A", text: "A podcast is simply an audio programme that listeners download or stream from the internet and hear when they choose. The word itself was coined in 2004, combining 'iPod', the popular music player of the time, with 'broadcast'. In the early years, podcasting was a hobbyist's world: most shows were recorded in bedrooms and spare rooms, on cheap microphones, by people with something to say and no radio station willing to say it." },
+        { tag: "B", text: "The smartphone changed everything. Once phones could play audio easily, podcasts moved into cars, gyms and kitchens. By the mid-2010s, large media companies had noticed the audiences, and money poured in. Professional studios replaced bedroom recordings for the biggest shows, star presenters signed contracts worth millions, and some podcasts were adapted into television series." },
+        { tag: "C", text: "What makes podcasts different from radio is choice and intimacy. A radio station broadcasts one programme to everyone; a podcast listener builds a personal menu from thousands of narrow topics, from medieval history to beekeeping. Presenters speak into a microphone as if talking to one person, and listeners, often wearing headphones, describe the experience as a voice inside their head. This closeness builds unusual loyalty: successful shows keep their audiences for years." },
+        { tag: "D", text: "Podcasts have also become a serious teaching tool. Medical students revise with cardiology podcasts on the bus; language learners listen to slow, clear episodes made for them; and some universities now record lectures as podcasts so that students can replay difficult sections. Research suggests that listening alone is less effective than reading for dense material, but podcasts win on convenience: they turn dead time, such as commuting, into study time." },
+        { tag: "E", text: "Making money from podcasts remains difficult for most creators. Advertising pays only when audiences are large, so smaller shows rely on listener donations, subscriptions or merchandise. A few top shows earn more from selling T-shirts and live event tickets than from advertising. Industry analysts estimate that fewer than one in ten podcasts earns enough to pay its maker a full-time wage." },
+        { tag: "F", text: "The future of podcasting is likely to be more international and more interactive. Listening is growing fastest in countries such as Spain and Brazil, and new apps let listeners send voice messages and questions directly to presenters. Some producers are experimenting with short episodes of five minutes, designed for smart speakers. Whatever form it takes, the basic idea seems secure: one voice, speaking directly to one listener, at the moment that listener chooses." }
+      ],
+      groups: [
+        { range: [27, 30], type: "text", instr: "Complete the sentences below. Choose NO MORE THAN TWO WORDS from the text for each answer." },
+        { range: [31, 35], type: "mcq", instr: "Choose the correct answer." },
+        { range: [36, 40], type: "short", instr: "Answer the questions below. Choose NO MORE THAN THREE WORDS AND/OR A NUMBER from the text for each answer." }
+      ],
+      questions: [
+        { n: 27, type: "text", q: "Early podcasts were usually recorded in bedrooms and ______.", a: ["spare rooms"], trap: "Paragraph A pairs the two places: 'bedrooms and spare rooms'. The sentence already gives the first - the second is the answer, copied exactly.", anchor: { p: 0, quote: "recorded in bedrooms and spare rooms" } },
+        { n: 28, type: "text", q: "By the mid-2010s, some successful podcasts were adapted into ______.", a: ["television series"], trap: "Paragraph B lists three signs of big money: studios, contracts and adaptation into television series. Only the last one completes this sentence.", anchor: { p: 1, quote: "some podcasts were adapted into television series" } },
+        { n: 29, type: "text", q: "Podcast listeners often wear ______, which makes the experience feel close and personal.", a: ["headphones"], trap: "The closeness comes from listeners 'often wearing headphones' in paragraph C. The microphone belongs to the presenter, not the listener - do not swap the two roles.", anchor: { p: 2, quote: "often wearing headphones" } },
+        { n: 30, type: "text", q: "Podcasts turn commuting and other dead time into ______.", a: ["study time"], trap: "Paragraph D ends the idea directly: dead time becomes study time. 'Dead time' itself is already in the sentence, so it cannot be the missing phrase.", anchor: { p: 3, quote: "into study time" } },
+        { n: 31, type: "mcq", q: "The word 'podcast' combines words referring to", opts: ["a music player and broadcasting.", "a phone and a radio station.", "a computer and a recording studio."], a: 0, trap: "The word joins 'iPod', a music player, with 'broadcast'. Phones and radio stations appear later in the passage, but they are not part of the word's origin.", anchor: { p: 0, quote: "combining 'iPod', the popular music player of the time, with 'broadcast'" } },
+        { n: 32, type: "mcq", q: "According to the writer, podcasts differ from radio mainly because listeners", opts: ["can listen at any time of day.", "can choose from many specialised topics.", "do not need any equipment."], a: 1, trap: "The difference the writer names is choice: a personal menu from thousands of narrow topics, against one programme for everyone. Listening at any time is true of podcasts, but it is not the contrast this paragraph makes.", anchor: { p: 2, quote: "builds a personal menu from thousands of narrow topics" } },
+        { n: 33, type: "mcq", q: "The writer says that for learning dense material, listening", opts: ["is better than reading.", "is less effective than reading.", "is exactly as effective as reading."], a: 1, trap: "Research suggests listening alone is LESS effective than reading for dense material - podcasts win on convenience instead. The first option reverses the finding.", anchor: { p: 3, quote: "listening alone is less effective than reading for dense material" } },
+        { n: 34, type: "mcq", q: "Most podcast creators earn their money mainly from", opts: ["advertising.", "listener donations, subscriptions and merchandise.", "selling television rights."], a: 1, trap: "Advertising pays only when audiences are large, so the smaller shows that make up most podcasts rely on donations, subscriptions or merchandise. Television adaptation is mentioned for a few big shows only.", anchor: { p: 4, quote: "smaller shows rely on listener donations, subscriptions or merchandise" } },
+        { n: 35, type: "mcq", q: "Podcast listening is growing fastest in", opts: ["the United States and Britain.", "Spain and Brazil.", "India and China."], a: 1, trap: "The final paragraph names Spain and Brazil as the fastest-growing countries. The other pairs are plausible for an English-language medium, but they are not in the text.", anchor: { p: 5, quote: "growing fastest in countries such as Spain and Brazil" } },
+        { n: 36, type: "short", q: "In what year was the word 'podcast' first used?", a: ["2004"], trap: "Paragraph A says the word was coined in 2004. The mid-2010s date in paragraph B is when big money arrived - a different event.", anchor: { p: 0, quote: "The word itself was coined in 2004" } },
+        { n: 37, type: "short", q: "What do some universities record as podcasts for their students?", a: ["lectures"], trap: "Universities record lectures as podcasts so students can replay difficult sections. Cardiology podcasts belong to medical students revising, not to universities.", anchor: { p: 3, quote: "record lectures as podcasts" } },
+        { n: 38, type: "short", q: "Apart from T-shirts, what do some top shows sell to earn money?", a: ["live event tickets", "tickets"], trap: "Paragraph E pairs the two products: 'selling T-shirts and live event tickets'. Merchandise in general is mentioned earlier, but the question asks what top shows SELL alongside T-shirts.", anchor: { p: 4, quote: "selling T-shirts and live event tickets" } },
+        { n: 39, type: "short", q: "How long are the short experimental episodes mentioned in the text?", a: ["five minutes"], trap: "Producers are experimenting with 'short episodes of five minutes'. No other episode length is given anywhere in the passage.", anchor: { p: 5, quote: "short episodes of five minutes" } },
+        { n: 40, type: "short", q: "What can listeners send to presenters through new apps? Give one answer: voice messages or ______.", a: ["questions"], trap: "The apps let listeners send 'voice messages and questions' directly to presenters. The first item is given in the question - the second is the answer.", anchor: { p: 5, quote: "send voice messages and questions directly to presenters" } }
+      ]
+    }
+  ]
+};
+
+const READING_IDP_20 = {
+  id: "reading-idp-20",
+  title: "Reading Test 20",
+  passages: [
+    {
+      no: 1,
+      range: [1, 13],
+      title: "The Invention of the Microscope",
+      paras: [
+        { tag: "A", text: "For centuries, the smallest things in nature were hidden from human eyes. Insects, grains of sand and drops of water all looked simple and smooth, and nobody suspected the crowded world that lay inside them. The instrument that finally revealed that world was not planned by any great scientist; it grew out of the ordinary trade of making spectacles." },
+        { tag: "B", text: "In the Dutch town of Middelburg, spectacle makers had spent years grinding glass into lenses. Around 1590, Hans Janssen and his son Zacharias began placing two lenses inside a tube, one at each end. Looking through the tube, they found that small objects appeared far larger than through a single lens." },
+        { tag: "C", text: "News of the new instrument travelled slowly. In 1609, the Italian scientist Galileo Galilei heard a description of the Dutch device and built his own version, which he pointed at insects and at the surface of the Moon. Galileo improved the design, but he treated the microscope mainly as a curiosity rather than a serious tool for research." },
+        { tag: "D", text: "The microscope's greatest early champion was a Dutch cloth merchant named Antonie van Leeuwenhoek. Working alone in Delft, he made tiny single lenses of remarkable quality, some magnifying objects more than 200 times. With them he examined water, blood and the scrapings from his own teeth, and in 1674 he became the first person to describe bacteria." },
+        { tag: "E", text: "Many educated people refused to believe Leeuwenhoek's reports of tiny living creatures. The Royal Society in London repeated his experiments and confirmed his findings in 1677, but some critics still argued that the creatures were dirt on the lens. Only when other makers built similar instruments did the doubters finally accept that the tiny world was real." },
+        { tag: "F", text: "By the nineteenth century, better glass and clever engineering had turned the microscope into a standard tool of science. Doctors used it to study disease, and factories used it to check the quality of cloth and metal. What began as a spectacle maker's experiment had quietly become one of the most important instruments in history." }
+      ],
+      headings: [
+        "i. A merchant who saw further than the scientists",
+        "ii. Why the microscope was invented to study insects",
+        "iii. A hidden world nobody knew about",
+        "iv. Proof demanded before belief",
+        "v. Two lenses in a tube",
+        "vi. An Italian improves the design but loses interest",
+        "vii. The microscope becomes an everyday tool of science",
+        "viii. Leeuwenhoek sells his lenses to the Royal Society",
+        "ix. The first microscope factory in Middelburg"
+      ],
+      groups: [
+        { range: [1, 6], type: "headings", instr: "Choose the correct heading for each paragraph from the list of headings." },
+        { range: [7, 10], type: "tfng", instr: "Do the following statements agree with the information given in the text? Write TRUE, FALSE or NOT GIVEN." },
+        { range: [11, 13], type: "text", instr: "Complete the summary below. Choose ONE WORD AND/OR A NUMBER from the text for each answer." }
+      ],
+      questions: [
+        { n: 1, type: "headings", q: "Paragraph A", a: 2, trap: "Paragraph A is about a hidden world inside ordinary things that nobody suspected - heading iii. Heading ii is a distractor: insects are mentioned, but nobody invented the microscope in order to study them.", anchor: { p: 0, quote: "nobody suspected the crowded world that lay inside them" } },
+        { n: 2, type: "headings", q: "Paragraph B", a: 4, trap: "The key event is two lenses placed in one tube - heading v. Heading ix mentions a factory in Middelburg, but no factory is described; the makers were individual craftsmen.", anchor: { p: 1, quote: "began placing two lenses inside a tube" } },
+        { n: 3, type: "headings", q: "Paragraph C", a: 5, trap: "Galileo improved the design but treated the microscope as a curiosity, not a research tool - heading vi covers both halves. Heading ii tempts because he pointed it at insects, but that was not why it was invented.", anchor: { p: 2, quote: "he treated the microscope mainly as a curiosity" } },
+        { n: 4, type: "headings", q: "Paragraph D", a: 0, trap: "Leeuwenhoek was a cloth merchant, not a scientist, yet he saw bacteria before anyone else - heading i. Heading viii is false: he never sold lenses to the Royal Society.", anchor: { p: 3, quote: "a Dutch cloth merchant named Antonie van Leeuwenhoek" } },
+        { n: 5, type: "headings", q: "Paragraph E", a: 3, trap: "People demanded repeated experiments and confirmation before they believed him - heading iv. The Royal Society appears here, but it tested his work rather than buying his lenses.", anchor: { p: 4, quote: "The Royal Society in London repeated his experiments" } },
+        { n: 6, type: "headings", q: "Paragraph F", a: 6, trap: "By the nineteenth century the microscope was a standard tool for doctors and factories - heading vii. No other heading mentions everyday scientific use.", anchor: { p: 5, quote: "turned the microscope into a standard tool of science" } },
+        { n: 7, type: "tfng", q: "The first microscope with two lenses was made by a famous scientist.", a: "FALSE", trap: "Paragraph B names Hans Janssen and his son Zacharias, who were spectacle makers. Paragraph A also stresses that the instrument was not planned by any great scientist.", anchor: { p: 1, quote: "Hans Janssen and his son Zacharias began placing two lenses inside a tube" } },
+        { n: 8, type: "tfng", q: "Galileo used his microscope to look at the Moon.", a: "TRUE", trap: "Stated directly in paragraph C. Check the object carefully: he pointed it at insects and at the surface of the Moon.", anchor: { p: 2, quote: "which he pointed at insects and at the surface of the Moon" } },
+        { n: 9, type: "tfng", q: "Leeuwenhoek's lenses could make objects look more than 200 times bigger.", a: "TRUE", trap: "Paragraph D says some of his lenses magnified objects more than 200 times. The number belongs to magnification, not to the number of lenses he made.", anchor: { p: 3, quote: "some magnifying objects more than 200 times" } },
+        { n: 10, type: "tfng", q: "Leeuwenhoek was a member of the Royal Society.", a: "NOT GIVEN", trap: "The Royal Society repeated his experiments and confirmed his findings, but the text never says he was a member of it. Contact with a group is not membership.", anchor: { p: 4 } },
+        { n: 11, type: "text", q: "Summary: Antonie van Leeuwenhoek earned his living as a ______ merchant in Delft.", a: ["cloth"], trap: "Paragraph D calls him a Dutch cloth merchant. Cloth also appears in paragraph F, but there it is something factories checked, not his trade.", anchor: { p: 3, quote: "a Dutch cloth merchant named Antonie van Leeuwenhoek" } },
+        { n: 12, type: "text", q: "In 1674, Leeuwenhoek became the first person to describe ______.", a: ["bacteria"], trap: "The sentence in paragraph D ends with the word bacteria. Water, blood and teeth scrapings are what he examined - bacteria are what he described.", anchor: { p: 3, quote: "he became the first person to describe bacteria" } },
+        { n: 13, type: "text", q: "The Royal Society repeated his experiments and confirmed his findings in ______.", a: ["1677"], trap: "Three dates appear in the story: 1674 for bacteria and 1677 for the confirmation. The summary asks about the confirmation, so 1677 is the answer.", anchor: { p: 4, quote: "confirmed his findings in 1677" } }
+      ]
+    },
+    {
+      no: 2,
+      range: [14, 26],
+      title: "How Fish Sleep",
+      paras: [
+        { tag: "A", text: "Anyone who has watched a tank of fish late at night will have noticed that the fish never close their eyes. Most fish have no eyelids, so their eyes stay open around the clock. For a long time, this simple fact led people to assume that fish never sleep at all, and that they swim and feed without rest throughout their lives." },
+        { tag: "B", text: "Careful observation tells a different story. At night, many fish become still and rest on the bottom or hover in one place, reacting slowly when a light is switched on. Their breathing slows, and their brains show the reduced activity that scientists recognise as sleep. They are not unconscious, but they are far less aware of danger than during the day." },
+        { tag: "C", text: "Some species prepare a special place to rest. The parrotfish covers itself each night in a transparent envelope of mucus, which hides its smell from hungry predators. Certain wrasses bury themselves in sand, while some sharks must keep swimming even while asleep, because they need water to flow over their gills in order to breathe." },
+        { tag: "D", text: "Scientists have used zebrafish to study how sleep is controlled, because these small fish share many sleep genes with humans. In one experiment, zebrafish that were kept awake became much slower to learn a simple task the next day. The research suggests that sleep helps fish, like other animals, to fix the day's experiences in their memory." },
+        { tag: "E", text: "Not everyone agrees that fish truly sleep. Critics argue that a resting fish may simply be saving energy, and that its stillness is not the same as the deep sleep of a mammal. Supporters reply that by every measure scientists can apply, from brain activity to behaviour after disturbed rest, fish meet the definition of sleep as well as any bird does." }
+      ],
+      groups: [
+        { range: [14, 18], type: "matchinginfo", instr: "Which paragraph contains the following information? Choose the correct letter, A-E." },
+        { range: [19, 22], type: "mcq", instr: "Choose the correct answer." },
+        { range: [23, 26], type: "ynng", instr: "Do the following statements agree with the views of the writer? Write YES, NO or NOT GIVEN." }
+      ],
+      questions: [
+        { n: 14, type: "matchinginfo", q: "a reason why people once believed fish stayed awake", a: "A", trap: "Paragraph A explains that fish have no eyelids, so people assumed they never sleep. Other paragraphs describe sleep itself, not the old mistaken belief.", anchor: { p: 0, quote: "Most fish have no eyelids" } },
+        { n: 15, type: "matchinginfo", q: "a covering that hides a fish from its enemies at night", a: "C", trap: "Only paragraph C describes the parrotfish and its envelope of mucus, which hides its smell from predators. Sand is mentioned in the same paragraph, but it is a burial place, not a covering that hides smell.", anchor: { p: 2, quote: "covers itself each night in a transparent envelope of mucus" } },
+        { n: 16, type: "matchinginfo", q: "an experiment showing that tired fish learn more slowly", a: "D", trap: "The zebrafish experiment is in paragraph D. Experiments are not described anywhere else, but genes are also in D - match the learning detail, not just the species.", anchor: { p: 3, quote: "zebrafish that were kept awake became much slower to learn" } },
+        { n: 17, type: "matchinginfo", q: "evidence from the brain that a resting fish is asleep", a: "B", trap: "Paragraph B mentions brains showing the reduced activity recognised as sleep. Paragraph E also mentions brain activity, but only as one of the measures supporters list, not as the observed evidence.", anchor: { p: 1, quote: "their brains show the reduced activity that scientists recognise as sleep" } },
+        { n: 18, type: "matchinginfo", q: "an argument against the idea that fish sleep", a: "E", trap: "The critics and their saving-energy argument are in paragraph E. Paragraph A holds an old belief too, but it is presented as a past assumption, not a current argument against the idea.", anchor: { p: 4, quote: "Critics argue that a resting fish may simply be saving energy" } },
+        { n: 19, type: "mcq", q: "According to paragraph B, fish that are asleep", opts: ["stop breathing completely.", "react more slowly than usual.", "close their eyes while they rest."], a: 1, trap: "Their breathing slows but does not stop, and paragraph A already told us fish cannot close their eyes. The correct detail is the slow reaction to light.", anchor: { p: 1, quote: "reacting slowly when a light is switched on" } },
+        { n: 20, type: "mcq", q: "Some sharks continue swimming while asleep because they", opts: ["need to avoid sinking to the bottom.", "are escaping from hungry predators.", "must keep water moving over their gills."], a: 2, trap: "Predators belong to the parrotfish sentence in the same paragraph. The sharks swim so that water flows over their gills and they can breathe.", anchor: { p: 2, quote: "because they need water to flow over their gills in order to breathe" } },
+        { n: 21, type: "mcq", q: "Zebrafish are useful in sleep research because they", opts: ["have sleep genes similar to those of humans.", "are able to stay awake for very long periods.", "sleep more deeply than most other fish."], a: 0, trap: "Staying awake was something done to the zebrafish in the experiment, not a natural ability that makes them useful. The stated reason is the shared sleep genes.", anchor: { p: 3, quote: "because these small fish share many sleep genes with humans" } },
+        { n: 22, type: "mcq", q: "The writer concludes that fish", opts: ["sleep in exactly the same way as mammals.", "probably sleep, judged by scientific measures.", "rest only in order to save energy."], a: 1, trap: "Saving energy is the critics' view, and the critics themselves say fish stillness is NOT the same as mammal sleep. The writer sides with the supporters and their scientific measures.", anchor: { p: 4, quote: "fish meet the definition of sleep as well as any bird does" } },
+        { n: 23, type: "ynng", q: "It is easy to tell when a fish in a home tank is asleep.", a: "NOT GIVEN", trap: "A home tank is mentioned in paragraph A, but only to point out that the fish never close their eyes. The writer never says whether sleep is easy or hard to recognise there.", anchor: { p: 0 } },
+        { n: 24, type: "ynng", q: "A sleeping fish is in more danger than a fish that is awake.", a: "YES", trap: "Paragraph B says sleeping fish are far less aware of danger than during the day, which means they are more at risk. The writer reports this as part of the evidence, so the view is YES.", anchor: { p: 1, quote: "they are far less aware of danger than during the day" } },
+        { n: 25, type: "ynng", q: "Sharks rest in the same way as other fish.", a: "NO", trap: "Paragraph C says some sharks must keep swimming even while asleep, unlike fish that rest on the bottom. That directly contradicts the idea that they rest in the same way.", anchor: { p: 2, quote: "some sharks must keep swimming even while asleep" } },
+        { n: 26, type: "ynng", q: "Sleep helps fish to remember what they have experienced.", a: "YES", trap: "Paragraph D says sleep helps fish fix the day's experiences in their memory, and the writer presents the zebrafish research in support of this. That is a YES, not just a neutral report.", anchor: { p: 3, quote: "sleep helps fish, like other animals, to fix the day's experiences in their memory" } }
+      ]
+    },
+    {
+      no: 3,
+      range: [27, 40],
+      title: "Working as a Translator",
+      paras: [
+        { tag: "A", text: "Translation looks simple from the outside: read a sentence in one language, write it in another. In practice, professional translators say the writing is the smallest part of the job. A legal translator in London, for example, may spend the morning checking the exact meaning of a single term in old court records before typing anything at all." },
+        { tag: "B", text: "Most translators work from home as freelancers, and about 60 percent of them translate into their mother tongue only, because writing naturally in a second language is extremely difficult. Agencies test new translators with a sample of around 500 words before offering them paid work. A beginner may earn very little at first, but experienced specialists in law or medicine can charge high rates." },
+        { tag: "C", text: "Deadlines shape the working day. A translator handling news stories may have only two hours to finish a text, while a book translator might spend eighteen months on a single novel. Whatever the deadline, the process is similar: read the whole text first, translate a rough draft, then revise it at least twice, checking names, numbers and tone each time." },
+        { tag: "D", text: "Technology has changed the job without ending it. Translation software now produces a first draft of simple texts in seconds, and many translators earn their living by editing machine output rather than starting from a blank page. However, software still fails with jokes, poetry and advertising slogans, where the meaning hides between the words rather than inside them." },
+        { tag: "E", text: "The hardest texts are often the shortest. A three-word slogan can take a whole day, because it must sound natural, fit the space on the packet and avoid offending anyone in the new culture. Translators of films face a similar problem: subtitles allow only about 42 characters per line, so long speeches must be cut without losing their point." },
+        { tag: "F", text: "Despite the software, demand for human translators keeps growing. International trade, tourism and the internet create more text every year than machines can handle well, and courts and hospitals still insist on human translators for important documents. For people who love language, the profession offers varied work, flexible hours and the quiet satisfaction of building bridges between cultures." }
+      ],
+      groups: [
+        { range: [27, 30], type: "text", instr: "Complete the sentences below. Choose ONE WORD AND/OR A NUMBER from the text for each answer." },
+        { range: [31, 35], type: "mcq", instr: "Choose the correct answer." },
+        { range: [36, 40], type: "short", instr: "Answer the questions below. Choose ONE WORD AND/OR A NUMBER from the text for each answer." }
+      ],
+      questions: [
+        { n: 27, type: "text", q: "Before typing anything, a legal translator may check the meaning of a term in old ______ records.", a: ["court"], trap: "Paragraph A says old court records. Law appears in paragraph B as a specialism, but the records in A belong to courts.", anchor: { p: 0, quote: "checking the exact meaning of a single term in old court records" } },
+        { n: 28, type: "text", q: "About ______ percent of translators translate only into their mother tongue.", a: ["60"], trap: "The figure in paragraph B is 60 percent. The other number in the paragraph, 500, counts words in a test sample, not translators.", anchor: { p: 1, quote: "about 60 percent of them translate into their mother tongue only" } },
+        { n: 29, type: "text", q: "Agencies test new translators using a sample of around ______ words.", a: ["500"], trap: "Paragraph B gives around 500 words for the agency sample. Do not swap it with the 60 percent figure from the same paragraph.", anchor: { p: 1, quote: "a sample of around 500 words" } },
+        { n: 30, type: "text", q: "A book translator might spend ______ months translating one novel.", a: ["eighteen"], trap: "Paragraph C contrasts two hours for news with eighteen months for a novel. The question asks about the novel, so the answer is the written word eighteen, copied exactly as it appears.", anchor: { p: 2, quote: "might spend eighteen months on a single novel" } },
+        { n: 31, type: "mcq", q: "What does the writer say about the writing stage of translation?", opts: ["It is the largest part of the job.", "It is only a small part of the work.", "It is the hardest part of the job."], a: 1, trap: "The writer calls the writing the smallest part of the job. The hardest texts are discussed in paragraph E, but that is about short texts, not the writing stage in general.", anchor: { p: 0, quote: "the writing is the smallest part of the job" } },
+        { n: 32, type: "mcq", q: "Most translators work only into their mother tongue because", opts: ["agencies do not allow any other arrangement.", "writing naturally in a second language is very difficult.", "clients pay lower rates for other work."], a: 1, trap: "Rates are mentioned in the same paragraph, but for experienced specialists, not as the reason for the mother-tongue rule. The stated reason is the difficulty of writing naturally in a second language.", anchor: { p: 1, quote: "because writing naturally in a second language is extremely difficult" } },
+        { n: 33, type: "mcq", q: "Each time translators revise a draft, they check", opts: ["names, numbers and tone.", "the fee for the job.", "the biography of the author."], a: 0, trap: "All three correct items are listed together in paragraph C. Fees appear in paragraph B and authors are never discussed, so both distractors come from outside the revision sentence.", anchor: { p: 2, quote: "checking names, numbers and tone each time" } },
+        { n: 34, type: "mcq", q: "Translation software performs worst when the text contains", opts: ["simple factual information.", "jokes and advertising slogans.", "long technical documents."], a: 1, trap: "Software actually handles simple texts well, producing a draft in seconds. Its failures are jokes, poetry and advertising slogans, where meaning hides between the words.", anchor: { p: 3, quote: "software still fails with jokes, poetry and advertising slogans" } },
+        { n: 35, type: "mcq", q: "Courts and hospitals insist on human translators because", opts: ["their documents are important.", "machines are too expensive for them.", "software translates too slowly."], a: 0, trap: "Cost and speed are never given as reasons; paragraph D even says software works in seconds. Paragraph F links the demand for humans to the importance of the documents.", anchor: { p: 5, quote: "courts and hospitals still insist on human translators for important documents" } },
+        { n: 36, type: "short", q: "At least how many times does a translator revise a draft?", a: ["twice"], trap: "Paragraph C says revise it at least twice. Two also appears as the two hours for news stories, but that is a deadline, not a number of revisions.", anchor: { p: 2, quote: "then revise it at least twice" } },
+        { n: 37, type: "short", q: "What is the maximum number of characters in one line of subtitles?", a: ["42"], trap: "Paragraph E gives about 42 characters per line. Three is the number of words in the slogan example in the same paragraph - a planted distractor.", anchor: { p: 4, quote: "subtitles allow only about 42 characters per line" } },
+        { n: 38, type: "short", q: "How long can a three-word slogan take to translate?", a: ["a whole day", "whole day"], trap: "Paragraph E says a three-word slogan can take a whole day. Two hours and eighteen months belong to other jobs in paragraph C.", anchor: { p: 4, quote: "A three-word slogan can take a whole day" } },
+        { n: 39, type: "short", q: "What do many translators edit instead of starting from a blank page?", a: ["machine output"], trap: "Paragraph D says they earn their living by editing machine output. A first draft is what the software produces; machine output is the exact phrase for what the translators edit.", anchor: { p: 3, quote: "by editing machine output rather than starting from a blank page" } },
+        { n: 40, type: "short", q: "Between what do translators build bridges, according to the writer?", a: ["cultures"], trap: "The final sentence of paragraph F speaks of building bridges between cultures. Languages would be the obvious guess, but the text says cultures.", anchor: { p: 5, quote: "building bridges between cultures" } }
+      ]
+    }
+  ]
+};
+
+const READING_P20 = {
+  id: "reading-pers-20",
+  title: "Personalized Reading 20",
+  passages: [
+    {
+      no: 1,
+      range: [1, 13],
+      title: "The History of the Belt",
+      paras: [
+        { tag: "A", text: "Long before the belt became an item of fashion, it was a piece of equipment. Prehistoric hunters fastened strips of animal hide around their waists to carry stone tools and weapons, keeping both hands free for climbing and running. The earliest belts were worn for what they could hold, not for how they looked." },
+        { tag: "B", text: "In ancient Rome, the belt became a badge of rank. Soldiers wore wide leather belts covered with metal plates, which protected the stomach and showed the wearer's importance. The belt was so closely tied to a soldier's honour that to lose it in battle was considered a deep disgrace, almost as serious as losing a sword." },
+        { tag: "C", text: "During the Middle Ages, belts had a practical job that modern clothes have taken over. Ordinary garments had no pockets, so men and women hung their purses and keys from their belts, together with small knives and tools. Rich and poor alike depended on the belt every day to carry the things they needed." },
+        { tag: "D", text: "For centuries, most belts were simply tied in a knot or passed through a plain ring, and they often worked loose. This changed in the seventeenth century, when the frame buckle with a metal pin spread across Europe. The new buckle fastened quickly, held firmly, and could be adjusted hole by hole, making the belt far more reliable." },
+        { tag: "E", text: "The modern belt arrived with modern trousers. Once trousers were made with loops, in the late nineteenth century, the belt became standard dress for men, and soldiers in the First World War wore them as part of the uniform. In the 1920s women adopted belts too, at first to shape the loose dresses of the period, and the belt's second career as fashion had begun." },
+        { tag: "F", text: "Today, most belts are chosen for looks more than for use. They are made from leather, fabric, plastic and even recycled materials, and a few smart belts can even track the wearer's health. Yet the old practical belt survives on building sites and in workshops, where the tool belt still carries everything a worker needs." }
+      ],
+      headings: [
+        "i. A punishment for careless soldiers",
+        "ii. Carrying things in the days before pockets",
+        "iii. A longer belt meant a richer owner",
+        "iv. Useful equipment before it became fashion",
+        "v. The small invention that made fastening simple",
+        "vi. Belts become part of everyday dress",
+        "vii. The soldier's belt as a badge of rank",
+        "viii. Why pockets ended the age of the belt",
+        "ix. Chosen today for looks more than for use"
+      ],
+      groups: [
+        { range: [1, 6], type: "headings", instr: "Choose the correct heading for each paragraph from the list of headings." },
+        { range: [7, 10], type: "tfng", instr: "Do the following statements agree with the information given in the text? Write TRUE, FALSE or NOT GIVEN." },
+        { range: [11, 13], type: "text", instr: "Complete the summary below. Choose ONE WORD from the text for each answer." }
+      ],
+      questions: [
+        { n: 1, type: "headings", q: "Paragraph A", a: 3, trap: "Paragraph A stresses that early belts were practical equipment for carrying tools - not decoration. That is heading iv.", anchor: { p: 0 } },
+        { n: 2, type: "headings", q: "Paragraph B", a: 6, trap: "The Roman belt showed rank and honour, so heading vii fits. Heading i (punishment) is the distractor: losing a belt was a disgrace, but no punishment is described.", anchor: { p: 1 } },
+        { n: 3, type: "headings", q: "Paragraph C", a: 1, trap: "The whole paragraph is about carrying purses, keys and tools because clothes had no pockets - heading ii. Heading iii (a longer belt meant a richer owner) is never stated in the text.", anchor: { p: 2 } },
+        { n: 4, type: "headings", q: "Paragraph D", a: 4, trap: "The paragraph is about one small invention, the pin buckle, which made fastening quick and firm - heading v.", anchor: { p: 3 } },
+        { n: 5, type: "headings", q: "Paragraph E", a: 5, trap: "Trouser loops, uniforms and women adopting belts all show the belt becoming part of everyday dress - heading vi.", anchor: { p: 4 } },
+        { n: 6, type: "headings", q: "Paragraph F", a: 8, trap: "Heading viii claims pockets ended the belt age - the text argues the opposite, since belts are still everywhere. The real idea is that belts are now chosen for looks (ix).", anchor: { p: 5 } },
+        { n: 7, type: "tfng", q: "Roman soldiers wore belts decorated with metal plates.", a: "TRUE", trap: "Stated directly in paragraph B: the belts were covered with metal plates.", anchor: { p: 1, quote: "belts covered with metal plates" } },
+        { n: 8, type: "tfng", q: "In the Middle Ages, ordinary clothes had pockets.", a: "FALSE", trap: "Paragraph C says ordinary garments had NO pockets - the statement reverses the text.", anchor: { p: 2, quote: "Ordinary garments had no pockets" } },
+        { n: 9, type: "tfng", q: "The frame buckle was invented in Italy.", a: "NOT GIVEN", trap: "The text says the buckle spread across Europe in the seventeenth century, but never says where it was invented. A place of invention is not given.", anchor: { p: 3 } },
+        { n: 10, type: "tfng", q: "Belts became less popular after trousers with loops appeared.", a: "FALSE", trap: "The opposite happened: once trousers had loops, the belt became standard dress for men.", anchor: { p: 4, quote: "the belt became standard dress for men" } },
+        { n: 11, type: "text", q: "Summary: Prehistoric hunters fastened strips of animal ______ around their waists so that they could carry tools and weapons.", a: ["hide"], trap: "The summary copies paragraph A - the material is 'hide'. Summary answers come from one place in the text; find the matching sentence.", anchor: { p: 0, quote: "strips of animal hide" } },
+        { n: 12, type: "text", q: "In the Middle Ages, men and women hung their purses and ______ from their belts.", a: ["keys"], trap: "Paragraph C lists purses and keys together. The summary already uses 'purses', so the missing word is 'keys'.", anchor: { p: 2, quote: "hung their purses and keys from their belts" } },
+        { n: 13, type: "text", q: "A few modern smart belts can even track the wearer's ______.", a: ["health"], trap: "The exact phrase in paragraph F is 'track the wearer's health'. Do not be distracted by the list of materials earlier in the paragraph.", anchor: { p: 5, quote: "track the wearer's health" } }
+      ]
+    },
+    {
+      no: 2,
+      range: [14, 26],
+      title: "Why We Love Puzzles",
+      paras: [
+        { tag: "A", text: "Puzzles appear in almost every culture on Earth. The ancient Greeks told riddles, Chinese craftsmen carved puzzle locks more than two thousand years ago, and the modern world queues for crosswords, jigsaw puzzles and escape rooms. In my view, the heart of the appeal is simple: unlike the problems of real life, a puzzle promises that a correct answer exists, and that patient effort will find it." },
+        { tag: "B", text: "The brain rewards us for solving puzzles. Scans show that the moment a solution clicks into place, the brain releases a chemical linked to pleasure, and the solver feels a small rush of satisfaction. Unfinished puzzles are powerful too. In one experiment, volunteers who were stopped halfway through a puzzle remembered it far better than volunteers who had finished - the mind keeps returning to business it has not completed." },
+        { tag: "C", text: "Puzzles can also calm us. Sorting jigsaw pieces by colour or edge is repetitive and absorbing, and many people find that it shuts out worry for a while. Some therapists now use jigsaw puzzles with anxious patients, because the task is gentle, has no time limit, and gives the patient a clear, reachable goal." },
+        { tag: "D", text: "Puzzles are not always a lonely pleasure. Families gather around large jigsaws that stay on the table for weeks, and teams pay to be locked in escape rooms together. There are also serious competitions: at the world speedcubing championships, the best competitors solve a standard cube in under five seconds, in front of large crowds." },
+        { tag: "E", text: "Finally, many researchers believe puzzles are good for the ageing brain. Studies suggest that people who regularly do crosswords or jigsaws may keep their thinking skills sharper for longer, although the evidence is not yet strong enough to be certain. In any case, puzzles surely need no medical excuse: they are worth doing simply because they are enjoyable." }
+      ],
+      groups: [
+        { range: [14, 18], type: "matchinginfo", instr: "Which paragraph contains the following information? Choose the correct letter, A-E." },
+        { range: [19, 22], type: "mcq", instr: "Choose the correct answer." },
+        { range: [23, 26], type: "ynng", instr: "Do the following statements agree with the views of the writer? Write YES, NO or NOT GIVEN." }
+      ],
+      questions: [
+        { n: 14, type: "matchinginfo", q: "a promise that a correct answer exists", a: "A", trap: "Only paragraph A makes this promise. Other paragraphs discuss rewards and calm, but the promise of an answer is the writer's point in A.", anchor: { p: 0, quote: "a puzzle promises that a correct answer exists" } },
+        { n: 15, type: "matchinginfo", q: "an experiment in which people remembered an unfinished puzzle", a: "B", trap: "The experiment with volunteers stopped halfway is in B. Paragraph E also mentions studies, but no experiment with unfinished puzzles.", anchor: { p: 1, quote: "volunteers who were stopped halfway through a puzzle remembered it far better" } },
+        { n: 16, type: "matchinginfo", q: "a way in which puzzles are used to help anxious people", a: "C", trap: "Therapists using jigsaws with anxious patients is in C. Calm is also implied in B's 'satisfaction', but the medical use is only in C.", anchor: { p: 2, quote: "therapists now use jigsaw puzzles with anxious patients" } },
+        { n: 17, type: "matchinginfo", q: "a competition watched by large crowds", a: "D", trap: "The speedcubing championships in D are performed in front of large crowds. Escape rooms are mentioned in D too, but they are not watched by crowds.", anchor: { p: 3, quote: "in front of large crowds" } },
+        { n: 18, type: "matchinginfo", q: "a possible benefit of puzzles for older people", a: "E", trap: "Keeping thinking skills sharper in the ageing brain is paragraph E. The word 'benefit' also fits C, but C is about anxiety, not age.", anchor: { p: 4, quote: "keep their thinking skills sharper for longer" } },
+        { n: 19, type: "mcq", q: "What does the writer say about puzzles in paragraph A?", opts: ["They are popular mainly with children.", "They are found in almost every culture.", "They were invented by the ancient Greeks."], a: 1, trap: "The Greeks told riddles, but the text does not say they invented puzzles. The opening sentence says puzzles appear in almost every culture.", anchor: { p: 0, quote: "Puzzles appear in almost every culture on Earth" } },
+        { n: 20, type: "mcq", q: "According to paragraph B, why do unfinished puzzles stay in the mind?", opts: ["The pieces are difficult to see.", "The brain keeps returning to incomplete tasks.", "Volunteers are paid to remember them."], a: 1, trap: "The experiment shows the mind keeps returning to business it has not completed. Payment is never mentioned.", anchor: { p: 1, quote: "the mind keeps returning to business it has not completed" } },
+        { n: 21, type: "mcq", q: "Why do some therapists give patients jigsaw puzzles?", opts: ["to test how fast patients can work", "to give them a gentle task with a clear goal", "to teach them about colours"], a: 1, trap: "The task has NO time limit, so testing speed is wrong. Colours are mentioned for sorting, not as the reason therapists use puzzles.", anchor: { p: 2, quote: "the task is gentle, has no time limit, and gives the patient a clear, reachable goal" } },
+        { n: 22, type: "mcq", q: "What does the writer say about puzzles and the ageing brain?", opts: ["They definitely prevent memory loss.", "They may help, but the evidence is not certain.", "They only help people over seventy."], a: 1, trap: "The writer is careful: studies 'suggest' a benefit, but the evidence is not yet strong enough to be certain. 'Definitely' is too strong, and no age limit of seventy is given.", anchor: { p: 4, quote: "the evidence is not yet strong enough to be certain" } },
+        { n: 23, type: "ynng", q: "The writer believes the promise of a solution is the main reason puzzles attract us.", a: "YES", trap: "The writer says this directly in paragraph A: 'In my view, the heart of the appeal is simple'.", anchor: { p: 0, quote: "In my view, the heart of the appeal is simple" } },
+        { n: 24, type: "ynng", q: "The writer thinks escape rooms are too expensive.", a: "NOT GIVEN", trap: "Escape rooms are mentioned in D as a social activity, but the writer gives no opinion about their price.", anchor: { p: 3 } },
+        { n: 25, type: "ynng", q: "The writer believes puzzles are only worth doing if they improve the brain.", a: "NO", trap: "The writer says the opposite: puzzles need no medical excuse and are worth doing simply because they are enjoyable.", anchor: { p: 4, quote: "puzzles surely need no medical excuse" } },
+        { n: 26, type: "ynng", q: "The writer thinks children enjoy puzzles more than adults do.", a: "NOT GIVEN", trap: "Children are never compared with adults in the text. The writer discusses cultures, patients and older people, but gives no view on children enjoying puzzles more.", anchor: { p: 0 } }
+      ]
+    },
+    {
+      no: 3,
+      range: [27, 40],
+      title: "The Future of Greenhouses",
+      paras: [
+        { tag: "A", text: "The greenhouse began as a simple idea: a house of glass that traps the sun's warmth and lets gardeners grow plants beyond their natural season. Nowhere was the idea developed further than in the Netherlands, where growers had little land and a cold, grey climate. Dutch greenhouses became famous, but heating them through the northern winter was always expensive." },
+        { tag: "B", text: "The glass itself is changing. Modern greenhouse glass can be coated to let in the light plants need while keeping heat inside, and some materials darken automatically on very hot days. A special coating that reacts to temperature is now being tested, which would allow a single building to suit both summer and winter crops." },
+        { tag: "C", text: "Water is where the newest greenhouses save the most. In a closed greenhouse, water that escapes from leaves is caught, cleaned and used again, and sensors buried in the soil measure its moisture hour by hour, so no plant receives more than it needs. A closed greenhouse of this kind can use up to 90 per cent less water than an open field growing the same crop." },
+        { tag: "D", text: "Some city farms have no sun at all. In vertical farms, plants grow in stacked layers under LED lights, whose colour can be adjusted to suit each crop at each stage of growth. The lights often glow pink, and because the farms stand inside cities, food travels only a few streets to reach the shops." },
+        { tag: "E", text: "Machines are taking over the routine work. Robots move along the rows and pick ripe strawberries without damaging them, cameras watch every plant and can spot disease at an early stage, and computers control the climate minute by minute, opening windows and adjusting the heating faster than any human could." },
+        { tag: "F", text: "The future, however, will not belong to technology alone. High-tech greenhouses are expensive to build, and the cost puts them beyond the reach of most small farmers. The writer expects the coming decades to bring a mixture of old and new methods: simple glasshouses improved by cheap sensors, rather than robot farms everywhere." }
+      ],
+      groups: [
+        { range: [27, 30], type: "text", instr: "Complete the sentences below. Choose ONE WORD from the text for each answer." },
+        { range: [31, 35], type: "mcq", instr: "Choose the correct answer." },
+        { range: [36, 40], type: "short", instr: "Answer the questions below. Choose ONE WORD AND/OR A NUMBER from the text for each answer." }
+      ],
+      questions: [
+        { n: 27, type: "text", q: "Heating Dutch greenhouses through the northern winter was always ______.", a: ["expensive"], trap: "The word completes the exact phrase in paragraph A. Other cost words in the passage, such as 'cheap' in F, describe the opposite situation.", anchor: { p: 0, quote: "heating them through the northern winter was always expensive" } },
+        { n: 28, type: "text", q: "Some greenhouse glass has a special ______ that reacts to temperature.", a: ["coating"], trap: "Paragraph B uses both 'coated' and 'coating' - the sentence needs the noun, 'coating', from 'A special coating that reacts to temperature'.", anchor: { p: 1, quote: "A special coating that reacts to temperature" } },
+        { n: 29, type: "text", q: "Sensors buried in the soil measure its ______ hour by hour.", a: ["moisture"], trap: "The sensors measure moisture, not temperature or light - those belong to other paragraphs. Find the exact verb phrase in paragraph C.", anchor: { p: 2, quote: "measure its moisture hour by hour" } },
+        { n: 30, type: "text", q: "In vertical farms, plants grow in stacked layers under ______ lights.", a: ["LED"], trap: "The lights are LED lights. 'Pink' describes their colour, not their type - the sentence asks what kind of lights they are.", anchor: { p: 3, quote: "under LED lights" } },
+        { n: 31, type: "mcq", q: "Why did the Netherlands develop greenhouses so successfully?", opts: ["It had the cheapest glass in Europe.", "It had little land and a cold climate.", "It refused to import food."], a: 1, trap: "Glass prices and imports are never mentioned. Paragraph A gives two reasons: little land and a cold, grey climate.", anchor: { p: 0, quote: "growers had little land and a cold, grey climate" } },
+        { n: 32, type: "mcq", q: "How does a closed greenhouse save water?", opts: ["It collects rain from the roof.", "Water from the plants is caught and used again.", "The plants are watered only in winter."], a: 1, trap: "Rain is never mentioned. The saving comes from catching, cleaning and reusing the water that escapes from leaves.", anchor: { p: 2, quote: "water that escapes from leaves is caught, cleaned and used again" } },
+        { n: 33, type: "mcq", q: "Why are LED lights useful in vertical farms?", opts: ["Their colour can be adjusted for each crop.", "They are cheaper than sunlight.", "They never need to be replaced."], a: 0, trap: "Sunlight is free, so 'cheaper than sunlight' makes no sense, and replacement is not discussed. The text says the colour can be adjusted to suit each crop.", anchor: { p: 3, quote: "whose colour can be adjusted to suit each crop" } },
+        { n: 34, type: "mcq", q: "What are cameras used for in modern greenhouses?", opts: ["to count visitors", "to spot disease at an early stage", "to photograph ripe fruit"], a: 1, trap: "Robots pick the fruit; cameras watch the plants and spot disease early. Visitors are not mentioned at all.", anchor: { p: 4, quote: "can spot disease at an early stage" } },
+        { n: 35, type: "mcq", q: "What is the main problem with high-tech greenhouses for small farmers?", opts: ["They use too much water.", "They take too long to build.", "They cost too much to build."], a: 2, trap: "Building TIME is not mentioned, and the newest greenhouses save water rather than waste it. The problem is the building cost.", anchor: { p: 5, quote: "High-tech greenhouses are expensive to build" } },
+        { n: 36, type: "short", q: "How much less water can a closed greenhouse use than an open field?", a: ["90 per cent", "up to 90 per cent"], trap: "The figure is 'up to 90 per cent less water'. Do not confuse it with the number of paragraphs or any other number - this is the only percentage in the passage.", anchor: { p: 2, quote: "up to 90 per cent less water than an open field" } },
+        { n: 37, type: "short", q: "What colour do the lights in many vertical farms glow?", a: ["pink"], trap: "Paragraph D says the lights often glow pink. Other colours are not named, so there is only one possible answer.", anchor: { p: 3, quote: "The lights often glow pink" } },
+        { n: 38, type: "short", q: "Which fruit do robots pick in the example given in the text?", a: ["strawberries"], trap: "The only fruit named in paragraph E is strawberries. 'Crops' in D is a general word, not a fruit.", anchor: { p: 4, quote: "pick ripe strawberries" } },
+        { n: 39, type: "short", q: "What do computers control minute by minute in a modern greenhouse?", a: ["the climate", "climate"], trap: "Computers control the climate - windows and heating are the tools they use, not the thing being controlled.", anchor: { p: 4, quote: "computers control the climate minute by minute" } },
+        { n: 40, type: "short", q: "According to the writer, the future will bring a mixture of old methods and ______ methods.", a: ["new"], trap: "The exact phrase is 'a mixture of old and new methods'. The word 'simple' appears nearby but describes the glasshouses, not the methods.", anchor: { p: 5, quote: "a mixture of old and new methods" } }
+      ]
+    }
+  ]
+};
+
+const READING_P21 = {
+  id: "reading-pers-21",
+  title: "Personalized Reading 21",
+  passages: [
+    {
+      no: 1,
+      range: [1, 13],
+      title: "The Story of the Spoon",
+      paras: [
+        { tag: "A", text: "The spoon is one of the oldest eating tools in the world. Long before forks existed, people were lifting food to their mouths with spoons carved from wood, shaped from shells, or made from hollow bones. In ancient Egypt, fine spoons of ivory and stone were buried beside the rich, while in ordinary homes a single wooden spoon was often shared by the whole family." },
+        { tag: "B", text: "In the Middle Ages, a spoon was a personal possession rather than a shared kitchen tool. Workers and travellers carried their own spoon in a small pouch on the belt, ready for any meal. A silver spoon was a traditional gift at a child's christening, and wealthy families treasured sets of spoons decorated with figures of the apostles, passing them down from one generation to the next." },
+        { tag: "C", text: "The Industrial Revolution changed the spoon completely. Factories in cities such as Sheffield could stamp out thousands of identical metal spoons in a single day, and prices fell sharply. As tea and coffee drinking spread across Europe, new sizes appeared, including the teaspoon, which took its name from the drink it served. For the first time, ordinary families could own a full set of matching spoons." },
+        { tag: "D", text: "By the nineteenth century, books of etiquette were teaching readers exactly how a spoon should be used. Soup, they said, must be spooned away from the body, never blown on to cool it, and afterwards the spoon should rest on the plate, not stand in the bowl. Such rules seem fussy today, but at the time they marked a person as respectable and well brought up." },
+        { tag: "E", text: "Spoons developed differently around the world. In China, deep porcelain spoons were designed for drinking broth directly from the bowl, while in parts of Africa a large spoon carved from a gourd is still passed around a shared dish. In Thailand, the spoon, rather than the fork, is the main tool for eating rice. The shape of a spoon, it seems, follows the food it serves." },
+        { tag: "F", text: "Today the spoon faces new questions. Billions of plastic spoons are used once and thrown away, and campaigners blame them for part of the world's plastic waste. At the same time, designers are experimenting with spoons made from bamboo and even edible materials, so that the spoon itself can be eaten after the meal. The oldest eating tool in the kitchen, it appears, is still changing." }
+      ],
+      headings: [
+        "i. Machines put a spoon in every home",
+        "ii. Why the fork replaced the spoon",
+        "iii. The earliest spoons and their owners",
+        "iv. Rules for polite spoon use",
+        "v. A possession carried for life",
+        "vi. Spoons made only for children",
+        "vii. Different lands, different spoons",
+        "viii. The spoon that measured medicine",
+        "ix. A familiar tool in a throwaway age"
+      ],
+      groups: [
+        { range: [1, 6], type: "headings", instr: "Choose the correct heading for each paragraph from the list of headings." },
+        { range: [7, 10], type: "tfng", instr: "Do the following statements agree with the information given in the text? Write TRUE, FALSE or NOT GIVEN." },
+        { range: [11, 13], type: "text", instr: "Complete the sentences below. Choose ONE WORD from the text for each answer." }
+      ],
+      questions: [
+        { n: 1, type: "headings", q: "Paragraph A", a: 2, trap: "Paragraph A covers the first spoons and who owned them - rich Egyptians with ivory spoons and ordinary families sharing one wooden spoon. That is heading iii.", anchor: { p: 0 } },
+        { n: 2, type: "headings", q: "Paragraph B", a: 4, trap: "People carried their own spoon everywhere in a belt pouch, and spoons were kept and passed down for generations - a possession carried for life (v).", anchor: { p: 1 } },
+        { n: 3, type: "headings", q: "Paragraph C", a: 0, trap: "Factories stamped out thousands of cheap spoons, so ordinary families could finally own a full set. Heading i is about machines putting a spoon in every home.", anchor: { p: 2 } },
+        { n: 4, type: "headings", q: "Paragraph D", a: 3, trap: "The whole paragraph is etiquette rules - how to spoon soup, where to rest the spoon. That is heading iv, rules for polite use.", anchor: { p: 3 } },
+        { n: 5, type: "headings", q: "Paragraph E", a: 6, trap: "China, Africa and Thailand each use spoons differently - different lands, different spoons (vii). Heading ii is a trap: the fork never replaced the spoon here.", anchor: { p: 4 } },
+        { n: 6, type: "headings", q: "Paragraph F", a: 8, trap: "Plastic spoons used once and thrown away place the spoon in a throwaway age (ix). Heading viii about medicine is never mentioned anywhere in the passage.", anchor: { p: 5 } },
+        { n: 7, type: "tfng", q: "In ancient Egypt, ordinary families each owned several ivory spoons.", a: "FALSE", trap: "Ivory spoons were buried with the RICH. Ordinary families shared a single wooden spoon - the statement swaps the two groups.", anchor: { p: 0, quote: "a single wooden spoon was often shared by the whole family" } },
+        { n: 8, type: "tfng", q: "A silver spoon was a traditional christening gift in the Middle Ages.", a: "TRUE", trap: "Stated directly in paragraph B. Check the material carefully: silver, not gold or ivory.", anchor: { p: 1, quote: "silver spoon was a traditional gift at a child's christening" } },
+        { n: 9, type: "tfng", q: "The teaspoon took its name from the drink it was used with.", a: "TRUE", trap: "Paragraph C says the teaspoon took its name from the drink it served. It was not named after a place or a person.", anchor: { p: 2, quote: "which took its name from the drink it served" } },
+        { n: 10, type: "tfng", q: "Sheffield spoon makers were famous for their silver work.", a: "NOT GIVEN", trap: "Sheffield is mentioned for its factories, and silver is mentioned in paragraph B for christening gifts - but the text never links Sheffield with silver work. Two true facts joined together are still NOT GIVEN.", anchor: { p: 2 } },
+        { n: 11, type: "text", q: "Etiquette books said that soup must never be ______ on to cool it.", a: ["blown"], trap: "The sentence in paragraph D is 'never blown on to cool it'. The missing word comes straight from that sentence.", anchor: { p: 3, quote: "never blown on to cool it" } },
+        { n: 12, type: "text", q: "In China, deep spoons made of ______ were designed for drinking broth.", a: ["porcelain"], trap: "Paragraph E describes 'deep porcelain spoons' in China. Wood, gourd and bamboo appear elsewhere in the passage, but not for China.", anchor: { p: 4, quote: "deep porcelain spoons were designed for drinking broth" } },
+        { n: 13, type: "text", q: "Designers are experimenting with spoons made from bamboo and even ______ materials.", a: ["edible"], trap: "Paragraph F lists bamboo and 'even edible materials'. Plastic is the problem material in the paragraph, not the experimental one.", anchor: { p: 5, quote: "even edible materials" } }
+      ]
+    },
+    {
+      no: 2,
+      range: [14, 26],
+      title: "The Science of Blushing",
+      paras: [
+        { tag: "A", text: "Blushing is the sudden reddening of the face, neck and sometimes the ears that strikes when we feel embarrassed, praised or watched. Blood vessels under the skin suddenly widen, and extra blood rushes to the surface, turning it warm and red. Charles Darwin, who studied the reaction closely, called blushing 'the most peculiar and most human of all expressions', and no other animal is known to do it." },
+        { tag: "B", text: "Scientists believe blushing is tied to social feeling rather than to temperature or effort. It appears when we become aware that other people are judging us - after a mistake, a compliment, or an unexpected introduction. Remarkably, no real audience is needed: for many people, simply imagining an embarrassing moment is enough to trigger one. Young children rarely blush, and the habit grows as a child's awareness of other minds develops." },
+        { tag: "C", text: "The machinery of a blush begins with a rush of adrenaline, the hormone the body releases under stress. Adrenaline acts on the network of nerves that controls blood flow, but the veins of the face respond more strongly than veins elsewhere, which is why the blush shows there first. The reaction is entirely automatic: it cannot be started or stopped by willpower, usually peaks within seconds, and may take several minutes to fade." },
+        { tag: "D", text: "Far from being a weakness, a blush may do useful social work. In one experiment, people who read about a stranger causing an accident were more likely to forgive the stranger if a photograph showed him blushing. Other studies found that witnesses rated the blushing volunteers as more likeable and more trustworthy than those who stayed calm. Researchers suggest the blush works as a kind of silent apology: it shows regret before a single word is spoken." },
+        { tag: "E", text: "For a minority, however, blushing becomes a serious burden. Some people develop an intense fear of blushing itself, and may avoid meetings, presentations or even conversations. Therapists usually treat this fear by challenging the beliefs behind it, and most specialists recommend learning to accept it rather than fighting it. An operation that cuts the nerves involved exists, but doctors warn that the operation can have serious side effects, and it is offered only in extreme cases." }
+      ],
+      groups: [
+        { range: [14, 18], type: "matchinginfo", instr: "Which paragraph contains the following information? Choose the correct letter, A-E." },
+        { range: [19, 22], type: "mcq", instr: "Choose the correct answer." },
+        { range: [23, 26], type: "ynng", instr: "Do the following statements agree with the views of the writer? Write YES, NO or NOT GIVEN." }
+      ],
+      questions: [
+        { n: 14, type: "matchinginfo", q: "the visible change that takes place under the skin of the face", a: "A", trap: "Paragraph A says blood vessels under the skin widen and blood rushes to the surface. Paragraph C is about nerves and hormones, not the visible change itself.", anchor: { p: 0, quote: "Blood vessels under the skin suddenly widen" } },
+        { n: 15, type: "matchinginfo", q: "a claim that blushing can improve how other people judge us", a: "D", trap: "Only paragraph D reports that blushers are forgiven more easily and rated more likeable. Paragraph B is about what triggers a blush, not its benefits.", anchor: { p: 3, quote: "more likely to forgive the stranger if a photograph showed him blushing" } },
+        { n: 16, type: "matchinginfo", q: "a warning about a medical treatment for blushing", a: "E", trap: "The warning about an operation with serious side effects is in paragraph E. No other paragraph mentions treatment at all.", anchor: { p: 4, quote: "warn that the operation can have serious side effects" } },
+        { n: 17, type: "matchinginfo", q: "an explanation involving a hormone released in the body", a: "C", trap: "Adrenaline, the hormone released under stress, is named in paragraph C. Paragraph A mentions blood but no hormone.", anchor: { p: 2, quote: "a rush of adrenaline" } },
+        { n: 18, type: "matchinginfo", q: "the idea that merely imagining a situation can cause a blush", a: "B", trap: "Paragraph B says no real audience is needed - imagining an embarrassing moment is enough. Do not choose A just because embarrassment is mentioned there too.", anchor: { p: 1, quote: "simply imagining an embarrassing moment is enough to trigger one" } },
+        { n: 19, type: "mcq", q: "According to paragraph A, Darwin described blushing as", opts: ["a sign of poor health", "a uniquely human expression", "a habit learned in childhood"], a: 1, trap: "Darwin called it 'the most peculiar and most human of all expressions'. Learning in childhood belongs to paragraph B, and health is never mentioned.", anchor: { p: 0, quote: "the most peculiar and most human of all expressions" } },
+        { n: 20, type: "mcq", q: "Blushing usually begins when a person", opts: ["feels physically warm", "believes others are evaluating them", "tells a deliberate lie"], a: 1, trap: "Paragraph B ties blushing to awareness that others are judging us. Warmth is a result of the blush, not its cause, and lying is not mentioned.", anchor: { p: 1, quote: "when we become aware that other people are judging us" } },
+        { n: 21, type: "mcq", q: "In the studies mentioned in paragraph D, people who blushed after an accident were", opts: ["blamed more strongly", "considered more likeable", "asked to apologise in writing"], a: 1, trap: "Witnesses rated blushing volunteers as more likeable and trustworthy. The blush is called a silent apology - nobody was asked to write one.", anchor: { p: 3, quote: "rated the blushing volunteers as more likeable" } },
+        { n: 22, type: "mcq", q: "Most experts advise people who fear blushing to", opts: ["have an operation on their nerves", "avoid meetings and presentations", "learn to accept the reaction"], a: 2, trap: "Paragraph E says most specialists recommend acceptance. The operation exists but is a last resort, and avoiding social events is a symptom of the fear, not the advice.", anchor: { p: 4, quote: "most specialists recommend learning to accept it" } },
+        { n: 23, type: "ynng", q: "The writer believes that blushing is a fault which people should try to hide.", a: "NO", trap: "The writer argues the opposite: a blush does useful social work as a silent apology. A positive view cannot support this negative statement.", anchor: { p: 3, quote: "works as a kind of silent apology" } },
+        { n: 24, type: "ynng", q: "The writer believes surgery is a sensible solution for most people who blush heavily.", a: "NO", trap: "Paragraph E says most specialists recommend acceptance, and surgery is offered only in extreme cases. The writer clearly does not present it as the normal solution.", anchor: { p: 4, quote: "most specialists recommend learning to accept it" } },
+        { n: 25, type: "ynng", q: "The writer thinks that actors are able to blush on demand.", a: "NOT GIVEN", trap: "Actors are never mentioned. Paragraph C says a blush cannot be started by willpower, but the writer says nothing about trained performers, so the view is not given.", anchor: { p: 2 } },
+        { n: 26, type: "ynng", q: "The writer suggests that blushing has a social value.", a: "YES", trap: "Paragraph D is built on this view: blushers are forgiven more easily and trusted more. That is a clear social value.", anchor: { p: 3, quote: "more likely to forgive the stranger" } }
+      ]
+    },
+    {
+      no: 3,
+      range: [27, 40],
+      title: "Saving the Orangutans",
+      paras: [
+        { tag: "A", text: "Orangutans are the red-haired apes of South-East Asia, and wild ones live only on two islands. Most live on the island of Borneo, with a smaller population on Sumatra. The name comes from Malay words meaning 'person of the forest', and it suits them well: these animals spend almost their whole lives in the trees, where their long arms and hooked hands make them the largest tree-living mammals on Earth." },
+        { tag: "B", text: "The greatest danger is the destruction of their forest home. Large areas of forest are cleared each year to plant palm oil, an ingredient used in foods, soaps and cosmetics. Fires set to clear land can spread out of control in dry years. Adult orangutans are sometimes killed when they wander into farms, and baby orangutans are taken for the illegal pet trade." },
+        { tag: "C", text: "Recovery is painfully slow because orangutans breed more slowly than almost any other mammal. A female gives birth only once every seven to nine years - the slowest breeding rate of any large mammal. A baby stays close to its mother for up to eight years, learning which fruits are safe to eat and how to build a sleeping nest. Lose the mother, and the baby usually cannot survive alone." },
+        { tag: "D", text: "Rescue centres across Borneo and Sumatra now care for hundreds of orphans. At these centres, young orangutans attend a kind of forest school. With keepers watching from a distance, they practise climbing, searching for fruit and building the nests they will sleep in each night. Only when an orangutan can feed itself and build a sound nest is it carried deep into a protected forest and released." },
+        { tag: "E", text: "Saving individuals is not enough, so conservation groups also protect the forest itself. Some charities buy or lease strips of land to create forest corridors linking separate patches of trees, so that orangutans can travel safely between them. Others work with local farmers, and visitors who pay to watch orangutans from a distance bring income to local villages through ecotourism, giving people a reason to keep the forest standing." },
+        { tag: "F", text: "There are signs that the work is succeeding. In well-protected reserves, numbers have stopped falling, and released females have been seen raising babies of their own in the wild. Experts, however, warn against celebration: the forests are still shrinking elsewhere, and protection must continue permanently, not just for a few years, if the person of the forest is to survive." }
+      ],
+      groups: [
+        { range: [27, 30], type: "text", instr: "Complete the sentences below. Choose NO MORE THAN THREE WORDS from the text for each answer." },
+        { range: [31, 35], type: "mcq", instr: "Choose the correct answer." },
+        { range: [36, 40], type: "short", instr: "Answer the questions below. Choose NO MORE THAN THREE WORDS from the text for each answer." }
+      ],
+      questions: [
+        { n: 27, type: "text", q: "The word 'orangutan' means ______ in the Malay language.", a: ["person of the forest"], trap: "Paragraph A gives the meaning directly: 'person of the forest'. Do not write the whole sentence - only the meaning itself.", anchor: { p: 0, quote: "meaning 'person of the forest'" } },
+        { n: 28, type: "text", q: "Orangutan forests are often cleared to make way for ______ plantations.", a: ["palm oil"], trap: "Paragraph B says forests are cleared to plant palm oil. Foods, soaps and cosmetics are what palm oil is used in, not what is planted.", anchor: { p: 1, quote: "cleared each year to plant palm oil" } },
+        { n: 29, type: "text", q: "A female orangutan usually gives birth only once every ______ years.", a: ["seven to nine"], trap: "The text says 'once every seven to nine years'. The eight years in the same paragraph is how long a baby stays with its mother - a different fact.", anchor: { p: 2, quote: "gives birth only once every seven to nine years" } },
+        { n: 30, type: "text", q: "At forest school, young orangutans learn how to build ______.", a: ["nests"], trap: "Paragraph D lists climbing, searching for fruit and building nests. Only nests are something the young animals build.", anchor: { p: 3, quote: "building the nests they will sleep in each night" } },
+        { n: 31, type: "mcq", q: "Orangutans spend most of their lives", opts: ["on the forest floor", "in the trees", "near rivers"], a: 1, trap: "Paragraph A says they spend almost their whole lives in the trees and are the largest tree-living mammals. Rivers are never mentioned.", anchor: { p: 0, quote: "spend almost their whole lives in the trees" } },
+        { n: 32, type: "mcq", q: "According to paragraph B, orangutan numbers have fallen mainly because", opts: ["of disease", "their forests are destroyed", "they are taken as pets"], a: 1, trap: "The paragraph opens by calling forest destruction 'the greatest danger'. The pet trade is real but secondary, and disease is not mentioned.", anchor: { p: 1, quote: "The greatest danger is the destruction of their forest home" } },
+        { n: 33, type: "mcq", q: "Why is it hard for orangutan populations to recover?", opts: ["Females breed very slowly", "Babies refuse to leave rescue centres", "Males fight over territory"], a: 0, trap: "Paragraph C gives the slowest breeding rate of any large mammal as the reason. Rescue centres appear in paragraph D and are part of the solution, not the problem.", anchor: { p: 2, quote: "the slowest breeding rate of any large mammal" } },
+        { n: 34, type: "mcq", q: "How do conservation groups connect separated areas of forest?", opts: ["by building bridges over rivers", "by creating forest corridors", "by moving the animals by truck"], a: 1, trap: "Charities buy or lease strips of land to create forest corridors. Bridges and trucks are never mentioned.", anchor: { p: 4, quote: "buy or lease strips of land to create forest corridors" } },
+        { n: 35, type: "mcq", q: "What gives experts hope for the future of orangutans?", opts: ["Released orangutans are raising young in the wild", "Palm oil is no longer popular", "Zoos are breeding large numbers of them"], a: 0, trap: "Paragraph F reports released females raising babies of their own in the wild. Palm oil demand and zoo breeding are not mentioned as reasons for hope.", anchor: { p: 5, quote: "released females have been seen raising babies of their own" } },
+        { n: 36, type: "short", q: "Which island has the smaller orangutan population?", a: ["Sumatra"], trap: "Most orangutans live on Borneo; the smaller population is on Sumatra. The question asks for the smaller one, so read the comparison carefully.", anchor: { p: 0, quote: "a smaller population on Sumatra" } },
+        { n: 37, type: "short", q: "For what trade are baby orangutans sometimes taken?", a: ["illegal pet trade", "pet trade"], trap: "Paragraph B says babies are taken for the illegal pet trade. Fires and farms in the same paragraph are dangers to adults, not the trade in babies.", anchor: { p: 1, quote: "taken for the illegal pet trade" } },
+        { n: 38, type: "short", q: "How long does a baby orangutan stay close to its mother?", a: ["up to eight years", "eight years"], trap: "The baby stays close for up to eight years. Do not confuse this with the seven to nine years between births in the same paragraph.", anchor: { p: 2, quote: "stays close to its mother for up to eight years" } },
+        { n: 39, type: "short", q: "What activity brings income to local villages near the forests?", a: ["ecotourism"], trap: "Visitors watching orangutans bring income through ecotourism. Farming is mentioned in the paragraph, but it is not the activity that pays villages for keeping the forest.", anchor: { p: 4, quote: "bring income to local villages through ecotourism" } },
+        { n: 40, type: "short", q: "For how long do experts say protection must continue?", a: ["permanently"], trap: "Paragraph F says protection must continue permanently, 'not just for a few years'. The tempting short answer is exactly what the experts reject.", anchor: { p: 5, quote: "protection must continue permanently" } }
       ]
     }
   ]
