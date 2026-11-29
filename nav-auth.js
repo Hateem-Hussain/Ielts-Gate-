@@ -9,7 +9,6 @@
   try { s = JSON.parse(localStorage.getItem("engnovate_session")); } catch (e) {}
   if (!s || !s.user) return; // logged out: the static Login / Sign Up buttons stay
   const name = s.user.name || s.user.email || "Student";
-  const initials = name.trim().split(/\s+/).map(w => w[0]).slice(0, 2).join("").toUpperCase() || "S";
   box.innerHTML = "";
   const wrap = document.createElement("div");
   wrap.className = "profilewrap";
@@ -18,7 +17,7 @@
   btn.type = "button";
   btn.title = name;
   btn.setAttribute("aria-label", "Your profile menu");
-  btn.textContent = initials;
+  btn.innerHTML = '<svg viewBox="0 0 100 100" width="25" height="25" fill="#fff" aria-hidden="true"><circle cx="50" cy="35" r="21"/><path d="M50 61c-19 0-31 11-31 26 0 3 2 5 5 5h52c3 0 5-2 5-5 0-15-12-26-31-26z"/></svg>';
   const menu = document.createElement("div");
   menu.className = "profilemenu";
   menu.hidden = true;

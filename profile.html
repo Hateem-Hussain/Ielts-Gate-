@@ -41,7 +41,7 @@
   <h1>My Profile</h1>
   <p class="sub2">Your account details and a quick summary of your practice.</p>
   <div class="profcard">
-    <div class="profava" id="p-ava">S</div>
+    <div class="profava" id="p-ava"><svg viewBox="0 0 100 100" width="42" height="42" fill="#fff" aria-hidden="true"><circle cx="50" cy="35" r="21"/><path d="M50 61c-19 0-31 11-31 26 0 3 2 5 5 5h52c3 0 5-2 5-5 0-15-12-26-31-26z"/></svg></div>
     <h2 id="p-name">Student</h2>
     <p class="profmail" id="p-email"></p>
     <div class="prow"><span>Account type</span><b id="p-type">-</b></div>
@@ -66,7 +66,6 @@
   var name = s.user.name || s.user.email || "Student";
   document.getElementById("p-name").textContent = name;
   document.getElementById("p-email").textContent = s.user.email || "";
-  document.getElementById("p-ava").textContent = name.trim().split(/\s+/).map(function (w) { return w[0]; }).slice(0, 2).join("").toUpperCase();
   document.getElementById("p-type").textContent = s.demo ? "Demo account (this browser only)" : "Registered account";
   var atts = [];
   try { atts = JSON.parse(localStorage.getItem("engnovate_attempts") || "[]").filter(function (a) { return a.user_email === (s.user.email || ""); }); } catch (e) {}
