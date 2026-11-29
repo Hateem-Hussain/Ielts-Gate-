@@ -104,6 +104,12 @@ const CATALOGUE = [
   { id: "reading-idp-8", module: "reading", tab: "other", provider: "IDP-style Practice", book: "", testNo: 8, title: "Reading Test 8", playable: true },
   { id: "reading-pers-8", module: "reading", tab: "personalized", provider: "Engnovate Original", book: "", testNo: 8, title: "Personalized Reading 8", playable: true },
   { id: "reading-pers-9", module: "reading", tab: "personalized", provider: "Engnovate Original", book: "", testNo: 9, title: "Personalized Reading 9", playable: true },
+  { id: "reading-11", module: "reading", tab: "cambridge", provider: "Cambridge-style Practice", book: "Book 24", testNo: 3, title: "Reading Test 3", playable: true },
+  { id: "reading-12", module: "reading", tab: "cambridge", provider: "Cambridge-style Practice", book: "Book 24", testNo: 4, title: "Reading Test 4", playable: true },
+  { id: "reading-idp-9", module: "reading", tab: "other", provider: "IDP-style Practice", book: "", testNo: 9, title: "Reading Test 9", playable: true },
+  { id: "reading-idp-10", module: "reading", tab: "other", provider: "IDP-style Practice", book: "", testNo: 10, title: "Reading Test 10", playable: true },
+  { id: "reading-pers-10", module: "reading", tab: "personalized", provider: "Engnovate Original", book: "", testNo: 10, title: "Personalized Reading 10", playable: true },
+  { id: "reading-pers-11", module: "reading", tab: "personalized", provider: "Engnovate Original", book: "", testNo: 11, title: "Personalized Reading 11", playable: true },
   { id: "listening-pers-4", module: "listening", tab: "personalized", provider: "Engnovate Original", book: "", testNo: 4, title: "Personalized Listening 4", playable: true },
   { id: "listening-pers-5", module: "listening", tab: "personalized", provider: "Engnovate Original", book: "", testNo: 5, title: "Personalized Listening 5", playable: true },
   { id: "listening-pers-2", module: "listening", tab: "personalized", provider: "Engnovate Original", book: "", testNo: 2, title: "Personalized Listening 2", playable: true },
@@ -14849,6 +14855,1725 @@ const READING_P9 = {
         { n: 38, type: "short", q: "In which city have wide pavements encouraged people to leave their cars at home?", a: ["Copenhagen"], trap: "Copenhagen is the only city named, introduced with 'for example' in paragraph C.", anchor: { p: 2, quote: "In Copenhagen, for example, wide pavements" } },
         { n: 39, type: "short", q: "In which decade was the step-counting device sold?", a: ["1960s"], trap: "The device was sold in the 1960s. Do not confuse this with the ten thousand steps figure in the same paragraph.", anchor: { p: 4, quote: "in the 1960s to sell a step-counting device" } },
         { n: 40, type: "short", q: "At around how many thousand steps a day do health benefits begin?", a: ["seven", "7"], trap: "Benefits begin at around seven thousand steps - not the famous ten thousand, which came from advertising.", anchor: { p: 4, quote: "health benefits begin at around seven thousand steps" } }
+      ]
+    }
+  ]
+};
+
+const READING_11 = {
+  id: "reading-11",
+  title: "Reading Test 3",
+  passages: [
+    {
+      no: 1,
+      range: [1, 13],
+      title: "The Story of the Sailboat",
+      paras: [
+        { tag: "A", text: "Sailing is one of the oldest ways of travelling. Thousands of years ago, people on rivers and coasts discovered that the wind could push a simple raft or boat along, saving the effort of rowing. The earliest sails were made of woven reeds or animal skins, and they worked only when the wind blew from behind." },
+        { tag: "B", text: "The Egyptians were among the first great sailors. More than 4,500 years ago they built wooden ships with a single square sail for journeys along the Nile and across the Mediterranean. A square sail was simple and powerful, but it gave the captain little control: the ship could travel well in one direction and badly in all others." },
+        { tag: "C", text: "The triangular sail changed everything. Sailors in the Indian Ocean and later in the Mediterranean learned that a sail set at an angle could drive a boat partly into the wind, not just away from it. Ships could zigzag towards their destination, and voyages no longer waited for the right wind. Trade routes grew longer and more reliable." },
+        { tag: "D", text: "By the seventeenth and eighteenth centuries, the great sailing ships of Europe carried several masts and dozens of sails. They crossed oceans, carried goods between continents and fought naval battles. A large ship might need a crew of several hundred men, and life on board was hard, crowded and dangerous." },
+        { tag: "E", text: "Steam ended the age of sail. In the nineteenth century, steamships offered something sail never could: a timetable. They left port on the day promised, whatever the weather. By 1900, almost all cargo travelled by steam, and the great sailing ships survived only on the longest routes, where coal was expensive." },
+        { tag: "F", text: "Yet sailing did not die. It became a sport and a pleasure. Today millions of people sail small boats for fun, racing yachts use sails made of space-age materials, and some cargo companies are testing modern sails to save fuel. The oldest way of moving a boat, it turns out, still has a future." }
+      ],
+      headings: [
+        "i. A sail that could fight the wind",
+        "ii. Why steam always beat sail",
+        "iii. The first sailors on rivers",
+        "iv. Warships and their huge crews",
+        "v. Egyptian ships and their limits",
+        "vi. Sailing survives as a hobby",
+        "vii. The invention of the steam engine",
+        "viii. Sails made of animal skins only",
+        "ix. A promised departure time"
+      ],
+      groups: [
+        { range: [1, 6], type: "headings", instr: "Choose the correct heading for each paragraph from the list of headings." },
+        { range: [7, 10], type: "tfng", instr: "Do the following statements agree with the information given in the text? Write TRUE, FALSE or NOT GIVEN." },
+        { range: [11, 13], type: "text", instr: "Complete the summary below. Choose ONE WORD from the text for each answer." }
+      ],
+      questions: [
+        { n: 1, type: "headings", q: "Paragraph A", a: 2, trap: "Paragraph A is about the earliest river and coastal sailors using simple sails - heading iii. Heading viii mentions animal skins, which do appear, but skins are only a detail, not the main idea.", anchor: { p: 0 } },
+        { n: 2, type: "headings", q: "Paragraph B", a: 4, trap: "The paragraph praises Egyptian ships but stresses the square sail's limits - one direction well, all others badly. That combination is heading v.", anchor: { p: 1 } },
+        { n: 3, type: "headings", q: "Paragraph C", a: 0, trap: "The triangular sail let boats travel partly INTO the wind - a sail that could fight the wind, heading i. It is not about the wind simply pushing boats from behind, as in paragraph A.", anchor: { p: 2 } },
+        { n: 4, type: "headings", q: "Paragraph D", a: 3, trap: "Naval battles plus crews of several hundred men - heading iv covers both the warships and their huge crews.", anchor: { p: 3 } },
+        { n: 5, type: "headings", q: "Paragraph E", a: 8, trap: "Steam's great gift was the timetable: leaving on the day promised. That is heading ix. Heading ii is too strong - the paragraph gives one reason, not proof that steam 'always' beat sail.", anchor: { p: 4 } },
+        { n: 6, type: "headings", q: "Paragraph F", a: 5, trap: "Sailing became a sport and a pleasure - heading vi. The modern cargo sails are a side point; the paragraph's main idea is survival as a hobby.", anchor: { p: 5 } },
+        { n: 7, type: "tfng", q: "The earliest sails worked well in any wind direction.", a: "FALSE", trap: "Paragraph A says the earliest sails worked ONLY when the wind blew from behind - the opposite of 'any direction'.", anchor: { p: 0, quote: "they worked only when the wind blew from behind" } },
+        { n: 8, type: "tfng", q: "Egyptian ships carried more than one sail.", a: "FALSE", trap: "The text says Egyptian ships had 'a single square sail'. Ships with dozens of sails came thousands of years later, in paragraph D.", anchor: { p: 1, quote: "a single square sail" } },
+        { n: 9, type: "tfng", q: "Triangular sails allowed ships to travel partly against the wind.", a: "TRUE", trap: "Paragraph C says an angled sail could drive a boat 'partly into the wind' - the statement is a fair paraphrase of that.", anchor: { p: 2, quote: "could drive a boat partly into the wind" } },
+        { n: 10, type: "tfng", q: "The captains of the great sailing ships were usually over forty years old.", a: "NOT GIVEN", trap: "Crews and their hard lives are described, but the age of captains is never mentioned. If the text is silent, the answer is NOT GIVEN.", anchor: { p: 3 } },
+        { n: 11, type: "text", q: "Summary: Steamships could leave port on the day promised, whatever the ______.", a: ["weather"], trap: "Paragraph E uses the exact phrase 'whatever the weather'. Summary answers are copied word for word from one place in the text.", anchor: { p: 4, quote: "whatever the weather" } },
+        { n: 12, type: "text", q: "A large sailing ship might need a crew of several ______ men.", a: ["hundred"], trap: "The number word in paragraph D is 'hundred'. Other numbers in the passage (4,500 years, 1900) belong to different facts.", anchor: { p: 3, quote: "a crew of several hundred men" } },
+        { n: 13, type: "text", q: "Modern racing yachts use sails made of space-age ______.", a: ["materials"], trap: "Paragraph F: 'sails made of space-age materials'. The summary copies the sentence pattern exactly - find the matching sentence and take the final word.", anchor: { p: 5, quote: "sails made of space-age materials" } }
+      ]
+    },
+    {
+      no: 2,
+      range: [14, 26],
+      title: "The Psychology of Waiting",
+      paras: [
+        { tag: "A", text: "Waiting is a strange experience. Five minutes in a dentist's chair can feel like an hour, while five minutes with a good friend passes in seconds. Psychologists say the difference lies not in the clock but in the mind: time feels slow when we pay attention to it, and fast when our attention is elsewhere." },
+        { tag: "B", text: "One clear finding is that uncertain waits feel longer than known waits. In experiments, people told they would wait about ten minutes stayed calm, while people given no information became annoyed after only a few minutes - even when the actual wait was shorter. Not knowing, it seems, is worse than waiting itself." },
+        { tag: "C", text: "Occupied time feels shorter than empty time. This is why some airports make passengers walk a long way to collect their bags: the walk fills the waiting time, so complaints fall, even though the total journey is no quicker. Music, screens and mirrors near lifts all work the same way - they give the mind something to do." },
+        { tag: "D", text: "Fairness matters too. People accept a long wait if everyone waits in a single line, first come, first served. They become angry when someone appears to jump the queue. In one study, customers who saw another person served before them rated the service as poor, even when their own wait was short." },
+        { tag: "E", text: "Businesses have learned these lessons. Theme parks display expected waiting times - often slightly longer than the real wait, so visitors are pleasantly surprised. Some psychologists argue that a little waiting is not always bad: anticipation can increase pleasure, and a short delay before a meal or a holiday may make the experience feel richer. The queue, it seems, is part of the product." }
+      ],
+      groups: [
+        { range: [14, 18], type: "matchinginfo", instr: "Which paragraph contains the following information? Choose the correct letter, A-E." },
+        { range: [19, 22], type: "mcq", instr: "Choose the correct answer." },
+        { range: [23, 26], type: "ynng", instr: "Do the following statements agree with the views of the writer? Write YES, NO or NOT GIVEN." }
+      ],
+      questions: [
+        { n: 14, type: "matchinginfo", q: "an experiment comparing people who were and were not told how long they would wait", a: "B", trap: "Paragraph B compares the two groups directly. Paragraph D also mentions a study, but that one is about fairness, not information.", anchor: { p: 1, quote: "people told they would wait about ten minutes stayed calm" } },
+        { n: 15, type: "matchinginfo", q: "a way of making a wait feel shorter by giving people something to do", a: "C", trap: "Only paragraph C is about filling time - walks, music, screens and mirrors. Paragraph E is about businesses, but its trick is changing expectations, not occupying the mind.", anchor: { p: 2, quote: "they give the mind something to do" } },
+        { n: 16, type: "matchinginfo", q: "people's reaction when they think a queue is unfair", a: "D", trap: "Anger at queue-jumping is in D. Annoyance also appears in B, but there the cause is uncertainty, not unfairness.", anchor: { p: 3, quote: "They become angry when someone appears to jump the queue" } },
+        { n: 17, type: "matchinginfo", q: "a claim that waiting can sometimes be a good thing", a: "E", trap: "The claim 'a little waiting is not always bad' is in the final paragraph. No other paragraph suggests any benefit from waiting.", anchor: { p: 4, quote: "a little waiting is not always bad" } },
+        { n: 18, type: "matchinginfo", q: "an explanation based on where our attention goes", a: "A", trap: "Paragraph A explains slow time through attention. Paragraph C also talks about the mind, but its point is occupation, not the attention explanation itself.", anchor: { p: 0, quote: "time feels slow when we pay attention to it" } },
+        { n: 19, type: "mcq", q: "According to paragraph A, time seems to pass slowly when we", opts: ["are in pain.", "focus on the passing time.", "are with friends."], a: 1, trap: "The dentist's chair is only an example; the stated reason is paying attention to time. Time with friends is given as the opposite case - it passes quickly.", anchor: { p: 0, quote: "time feels slow when we pay attention to it" } },
+        { n: 20, type: "mcq", q: "In the experiments in paragraph B, people who were given no information", opts: ["waited longer than the others.", "became annoyed quickly.", "refused to wait at all."], a: 1, trap: "Their actual wait was SHORTER, not longer - that is the surprising point. They became annoyed after only a few minutes.", anchor: { p: 1, quote: "became annoyed after only a few minutes" } },
+        { n: 21, type: "mcq", q: "Airports make passengers walk a long way to collect their bags in order to", opts: ["reduce the number of staff needed.", "make the total journey quicker.", "fill the time so the wait feels shorter."], a: 2, trap: "The text says clearly that the total journey is 'no quicker'. The walk works by filling the waiting time, so complaints fall.", anchor: { p: 2, quote: "the walk fills the waiting time" } },
+        { n: 22, type: "mcq", q: "Theme parks often tell visitors a waiting time that is", opts: ["exactly correct.", "longer than the real wait.", "shorter than the real wait."], a: 1, trap: "Parks display times 'often slightly longer than the real wait' so visitors end up pleasantly surprised. Shorter would produce the opposite feeling.", anchor: { p: 4, quote: "often slightly longer than the real wait" } },
+        { n: 23, type: "ynng", q: "A single queue for everyone is fairer than separate queues.", a: "YES", trap: "Paragraph D: people accept a long wait 'if everyone waits in a single line, first come, first served' - the writer presents this as the fair system.", anchor: { p: 3, quote: "everyone waits in a single line" } },
+        { n: 24, type: "ynng", q: "Mirrors are placed near lifts to make buildings look bigger.", a: "NOT GIVEN", trap: "Mirrors near lifts ARE mentioned, but only as something that occupies the mind. No reason about buildings looking bigger is given anywhere.", anchor: { p: 2 } },
+        { n: 25, type: "ynng", q: "Anticipation always reduces the pleasure of an experience.", a: "NO", trap: "The writer reports the opposite view: 'anticipation can increase pleasure'. The statement reverses it, so the answer is NO, not NOT GIVEN.", anchor: { p: 4, quote: "anticipation can increase pleasure" } },
+        { n: 26, type: "ynng", q: "Psychologists agree that all waiting should be removed from daily life.", a: "NOT GIVEN", trap: "Some psychologists say a little waiting can be good, but the text never states a general agreement about removing all waiting. A claim about 'all' needs clear support.", anchor: { p: 4 } }
+      ]
+    },
+    {
+      no: 3,
+      range: [27, 40],
+      title: "Life in a Medieval Castle",
+      paras: [
+        { tag: "A", text: "A medieval castle was far more than a fortress. Inside its stone walls lived not only the lord and his family but also soldiers, servants, cooks, craftsmen and stable boys - sometimes more than a hundred people. The castle was a village in miniature, and it had to feed, warm and protect everyone inside it, especially during a siege, when no supplies could arrive from outside." },
+        { tag: "B", text: "The centre of daily life was the great hall. Here the whole household ate together, with the lord at a high table and the lowest servants near the door. The hall was heated by a single huge fire, and smoke often filled the room, because early castles had no chimneys. Rushes covered the stone floor, changed only a few times a year." },
+        { tag: "C", text: "Food came from the castle's own farms and stores. Bread was baked daily in large ovens, meat was salted or smoked to keep it through winter, and fish came from ponds built specially inside or near the walls. A good steward kept at least a year's supply of grain, because a castle that ran out of food surrendered without a fight." },
+        { tag: "D", text: "Water was the castle's weakest point. Most castles depended on a well inside the walls, and some had tanks that collected rainwater from the roofs. If attackers poisoned or blocked the well, even the strongest castle could not hold out for long. For this reason, wells were guarded as carefully as the gate itself." },
+        { tag: "E", text: "Comfort was rare. Rooms were cold and dark, lit by candles or by narrow windows that let in the wind. Privacy barely existed: most people slept in shared rooms, on straw mattresses or simply on the floor. Only the lord's family had private chambers, and even those were far from warm." },
+        { tag: "F", text: "Yet castle life was not all hardship. There were feasts at festivals, music and storytellers in the hall, and hunting parties in the forests outside. Children learned riding and fighting, girls learned to manage a household, and for everyone the castle offered one priceless thing in a dangerous age: safety." }
+      ],
+      groups: [
+        { range: [27, 30], type: "text", instr: "Complete the sentences below. Choose ONE WORD from the text for each answer." },
+        { range: [31, 35], type: "mcq", instr: "Choose the correct answer." },
+        { range: [36, 40], type: "short", instr: "Answer the questions below. Choose ONE WORD AND/OR A NUMBER from the text for each answer." }
+      ],
+      questions: [
+        { n: 27, type: "text", q: "During a ______, no supplies could arrive at the castle from outside.", a: ["siege"], trap: "Paragraph A uses the exact phrase 'during a siege'. The sentence copies the text closely - find the matching clause.", anchor: { p: 0, quote: "especially during a siege" } },
+        { n: 28, type: "text", q: "The great hall was heated by a single huge ______.", a: ["fire"], trap: "Paragraph B: 'heated by a single huge fire'. Candles appear later, but for lighting, not heating.", anchor: { p: 1, quote: "heated by a single huge fire" } },
+        { n: 29, type: "text", q: "Meat was ______ or smoked to keep it through winter.", a: ["salted"], trap: "Two methods are named: salted or smoked. The sentence already gives 'smoked' - the missing one comes first in the text.", anchor: { p: 2, quote: "meat was salted or smoked" } },
+        { n: 30, type: "text", q: "A good steward kept at least a year's supply of ______.", a: ["grain"], trap: "Bread and meat fill the same paragraph, but the stored supply is grain. Match the phrase 'a year's supply of' in the text.", anchor: { p: 2, quote: "a year's supply of grain" } },
+        { n: 31, type: "mcq", q: "Why was the great hall often full of smoke?", opts: ["The cooks burned the food.", "Early castles had no chimneys.", "The rushes on the floor caught fire."], a: 1, trap: "The text gives the reason directly: 'because early castles had no chimneys'. Burned food and burning rushes are invented causes.", anchor: { p: 1, quote: "because early castles had no chimneys" } },
+        { n: 32, type: "mcq", q: "The fish eaten in the castle came from", opts: ["rivers outside the walls.", "ponds built specially for the purpose.", "markets in nearby towns."], a: 1, trap: "Paragraph C says fish came from 'ponds built specially'. Rivers and markets are plausible in real life but are not what the text says.", anchor: { p: 2, quote: "fish came from ponds built specially" } },
+        { n: 33, type: "mcq", q: "Wells were guarded as carefully as the gate because", opts: ["the water was needed for cooking.", "attackers might poison or block the well.", "servants often wasted water."], a: 1, trap: "The guarding is explained by the danger in the previous sentence: 'If attackers poisoned or blocked the well'. Cooking is never given as the reason.", anchor: { p: 3, quote: "If attackers poisoned or blocked the well" } },
+        { n: 34, type: "mcq", q: "Who had private rooms in a castle?", opts: ["Only the lord's family", "All the soldiers", "The cooks and craftsmen"], a: 0, trap: "Paragraph E: 'Only the lord's family had private chambers'. Everyone else slept in shared rooms - including soldiers, cooks and craftsmen.", anchor: { p: 4, quote: "Only the lord's family had private chambers" } },
+        { n: 35, type: "mcq", q: "According to the final paragraph, the most valuable thing a castle offered was", opts: ["good food.", "entertainment.", "safety."], a: 2, trap: "Feasts, music and hunting are all mentioned, but the paragraph calls safety 'one priceless thing' - the writer's own ranking makes it the answer.", anchor: { p: 5, quote: "one priceless thing in a dangerous age: safety" } },
+        { n: 36, type: "short", q: "A large castle might contain more than how many people?", a: ["a hundred"], trap: "Paragraph A: 'sometimes more than a hundred people'. Copy the words as written in the text.", anchor: { p: 0, quote: "sometimes more than a hundred people" } },
+        { n: 37, type: "short", q: "How many times a year were the rushes on the hall floor changed?", a: ["a few"], trap: "Paragraph B says the rushes were 'changed only a few times a year' - the answer is the quantity phrase exactly as written.", anchor: { p: 1, quote: "changed only a few times a year" } },
+        { n: 38, type: "short", q: "What did some castles collect from their roofs?", a: ["rainwater"], trap: "One word from paragraph D: tanks 'collected rainwater from the roofs'. The well is the other water source, but it is not collected from roofs.", anchor: { p: 3, quote: "collected rainwater from the roofs" } },
+        { n: 39, type: "short", q: "Most people slept on ______ or simply on the floor.", a: ["straw mattresses"], trap: "Paragraph E gives two sleeping surfaces: straw mattresses or the floor. The question supplies the second - the answer is the first, copied exactly.", anchor: { p: 4, quote: "on straw mattresses or simply on the floor" } },
+        { n: 40, type: "short", q: "What were held at festivals in the castle?", a: ["feasts"], trap: "Paragraph F begins the list with 'feasts at festivals'. Music and hunting parties belong to other occasions in the same paragraph.", anchor: { p: 5, quote: "There were feasts at festivals" } }
+      ]
+    }
+  ]
+};
+
+const READING_12 = {
+  id: "reading-12",
+  title: "Reading Test 4",
+  passages: [
+    {
+      no: 1,
+      range: [1, 13],
+      title: "The History of the Envelope",
+      paras: [
+        { tag: "A", text: "For as long as people have sent written messages, they have looked for ways to keep them private. In ancient Babylon, more than three thousand years ago, clay tablets were wrapped in a second layer of wet clay, which hardened into a shell. To read the message inside, the receiver had to break the shell open - so any tampering was immediately obvious." },
+        { tag: "B", text: "Paper changed everything. In China, where paper was invented, folded paper covers were used for money gifts more than a thousand years ago. In Europe, however, paper stayed expensive for centuries, so most letters were simply folded and sealed with wax. The letter itself was its own envelope, and a broken wax seal warned the reader that someone had opened it." },
+        { tag: "C", text: "The modern envelope arrived with the postal reforms of the nineteenth century. When Britain introduced cheap, uniform postage in 1840, letter writing exploded among ordinary people. Suddenly everyone needed envelopes, and folding them by hand could not keep up with demand." },
+        { tag: "D", text: "Machines soon took over. In the 1840s, inventors in Britain and America built machines that could cut, fold and gum paper far faster than any worker. One early machine, demonstrated in London, could produce several thousand envelopes a day. Envelope making became an industry almost overnight." },
+        { tag: "E", text: "Standard sizes and the gummed flap became normal in the twentieth century. The window envelope, patented in 1902, let businesses show the receiver's address through a clear panel, saving the cost of printing it twice. Self-sealing envelopes, which need no moisture, appeared later in the century." },
+        { tag: "F", text: "Today email and messaging have cut letter numbers sharply, yet envelopes have not disappeared. Official documents, legal papers and wedding invitations still travel on paper, and billions of envelopes are produced every year. The clay shell of Babylon has become a paper product so ordinary that we barely notice it." }
+      ],
+      headings: [
+        "i. A clay cover that revealed thieves",
+        "ii. How email destroyed the envelope",
+        "iii. Paper arrives, but stays costly",
+        "iv. Cheap postage creates a new need",
+        "v. Machines replace the human hand",
+        "vi. New designs save time and money",
+        "vii. The envelope returns to Babylon",
+        "viii. Still here despite the screen",
+        "ix. Wax seals become illegal"
+      ],
+      groups: [
+        { range: [1, 6], type: "headings", instr: "Choose the correct heading for each paragraph from the list of headings." },
+        { range: [7, 10], type: "tfng", instr: "Do the following statements agree with the information given in the text? Write TRUE, FALSE or NOT GIVEN." },
+        { range: [11, 13], type: "text", instr: "Complete the summary below. Choose ONE WORD OR A NUMBER from the text for each answer." }
+      ],
+      questions: [
+        { n: 1, type: "headings", q: "Paragraph A", a: 0, trap: "Paragraph A describes the clay shell that had to be broken open, so tampering was obvious - heading i. It is not about paper or postage.", anchor: { p: 0 } },
+        { n: 2, type: "headings", q: "Paragraph B", a: 2, trap: "The paragraph says paper was invented in China but stayed expensive in Europe - heading iii covers both halves. Heading ix (wax seals illegal) is invented.", anchor: { p: 1 } },
+        { n: 3, type: "headings", q: "Paragraph C", a: 3, trap: "Cheap postage in 1840 made everyone write letters, creating sudden demand for envelopes - heading iv.", anchor: { p: 2 } },
+        { n: 4, type: "headings", q: "Paragraph D", a: 4, trap: "Machines cut, folded and gummed paper faster than workers - heading v, machines replacing the human hand.", anchor: { p: 3 } },
+        { n: 5, type: "headings", q: "Paragraph E", a: 5, trap: "Window and self-sealing envelopes are new designs that save printing costs and time - heading vi.", anchor: { p: 4 } },
+        { n: 6, type: "headings", q: "Paragraph F", a: 7, trap: "Heading ii claims email DESTROYED the envelope - the paragraph argues the opposite: it is still here. That is heading viii.", anchor: { p: 5 } },
+        { n: 7, type: "tfng", q: "In ancient Babylon, a clay envelope had to be broken to read the message inside.", a: "TRUE", trap: "Stated directly: the receiver had to break the shell open. Watch for the paraphrase - shell = envelope here.", anchor: { p: 0, quote: "the receiver had to break the shell open" } },
+        { n: 8, type: "tfng", q: "The wax seal was invented in China.", a: "NOT GIVEN", trap: "China is linked to paper covers and paper itself, and wax seals are mentioned in Europe - but where the wax seal was invented is never stated.", anchor: { p: 1 } },
+        { n: 9, type: "tfng", q: "Britain introduced cheap, uniform postage in 1840.", a: "TRUE", trap: "Stated word for word in paragraph C. Check the date carefully - 1840, not 1940.", anchor: { p: 2, quote: "introduced cheap, uniform postage in 1840" } },
+        { n: 10, type: "tfng", q: "The first envelope-making machines were built in China.", a: "FALSE", trap: "The machines were built by inventors in Britain and America. China belongs to the paper story in paragraph B - the places have been swapped.", anchor: { p: 3, quote: "inventors in Britain and America built machines" } },
+        { n: 11, type: "text", q: "Summary: Early European letters were folded and sealed with ______.", a: ["wax"], trap: "Paragraph B: letters were 'folded and sealed with wax'. The word wax also appears in 'wax seal' - both point to the same answer.", anchor: { p: 1, quote: "sealed with wax" } },
+        { n: 12, type: "text", q: "The window envelope was patented in ______.", a: ["1902"], trap: "Two dates compete: 1840 (postage) and 1902 (window envelope patent). Match the date to the event, not just the paragraph.", anchor: { p: 4, quote: "patented in 1902" } },
+        { n: 13, type: "text", q: "Self-sealing envelopes need no ______.", a: ["moisture"], trap: "Paragraph E: self-sealing envelopes 'need no moisture' - you do not lick them. The answer is the exact word from that clause.", anchor: { p: 4, quote: "which need no moisture" } }
+      ]
+    },
+    {
+      no: 2,
+      range: [14, 26],
+      title: "The Science of Cooking",
+      paras: [
+        { tag: "A", text: "Cooking looks simple, but every meal is a chemistry experiment. Heat changes the structure of proteins, breaks down tough fibres and creates hundreds of new flavour molecules that raw food does not contain. Understanding a little of this science helps explain why some techniques work and others fail." },
+        { tag: "B", text: "The most famous reaction in cooking is the Maillard reaction, named after the French chemist Louis-Camille Maillard, who described it in 1912. When amino acids and sugars are heated together above about 140 degrees Celsius, they react to form the brown crust and rich flavours of roasted meat, baked bread and fried onions. It is not the same as caramelisation, which involves sugars alone." },
+        { tag: "C", text: "Heat also transforms texture. In meat, the protein collagen slowly melts into gelatine during long, slow cooking, which is why a tough cut becomes tender after hours in a low oven. Eggs behave in the opposite way: their proteins tighten as they cook, so an extra minute can turn a soft egg rubbery." },
+        { tag: "D", text: "Cooks control chemistry without always knowing it. Adding acid, such as lemon juice or vinegar, can brighten flavours and stop cut fruit from turning brown. Salt does more than add taste: it draws water out of vegetables and can strengthen the structure of bread dough. Even resting meat after cooking is science - it lets the juices move back through the fibres instead of spilling onto the board." },
+        { tag: "E", text: "Modern chefs have taken this laboratory approach further. Some use precise water baths to cook food at an exact temperature for hours, a method called sous vide. Others freeze ingredients with liquid nitrogen or turn liquids into spheres that burst in the mouth. Critics complain that such techniques make cooking artificial, but supporters reply that every cook, knowingly or not, has always been a chemist." }
+      ],
+      groups: [
+        { range: [14, 18], type: "matchinginfo", instr: "Which paragraph contains the following information? Choose the correct letter, A-E." },
+        { range: [19, 22], type: "mcq", instr: "Choose the correct answer." },
+        { range: [23, 26], type: "ynng", instr: "Do the following statements agree with the views of the writer? Write YES, NO or NOT GIVEN." }
+      ],
+      questions: [
+        { n: 14, type: "matchinginfo", q: "the year a famous cooking reaction was described", a: "B", trap: "Only paragraph B gives a year for a reaction - 1912, for the Maillard reaction. Dates are easy to locate, but make sure the date belongs to a reaction.", anchor: { p: 1, quote: "who described it in 1912" } },
+        { n: 15, type: "matchinginfo", q: "a reason why overcooked eggs become unpleasant", a: "C", trap: "Paragraph C: egg proteins tighten, so an extra minute makes the egg rubbery. Eggs appear nowhere else.", anchor: { p: 2, quote: "an extra minute can turn a soft egg rubbery" } },
+        { n: 16, type: "matchinginfo", q: "a way of preventing cut fruit from changing colour", a: "D", trap: "Acid stops cut fruit turning brown - paragraph D. Colour change also appears in B (brown crust), but that is a result cooks want, not one they prevent.", anchor: { p: 3, quote: "stop cut fruit from turning brown" } },
+        { n: 17, type: "matchinginfo", q: "a technique involving extremely cold temperatures", a: "E", trap: "Freezing with liquid nitrogen is in E. Paragraph B involves high heat - the opposite extreme, planted to catch skimmers.", anchor: { p: 4, quote: "freeze ingredients with liquid nitrogen" } },
+        { n: 18, type: "matchinginfo", q: "an explanation of why cooked food tastes different from raw food", a: "A", trap: "Paragraph A: heat creates hundreds of new flavour molecules that raw food does not contain. B names one reaction, but the general explanation is in A.", anchor: { p: 0, quote: "creates hundreds of new flavour molecules" } },
+        { n: 19, type: "mcq", q: "The Maillard reaction happens when", opts: ["sugars are heated on their own.", "amino acids and sugars are heated together.", "food is cooked below 140 degrees."], a: 1, trap: "Sugars alone = caramelisation, a different process. The Maillard reaction needs amino acids AND sugars, above about 140 degrees - so the third option reverses the temperature.", anchor: { p: 1, quote: "When amino acids and sugars are heated together above about 140 degrees Celsius" } },
+        { n: 20, type: "mcq", q: "During long, slow cooking, collagen", opts: ["tightens and makes meat tougher.", "slowly turns into gelatine.", "disappears from the meat completely."], a: 1, trap: "Tightening is what EGG proteins do - the two foods behave oppositely, and the options swap their behaviour.", anchor: { p: 2, quote: "the protein collagen slowly melts into gelatine" } },
+        { n: 21, type: "mcq", q: "Salt is useful in bread because it", opts: ["draws water out of the dough.", "makes the dough structure stronger.", "stops the dough from rising."], a: 1, trap: "Salt draws water out of VEGETABLES, not dough. For bread, the text says it strengthens the structure. Each option is true somewhere - match it to the right food.", anchor: { p: 3, quote: "can strengthen the structure of bread dough" } },
+        { n: 22, type: "mcq", q: "Meat is rested after cooking so that", opts: ["the juices return through the meat.", "the surface becomes browner.", "it finishes cooking in the middle."], a: 0, trap: "Resting lets the juices move back through the fibres. Browning belongs to the Maillard paragraph - a topic swap.", anchor: { p: 3, quote: "lets the juices move back through the fibres" } },
+        { n: 23, type: "ynng", q: "Cooking is essentially a branch of chemistry.", a: "YES", trap: "The writer opens by calling every meal a chemistry experiment and closes by calling every cook a chemist - the view runs through the whole passage.", anchor: { p: 0, quote: "every meal is a chemistry experiment" } },
+        { n: 24, type: "ynng", q: "The Maillard reaction and caramelisation are the same process.", a: "NO", trap: "The writer states plainly: 'It is not the same as caramelisation.' A direct contradiction in the text means NO.", anchor: { p: 1, quote: "It is not the same as caramelisation" } },
+        { n: 25, type: "ynng", q: "All professional chefs now use liquid nitrogen.", a: "NOT GIVEN", trap: "The text says SOME modern chefs ('Others freeze ingredients...') use it. 'Some' in the text can never prove 'all' in a statement.", anchor: { p: 4 } },
+        { n: 26, type: "ynng", q: "Adding acid to food is a mistake cooks should avoid.", a: "NO", trap: "The writer presents acid positively - it brightens flavours and protects fruit. The statement reverses the writer's view.", anchor: { p: 3, quote: "can brighten flavours" } }
+      ]
+    },
+    {
+      no: 3,
+      range: [27, 40],
+      title: "Penguins of the Antarctic",
+      paras: [
+        { tag: "A", text: "Penguins are among the most recognisable birds on Earth, yet they live in some of its harshest places. Eighteen species exist, and while not all live in Antarctica - some nest in New Zealand, South Africa and even near the equator in the Galapagos - the largest and most famous, the emperor penguin, breeds only on the Antarctic ice." },
+        { tag: "B", text: "The emperor penguin is built for cold. Standing up to 1.2 metres tall, it survives temperatures of minus 60 degrees Celsius. Dense feathers trap a layer of warm air against the skin, and beneath them a thick layer of fat insulates the body. Huddling in huge groups, emperors take turns standing on the cold outer edge of the group and in the warm centre." },
+        { tag: "C", text: "Breeding is a test of endurance. The female lays a single egg in early winter and passes it to the male, who balances it on his feet under a fold of skin. For about two months he eats nothing, while the female walks to the sea to feed. If the egg touches the ice for more than a moment, the chick inside may freeze." },
+        { tag: "D", text: "In the water, penguins are transformed. Their wings, useless for flying, have become stiff flippers, and their streamlined bodies can reach speeds of 35 kilometres per hour chasing fish, squid and krill. They are, however, hunted themselves: leopard seals and killer whales wait near the ice edge for returning birds." },
+        { tag: "E", text: "Scientists study penguins as warning signals for the health of the southern oceans. Because penguins depend on sea ice and on krill, which feed under the ice, falling penguin numbers can reveal problems far beyond the birds themselves. Several colonies have shrunk as the ice season has become shorter." },
+        { tag: "F", text: "Protecting penguins means protecting their ocean. Fishing limits around Antarctica now restrict how much krill boats may take, and large marine protected areas have been proposed. Whether these measures arrive in time remains uncertain, but the penguins' future, like their past, is tied to the ice." }
+      ],
+      groups: [
+        { range: [27, 30], type: "text", instr: "Complete the sentences below. Choose ONE WORD OR A NUMBER from the text for each answer." },
+        { range: [31, 35], type: "mcq", instr: "Choose the correct answer." },
+        { range: [36, 40], type: "short", instr: "Answer the questions below. Choose ONE WORD AND/OR A NUMBER from the text for each answer." }
+      ],
+      questions: [
+        { n: 27, type: "text", q: "The emperor penguin breeds only on the Antarctic ______.", a: ["ice"], trap: "Paragraph A ends with 'breeds only on the Antarctic ice' - the sentence in the question copies it almost exactly.", anchor: { p: 0, quote: "breeds only on the Antarctic ice" } },
+        { n: 28, type: "text", q: "Emperor penguins can survive temperatures of minus ______ degrees Celsius.", a: ["60"], trap: "The number is 60. Other numbers in the passage (1.2 metres, 35 kilometres per hour, eighteen species) belong to different facts.", anchor: { p: 1, quote: "temperatures of minus 60 degrees Celsius" } },
+        { n: 29, type: "text", q: "The male emperor penguin balances the egg on his ______.", a: ["feet"], trap: "Paragraph C: he 'balances it on his feet under a fold of skin'. Skin is the covering - feet is the body part the question asks for.", anchor: { p: 2, quote: "balances it on his feet" } },
+        { n: 30, type: "text", q: "In the water, penguins chase fish, squid and ______.", a: ["krill"], trap: "Three foods are listed: fish, squid and krill. The question gives the first two - the third is the answer.", anchor: { p: 3, quote: "chasing fish, squid and krill" } },
+        { n: 31, type: "mcq", q: "The writer says that not all penguin species", opts: ["live in cold places.", "are able to swim.", "lay eggs."], a: 0, trap: "Some species nest in South Africa and even near the equator - so not all live in cold places. Swimming and egg-laying are never questioned in the text.", anchor: { p: 0, quote: "some nest in New Zealand, South Africa and even near the equator" } },
+        { n: 32, type: "mcq", q: "Emperor penguins stay warm in their groups by", opts: ["building low walls of ice.", "changing places between the edge and the centre.", "standing completely still all winter."], a: 1, trap: "They take turns on the cold outer edge and in the warm centre. Standing still is the opposite of the rotation the text describes.", anchor: { p: 1, quote: "take turns standing on the cold outer edge of the group and in the warm centre" } },
+        { n: 33, type: "mcq", q: "While the male looks after the egg, he", opts: ["eats only at night.", "is brought food by the female.", "does not eat at all."], a: 2, trap: "The text says he eats nothing for about two months. The female is away at sea feeding herself - she does not feed him.", anchor: { p: 2, quote: "For about two months he eats nothing" } },
+        { n: 34, type: "mcq", q: "Scientists study penguins because the birds", opts: ["show the condition of the southern oceans.", "are easy to catch and mark.", "live longer than most other birds."], a: 0, trap: "Penguins are 'warning signals for the health of the southern oceans'. Catching and lifespan are never mentioned.", anchor: { p: 4, quote: "warning signals for the health of the southern oceans" } },
+        { n: 35, type: "mcq", q: "Krill fishing around Antarctica is now", opts: ["completely banned.", "controlled by limits.", "increasing every year."], a: 1, trap: "Limits restrict how much krill boats may take - that is control, not a total ban. The stronger option is the trap.", anchor: { p: 5, quote: "restrict how much krill boats may take" } },
+        { n: 36, type: "short", q: "How many species of penguin are there?", a: ["18", "eighteen"], trap: "Paragraph A opens the count: 'Eighteen species exist.' Write the number as digits or as the word.", anchor: { p: 0, quote: "Eighteen species exist" } },
+        { n: 37, type: "short", q: "How tall can an emperor penguin grow?", a: ["1.2 metres"], trap: "1.2 metres is the height. Do not confuse it with minus 60 (temperature) or 35 (swimming speed).", anchor: { p: 1, quote: "Standing up to 1.2 metres tall" } },
+        { n: 38, type: "short", q: "Where does the female penguin go after passing the egg to the male?", a: ["the sea", "to the sea"], trap: "She walks to the sea to feed. The ice is where she leaves from, not where she goes.", anchor: { p: 2, quote: "the female walks to the sea to feed" } },
+        { n: 39, type: "short", q: "How fast can penguins swim?", a: ["35 kilometres per hour"], trap: "35 kilometres per hour is the swimming speed, from paragraph D. Match the number to the activity.", anchor: { p: 3, quote: "reach speeds of 35 kilometres per hour" } },
+        { n: 40, type: "short", q: "Which two animals hunt penguins near the ice edge?", a: ["leopard seals and killer whales"], trap: "Both hunters are named in one sentence in paragraph D. Fish, squid and krill are what penguins hunt - the roles are reversed in the trap.", anchor: { p: 3, quote: "leopard seals and killer whales wait near the ice edge" } }
+      ]
+    }
+  ]
+};
+
+const READING_IDP_9 = {
+  id: "reading-idp-9",
+  title: "Reading Test 9",
+  passages: [
+    {
+      no: 1,
+      range: [1, 13],
+      title: "A History of the Fire Engine",
+      paras: [
+        { tag: "A", text: "For most of human history, the only defence against fire was the bucket chain. When flames were spotted, church bells rang, and men, women and children formed a line from the nearest river or well to the burning building. Buckets of water were passed from hand to hand along the line and thrown onto the fire. Against a large fire the system was nearly useless: by the time the line was organised, whole streets could already be in flames." },
+        { tag: "B", text: "The first fire engines appeared in the seventeenth century. They were little more than wooden boxes fitted with a hand pump and a short leather hose, and they had to be refilled again and again by bucket. They had no horses to pull them; firefighters dragged them through the streets themselves, often arriving exhausted. In 1721 the English engineer Richard Newsham patented an improved design that teams of men could pump from opposite sides, and his engines were soon used across Britain." },
+        { tag: "C", text: "Steam power transformed firefighting in the nineteenth century. A steam pump could throw far more water than any hand pump, and it never grew tired. The first successful steam fire engine was demonstrated in London in 1829. The heavy steam pumps were pulled by horses, and the horses became famous for their training: when the station bell rang, they would run from their stables and stand ready under their harnesses." },
+        { tag: "D", text: "In the early twentieth century, petrol engines began to replace horses. Motor engines were faster and did not need feeding or rest. Yet the change was not instant: early motors were unreliable, and many stations kept their horses for years as a backup. Stations were rebuilt with wider doors, and fuel stores replaced the old hay lofts." },
+        { tag: "E", text: "The modern fire engine is a rescue centre on wheels. Alongside its pump and hoses, it carries long ladders, breathing apparatus for entering smoke-filled rooms, and powerful cutters for opening wrecked cars after road accidents. Its crew may be called to floods, chemical spills and collapsed buildings as often as to fires." },
+        { tag: "F", text: "What comes next? Several cities are testing electric fire engines, which are quieter and cleaner in crowded streets. Heat-sensing cameras already help commanders see through smoke, and some researchers predict that robots will enter the most dangerous buildings first, sending back pictures before any human goes in. The machines have changed beyond recognition, but the job - arrive fast, and put the fire out - is what it was three hundred years ago." }
+      ],
+      headings: [
+        "i. New technology, the same old job",
+        "ii. Fighting fire with human chains",
+        "iii. A fire that destroyed a whole city",
+        "iv. Steam power and the age of the horse",
+        "v. The first machines arrive",
+        "vi. Why horses were better than engines",
+        "vii. Far more than a water pump",
+        "viii. Petrol power takes over",
+        "ix. The most expensive engine ever built"
+      ],
+      groups: [
+        { range: [1, 6], type: "headings", instr: "Choose the correct heading for each paragraph from the list of headings." },
+        { range: [7, 10], type: "tfng", instr: "Do the following statements agree with the information given in the text? Write TRUE, FALSE or NOT GIVEN." },
+        { range: [11, 13], type: "text", instr: "Complete the summary below. Choose ONE WORD from the text for each answer." }
+      ],
+      questions: [
+        { n: 1, type: "headings", q: "Paragraph A", a: 1, trap: "Paragraph A describes people passing buckets along a line - a human chain. Heading iii mentions a destroyed city, which the paragraph never describes.", anchor: { p: 0 } },
+        { n: 2, type: "headings", q: "Paragraph B", a: 4, trap: "The paragraph is about the first machines - wooden boxes with hand pumps. Heading iv (steam and horses) belongs to a later paragraph.", anchor: { p: 1 } },
+        { n: 3, type: "headings", q: "Paragraph C", a: 3, trap: "Steam pumps AND the trained horses that pulled them are both in this paragraph - heading iv covers both halves. Heading vi claims horses were better, which the text never says.", anchor: { p: 2 } },
+        { n: 4, type: "headings", q: "Paragraph D", a: 7, trap: "Petrol engines replacing horses is the whole subject here - heading viii. Heading i is about future technology, not this change.", anchor: { p: 3 } },
+        { n: 5, type: "headings", q: "Paragraph E", a: 6, trap: "Ladders, breathing apparatus, cutters, floods, chemical spills - the modern engine does far more than pump water, so heading vii fits.", anchor: { p: 4 } },
+        { n: 6, type: "headings", q: "Paragraph F", a: 0, trap: "Electric engines, cameras and robots are new, but the final sentence says the job itself is unchanged - heading i. Heading ix (most expensive) is never mentioned.", anchor: { p: 5 } },
+        { n: 7, type: "tfng", q: "Before machines, people passed buckets of water from hand to hand to fight fires.", a: "TRUE", trap: "Stated directly in paragraph A: buckets were passed from hand to hand along the line.", anchor: { p: 0, quote: "Buckets of water were passed from hand to hand along the line" } },
+        { n: 8, type: "tfng", q: "The first fire engines were pulled by horses.", a: "FALSE", trap: "Paragraph B says the opposite: there were no horses, and firefighters dragged the engines themselves. Horses only arrive later, with the steam pumps.", anchor: { p: 1, quote: "firefighters dragged them through the streets themselves" } },
+        { n: 9, type: "tfng", q: "Steam pumps could throw more water than hand pumps.", a: "TRUE", trap: "Paragraph C states this directly - far more water than any hand pump. Do not be distracted by the date 1829, which belongs to a different fact.", anchor: { p: 2, quote: "could throw far more water than any hand pump" } },
+        { n: 10, type: "tfng", q: "Richard Newsham became rich by selling his fire engines.", a: "NOT GIVEN", trap: "The text says Newsham's engines were used across Britain, but it says nothing about his money. Wide use does not prove personal wealth - if the text is silent, the answer is NOT GIVEN.", anchor: { p: 1 } },
+        { n: 11, type: "text", q: "Summary: Steam fire engines were pulled by ______, which ran to their positions when the station bell rang.", a: ["horses"], trap: "The summary follows paragraph C. The steam pumps were pulled by horses - the same horses famous for their training.", anchor: { p: 2, quote: "were pulled by horses" } },
+        { n: 12, type: "text", q: "Modern engines carry powerful ______ for opening wrecked cars after accidents.", a: ["cutters"], trap: "Paragraph E lists ladders, breathing apparatus and cutters. Only the cutters are used for opening wrecked cars.", anchor: { p: 4, quote: "powerful cutters for opening wrecked cars" } },
+        { n: 13, type: "text", q: "Some researchers predict that ______ will be the first to enter the most dangerous buildings.", a: ["robots"], trap: "Paragraph F: researchers predict robots will enter first, sending back pictures. Cameras are mentioned too, but cameras do not 'enter' buildings.", anchor: { p: 5, quote: "robots will enter the most dangerous buildings first" } }
+      ]
+    },
+    {
+      no: 2,
+      range: [14, 26],
+      title: "How the Internet Began",
+      paras: [
+        { tag: "A", text: "The internet began as a military project. In the 1960s, during the Cold War, American planners worried that a single attack could destroy their communication system. They wanted a network that would still work even if part of it was destroyed. In 1969, a network called ARPANET went live, linking computers at four American universities. The first message sent across it was supposed to be the word LOGIN, but the system crashed after two letters." },
+        { tag: "B", text: "The idea that made it all possible was packet switching. Instead of sending a message in one piece down one line, a computer breaks every message into small pieces called packets. Each packet travels by whichever route is free and is put back together at the other end. If one route is blocked, packets simply took another route. The idea was developed independently in Britain and America, and it is hard to overstate its importance: without packet switching, the modern internet could not exist." },
+        { tag: "C", text: "In 1983, ARPANET adopted a shared set of rules called TCP/IP. These rules allowed different networks to connect to each other, and this network of networks was the true beginning of the internet. By then, the most popular use of the system was already electronic mail. The engineer Ray Tomlinson had sent the first email in 1971, and it was Tomlinson who chose the @ symbol to separate a user's name from their machine - a choice now recognised around the world." },
+        { tag: "D", text: "The internet reached ordinary people through the World Wide Web. In 1989, Tim Berners-Lee, a British scientist working at CERN in Switzerland, invented a system of pages joined by links, together with the first browser for reading them. In 1993, CERN took the remarkable step of giving the technology away free to everyone. Berners-Lee himself never charged for his invention, a decision he has never regretted, and because the Web was free, it spread to every corner of the world." },
+        { tag: "E", text: "In the mid-1990s, simple browsers made the Web easy to use, and ordinary families began connecting from home. Businesses rushed to build websites, newspapers went online, and the small military network became part of daily life. None of the early pioneers imagined that their experiment would one day connect billions of people, carry their photographs, their shopping and their conversations, and sit in almost every pocket on Earth." }
+      ],
+      groups: [
+        { range: [14, 18], type: "matchinginfo", instr: "Which paragraph contains the following information? Choose the correct letter, A-E." },
+        { range: [19, 22], type: "mcq", instr: "Choose the correct answer." },
+        { range: [23, 26], type: "ynng", instr: "Do the following statements agree with the views of the writer? Write YES, NO or NOT GIVEN." }
+      ],
+      questions: [
+        { n: 14, type: "matchinginfo", q: "the first message ever sent on the network", a: "A", trap: "The crashed LOGIN message is in paragraph A. Emails are discussed in C, but the first message of all was sent on ARPANET in A.", anchor: { p: 0, quote: "The first message sent across it" } },
+        { n: 15, type: "matchinginfo", q: "an explanation of how messages are broken into small pieces", a: "B", trap: "Only paragraph B explains packets. Other paragraphs mention messages and email, but the breaking into pieces happens only in B.", anchor: { p: 1, quote: "breaks every message into small pieces called packets" } },
+        { n: 16, type: "matchinginfo", q: "why a particular symbol was chosen for email addresses", a: "C", trap: "Tomlinson and the @ symbol are in paragraph C. The Web inventor in D is a different person with a different invention.", anchor: { p: 2, quote: "chose the @ symbol" } },
+        { n: 17, type: "matchinginfo", q: "a decision to give an invention away for free", a: "D", trap: "CERN giving the Web away free is in paragraph D. Paragraph A also describes an invention, but nothing there was given away.", anchor: { p: 3, quote: "giving the technology away free" } },
+        { n: 18, type: "matchinginfo", q: "the period when ordinary families started going online", a: "E", trap: "Families connecting from home is in the final paragraph. Paragraph D says the Web reached ordinary people in general, but the home connections of the mid-1990s are in E.", anchor: { p: 4, quote: "ordinary families began connecting from home" } },
+        { n: 19, type: "mcq", q: "Why did American planners want a new communication network?", opts: ["To watch the activities of other countries.", "So that communications would survive an attack.", "To link their universities together."], a: 1, trap: "Universities were linked by ARPANET, but that was not the reason for building it. The reason was survival: a network that would still work even if part of it was destroyed.", anchor: { p: 0, quote: "would still work even if part of it was destroyed" } },
+        { n: 20, type: "mcq", q: "What happens if one route for a packet is blocked?", opts: ["The message is lost completely.", "The packet waits until the route is free.", "The packet travels by another route."], a: 2, trap: "Packets do not wait and are not lost - that is the whole point of packet switching. The text says they simply took another route.", anchor: { p: 1, quote: "packets simply took another route" } },
+        { n: 21, type: "mcq", q: "What did the TCP/IP rules allow?", opts: ["Computers to work much faster.", "Different networks to connect to each other.", "Messages to travel without electricity."], a: 1, trap: "TCP/IP is about connection between networks, not speed. The text calls the result a network of networks.", anchor: { p: 2, quote: "allowed different networks to connect to each other" } },
+        { n: 22, type: "mcq", q: "Why did the Web spread around the world so quickly?", opts: ["Because CERN gave the technology away free.", "Because governments ordered companies to use it.", "Because Berners-Lee sold it cheaply."], a: 0, trap: "Berners-Lee never charged at all - selling cheaply is wrong, and governments are never mentioned. The text says the Web spread because it was free.", anchor: { p: 3, quote: "because the Web was free, it spread" } },
+        { n: 23, type: "ynng", q: "The writer believes the modern internet could not exist without packet switching.", a: "YES", trap: "The writer states this almost word for word at the end of paragraph B. This is a view, strongly expressed, not a neutral fact.", anchor: { p: 1, quote: "without packet switching, the modern internet could not exist" } },
+        { n: 24, type: "ynng", q: "The writer says Berners-Lee regrets giving the Web away free.", a: "NO", trap: "The text says the opposite: it was a decision he has never regretted. The writer clearly disagrees with the statement.", anchor: { p: 3, quote: "a decision he has never regretted" } },
+        { n: 25, type: "ynng", q: "The writer believes the internet grew far beyond what its creators expected.", a: "YES", trap: "Paragraph E says none of the early pioneers imagined it would connect billions of people - that is exactly growing beyond expectations.", anchor: { p: 4, quote: "None of the early pioneers imagined" } },
+        { n: 26, type: "ynng", q: "The writer thinks the internet will keep growing at the same speed in the future.", a: "NOT GIVEN", trap: "The text describes the past and the present size of the internet, but the writer makes no prediction about the speed of future growth. Do not invent a view the writer never gives.", anchor: { p: 4 } }
+      ]
+    },
+    {
+      no: 3,
+      range: [27, 40],
+      title: "The Benefits of Team Sports",
+      paras: [
+        { tag: "A", text: "Running alone will make you fit, but a team sport offers something more. A game of football, hockey or basketball is not simply exercise; it is exercise with other people, shared with teammates who celebrate your successes and forgive your mistakes. That social ingredient, researchers argue, is what makes team sports so powerful." },
+        { tag: "B", text: "The physical benefits are easy to measure. In a match, players do not move at one steady speed; they run, stop, turn and sprint, and this varied movement builds stronger bones and better balance than jogging at the same pace for an hour. Research in several countries has found that children who play team sports are more likely to be active adults, long after they leave school." },
+        { tag: "C", text: "The mental benefits may be even greater. Players learn to handle winning and losing, sometimes within the same match. More importantly, belonging to a team gives people a regular social group of friends who expect them at training every week. Psychologists have found that this protects against loneliness and low mood, and they often recommend team sports to patients who feel isolated." },
+        { tag: "D", text: "Team sports also teach skills that matter far beyond the pitch. Players learn to make quick decisions under pressure, to communicate clearly, and to put the group before themselves. Employers value these skills, and many companies say that former team players make strong colleagues because they understand both leadership and cooperation." },
+        { tag: "E", text: "None of this means team sports are perfect. Injuries are common, especially in contact sports, and the cost of kit and club fees can exclude poorer families. Much also depends on the coach: a good coach builds confidence and keeps weaker players involved, while a poor coach can destroy a young player's confidence and drive them away from sport for life." },
+        { tag: "F", text: "Finally, there are benefits for whole communities. Local clubs bring neighbours together on match days, and small towns often treat their team as a symbol of local pride. But the strongest benefit may be the simplest of all: people keep playing because it is fun, and exercise that is fun is exercise that lasts." }
+      ],
+      groups: [
+        { range: [27, 30], type: "text", instr: "Complete the sentences below. Choose ONE WORD from the text for each answer." },
+        { range: [31, 35], type: "mcq", instr: "Choose the correct answer." },
+        { range: [36, 40], type: "short", instr: "Answer the questions below. Choose ONE WORD AND/OR A NUMBER from the text for each answer." }
+      ],
+      questions: [
+        { n: 27, type: "text", q: "In a match, players do not move at one steady speed; they run, stop, turn and ______.", a: ["sprint"], trap: "Four movements are listed in paragraph B: run, stop, turn and sprint. The sentence already gives three - the fourth is the answer.", anchor: { p: 1, quote: "run, stop, turn and sprint" } },
+        { n: 28, type: "text", q: "Psychologists have found that belonging to a team protects against ______ and low mood.", a: ["loneliness"], trap: "Paragraph C pairs two things: loneliness and low mood. The sentence gives the second, so the missing word is the first.", anchor: { p: 2, quote: "protects against loneliness and low mood" } },
+        { n: 29, type: "text", q: "Players learn to make quick ______ under pressure.", a: ["decisions"], trap: "The exact phrase in paragraph D is 'make quick decisions under pressure'. The sentence copies it word for word.", anchor: { p: 3, quote: "make quick decisions" } },
+        { n: 30, type: "text", q: "A poor coach can destroy a young player's ______.", a: ["confidence"], trap: "Paragraph E contrasts a good coach, who builds confidence, with a poor coach, who can destroy it. The answer is the same word: confidence.", anchor: { p: 4, quote: "can destroy a young player's confidence" } },
+        { n: 31, type: "mcq", q: "What does the writer say makes team sports different from exercising alone?", opts: ["They are cheaper than other forms of exercise.", "They combine exercise with other people.", "They are easier to learn than other sports."], a: 1, trap: "Cost and difficulty are never mentioned in paragraph A. The difference is the social ingredient: exercise with other people.", anchor: { p: 0, quote: "it is exercise with other people" } },
+        { n: 32, type: "mcq", q: "What has research in several countries found?", opts: ["Children in team sports eat healthier food.", "Children who play team sports are more likely to be active adults.", "Team sports cause fewer injuries than jogging."], a: 1, trap: "Food is never mentioned, and paragraph E actually says injuries are common in team sports. The research finding is about staying active as adults.", anchor: { p: 1, quote: "are more likely to be active adults" } },
+        { n: 33, type: "mcq", q: "How does belonging to a team help mental health?", opts: ["By giving people a regular social group.", "By making every player famous.", "By removing stress from players' lives."], a: 0, trap: "Fame is never mentioned, and the text does not claim stress disappears. The help comes from the regular social group of friends.", anchor: { p: 2, quote: "a regular social group" } },
+        { n: 34, type: "mcq", q: "What can reduce the benefits of team sports?", opts: ["Playing outdoors in bad weather.", "A poor coach.", "Playing too many matches."], a: 1, trap: "Weather and match numbers are not discussed. Paragraph E says much depends on the coach, and a poor coach can destroy confidence.", anchor: { p: 4, quote: "a poor coach can destroy" } },
+        { n: 35, type: "mcq", q: "Why does the writer say fun is important in sport?", opts: ["Because professional players earn more money.", "Because communities need local clubs.", "Because exercise that is fun is exercise that lasts."], a: 2, trap: "Money is never mentioned. Clubs are a community benefit, but the point about fun is different: people keep doing exercise they enjoy.", anchor: { p: 5, quote: "exercise that is fun is exercise that lasts" } },
+        { n: 36, type: "short", q: "What kind of movement builds stronger bones and better balance?", a: ["varied"], trap: "Paragraph B calls it 'varied movement' - varied speeds and directions, unlike steady jogging. One word only.", anchor: { p: 1, quote: "this varied movement builds stronger bones" } },
+        { n: 37, type: "short", q: "Apart from winning, what do players learn to handle?", a: ["losing"], trap: "Paragraph C pairs winning with losing. The question asks for the other half of the pair.", anchor: { p: 2, quote: "Players learn to handle winning and losing" } },
+        { n: 38, type: "short", q: "Which group of people value the skills that team sports teach?", a: ["employers"], trap: "Paragraph D says employers value these skills. Companies are mentioned too, but the text uses the word 'Employers' for the people who value them.", anchor: { p: 3, quote: "Employers value these skills" } },
+        { n: 39, type: "short", q: "What physical risk of team sports is mentioned in the text?", a: ["injuries"], trap: "Paragraph E begins the disadvantages with injuries, especially in contact sports. Cost is a disadvantage too, but it is not a physical risk.", anchor: { p: 4, quote: "Injuries are common" } },
+        { n: 40, type: "short", q: "Who do local clubs bring together on match days?", a: ["neighbours"], trap: "Paragraph F says local clubs bring neighbours together. Towns and their pride are mentioned next, but the people brought together are the neighbours.", anchor: { p: 5, quote: "Local clubs bring neighbours together" } }
+      ]
+    }
+  ]
+};
+
+const READING_IDP_10 = {
+  id: "reading-idp-10",
+  title: "Reading Test 10",
+  passages: [
+    {
+      no: 1,
+      range: [1, 13],
+      title: "The World's Tallest Buildings",
+      paras: [
+        {
+          tag: "A",
+          text: "For most of human history, there was a simple limit on how tall a building could be. Walls of stone or brick had to carry the whole weight of the building, so the higher it went, the thicker the walls at the bottom had to be. As a result, the tallest structures of the ancient world were built for the gods, not for people: the tallest structures were cathedrals and pyramids, raised to show faith and power rather than to provide homes or offices."
+        },
+        {
+          tag: "B",
+          text: "The breakthrough came in the 1880s, in the fast-growing American city of Chicago. A new kind of building appeared, held up not by its walls but by a skeleton of steel hidden inside them. The Home Insurance Building, finished in 1885 and only ten storeys high, is usually called the first skyscraper. Just as important was the safety lift, which for the first time made the upper floors of a tall building easy and safe to reach."
+        },
+        {
+          tag: "C",
+          text: "In the 1930s the race for height moved to New York, where two buildings competed for the title of the world's tallest. The winner was the Empire State Building, finished in 1931. At 381 metres it remained the tallest building in the world for almost forty years. Remarkably, it was built in just over a year, during a deep economic depression, by teams of workers who became famous for eating their lunch on steel beams high above the streets."
+        },
+        {
+          tag: "D",
+          text: "By the end of the twentieth century, the race had moved again, this time to Asia. The Petronas Towers in Kuala Lumpur became the tallest buildings in 1998, and Taipei 101 took the title in 2004. Then, in 2010, Dubai opened the Burj Khalifa. At 828 metres, it is not only the tallest building ever built but also the tallest human-made structure of any kind, and it still holds the record today."
+        },
+        {
+          tag: "E",
+          text: "Building at such heights creates problems that do not exist in ordinary construction. The most serious is the wind: at the top of a supertall tower, the wind pushes the top of the tower from side to side, and the building may move by more than a metre. Engineers must also move people and materials upwards: liquid concrete had to be pumped hundreds of metres into the air for the Burj Khalifa, and its lifts travel so far that passengers must change lift halfway, in so-called sky lobbies."
+        },
+        {
+          tag: "F",
+          text: "Not everyone is impressed. Critics ask whether buildings of 800 metres serve any real purpose, or whether they are simply expensive symbols of national pride. Many supertall towers contain luxury flats and hotels that stand half empty, while ordinary people in the same cities cannot afford a home. Others reply that each record-breaking building tests new technology that later becomes standard. The argument, like the buildings, shows no sign of coming down."
+        }
+      ],
+      headings: [
+        "i. A race that moved across the world",
+        "ii. Why height was once a religious matter",
+        "iii. The problems of building ever higher",
+        "iv. A new skeleton and a safe way up",
+        "v. The tallest buildings of the ancient world",
+        "vi. Doubts about the point of going higher",
+        "vii. A record that stood for decades",
+        "viii. The first skyscraper was built in New York",
+        "ix. Why tall buildings stand empty"
+      ],
+      groups: [
+        { range: [1, 6], type: "headings", instr: "Choose the correct heading for each paragraph from the list of headings." },
+        { range: [7, 10], type: "tfng", instr: "Do the following statements agree with the information given in the text? Write TRUE, FALSE or NOT GIVEN." },
+        { range: [11, 13], type: "text", instr: "Complete the summary below. Choose ONE WORD from the text for each answer." }
+      ],
+      questions: [
+        {
+          n: 1, type: "headings", q: "Paragraph A", a: 1,
+          trap: "Paragraph A says the tallest ancient structures were cathedrals and pyramids, built for the gods - height was a religious matter (ii). Heading v only repeats the topic words without the religious point.",
+          anchor: { p: 0 }
+        },
+        {
+          n: 2, type: "headings", q: "Paragraph B", a: 3,
+          trap: "The paragraph covers two inventions together: the steel skeleton AND the safety lift. Heading iv ('a new skeleton and a safe way up') is the only one that covers both halves.",
+          anchor: { p: 1 }
+        },
+        {
+          n: 3, type: "headings", q: "Paragraph C", a: 6,
+          trap: "The Empire State Building 'remained the tallest building in the world for almost forty years' - a record that stood for decades (vii). Heading viii is wrong about place: the first skyscraper was in Chicago, not New York.",
+          anchor: { p: 2 }
+        },
+        {
+          n: 4, type: "headings", q: "Paragraph D", a: 0,
+          trap: "The paragraph follows the title as it moves from Asia to Dubai - a race moving across the world (i). It is not only about one building.",
+          anchor: { p: 3 }
+        },
+        {
+          n: 5, type: "headings", q: "Paragraph E", a: 2,
+          trap: "Wind, pumping concrete, long lift journeys - all are problems of building ever higher (iii).",
+          anchor: { p: 4 }
+        },
+        {
+          n: 6, type: "headings", q: "Paragraph F", a: 5,
+          trap: "Critics question the purpose of supertall buildings - doubts about the point of going higher (vi). Heading ix picks up only one detail (empty flats) and turns it into a 'why' question the paragraph never answers.",
+          anchor: { p: 5 }
+        },
+        {
+          n: 7, type: "tfng", q: "The Home Insurance Building in Chicago was held up by a steel frame.", a: "TRUE",
+          trap: "Paragraph B says the building was held up by 'a skeleton of steel'. Stated directly - TRUE.",
+          anchor: { p: 1, quote: "a skeleton of steel hidden inside them" }
+        },
+        {
+          n: 8, type: "tfng", q: "The Empire State Building was the tallest building in the world for more than fifty years.", a: "FALSE",
+          trap: "The text says 'almost forty years', not more than fifty. A longer period than the text states is FALSE, not NOT GIVEN.",
+          anchor: { p: 2, quote: "remained the tallest building in the world for almost forty years" }
+        },
+        {
+          n: 9, type: "tfng", q: "The Burj Khalifa is more than 800 metres tall.", a: "TRUE",
+          trap: "The text gives 828 metres, which is more than 800. Do the small calculation before answering.",
+          anchor: { p: 3, quote: "At 828 metres" }
+        },
+        {
+          n: 10, type: "tfng", q: "Most of the workers who built the Burj Khalifa came from other countries.", a: "NOT GIVEN",
+          trap: "Workers are mentioned in paragraph C, but they built the Empire State Building. The text says nothing about where the Burj Khalifa's workers came from.",
+          anchor: { p: 3 }
+        },
+        {
+          n: 11, type: "text", q: "Summary: In the ancient world, the tallest buildings were religious structures such as ______ and pyramids.", a: ["cathedrals"],
+          trap: "Paragraph A lists the pair together: 'cathedrals and pyramids'. The summary already gives the second word - the first is the answer.",
+          anchor: { p: 0, quote: "the tallest structures were cathedrals and pyramids" }
+        },
+        {
+          n: 12, type: "text", q: "At extreme heights, the biggest problem for engineers is the ______, which makes towers move from side to side.", a: ["wind"],
+          trap: "Paragraph E calls the wind 'the most serious' problem. Other problems (concrete, lifts) are mentioned, but only the wind makes the tower move.",
+          anchor: { p: 4, quote: "the wind pushes the top of the tower from side to side" }
+        },
+        {
+          n: 13, type: "text", q: "To build the upper floors of the Burj Khalifa, liquid concrete had to be ______ hundreds of metres into the air.", a: ["pumped"],
+          trap: "The text says the concrete 'had to be pumped'. The summary keeps the same verb pattern - copy the word exactly as it appears.",
+          anchor: { p: 4, quote: "liquid concrete had to be pumped hundreds of metres" }
+        }
+      ]
+    },
+    {
+      no: 2,
+      range: [14, 26],
+      title: "The Language of Flowers",
+      paras: [
+        {
+          tag: "A",
+          text: "In Victorian Britain, sending a bunch of flowers was never just a gift. At a time when strict rules of polite society governed almost every conversation, a bouquet could say what a person was not allowed to say out loud. A young man could not simply tell a woman that he admired her, but he could send flowers whose meanings were listed in popular dictionaries of 'floriography', the language of flowers. The right bunch, correctly chosen, could propose friendship, admiration or even love, while direct conversation was often impossible between unmarried men and women."
+        },
+        {
+          tag: "B",
+          text: "The idea was not new, and it did not begin in Britain. In the early eighteenth century, Lady Mary Wortley Montagu, the wife of the British ambassador to Turkey, wrote letters home describing a local custom: she described how, in Turkey, people could send messages using flowers and other objects, each with its own secret meaning. Her letters were published after her death and created a fashion in Europe. During the following century, French writers produced the first books that listed flower meanings in detail."
+        },
+        {
+          tag: "C",
+          text: "The system was more complicated than most people realise. The colour of a flower could completely change its message: a red rose meant romantic love, but a yellow one friendship or jealousy. The size of the bunch mattered, and so did the hand used to offer it: given with the right hand, a bouquet meant 'yes'; with the left hand, 'no'. Even the condition of the flowers carried meaning, so a dried rose did not say the same thing as a fresh one."
+        },
+        {
+          tag: "D",
+          text: "Unfortunately, the language of flowers was never as clear as its users hoped. Different guides gave the same flower completely different meanings, and meanings also changed from one country to another. One popular story tells of a young man who sent a bunch of flowers that, in his dictionary, meant 'I admire you'. In the dictionary used by the woman's family, the same flowers meant a rude refusal, and she was deeply offended. He had, in fact, insulted her without knowing it."
+        },
+        {
+          tag: "E",
+          text: "By the middle of the twentieth century, the fashion had largely died away, as social rules became freer and the telephone made secret messages unnecessary. Yet the tradition has not disappeared completely. Royal brides still choose flowers for their bouquets with care, choosing each one for its meaning, and white lilies are still the normal choice for funerals, while red roses remain the standard gift on Valentine's Day. Florists also report that interest among young customers is growing, as a new generation discovers the pleasure of saying things without words."
+        }
+      ],
+      groups: [
+        { range: [14, 18], type: "matchinginfo", instr: "Which paragraph contains the following information? Choose the correct letter, A-E." },
+        { range: [19, 22], type: "mcq", instr: "Choose the correct answer." },
+        { range: [23, 26], type: "ynng", instr: "Do the following statements agree with the views of the writer? Write YES, NO or NOT GIVEN." }
+      ],
+      questions: [
+        {
+          n: 14, type: "matchinginfo", q: "a description of how the custom reached Europe from another country", a: "B",
+          trap: "Paragraph B describes Lady Mary's letters from Turkey and how they 'created a fashion in Europe'. Flowers travelled as gifts in other paragraphs too, but only B describes the custom itself arriving.",
+          anchor: { p: 1, quote: "she described how, in Turkey, people could send messages" }
+        },
+        {
+          n: 15, type: "matchinginfo", q: "an example of a misunderstanding caused by different dictionaries", a: "D",
+          trap: "The young man's story is in D. Paragraph C also discusses meanings changing, but it gives no example of an actual misunderstanding.",
+          anchor: { p: 3, quote: "One popular story tells of a young man" }
+        },
+        {
+          n: 16, type: "matchinginfo", q: "a reason why people could not speak freely", a: "A",
+          trap: "Paragraph A gives the reason: strict social rules. Paragraph E mentions rules becoming freer later, but the reason people could not speak freely is in A.",
+          anchor: { p: 0, quote: "strict rules of polite society governed almost every conversation" }
+        },
+        {
+          n: 17, type: "matchinginfo", q: "factors that could change the meaning of the same flower", a: "C",
+          trap: "Colour, size, hand and condition are all in C. Paragraph D is about different DICTIONARIES changing meanings - a different point.",
+          anchor: { p: 2, quote: "The colour of a flower could completely change its message" }
+        },
+        {
+          n: 18, type: "matchinginfo", q: "modern events at which symbolic flowers are still used", a: "E",
+          trap: "Weddings (royal brides), funerals and Valentine's Day are all in E. The Victorian events in A are not modern.",
+          anchor: { p: 4, quote: "white lilies are still the normal choice for funerals" }
+        },
+        {
+          n: 19, type: "mcq", q: "In Victorian Britain, people sent flowers with hidden messages mainly because",
+          opts: ["flowers were cheaper than letters.", "social rules made open conversation difficult.", "most people could not read or write."],
+          a: 1,
+          trap: "The text never mentions price or literacy. The stated reason is that direct conversation was often impossible under strict social rules.",
+          anchor: { p: 0, quote: "direct conversation was often impossible" }
+        },
+        {
+          n: 20, type: "mcq", q: "According to paragraph C, a yellow rose could express",
+          opts: ["deep romantic love.", "friendship or jealousy.", "respect for an older person."],
+          a: 1,
+          trap: "Romantic love is the meaning of the RED rose in the same sentence. Match the colour before choosing.",
+          anchor: { p: 2, quote: "a yellow one friendship or jealousy" }
+        },
+        {
+          n: 21, type: "mcq", q: "The story in paragraph D shows that the language of flowers could",
+          opts: ["only be used by educated people.", "cause serious misunderstandings.", "be understood in every country."],
+          a: 1,
+          trap: "The man accidentally insulted the woman - a serious misunderstanding. The paragraph also says meanings changed from country to country, which contradicts the third option.",
+          anchor: { p: 3, quote: "He had, in fact, insulted her without knowing it" }
+        },
+        {
+          n: 22, type: "mcq", q: "The writer says the language of flowers survives today mainly",
+          opts: ["in secret love letters.", "on special occasions such as weddings and funerals.", "in modern flower dictionaries."],
+          a: 1,
+          trap: "Paragraph E lists royal weddings, funerals and Valentine's Day. Dictionaries belong to the Victorian past in A and B, not to the modern survival.",
+          anchor: { p: 4, quote: "Royal brides still choose flowers for their bouquets with care" }
+        },
+        {
+          n: 23, type: "ynng", q: "The language of flowers was a reliable way to communicate.", a: "NO",
+          trap: "The writer stresses that guides disagreed and meanings changed between countries, so the system was unreliable - the writer's view is NO.",
+          anchor: { p: 3, quote: "Different guides gave the same flower completely different meanings" }
+        },
+        {
+          n: 24, type: "ynng", q: "Most Victorian flower dictionaries were written by women.", a: "NOT GIVEN",
+          trap: "The text mentions Lady Mary's letters and unnamed French writers, but never says who wrote most of the dictionaries. A famous woman in the story does not make this true.",
+          anchor: { p: 1 }
+        },
+        {
+          n: 25, type: "ynng", q: "Young people today are becoming interested in flower meanings again.", a: "YES",
+          trap: "Paragraph E reports that 'interest among young customers is growing'. That supports the statement - YES.",
+          anchor: { p: 4, quote: "interest among young customers is growing" }
+        },
+        {
+          n: 26, type: "ynng", q: "Flowers are a better way to express feelings than words.", a: "NOT GIVEN",
+          trap: "The final line praises 'the pleasure of saying things without words', but the writer never compares flowers with speech or calls one better than the other.",
+          anchor: { p: 4 }
+        }
+      ]
+    },
+    {
+      no: 3,
+      range: [27, 40],
+      title: "Working Abroad",
+      paras: [
+        {
+          tag: "A",
+          text: "Working in another country was once the choice of a brave few. Today it is a normal step in millions of careers. Cheaper flights, international companies and the internet have made it far easier to find a job overseas, and in 2023 one large survey found that 62 per cent of young professionals said they would accept a suitable job abroad. Governments, too, compete to attract skilled foreign workers."
+        },
+        {
+          tag: "B",
+          text: "People go abroad to work for many reasons, but money is usually near the top of the list: foreign employers often offer higher salaries than workers can earn at home, especially in fields such as medicine, engineering and technology. Experience matters too. Employers at home respect a period of work abroad, because they believe such workers return with new ideas and contacts, as well as greater confidence and independence."
+        },
+        {
+          tag: "C",
+          text: "The reality, however, is often harder than the dream. New arrivals may suffer from culture shock: the food, the weather, the working habits and even the jokes are different, and simple tasks become tiring. Studies suggest that the first six months are usually the hardest, and that about one in five foreign workers return home before their contract ends, most often because they or their families cannot settle."
+        },
+        {
+          tag: "D",
+          text: "Employers have learned that sending a worker abroad is expensive, and that support is cheaper than failure. Good companies now offer free language lessons before departure, help with finding housing and schools, and cultural training that explains the unwritten rules of the new country. Above all, companies that also help the worker's family - a job for the partner, a good school for the children - report far fewer early returns."
+        },
+        {
+          tag: "E",
+          text: "The effects reach far beyond the worker. In a recent year, workers abroad sent home more than 600 billion dollars to their families. These payments, known as remittances, pay for food, houses and education, and in some countries they are worth more than all foreign investment. Critics worry about a 'brain drain' when doctors and engineers leave, but many workers later return home with valuable skills and savings."
+        },
+        {
+          tag: "F",
+          text: "For anyone planning such a move, experienced workers give simple advice: learn something about the culture before you go, learn at least a few words of the language, and keep in regular contact with friends and family at home. The future may change the picture again: technology now allows some people to work for a foreign company without leaving home at all, enjoying foreign salaries while sleeping in their own beds."
+        }
+      ],
+      groups: [
+        { range: [27, 30], type: "text", instr: "Complete the sentences below. Choose ONE WORD from the text for each answer." },
+        { range: [31, 35], type: "mcq", instr: "Choose the correct answer." },
+        { range: [36, 40], type: "short", instr: "Answer the questions below. Choose ONE WORD AND/OR A NUMBER from the text for each answer." }
+      ],
+      questions: [
+        {
+          n: 27, type: "text", q: "Many people work abroad because foreign employers often offer higher ______ than they can earn at home.", a: ["salaries"],
+          trap: "Paragraph B: money is the main reason, and the exact phrase is 'higher salaries'. The sentence copies the text closely.",
+          anchor: { p: 1, quote: "foreign employers often offer higher salaries" }
+        },
+        {
+          n: 28, type: "text", q: "New arrivals abroad may suffer from culture ______, because everything around them is different.", a: ["shock"],
+          trap: "The phrase in paragraph C is 'culture shock'. Only one word is missing, and it must be the second half of that fixed phrase.",
+          anchor: { p: 2, quote: "New arrivals may suffer from culture shock" }
+        },
+        {
+          n: 29, type: "text", q: "Good companies give workers cultural ______ to explain the unwritten rules of the new country.", a: ["training"],
+          trap: "Paragraph D lists three kinds of help: language lessons, help with housing, and cultural training. Only 'training' fits the second half of this sentence.",
+          anchor: { p: 3, quote: "cultural training that explains the unwritten rules" }
+        },
+        {
+          n: 30, type: "text", q: "The money that workers send home to their families is known as ______.", a: ["remittances"],
+          trap: "Paragraph E gives the technical term: 'These payments, known as remittances'. Copy the spelling exactly, including the double letter.",
+          anchor: { p: 4, quote: "These payments, known as remittances" }
+        },
+        {
+          n: 31, type: "mcq", q: "According to paragraph B, employers at home value workers with foreign experience because they",
+          opts: ["accept lower salaries.", "return with new ideas and contacts.", "already speak several languages."],
+          a: 1,
+          trap: "Lower salaries contradict the whole paragraph, and languages are not mentioned in B. The stated reason is that such workers 'return with new ideas and contacts'.",
+          anchor: { p: 1, quote: "such workers return with new ideas and contacts" }
+        },
+        {
+          n: 32, type: "mcq", q: "What does paragraph C say about workers who return home early?",
+          opts: ["Most of them return because their contracts have ended.", "About twenty per cent return before their contract ends.", "They return mainly to look after their families."],
+          a: 1,
+          trap: "'About one in five' means about twenty per cent. They return BEFORE the contract ends, not because it ended - the first option reverses the meaning.",
+          anchor: { p: 2, quote: "about one in five foreign workers return home before their contract ends" }
+        },
+        {
+          n: 33, type: "mcq", q: "Paragraph D suggests that workers are least likely to return early when",
+          opts: ["they travel abroad alone first.", "their families receive support as well.", "they avoid contact with local people."],
+          a: 1,
+          trap: "The key word is 'Above all': companies that help the family report 'far fewer early returns'. Travelling alone first is never suggested.",
+          anchor: { p: 3, quote: "companies that also help the worker's family" }
+        },
+        {
+          n: 34, type: "mcq", q: "The writer mentions remittances in paragraph E mainly to show that",
+          opts: ["working abroad can benefit the worker's home country.", "workers abroad are not paid enough.", "families at home depend on foreign banks."],
+          a: 0,
+          trap: "The paragraph opens with 'The effects reach far beyond the worker' and explains that the money pays for food, houses and education at home - a benefit to the home country.",
+          anchor: { p: 4, quote: "pay for food, houses and education" }
+        },
+        {
+          n: 35, type: "mcq", q: "In the final paragraph, people planning to work abroad are advised to",
+          opts: ["stop contacting friends at home.", "learn about the culture before leaving.", "take a job with a local company instead."],
+          a: 1,
+          trap: "The advice is the opposite of the first option: keep in contact with people at home. The correct advice is to 'learn something about the culture before you go'.",
+          anchor: { p: 5, quote: "learn something about the culture before you go" }
+        },
+        {
+          n: 36, type: "short", q: "What percentage of young professionals in the 2023 survey said they would accept a suitable job abroad?", a: ["62 per cent", "62%", "62 percent", "62"],
+          trap: "The figure is in paragraph A: 62 per cent. It refers to young professionals in one survey, not to all workers.",
+          anchor: { p: 0, quote: "62 per cent of young professionals" }
+        },
+        {
+          n: 37, type: "short", q: "For how many months is the first period abroad usually the hardest?", a: ["six", "6", "six months"],
+          trap: "Paragraph C: 'the first six months are usually the hardest'. Other time words in the text (a recent year, before departure) belong to different facts.",
+          anchor: { p: 2, quote: "the first six months are usually the hardest" }
+        },
+        {
+          n: 38, type: "short", q: "How much money did workers abroad send home in a recent year?", a: ["more than 600 billion dollars", "600 billion dollars", "$600 billion"],
+          trap: "Paragraph E gives 'more than 600 billion dollars'. Do not drop the word 'billion' - 600 million would be a very different figure.",
+          anchor: { p: 4, quote: "workers abroad sent home more than 600 billion dollars" }
+        },
+        {
+          n: 39, type: "short", q: "What lessons do good companies offer workers before departure?", a: ["language lessons", "language"],
+          trap: "Paragraph D: 'free language lessons before departure'. Cultural training is also offered, but the question asks about lessons.",
+          anchor: { p: 3, quote: "free language lessons before departure" }
+        },
+        {
+          n: 40, type: "short", q: "What kind of company can some people now work for without leaving home?", a: ["a foreign company", "foreign company", "foreign"],
+          trap: "Paragraph F: technology lets some people 'work for a foreign company without leaving home'. International companies in paragraph A are a distractor - the question asks about not leaving home.",
+          anchor: { p: 5, quote: "work for a foreign company without leaving home" }
+        }
+      ]
+    }
+  ]
+};
+
+const READING_P10 = {
+  "id": "reading-pers-10",
+  "title": "Personalized Reading 10",
+  "passages": [
+    {
+      "no": 1,
+      "range": [1, 13],
+      "title": "The Story of the Button",
+      "paras": [
+        {
+          "tag": "A",
+          "text": "Long before the button became useful, it was already beautiful. Five thousand years ago, people in the Indus Valley wore round discs of shell and stone, and the Greeks and Romans used similar objects on their cloaks. But these early buttons were pure decoration, sewn on to impress; they fastened nothing at all. Clothes were held together by pins, belts and ties."
+        },
+        {
+          "tag": "B",
+          "text": "The button's real career began in thirteenth-century Germany, where tailors started cutting a small slit in cloth: the buttonhole. A button that could pass through a hole and hold two pieces of fabric together changed fashion completely. For the first time, clothes could fit the body closely, and fitted sleeves and coats quickly became the height of European fashion."
+        },
+        {
+          "tag": "C",
+          "text": "Because buttons were small and easy to display, they became a quiet language of wealth. The rich wore buttons of gold, silver, ivory and polished gemstones, while governments passed laws to stop ordinary people copying them. These rules, called sumptuary laws, limited the materials that each social rank was allowed to wear, so a man's buttons announced his position before he spoke."
+        },
+        {
+          "tag": "D",
+          "text": "The nineteenth century turned the button into an everyday object. In Birmingham, England, hundreds of factories produced buttons by the million, and new machines cut, drilled and polished them at high speed. The most fashionable material was mother-of-pearl, taken from the shells of sea creatures, which shone with soft colours. Cheap at last, buttons appeared on every shirt, coat and uniform in the industrial world."
+        },
+        {
+          "tag": "E",
+          "text": "In the twentieth century, plastic changed the button again. Moulded in any colour and costing almost nothing, plastic buttons replaced shell, horn and metal on most clothing. Designers paid them little attention, sizes became standard across the world, and the button settled into its modern role: small, cheap, reliable and almost completely unnoticed by the people who use it every day."
+        },
+        {
+          "tag": "F",
+          "text": "Yet the button has survived every invention that was supposed to replace it, from the zip to velcro. Today there is fresh interest in the handmade button: craft makers sell ceramic, wood and glass buttons at markets, collectors trade rare examples, and fashion designers use unusual buttons to give plain clothes a personal touch. After five thousand years, the small disc still has work to do."
+        }
+      ],
+      "headings": [
+        "i. Decoration that fastened nothing",
+        "ii. Buttons were invented in Germany",
+        "iii. The hole that gave buttons a job",
+        "iv. A quiet sign of wealth",
+        "v. Factories and a shining shell material",
+        "vi. Cheap, standard and unnoticed",
+        "vii. Why buttons disappeared from clothes",
+        "viii. The return of the handmade button",
+        "ix. Laws that banned buttons completely"
+      ],
+      "groups": [
+        {
+          "range": [1, 6],
+          "type": "headings",
+          "instr": "Choose the correct heading for each paragraph from the list of headings."
+        },
+        {
+          "range": [7, 10],
+          "type": "tfng",
+          "instr": "Do the following statements agree with the information given in the text? Write TRUE, FALSE or NOT GIVEN."
+        },
+        {
+          "range": [11, 13],
+          "type": "text",
+          "instr": "Complete the summary below. Choose ONE WORD from the text for each answer."
+        }
+      ],
+      "questions": [
+        {
+          "n": 1,
+          "type": "headings",
+          "q": "Paragraph A",
+          "a": 0,
+          "trap": "Paragraph A stresses that the earliest buttons were decoration only - they fastened nothing. Heading ii is about Germany, which belongs to paragraph B.",
+          "anchor": { "p": 0 }
+        },
+        {
+          "n": 2,
+          "type": "headings",
+          "q": "Paragraph B",
+          "a": 2,
+          "trap": "Germany appears in this paragraph, which tempts you towards heading ii - but buttons were not invented there. The paragraph is about the buttonhole, the hole that finally gave buttons a job (iii).",
+          "anchor": { "p": 1 }
+        },
+        {
+          "n": 3,
+          "type": "headings",
+          "q": "Paragraph C",
+          "a": 3,
+          "trap": "Laws are mentioned, but heading ix claims they banned buttons completely - they only limited materials. The main idea is buttons as a sign of wealth and rank (iv).",
+          "anchor": { "p": 2 }
+        },
+        {
+          "n": 4,
+          "type": "headings",
+          "q": "Paragraph D",
+          "a": 4,
+          "trap": "Factories in Birmingham and the shining mother-of-pearl material are the two halves of this paragraph - heading v covers both.",
+          "anchor": { "p": 3 }
+        },
+        {
+          "n": 5,
+          "type": "headings",
+          "q": "Paragraph E",
+          "a": 5,
+          "trap": "Plastic buttons became cheap, standard in size and almost unnoticed - heading vi. Heading vii is wrong: buttons never disappeared.",
+          "anchor": { "p": 4 }
+        },
+        {
+          "n": 6,
+          "type": "headings",
+          "q": "Paragraph F",
+          "a": 7,
+          "trap": "The final paragraph is about survival and fresh interest in handmade buttons - heading viii. The zip and velcro are mentioned only as rivals the button outlived.",
+          "anchor": { "p": 5 }
+        },
+        {
+          "n": 7,
+          "type": "tfng",
+          "q": "The earliest buttons were used to fasten clothes.",
+          "a": "FALSE",
+          "trap": "Paragraph A says the opposite: the first buttons were pure decoration and 'they fastened nothing at all'. Pins, belts and ties did the fastening.",
+          "anchor": { "p": 0, "quote": "they fastened nothing at all" }
+        },
+        {
+          "n": 8,
+          "type": "tfng",
+          "q": "The buttonhole was first used in Germany.",
+          "a": "TRUE",
+          "trap": "Stated directly in paragraph B: the button's real career began in thirteenth-century Germany, where tailors cut the first buttonholes.",
+          "anchor": { "p": 1, "quote": "thirteenth-century Germany, where tailors started cutting a small slit" }
+        },
+        {
+          "n": 9,
+          "type": "tfng",
+          "q": "Sumptuary laws banned ordinary people from wearing buttons.",
+          "a": "FALSE",
+          "trap": "The laws limited the MATERIALS each rank could wear - gold and gemstones were restricted, but plain buttons were never banned. A limit is not a ban.",
+          "anchor": { "p": 2, "quote": "limited the materials that each social rank was allowed to wear" }
+        },
+        {
+          "n": 10,
+          "type": "tfng",
+          "q": "Most Birmingham buttons were exported to other countries.",
+          "a": "NOT GIVEN",
+          "trap": "Paragraph D talks about factories, machines and millions of buttons, but never says where the buttons were sold. Export is simply not mentioned.",
+          "anchor": { "p": 3 }
+        },
+        {
+          "n": 11,
+          "type": "text",
+          "q": "Summary: In the nineteenth century, buttons were produced by the million in ______ in Birmingham.",
+          "a": ["factories"],
+          "trap": "Paragraph D: 'hundreds of factories produced buttons by the million'. The summary copies the phrase 'by the million' - the missing word is the place of production.",
+          "anchor": { "p": 3, "quote": "hundreds of factories produced buttons by the million" }
+        },
+        {
+          "n": 12,
+          "type": "text",
+          "q": "The most fashionable material was ______, which came from the shells of sea creatures.",
+          "a": ["mother-of-pearl"],
+          "trap": "The answer must be copied exactly, hyphens included: mother-of-pearl. 'Shells' alone is the source, not the material's name.",
+          "anchor": { "p": 3, "quote": "The most fashionable material was mother-of-pearl" }
+        },
+        {
+          "n": 13,
+          "type": "text",
+          "q": "Today there is fresh interest in the ______ button.",
+          "a": ["handmade"],
+          "trap": "Paragraph F uses the exact phrase 'fresh interest in the handmade button'. Ceramic, wood and glass are examples of materials, not the adjective the summary needs.",
+          "anchor": { "p": 5, "quote": "fresh interest in the handmade button" }
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "range": [14, 26],
+      "title": "Why We Keep Pets",
+      "paras": [
+        {
+          "tag": "A",
+          "text": "The human habit of keeping animals began with work, not love. Dogs were the first domesticated animals, tamed from wolves more than 15,000 years ago, and their earliest jobs were practical: hunting beside humans, guarding camps and warning of danger. Cats came later, welcomed in Egyptian villages because they hunted the mice that ate stored grain. The first pets, in other words, earned their food."
+        },
+        {
+          "tag": "B",
+          "text": "Modern research suggests that these animals still earn their place, this time by protecting our health. In study after study, pet owners are found to have lower blood pressure than people without animals, and simply stroking a dog reduces the stress hormone cortisol within minutes. Dog owners also walk further each week than non-owners, because the animal must be exercised in all weathers."
+        },
+        {
+          "tag": "C",
+          "text": "For many people, though, the real gift of a pet is company. Pets reduce loneliness, especially among elderly people living alone, for whom a cat or dog may be the main presence in the house. Children who help to care for an animal often learn responsibility and kindness earlier than their classmates, and the daily routine of feeding and walking gives structure to lives that badly need it."
+        },
+        {
+          "tag": "D",
+          "text": "None of this comes free. A dog may live for fifteen years and cost its owner thousands of pounds in food, equipment and veterinary bills. When people buy animals without understanding this commitment, the results fill animal shelters: thousands of unwanted pets are abandoned every year. Keeping a pet, vets remind us, is a serious responsibility that should never begin on impulse."
+        },
+        {
+          "tag": "E",
+          "text": "Why, then, is the bond so strong? Part of the answer is chemical. Experiments show that when owners and dogs look into each other's eyes, levels of oxytocin rise in both - the same hormone that bonds parents with their babies. Perhaps this explains why pet keeping keeps growing even in crowded modern cities: animals meet a human need for connection that technology has not replaced."
+        }
+      ],
+      "groups": [
+        {
+          "range": [14, 18],
+          "type": "matchinginfo",
+          "instr": "Which paragraph contains the following information? Choose the correct letter, A-E."
+        },
+        {
+          "range": [19, 22],
+          "type": "mcq",
+          "instr": "Choose the correct answer."
+        },
+        {
+          "range": [23, 26],
+          "type": "ynng",
+          "instr": "Do the following statements agree with the views of the writer? Write YES, NO or NOT GIVEN."
+        }
+      ],
+      "questions": [
+        {
+          "n": 14,
+          "type": "matchinginfo",
+          "q": "a hormone that rises in both owner and dog",
+          "a": "E",
+          "trap": "Oxytocin is in E. Do not confuse it with cortisol, the stress hormone in B - that one falls, and only in the human.",
+          "anchor": { "p": 4, "quote": "levels of oxytocin rise in both" }
+        },
+        {
+          "n": 15,
+          "type": "matchinginfo",
+          "q": "the practical jobs of the earliest pets",
+          "a": "A",
+          "trap": "Hunting, guarding and warning of danger are all in A. Later paragraphs describe modern benefits, not the original jobs.",
+          "anchor": { "p": 0, "quote": "their earliest jobs were practical" }
+        },
+        {
+          "n": 16,
+          "type": "matchinginfo",
+          "q": "a benefit for people who live on their own",
+          "a": "C",
+          "trap": "Reduced loneliness for elderly people living alone is in C. Health benefits in B apply to owners in general, not specifically to people living alone.",
+          "anchor": { "p": 2, "quote": "Pets reduce loneliness, especially among elderly people living alone" }
+        },
+        {
+          "n": 17,
+          "type": "matchinginfo",
+          "q": "animals that are given up by their owners",
+          "a": "D",
+          "trap": "Abandoned pets filling shelters are in D, the cost-and-commitment paragraph. No other paragraph mentions animals being given up.",
+          "anchor": { "p": 3, "quote": "thousands of unwanted pets are abandoned every year" }
+        },
+        {
+          "n": 18,
+          "type": "matchinginfo",
+          "q": "a physical measurement that is lower in pet owners",
+          "a": "B",
+          "trap": "Lower blood pressure is measured in B. Cortisol in the same paragraph is a hormone level, but the measurement asked for here is blood pressure.",
+          "anchor": { "p": 1, "quote": "pet owners are found to have lower blood pressure" }
+        },
+        {
+          "n": 19,
+          "type": "mcq",
+          "q": "The first domesticated dogs were mainly used for",
+          "opts": ["companionship.", "hunting and guarding.", "teaching children responsibility."],
+          "a": 1,
+          "trap": "Companionship (C) and teaching children (C) are modern roles. Paragraph A is clear: the habit 'began with work, not love' - hunting and guarding.",
+          "anchor": { "p": 0, "quote": "hunting beside humans, guarding camps" }
+        },
+        {
+          "n": 20,
+          "type": "mcq",
+          "q": "According to the research mentioned, stroking a dog",
+          "opts": ["raises blood pressure.", "reduces a stress hormone.", "removes the need for exercise."],
+          "a": 1,
+          "trap": "Blood pressure goes DOWN, not up, and dog owners walk MORE, not less. Stroking a dog reduces the stress hormone cortisol - option 2.",
+          "anchor": { "p": 1, "quote": "stroking a dog reduces the stress hormone cortisol" }
+        },
+        {
+          "n": 21,
+          "type": "mcq",
+          "q": "The writer mentions elderly people living alone to show that pets",
+          "opts": ["are cheap to keep.", "provide company.", "need daily walks."],
+          "a": 1,
+          "trap": "Paragraph D says pets are expensive, not cheap. Walks are mentioned in C but as routine, not as the point about elderly people - the point is company and reduced loneliness.",
+          "anchor": { "p": 2, "quote": "the real gift of a pet is company" }
+        },
+        {
+          "n": 22,
+          "type": "mcq",
+          "q": "Animal shelters are mentioned to show that",
+          "opts": ["keeping a pet is a serious commitment.", "dogs live too long.", "vets charge too much."],
+          "a": 0,
+          "trap": "Shelters fill because people buy pets 'without understanding this commitment'. Long lives and vet bills are mentioned in D, but they are background - the shelters illustrate the commitment point.",
+          "anchor": { "p": 3, "quote": "Keeping a pet, vets remind us, is a serious responsibility" }
+        },
+        {
+          "n": 23,
+          "type": "ynng",
+          "q": "The bond between a dog and its owner is similar to a family bond.",
+          "a": "YES",
+          "trap": "Paragraph E: oxytocin is 'the same hormone that bonds parents with their babies'. The writer presents this as the explanation for the bond - YES.",
+          "anchor": { "p": 4, "quote": "the same hormone that bonds parents with their babies" }
+        },
+        {
+          "n": 24,
+          "type": "ynng",
+          "q": "Cats became pets before dogs did.",
+          "a": "NO",
+          "trap": "Paragraph A states dogs were the first domesticated animals and 'cats came later'. The statement reverses the order - NO.",
+          "anchor": { "p": 0, "quote": "Dogs were the first domesticated animals" }
+        },
+        {
+          "n": 25,
+          "type": "ynng",
+          "q": "Most pet owners are elderly people.",
+          "a": "NOT GIVEN",
+          "trap": "Elderly people are discussed in C as one group that benefits from pets - the writer never says they form most owners. A group being mentioned is not a claim about all owners.",
+          "anchor": { "p": 2 }
+        },
+        {
+          "n": 26,
+          "type": "ynng",
+          "q": "Pet keeping will double in size during the next decade.",
+          "a": "NOT GIVEN",
+          "trap": "The writer says pet keeping 'keeps growing' now, but gives no figure and no prediction about the next decade. A present trend is not a forecast.",
+          "anchor": { "p": 4 }
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "range": [27, 40],
+      "title": "Cities Built on Water",
+      "paras": [
+        {
+          "tag": "A",
+          "text": "Venice, in northern Italy, is the world's most famous city on water. It was built in a shallow lagoon and is spread across more than 100 small islands, joined by bridges and separated by canals. There are no roads for traffic: boats take the place of buses and cars, and the city was built on wooden piles driven deep into the mud of the lagoon."
+        },
+        {
+          "tag": "B",
+          "text": "Those piles are the secret of Venice's survival. They are made of alder, a wood that does not rot while it stays under water, and over centuries the mud has turned many of them almost as hard as stone. On top of this underwater forest stand palaces of brick and marble, while the canals below serve as streets, busy with gondolas, delivery boats and water buses."
+        },
+        {
+          "tag": "C",
+          "text": "Amsterdam built its waterways in a different way. In the seventeenth century, when Dutch trade was making the city rich, engineers dug a planned pattern of canals in rings around the old centre. The merchants' houses along them are famously tall and narrow, because taxes were charged according to the width of the front of the house. Today about 12,000 people live on houseboats moored along the canals."
+        },
+        {
+          "tag": "D",
+          "text": "Suzhou, in eastern China, is sometimes called the Venice of the East. Its network of canals is more than 2,500 years old, and for centuries the city was a centre of trade. Its wealth came from silk, which travelled to market along the canals. The traveller Marco Polo praised Suzhou as one of the finest cities he had seen, and its classical gardens, built beside the water, are still visited today."
+        },
+        {
+          "tag": "E",
+          "text": "Long before Europeans reached America, the Aztecs built a great water city of their own. Tenochtitlan, their capital, was built on an island in Lake Texcoco and joined to the shore by causeways - raised roads that could be cut in wartime. Around it, farmers grew maize and vegetables on chinampas, floating gardens made from mud and reeds, which produced food all year round."
+        },
+        {
+          "tag": "F",
+          "text": "Cities on water now share a common danger. The sea is rising, and Venice is also sinking by about two millimetres a year, so its winter floods, known locally as acqua alta, arrive more often than in the past. Engineers have built the MOSE barrier, a line of gates on the sea bed designed to hold back the highest tides. As other coastal cities face the same threat, many are studying how these old water cities have survived."
+        }
+      ],
+      "groups": [
+        {
+          "range": [27, 30],
+          "type": "text",
+          "instr": "Complete the sentences below. Choose ONE WORD from the text for each answer."
+        },
+        {
+          "range": [31, 35],
+          "type": "mcq",
+          "instr": "Choose the correct answer."
+        },
+        {
+          "range": [36, 40],
+          "type": "short",
+          "instr": "Answer the questions below. Choose ONE WORD AND/OR A NUMBER from the text for each answer."
+        }
+      ],
+      "questions": [
+        {
+          "n": 27,
+          "type": "text",
+          "q": "Venice was built on wooden ______ driven deep into the mud of a lagoon.",
+          "a": ["piles"],
+          "trap": "Paragraph A uses the exact phrase 'wooden piles driven deep into the mud'. Bridges and islands appear in the same paragraph but do not fit 'driven into the mud'.",
+          "anchor": { "p": 0, "quote": "built on wooden piles driven deep into the mud" }
+        },
+        {
+          "n": 28,
+          "type": "text",
+          "q": "Amsterdam's canal houses are narrow because ______ were charged according to the width of the front of the house.",
+          "a": ["taxes"],
+          "trap": "Paragraph C gives the reason directly: taxes were charged on width, so merchants built narrow fronts and tall houses.",
+          "anchor": { "p": 2, "quote": "taxes were charged according to the width" }
+        },
+        {
+          "n": 29,
+          "type": "text",
+          "q": "Around Tenochtitlan, farmers grew food on floating gardens called ______.",
+          "a": ["chinampas"],
+          "trap": "The name is chinampas - copy the spelling exactly from paragraph E. Causeways, in the same paragraph, are roads, not gardens.",
+          "anchor": { "p": 4, "quote": "on chinampas, floating gardens made from mud and reeds" }
+        },
+        {
+          "n": 30,
+          "type": "text",
+          "q": "Venice's winter floods are known locally as the ______.",
+          "a": ["acqua alta"],
+          "trap": "Two words from paragraph F: acqua alta. MOSE, from the same paragraph, is the barrier, not the flood.",
+          "anchor": { "p": 5, "quote": "known locally as acqua alta" }
+        },
+        {
+          "n": 31,
+          "type": "mcq",
+          "q": "Venice's wooden piles have survived for centuries because",
+          "opts": ["they are replaced every year.", "the wood does not rot under water.", "they were made of stone."],
+          "a": 1,
+          "trap": "Paragraph B: alder 'does not rot while it stays under water'. The mud turned piles 'almost as hard as stone' - almost is not the same as being made of stone.",
+          "anchor": { "p": 1, "quote": "a wood that does not rot while it stays under water" }
+        },
+        {
+          "n": 32,
+          "type": "mcq",
+          "q": "How do people mainly travel around Venice?",
+          "opts": ["By bus, on the bridges.", "By boat.", "Only on foot."],
+          "a": 1,
+          "trap": "Paragraph A: there are no roads for traffic and 'boats take the place of buses and cars'. Bridges join the islands, but buses do not cross them.",
+          "anchor": { "p": 0, "quote": "boats take the place of buses and cars" }
+        },
+        {
+          "n": 33,
+          "type": "mcq",
+          "q": "Marco Polo is mentioned because he",
+          "opts": ["built Suzhou's canals.", "praised Suzhou.", "grew rich from Suzhou's silk."],
+          "a": 1,
+          "trap": "The canals are far older than Polo, and the silk wealth belonged to the city. Polo is mentioned for one reason: he praised Suzhou as one of the finest cities he had seen.",
+          "anchor": { "p": 3, "quote": "Marco Polo praised Suzhou" }
+        },
+        {
+          "n": 34,
+          "type": "mcq",
+          "q": "Tenochtitlan was built",
+          "opts": ["on an island in a lake.", "across more than 100 small islands.", "in the seventeenth century."],
+          "a": 0,
+          "trap": "The 100 islands belong to Venice (A) and the seventeenth century to Amsterdam (C). Tenochtitlan stood on one island in Lake Texcoco.",
+          "anchor": { "p": 4, "quote": "was built on an island in Lake Texcoco" }
+        },
+        {
+          "n": 35,
+          "type": "mcq",
+          "q": "The MOSE barrier was built to",
+          "opts": ["stop Venice sinking.", "hold back the highest tides.", "clean the canal water."],
+          "a": 1,
+          "trap": "Sinking is a separate problem in the same paragraph - the barrier cannot stop it. The gates are 'designed to hold back the highest tides'.",
+          "anchor": { "p": 5, "quote": "designed to hold back the highest tides" }
+        },
+        {
+          "n": 36,
+          "type": "short",
+          "q": "Venice is spread across more than how many small islands?",
+          "a": ["100"],
+          "trap": "Paragraph A: 'more than 100 small islands'. Do not confuse this with the 12,000 houseboat residents in Amsterdam or the 2,500-year-old canals of Suzhou.",
+          "anchor": { "p": 0, "quote": "more than 100 small islands" }
+        },
+        {
+          "n": 37,
+          "type": "short",
+          "q": "In which century were Amsterdam's main canals dug?",
+          "a": ["seventeenth", "17th"],
+          "trap": "Paragraph C dates the digging to the seventeenth century, the period of Dutch trade wealth. No other century is given for Amsterdam.",
+          "anchor": { "p": 2, "quote": "In the seventeenth century" }
+        },
+        {
+          "n": 38,
+          "type": "short",
+          "q": "Which product made Suzhou wealthy?",
+          "a": ["silk"],
+          "trap": "Paragraph D: 'Its wealth came from silk'. Maize is grown at Tenochtitlan (E) - a different city and a different fact.",
+          "anchor": { "p": 3, "quote": "Its wealth came from silk" }
+        },
+        {
+          "n": 39,
+          "type": "short",
+          "q": "What joined Tenochtitlan to the shore?",
+          "a": ["causeways"],
+          "trap": "One word from paragraph E: causeways, the raised roads that could be cut in wartime. Bridges join Venice's islands - not this city.",
+          "anchor": { "p": 4, "quote": "joined to the shore by causeways" }
+        },
+        {
+          "n": 40,
+          "type": "short",
+          "q": "By how much does Venice sink each year?",
+          "a": ["two millimetres", "2 millimetres"],
+          "trap": "Paragraph F: 'sinking by about two millimetres a year'. The rising sea is mentioned in the same sentence, but the question asks for the sinking amount.",
+          "anchor": { "p": 5, "quote": "sinking by about two millimetres a year" }
+        }
+      ]
+    }
+  ]
+};
+
+const READING_P11 = {
+  id: "reading-pers-11",
+  title: "Personalized Reading 11",
+  passages: [
+    {
+      no: 1,
+      range: [1, 13],
+      title: "The History of the Birthday Cake",
+      paras: [
+        {
+          tag: "A",
+          text: "The idea of celebrating a birthday with a cake is far older than most people realise. The ancient Egyptians marked the coronation days of their pharaohs, treating them as the rulers' true birthdays. It was the Greeks, however, who first put candles on a cake. They offered round cakes to Artemis, the goddess of the moon, and the candles on the cake stood for the light of the moon."
+        },
+        {
+          tag: "B",
+          text: "The Romans celebrated the birthdays of important men with cakes made from flour, nuts, yeast and honey, but such parties were a privilege of the powerful. For ordinary people in medieval Europe, birthdays passed almost unnoticed. The church encouraged people to celebrate the day of the saint whose name they shared, rather than the day of their own birth."
+        },
+        {
+          tag: "C",
+          text: "The modern children's birthday party began in eighteenth-century Germany, with a celebration called Kinderfest. On the morning of the party, the birthday child was woken at dawn and presented with a cake covered in burning candles. The candles were kept alight all day and replaced when they burned down. There was always one extra candle for the coming year, a symbol of good luck. Only after dinner could the child make a wish and blow the candles out."
+        },
+        {
+          tag: "D",
+          text: "For centuries, a decorated cake was a luxury that few families could afford. The Industrial Revolution changed this. Sugar became cheap, along with flour, butter and dried fruit, and town bakeries began selling ready-made celebration cakes. By the Victorian period in Britain, a birthday cake with white icing had become a familiar sight in middle-class homes, and the custom slowly spread to poorer families too."
+        },
+        {
+          tag: "E",
+          text: "No birthday is complete today without the famous song, yet its history is surprising. The melody was written in 1893 by two American sisters, Patty and Mildred Hill, as a classroom greeting called 'Good Morning to All'. The birthday words appeared later, in the early twentieth century, and nobody knows exactly who wrote them. Within a few decades, the song had become the most recognised piece of music in the English language."
+        },
+        {
+          tag: "F",
+          text: "Today the birthday cake is found almost everywhere, and each country has added its own touches. In Mexico, the birthday person's face is gently pushed into the cake; in China, long noodles rather than cake symbolise a long life, though cakes are now popular there too. Health campaigners may complain about all that sugar, but the tradition shows no sign of fading. If anything, cakes grow larger, brighter and more elaborate every year."
+        }
+      ],
+      headings: [
+        "i. A party custom that is disappearing",
+        "ii. Cakes offered to a moon goddess",
+        "iii. A German party for children",
+        "iv. The most expensive birthday cake ever sold",
+        "v. Celebrations once reserved for important men",
+        "vi. A song written by two sisters",
+        "vii. Why candles were banned in churches",
+        "viii. Cheaper ingredients bring cakes to ordinary homes",
+        "ix. A tradition that keeps growing"
+      ],
+      groups: [
+        {
+          range: [1, 6],
+          type: "headings",
+          instr: "Choose the correct heading for each paragraph from the list of headings."
+        },
+        {
+          range: [7, 10],
+          type: "tfng",
+          instr: "Do the following statements agree with the information given in the text? Write TRUE, FALSE or NOT GIVEN."
+        },
+        {
+          range: [11, 13],
+          type: "text",
+          instr: "Complete the summary below. Choose ONE WORD from the text for each answer."
+        }
+      ],
+      questions: [
+        {
+          n: 1,
+          type: "headings",
+          q: "Paragraph A",
+          a: 1,
+          trap: "Paragraph A is about the Greeks offering cakes to Artemis, goddess of the moon, with candles standing for moonlight - that is heading ii. The Egyptians are mentioned, but no heading describes them.",
+          anchor: { p: 0 }
+        },
+        {
+          n: 2,
+          type: "headings",
+          q: "Paragraph B",
+          a: 4,
+          trap: "The paragraph stresses that birthday parties belonged to powerful men while ordinary birthdays passed unnoticed - celebrations reserved for important men (v).",
+          anchor: { p: 1 }
+        },
+        {
+          n: 3,
+          type: "headings",
+          q: "Paragraph C",
+          a: 2,
+          trap: "Kinderfest in Germany was a children's celebration with a candle-covered cake - heading iii. Heading vii (candles banned) is the opposite of what happened.",
+          anchor: { p: 2 }
+        },
+        {
+          n: 4,
+          type: "headings",
+          q: "Paragraph D",
+          a: 7,
+          trap: "The key change is price: sugar and other ingredients became cheap, so ordinary families could afford cakes - heading viii.",
+          anchor: { p: 3 }
+        },
+        {
+          n: 5,
+          type: "headings",
+          q: "Paragraph E",
+          a: 5,
+          trap: "The whole paragraph tells the story of the song and the two sisters who wrote its melody - heading vi.",
+          anchor: { p: 4 }
+        },
+        {
+          n: 6,
+          type: "headings",
+          q: "Paragraph F",
+          a: 8,
+          trap: "Heading i claims the custom is disappearing, but the paragraph says the opposite - the tradition keeps growing (ix).",
+          anchor: { p: 5 }
+        },
+        {
+          n: 7,
+          type: "tfng",
+          q: "The Greeks placed candles on cakes to represent the light of the moon.",
+          a: "TRUE",
+          trap: "Stated directly in paragraph A: the candles stood for the light of the moon.",
+          anchor: { p: 0, quote: "the candles on the cake stood for the light of the moon" }
+        },
+        {
+          n: 8,
+          type: "tfng",
+          q: "In medieval Europe, ordinary people celebrated their birthdays with large parties.",
+          a: "FALSE",
+          trap: "Paragraph B says ordinary people's birthdays passed almost unnoticed, and they celebrated saints' days instead - the opposite of the statement.",
+          anchor: { p: 1, quote: "birthdays passed almost unnoticed" }
+        },
+        {
+          n: 9,
+          type: "tfng",
+          q: "At a Kinderfest, the candles were blown out as soon as the cake was presented.",
+          a: "FALSE",
+          trap: "The candles were kept alight all day and were only blown out after dinner. 'As soon as' is the detail that makes the statement false.",
+          anchor: { p: 2, quote: "The candles were kept alight all day" }
+        },
+        {
+          n: 10,
+          type: "tfng",
+          q: "The Hill sisters earned a large amount of money from their melody.",
+          a: "NOT GIVEN",
+          trap: "The text says who wrote the melody and when, but says nothing about money. Do not guess - if earnings are never mentioned, the answer is NOT GIVEN.",
+          anchor: { p: 4 }
+        },
+        {
+          n: 11,
+          type: "text",
+          q: "Summary: At a German Kinderfest, the birthday child was woken at ______ and given a cake covered in burning candles.",
+          a: ["dawn"],
+          trap: "Paragraph C describes the same scene: the child 'was woken at dawn'. Summary answers copy the exact word from the text.",
+          anchor: { p: 2, quote: "was woken at dawn" }
+        },
+        {
+          n: 12,
+          type: "text",
+          q: "There was always one extra candle for the ______ year, as a symbol of good luck.",
+          a: ["coming"],
+          trap: "The text says 'one extra candle for the coming year'. Other words nearby, like 'extra' and 'good', do not fit the gap.",
+          anchor: { p: 2, quote: "one extra candle for the coming year" }
+        },
+        {
+          n: 13,
+          type: "text",
+          q: "During the Industrial Revolution, ______ became cheap, and bakeries began selling ready-made celebration cakes.",
+          a: ["sugar"],
+          trap: "Flour, butter and dried fruit are also listed, but the sentence in paragraph D begins with sugar - the summary copies that sentence.",
+          anchor: { p: 3, quote: "Sugar became cheap" }
+        }
+      ]
+    },
+    {
+      no: 2,
+      range: [14, 26],
+      title: "The Psychology of First Impressions",
+      paras: [
+        {
+          tag: "A",
+          text: "How long does it take to decide whether you like and trust a stranger? Research at Princeton University suggests the answer is a tenth of a second. In experiments by Janine Willis and Alexander Todorov, volunteers judged faces shown for just 100 milliseconds, rating them for qualities such as competence and trustworthiness. Giving people longer to look mainly increases their confidence, not their accuracy: judgements made in a flash agreed closely with judgements made without any time limit at all."
+        },
+        {
+          tag: "B",
+          text: "What exactly are we judging in that instant? Studies show that people focus on a small set of qualities: whether a face looks competent, whether it looks trustworthy, and whether it looks attractive. These judgements then spread. Psychologists call this the halo effect: if we like one quality in a person, we assume the rest are good too. Faces that are rated attractive are also judged more trustworthy, and their owners are assumed to be more intelligent and capable than they may actually be."
+        },
+        {
+          tag: "C",
+          text: "Nowhere does this matter more than in the job interview. Studies of interviewers show that most interviewers have made up their minds within the first few minutes of meeting a candidate, often before a single serious question has been asked. They then spend the rest of the interview looking for reasons to support it, asking easy questions when they like the candidate and harder ones when they do not. A warm handshake and steady eye contact, it seems, can count for as much as a good answer."
+        },
+        {
+          tag: "D",
+          text: "First impressions are no longer formed only face to face. Employers routinely check the social media profiles of people applying for jobs, and a single photograph can shape their opinion before a candidate has said a word. This worries psychologists, who argue that a single photograph is a deeply unfair basis on which to judge a person's ability to do a job. A holiday picture chosen for friends, they point out, was never meant to be a professional portrait."
+        },
+        {
+          tag: "E",
+          text: "Once formed, first impressions are stubborn. One reason is that we notice the evidence that agrees with our first opinion and ignore the rest: a person we judged unfriendly who fails to say hello confirms our view, while their friendly acts go unnoticed. Yet impressions are not permanent. Strong evidence, repeated over many meetings, can overturn them. And it is worth remembering that first impressions are sometimes surprisingly accurate - a warning against both trusting them completely and ignoring them completely."
+        }
+      ],
+      groups: [
+        {
+          range: [14, 18],
+          type: "matchinginfo",
+          instr: "Which paragraph contains the following information? Choose the correct letter, A-E."
+        },
+        {
+          range: [19, 22],
+          type: "mcq",
+          instr: "Choose the correct answer."
+        },
+        {
+          range: [23, 26],
+          type: "ynng",
+          instr: "Do the following statements agree with the views of the writer? Write YES, NO or NOT GIVEN."
+        }
+      ],
+      questions: [
+        {
+          n: 14,
+          type: "matchinginfo",
+          q: "the speed at which people judge a stranger's face",
+          a: "A",
+          trap: "Paragraph A gives the figure of a tenth of a second. Other paragraphs discuss what we judge, not how fast we judge it.",
+          anchor: { p: 0, quote: "the answer is a tenth of a second" }
+        },
+        {
+          n: 15,
+          type: "matchinginfo",
+          q: "an example of one positive quality affecting opinions of a person's other qualities",
+          a: "B",
+          trap: "This is the halo effect in paragraph B: attractive faces are also judged more trustworthy and intelligent. Paragraph A lists qualities but does not describe one spreading to others.",
+          anchor: { p: 1, quote: "Psychologists call this the halo effect" }
+        },
+        {
+          n: 16,
+          type: "matchinginfo",
+          q: "a description of how interviewers use the time after making their first decision",
+          a: "C",
+          trap: "Paragraph C says interviewers spend the rest of the interview looking for reasons to support their decision. No other paragraph is about interviews.",
+          anchor: { p: 2, quote: "spend the rest of the interview looking for reasons to support it" }
+        },
+        {
+          n: 17,
+          type: "matchinginfo",
+          q: "a reference to employers judging people they have never met",
+          a: "D",
+          trap: "Paragraph D describes employers checking social media profiles before meeting candidates. Paragraph C is about employers too, but there they have met the candidate.",
+          anchor: { p: 3, quote: "Employers routinely check the social media profiles" }
+        },
+        {
+          n: 18,
+          type: "matchinginfo",
+          q: "a reason why first impressions are difficult to change",
+          a: "E",
+          trap: "Paragraph E explains that we notice evidence agreeing with our first opinion and ignore the rest. Paragraph A mentions stubborn confidence, but the reason is given in E.",
+          anchor: { p: 4, quote: "we notice the evidence that agrees with our first opinion" }
+        },
+        {
+          n: 19,
+          type: "mcq",
+          q: "The experiments described in paragraph A show that when people look at a face for longer, their judgements",
+          opts: [
+            "become much more accurate",
+            "become more confident but not more accurate",
+            "change completely"
+          ],
+          a: 1,
+          trap: "The text says extra time 'increases their confidence, not their accuracy'. Option A swaps confidence for accuracy - the classic trap.",
+          anchor: { p: 0, quote: "increases their confidence, not their accuracy" }
+        },
+        {
+          n: 20,
+          type: "mcq",
+          q: "According to paragraph B, people whose faces are rated attractive are often assumed to be",
+          opts: [
+            "more honest in their work",
+            "more intelligent and capable",
+            "better company leaders"
+          ],
+          a: 1,
+          trap: "The text says their owners 'are assumed to be more intelligent and capable'. Honesty and leadership are never claimed.",
+          anchor: { p: 1, quote: "assumed to be more intelligent and capable" }
+        },
+        {
+          n: 21,
+          type: "mcq",
+          q: "What does the writer say about job interviews in paragraph C?",
+          opts: [
+            "Interviewers usually decide within the first few minutes.",
+            "A firm handshake guarantees a candidate success.",
+            "Interviewers take care to ignore first impressions."
+          ],
+          a: 0,
+          trap: "The handshake 'can count for as much as a good answer', but it guarantees nothing - option B exaggerates. The decision timing in option A is stated directly.",
+          anchor: { p: 2, quote: "most interviewers have made up their minds within the first few minutes" }
+        },
+        {
+          n: 22,
+          type: "mcq",
+          q: "In paragraph E, the writer says first impressions can be changed when",
+          opts: [
+            "enough time simply passes",
+            "we meet the person only once",
+            "the evidence against them is strong and repeated"
+          ],
+          a: 2,
+          trap: "Time alone is not enough - the text requires 'strong evidence, repeated over many meetings'. Option B is the opposite of 'many meetings'.",
+          anchor: { p: 4, quote: "Strong evidence, repeated over many meetings, can overturn them" }
+        },
+        {
+          n: 23,
+          type: "ynng",
+          q: "People form first impressions more quickly today than they did in the past.",
+          a: "NOT GIVEN",
+          trap: "The writer gives the modern speed of judgements but never compares it with the past. A claim about change over time needs evidence in the text - there is none.",
+          anchor: { p: 0 }
+        },
+        {
+          n: 24,
+          type: "ynng",
+          q: "Attractive people are generally judged to be more trustworthy than other people.",
+          a: "YES",
+          trap: "Paragraph B states that faces rated attractive 'are also judged more trustworthy'. The statement matches the writer's report of the research exactly.",
+          anchor: { p: 1, quote: "are also judged more trustworthy" }
+        },
+        {
+          n: 25,
+          type: "ynng",
+          q: "Judging a job candidate from a single photograph is a fair way to assess them.",
+          a: "NO",
+          trap: "The writer calls a single photograph 'a deeply unfair basis' for judging ability - the statement says the opposite, so the answer is NO.",
+          anchor: { p: 3, quote: "a deeply unfair basis" }
+        },
+        {
+          n: 26,
+          type: "ynng",
+          q: "First impressions are never of any value and should always be ignored.",
+          a: "NO",
+          trap: "The writer warns against ignoring them completely, because first impressions are 'sometimes surprisingly accurate'. The statement contradicts the writer's balanced view.",
+          anchor: { p: 4, quote: "sometimes surprisingly accurate" }
+        }
+      ]
+    },
+    {
+      no: 3,
+      range: [27, 40],
+      title: "The Race to the South Pole",
+      paras: [
+        {
+          tag: "A",
+          text: "At the start of the twentieth century, almost every corner of the Earth had been explored. The South Pole, hidden in the frozen heart of Antarctica, remained the last great prize of exploration. In 1911, two expeditions set out to claim it: one led by Roald Amundsen of Norway, the other by Captain Robert Falcon Scott of Britain. Only one of them would come back."
+        },
+        {
+          tag: "B",
+          text: "Amundsen was a professional explorer who had originally planned to reach the North Pole. When he heard that the North Pole had been claimed by others, he secretly changed his plans and headed south instead. He built his base, Framheim, at the Bay of Whales, about sixty miles closer to the Pole than Scott's. His team were expert skiers, and for transport he trusted almost entirely to skis and strong Greenland dogs."
+        },
+        {
+          tag: "C",
+          text: "Scott, a Royal Navy officer, based his expedition at Cape Evans. His transport plan mixed old and new technology: he brought three motor sledges, nineteen ponies from Siberia and thirty-three dogs. The motor sledges soon broke down in the cold, and the ponies suffered terribly, sinking into deep snow where the dogs could run on top of it. Much of the final journey would have to be done on foot, with the men hauling their own sledges."
+        },
+        {
+          tag: "D",
+          text: "Amundsen's party of five men set out on 19 October 1911 with fifty-two dogs. Travelling fast and light, they reached the Pole on 14 December 1911, becoming the first people in history to stand there. They planted the Norwegian flag and left a tent and a letter for Scott, asking him to deliver it to the King of Norway. The whole journey, there and back, took just ninety-nine days, and every man returned safely."
+        },
+        {
+          tag: "E",
+          text: "Scott and his four companions reached the Pole on 17 January 1912, five weeks later, and found the Norwegian tent waiting for them. The return journey became a disaster of cold, hunger and exhaustion. One man died in February and another in March. Scott and his two remaining companions made their final camp in late March, only eleven miles from One Ton Depot, which was stocked with food and fuel, but a nine-day storm made travel impossible, and they never moved again."
+        },
+        {
+          tag: "F",
+          text: "When the news reached Britain, Scott was celebrated as a hero who had died bravely, and for fifty years his reputation stood higher than Amundsen's. Searchers who found the tent in November 1912 recovered beside them, his diary, which described the disaster in heartbreaking detail. Today, historians are more balanced: they still honour Scott's courage, but they praise the careful planning of Amundsen, whose success was no accident but the reward of years of preparation."
+        }
+      ],
+      groups: [
+        {
+          range: [27, 30],
+          type: "text",
+          instr: "Complete the sentences below. Choose ONE WORD ONLY from the text for each answer."
+        },
+        {
+          range: [31, 35],
+          type: "mcq",
+          instr: "Choose the correct answer."
+        },
+        {
+          range: [36, 40],
+          type: "short",
+          instr: "Answer the questions below. Choose ONE WORD AND/OR A NUMBER from the text for each answer."
+        }
+      ],
+      questions: [
+        {
+          n: 27,
+          type: "text",
+          q: "Amundsen's base at the Bay of Whales was about sixty ______ closer to the Pole than Scott's base.",
+          a: ["miles"],
+          trap: "Paragraph B says the base was 'about sixty miles closer to the Pole'. The number is given in the question - the missing word is the unit.",
+          anchor: { p: 1, quote: "sixty miles closer to the Pole" }
+        },
+        {
+          n: 28,
+          type: "text",
+          q: "For transport, Amundsen trusted almost entirely to skis and strong Greenland ______.",
+          a: ["dogs"],
+          trap: "The sentence copies paragraph B word for word. Scott also used dogs, but this sentence is about Amundsen's transport.",
+          anchor: { p: 1, quote: "skis and strong Greenland dogs" }
+        },
+        {
+          n: 29,
+          type: "text",
+          q: "As part of his transport plan, Scott brought nineteen ______ from Siberia.",
+          a: ["ponies"],
+          trap: "Paragraph C lists motor sledges, ponies and dogs - but only the ponies came from Siberia, and only the ponies number nineteen.",
+          anchor: { p: 2, quote: "nineteen ponies from Siberia" }
+        },
+        {
+          n: 30,
+          type: "text",
+          q: "Scott's final camp was only eleven miles from a depot stocked with ______ and fuel.",
+          a: ["food"],
+          trap: "The depot 'was stocked with food and fuel'. The question already gives 'fuel', so the missing word is 'food'.",
+          anchor: { p: 4, quote: "stocked with food and fuel" }
+        },
+        {
+          n: 31,
+          type: "mcq",
+          q: "According to paragraph A, by the start of the twentieth century the South Pole was",
+          opts: [
+            "already reached by an earlier expedition",
+            "one of the last great unexplored goals",
+            "of no interest to explorers"
+          ],
+          a: 1,
+          trap: "The text calls it 'the last great prize of exploration', and two expeditions raced for it - so it clearly interested explorers, and nobody had reached it.",
+          anchor: { p: 0, quote: "the last great prize of exploration" }
+        },
+        {
+          n: 32,
+          type: "mcq",
+          q: "Paragraph B says that Amundsen had originally intended to",
+          opts: [
+            "race Scott to the South Pole",
+            "travel to the North Pole",
+            "make a secret journey across Greenland"
+          ],
+          a: 1,
+          trap: "Greenland appears in the paragraph, but only as the home of his dogs. His original plan was the North Pole; the race with Scott was a later, secret change.",
+          anchor: { p: 1, quote: "had originally planned to reach the North Pole" }
+        },
+        {
+          n: 33,
+          type: "mcq",
+          q: "What does paragraph C tell us about Scott's ponies?",
+          opts: [
+            "They proved stronger than the dogs.",
+            "They suffered badly in the cold and deep snow.",
+            "They carried the men all the way to the Pole."
+          ],
+          a: 1,
+          trap: "The dogs coped better than the ponies, not the other way round, and the men finished the journey on foot - options A and C reverse the facts.",
+          anchor: { p: 2, quote: "the ponies suffered terribly" }
+        },
+        {
+          n: 34,
+          type: "mcq",
+          q: "When Amundsen's team reached the Pole, they",
+          opts: [
+            "waited there to meet Scott",
+            "left a tent and a letter for Scott",
+            "destroyed their remaining supplies"
+          ],
+          a: 1,
+          trap: "Scott arrived five weeks later, so Amundsen cannot have waited for him. The tent and letter are stated directly in paragraph D.",
+          anchor: { p: 3, quote: "left a tent and a letter for Scott" }
+        },
+        {
+          n: 35,
+          type: "mcq",
+          q: "According to paragraph F, modern historians tend to",
+          opts: [
+            "blame Amundsen for the death of Scott",
+            "admire Amundsen's careful planning",
+            "ignore both expeditions"
+          ],
+          a: 1,
+          trap: "Historians still honour Scott's courage, but they 'praise the careful planning of Amundsen'. Nobody in the paragraph blames Amundsen for the deaths.",
+          anchor: { p: 5, quote: "praise the careful planning of Amundsen" }
+        },
+        {
+          n: 36,
+          type: "short",
+          q: "In which month of 1911 did Amundsen's party set out for the Pole?",
+          a: ["october"],
+          trap: "The party 'set out on 19 October 1911'. December is when they arrived - do not confuse departure with arrival.",
+          anchor: { p: 3, quote: "set out on 19 October 1911" }
+        },
+        {
+          n: 37,
+          type: "short",
+          q: "On what date did Amundsen's party reach the Pole? (Give the day and the month.)",
+          a: ["14 december"],
+          trap: "They 'reached the Pole on 14 December 1911'. The 17 January date belongs to Scott, a year later.",
+          anchor: { p: 3, quote: "reached the Pole on 14 December 1911" }
+        },
+        {
+          n: 38,
+          type: "short",
+          q: "How many men were in Amundsen's polar party?",
+          a: ["five", "5"],
+          trap: "Paragraph D calls it 'a party of five men'. Fifty-two is the number of dogs - the question asks about men.",
+          anchor: { p: 3, quote: "party of five men" }
+        },
+        {
+          n: 39,
+          type: "short",
+          q: "In which year did Scott's party reach the Pole?",
+          a: ["1912"],
+          trap: "Scott reached the Pole 'on 17 January 1912' - not 1911, the year of the start and of Amundsen's success.",
+          anchor: { p: 4, quote: "on 17 January 1912" }
+        },
+        {
+          n: 40,
+          type: "short",
+          q: "What did searchers find in Scott's tent that described the disaster in detail?",
+          a: ["diary"],
+          trap: "The searchers recovered Scott's diary, 'which described the disaster in heartbreaking detail'. The tent and flag belong to Amundsen's story, not this question.",
+          anchor: { p: 5, quote: "beside them, his diary" }
+        }
       ]
     }
   ]
