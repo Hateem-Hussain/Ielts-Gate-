@@ -17,7 +17,7 @@ if (!att) {
     <a class="btn-line" href="tests.html">Go to Mock Tests</a></div>`;
   throw new Error("attempt not found");
 }
-const CONTENT = { "listening-1": LISTENING_1, "reading-1": READING_1, "listening-pers-1": LISTENING_P1, "reading-pers-1": READING_P1, "listening-2": LISTENING_2, "reading-2": READING_2, "listening-3": LISTENING_3, "listening-idp-1": LISTENING_IDP_1 };
+const CONTENT = { "listening-1": LISTENING_1, "reading-1": READING_1, "listening-pers-1": LISTENING_P1, "reading-pers-1": READING_P1, "listening-2": LISTENING_2, "reading-2": READING_2, "listening-3": LISTENING_3, "listening-idp-1": LISTENING_IDP_1, "listening-4": LISTENING_4, "listening-idp-2": LISTENING_IDP_2 };
 const TEST = CONTENT[att.test_id];
 const CAT = CATALOGUE.find(c => c.id === att.test_id) || {};
 const MODULE = att.module;
