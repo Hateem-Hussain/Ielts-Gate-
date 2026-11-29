@@ -1,5 +1,5 @@
 /* Engnovate auth - sliding panel login / registration card.
-   Blue #5B8DEF panel slides between the two halves of a white card. */
+   Red #E31E24 panel slides between the two halves of a white card. */
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 body {
@@ -23,7 +23,7 @@ body {
   font-size: 14px;
   font-weight: 500;
 }
-.backhome:hover { color: #5B8DEF; }
+.backhome:hover { color: #E31E24; }
 .auth-shell { width: 100%; display: flex; flex-direction: column; align-items: center; }
 .demonote {
   max-width: 850px;
@@ -83,7 +83,7 @@ body {
   color: #22242a;
 }
 .input-box input::placeholder { color: #9aa0ab; }
-.input-box input:focus { outline: none; border-color: #5B8DEF; background: #fff; }
+.input-box input:focus { outline: none; border-color: #E31E24; background: #fff; }
 .input-box svg {
   position: absolute;
   right: 14px;
@@ -99,7 +99,7 @@ body {
 .btn-main {
   width: 100%;
   padding: 12px;
-  background: #5B8DEF;
+  background: #E31E24;
   color: #fff;
   border: 0;
   border-radius: 10px;
@@ -107,10 +107,10 @@ body {
   font-weight: 600;
   font-size: 15px;
   cursor: pointer;
-  box-shadow: 0 10px 22px rgba(91, 141, 239, .35);
+  box-shadow: 0 10px 22px rgba(227, 30, 36, .30);
   transition: background .2s ease, transform .15s ease;
 }
-.btn-main:hover { background: #4a7bdd; }
+.btn-main:hover { background: #C8151B; }
 .btn-main:active { transform: scale(.99); }
 .forgot-row { text-align: right; margin: -4px 0 16px; }
 .forgot-link {
@@ -120,7 +120,7 @@ body {
   font: inherit;
   font-size: 13.5px;
   font-weight: 500;
-  color: #5B8DEF;
+  color: #E31E24;
   cursor: pointer;
 }
 .forgot-link:hover { text-decoration: underline; }
@@ -137,7 +137,7 @@ body {
   cursor: pointer;
   transition: border-color .2s ease, box-shadow .2s ease;
 }
-.social-btn:hover { border-color: #5B8DEF; box-shadow: 0 4px 12px rgba(91, 141, 239, .18); }
+.social-btn:hover { border-color: #E31E24; box-shadow: 0 4px 12px rgba(227, 30, 36, .16); }
 .social-btn img { display: block; }
 
 /* ---------- sliding blue panel ---------- */
@@ -147,7 +147,7 @@ body {
   left: 50%;
   width: 50%;
   height: 100%;
-  background: #5B8DEF;
+  background: #E31E24;
   z-index: 5;
   display: flex;
   align-items: center;
