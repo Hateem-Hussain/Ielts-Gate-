@@ -116,6 +116,12 @@ const CATALOGUE = [
   { id: "reading-idp-12", module: "reading", tab: "other", provider: "IDP-style Practice", book: "", testNo: 12, title: "Reading Test 12", playable: true },
   { id: "reading-pers-12", module: "reading", tab: "personalized", provider: "Engnovate Original", book: "", testNo: 12, title: "Personalized Reading 12", playable: true },
   { id: "reading-pers-13", module: "reading", tab: "personalized", provider: "Engnovate Original", book: "", testNo: 13, title: "Personalized Reading 13", playable: true },
+  { id: "reading-15", module: "reading", tab: "cambridge", provider: "Cambridge-style Practice", book: "Book 25", testNo: 3, title: "Reading Test 3", playable: true },
+  { id: "reading-16", module: "reading", tab: "cambridge", provider: "Cambridge-style Practice", book: "Book 25", testNo: 4, title: "Reading Test 4", playable: true },
+  { id: "reading-idp-13", module: "reading", tab: "other", provider: "IDP-style Practice", book: "", testNo: 13, title: "Reading Test 13", playable: true },
+  { id: "reading-idp-14", module: "reading", tab: "other", provider: "IDP-style Practice", book: "", testNo: 14, title: "Reading Test 14", playable: true },
+  { id: "reading-pers-14", module: "reading", tab: "personalized", provider: "Engnovate Original", book: "", testNo: 14, title: "Personalized Reading 14", playable: true },
+  { id: "reading-pers-15", module: "reading", tab: "personalized", provider: "Engnovate Original", book: "", testNo: 15, title: "Personalized Reading 15", playable: true },
   { id: "listening-pers-4", module: "listening", tab: "personalized", provider: "Engnovate Original", book: "", testNo: 4, title: "Personalized Listening 4", playable: true },
   { id: "listening-pers-5", module: "listening", tab: "personalized", provider: "Engnovate Original", book: "", testNo: 5, title: "Personalized Listening 5", playable: true },
   { id: "listening-pers-2", module: "listening", tab: "personalized", provider: "Engnovate Original", book: "", testNo: 2, title: "Personalized Listening 2", playable: true },
@@ -17282,6 +17288,1120 @@ const READING_P13 = {
         { n: 38, type: "short", q: "There are more than how many panda reserves today?", a: ["60"], trap: "The text says 'more than 60' reserves. The question asks 'more than how many', so the answer is 60, copied exactly.", anchor: { p: 2, quote: "more than 60 panda reserves" } },
         { n: 39, type: "short", q: "For about how many years does China lend pandas to overseas zoos?", a: ["ten"], trap: "The loan lasts 'about ten years'. One million dollars is the yearly payment - a number placed nearby to catch careless readers.", anchor: { p: 4, quote: "lends pandas to overseas zoos for about ten years" } },
         { n: 40, type: "short", q: "How many adult pandas did surveys count in the wild?", a: ["1,864"], trap: "The recent survey counted 1,864 adults. The 1980s figure, fewer than 1,100, refers to all pandas at that time, not the recent adult count.", anchor: { p: 5, quote: "surveys counted 1,864 adults in the wild" } }
+      ]
+    }
+  ]
+};
+
+const READING_15 = {
+  id: "reading-15",
+  title: "Reading Test 3",
+  passages: [
+    {
+      no: 1,
+      range: [1, 13],
+      title: "The History of the Violin",
+      paras: [
+        {
+          tag: "A",
+          text: "Long before the violin existed, people across Asia and the Middle East were playing music on stringed instruments with bows. These early instruments travelled along trade routes into Europe, where medieval musicians played fiddles at dances, in churches and at the courts of kings. Music was part of everyday life, but the instruments themselves were rough and varied, and no two of them sounded exactly alike."
+        },
+        {
+          tag: "B",
+          text: "The violin itself was born in northern Italy in the middle of the sixteenth century. In the town of Cremona, the maker Andrea Amati produced instruments with the curved body and four strings that we still recognise today. His violins were so admired that the King of France ordered a whole set of them for his court musicians."
+        },
+        {
+          tag: "C",
+          text: "Cremona's golden age came a century later, with two rival makers, Antonio Stradivari and Giuseppe Guarneri. Stradivari worked until he was over ninety and made more than 1,000 instruments during his long life. His violins are famous for their powerful, singing tone, and musicians still argue about the varnish he used, whose exact recipe has never been recovered. Today his best instruments sell for millions of pounds."
+        },
+        {
+          tag: "D",
+          text: "During the nineteenth century, music moved into larger concert halls, and the violin had to change to fill them with sound. Makers lengthened the fingerboard, tilted the neck further back and fitted stronger strings that could bear greater tension. The chin rest, invented by the German violinist Louis Spohr, helped players hold the instrument during long, demanding performances. Almost every old violin in use today was rebuilt in this way."
+        },
+        {
+          tag: "E",
+          text: "The nineteenth century also carried the violin far beyond the concert hall. Brilliant travelling performers, above all Niccolo Paganini, amazed audiences across Europe and made the instrument fashionable. At the same time, cheap factory violins made in Germany and France put the instrument within reach of ordinary families, and music teachers found pupils in every town."
+        },
+        {
+          tag: "F",
+          text: "Today the violin stands at the centre of the classical orchestra, and its story is still developing. Scientists scan old instruments with hospital scanners and test their wood to understand their sound, while modern makers copy the results. Electric violins have added new sounds for jazz and rock musicians. Yet when a great soloist walks onto the stage, the instrument in their hands is still most likely to be a wooden box built in Cremona three centuries ago."
+        }
+      ],
+      headings: [
+        "i. A maker's recipe that remains a mystery",
+        "ii. An Italian town becomes the violin's home",
+        "iii. Bowed instruments before the violin",
+        "iv. Rebuilt to fill bigger rooms",
+        "v. The violin reaches ordinary families",
+        "vi. Old instruments studied by modern science",
+        "vii. Why violin making died out in Italy",
+        "viii. The king who ordered violins for his church",
+        "ix. A performer who refused to travel"
+      ],
+      groups: [
+        {
+          range: [1, 6],
+          type: "headings",
+          instr: "Choose the correct heading for each paragraph from the list of headings."
+        },
+        {
+          range: [7, 10],
+          type: "tfng",
+          instr: "Do the following statements agree with the information given in the text? Write TRUE, FALSE or NOT GIVEN."
+        },
+        {
+          range: [11, 13],
+          type: "text",
+          instr: "Complete the summary below. Choose ONE WORD from the text for each answer."
+        }
+      ],
+      questions: [
+        {
+          n: 1,
+          type: "headings",
+          q: "Paragraph A",
+          a: 2,
+          trap: "Paragraph A describes bowed stringed instruments in Asia, the Middle East and medieval Europe BEFORE the violin existed - heading iii. Heading vii is invented: violin making never died out.",
+          anchor: { p: 0 }
+        },
+        {
+          n: 2,
+          type: "headings",
+          q: "Paragraph B",
+          a: 1,
+          trap: "The paragraph is about the violin being born in Cremona, Italy - heading ii. Heading viii is a trap: the King of France ordered violins for his court musicians, not for a church.",
+          anchor: { p: 1 }
+        },
+        {
+          n: 3,
+          type: "headings",
+          q: "Paragraph C",
+          a: 0,
+          trap: "The paragraph centres on Stradivari and the varnish whose recipe 'has never been recovered' - a recipe that remains a mystery, heading i. The high prices are only the final detail, not the main idea.",
+          anchor: { p: 2 }
+        },
+        {
+          n: 4,
+          type: "headings",
+          q: "Paragraph D",
+          a: 3,
+          trap: "Longer fingerboard, tilted neck, stronger strings, chin rest - the violin was rebuilt to fill bigger rooms, heading iv.",
+          anchor: { p: 3 }
+        },
+        {
+          n: 5,
+          type: "headings",
+          q: "Paragraph E",
+          a: 4,
+          trap: "Cheap factory violins put the instrument 'within reach of ordinary families' - heading v. Heading ix is the opposite of the truth: Paganini travelled all over Europe.",
+          anchor: { p: 4 }
+        },
+        {
+          n: 6,
+          type: "headings",
+          q: "Paragraph F",
+          a: 5,
+          trap: "Scientists scanning old instruments and testing their wood is modern science studying old instruments - heading vi. Electric violins are only one detail in the paragraph.",
+          anchor: { p: 5 }
+        },
+        {
+          n: 7,
+          type: "tfng",
+          q: "The first true violins appeared in Italy in the sixteenth century.",
+          a: "TRUE",
+          trap: "Stated directly in paragraph B: born in northern Italy in the middle of the sixteenth century.",
+          anchor: { p: 1, quote: "northern Italy in the middle of the sixteenth century" }
+        },
+        {
+          n: 8,
+          type: "tfng",
+          q: "Stradivari made fewer than 500 instruments during his life.",
+          a: "FALSE",
+          trap: "Paragraph C says he made MORE than 1,000 instruments - the statement reverses the number. Always check figures against the text.",
+          anchor: { p: 2, quote: "more than 1,000 instruments" }
+        },
+        {
+          n: 9,
+          type: "tfng",
+          q: "The chin rest was invented by an Italian violinist.",
+          a: "FALSE",
+          trap: "The chin rest was invented by Louis Spohr, who was German, not Italian. Cremona is Italian, which makes the trap tempting - but the inventor's nationality is stated clearly.",
+          anchor: { p: 3, quote: "invented by the German violinist Louis Spohr" }
+        },
+        {
+          n: 10,
+          type: "tfng",
+          q: "Electric violins are now more popular than wooden violins.",
+          a: "NOT GIVEN",
+          trap: "Paragraph F says electric violins added new sounds for jazz and rock - but it never compares their popularity with wooden violins. In fact it ends by saying soloists still mostly play wooden ones, without giving any popularity figures.",
+          anchor: { p: 5 }
+        },
+        {
+          n: 11,
+          type: "text",
+          q: "Summary: Stradivari's violins are famous partly for their ______, whose exact recipe has never been recovered.",
+          a: ["varnish"],
+          trap: "Paragraph C: musicians argue about 'the varnish he used, whose exact recipe has never been recovered'. The summary copies the second half of that phrase exactly.",
+          anchor: { p: 2, quote: "the varnish he used, whose exact recipe has never been recovered" }
+        },
+        {
+          n: 12,
+          type: "text",
+          q: "In the nineteenth century, the violin was changed because music moved into larger concert ______.",
+          a: ["halls"],
+          trap: "Paragraph D opens with 'music moved into larger concert halls'. The missing word completes that exact phrase.",
+          anchor: { p: 3, quote: "music moved into larger concert halls" }
+        },
+        {
+          n: 13,
+          type: "text",
+          q: "Cheap ______ violins allowed ordinary families to buy the instrument for the first time.",
+          a: ["factory"],
+          trap: "Paragraph E: 'cheap factory violins made in Germany and France'. The answer is the word that comes between 'cheap' and 'violins' in the text.",
+          anchor: { p: 4, quote: "cheap factory violins" }
+        }
+      ]
+    },
+    {
+      no: 2,
+      range: [14, 26],
+      title: "Why Do We Yawn?",
+      paras: [
+        {
+          tag: "A",
+          text: "Yawning is one of the most familiar actions of the human body, and one of the least understood. Everybody yawns: adults, children, and even unborn babies, who can be seen yawning in the womb long before they are born. Many animals yawn as well, from lions to fish. Yet despite years of research, nobody fully understands why we do it."
+        },
+        {
+          tag: "B",
+          text: "For centuries, the standard explanation was that yawning supplies the brain with extra oxygen and removes unwanted carbon dioxide. In the 1980s, the American psychologist Robert Provine tested this idea by asking volunteers to breathe pure oxygen or air rich in carbon dioxide. The results were clear: the volunteers yawned just as often whatever gas they breathed, and the old theory had to be abandoned."
+        },
+        {
+          tag: "C",
+          text: "A newer explanation is that yawning cools the brain. The brain works best within a narrow temperature range, and studies show that people yawn more often when the temperature of the brain rises slightly. In one experiment, volunteers holding a warm pack against their forehead yawned far more than volunteers holding a cold pack, whose coolness helped to lower the brain's temperature."
+        },
+        {
+          tag: "D",
+          text: "Yawning is also famously catching. Merely reading about yawning can start it, as some readers of this passage may discover. Scientists connect this to empathy, the ability to share other people's feelings: adults with higher empathy scores catch yawns more easily than others. The response develops slowly, however, and children under the age of about four seldom catch yawns at all. Dogs, remarkably, can catch yawns from their human owners."
+        },
+        {
+          tag: "E",
+          text: "Finally, yawning seems to be connected with changes in alertness. We yawn not only when we are tired, but also when we wake up, when we are bored, and at moments of stress. Paratroopers have been observed yawning repeatedly just before a jump, and Olympic athletes often yawn before a big competition. Rather than simply showing tiredness, yawning may actually help the brain switch into a more alert state, ready for action."
+        }
+      ],
+      groups: [
+        {
+          range: [14, 18],
+          type: "matchinginfo",
+          instr: "Which paragraph contains the following information? Choose the correct letter, A-E."
+        },
+        {
+          range: [19, 22],
+          type: "mcq",
+          instr: "Choose the correct answer."
+        },
+        {
+          range: [23, 26],
+          type: "ynng",
+          instr: "Do the following statements agree with the views of the writer? Write YES, NO or NOT GIVEN."
+        }
+      ],
+      questions: [
+        {
+          n: 14,
+          type: "matchinginfo",
+          q: "an experiment that disproved an early explanation of yawning",
+          a: "B",
+          trap: "Provine's gas experiment in B destroyed the oxygen theory. There is another experiment in C (the packs), but that one SUPPORTS a newer theory rather than disproving an old one.",
+          anchor: { p: 1, quote: "the volunteers yawned just as often whatever gas they breathed" }
+        },
+        {
+          n: 15,
+          type: "matchinginfo",
+          q: "a link between catching yawns and understanding other people's feelings",
+          a: "D",
+          trap: "Paragraph D connects catching yawns to empathy scores. Feelings are not discussed in any other paragraph.",
+          anchor: { p: 3, quote: "adults with higher empathy scores catch yawns more easily" }
+        },
+        {
+          n: 16,
+          type: "matchinginfo",
+          q: "yawning by babies who have not yet been born",
+          a: "A",
+          trap: "Only paragraph A mentions unborn babies yawning in the womb. Children are mentioned again in D, but those are children under four, already born.",
+          anchor: { p: 0, quote: "yawning in the womb" }
+        },
+        {
+          n: 17,
+          type: "matchinginfo",
+          q: "a simple method of cooling that made people yawn less",
+          a: "C",
+          trap: "The cold pack in C reduced yawning. Paragraph B also involves something held or breathed (gases), but nothing there is about cooling.",
+          anchor: { p: 2, quote: "volunteers holding a cold pack" }
+        },
+        {
+          n: 18,
+          type: "matchinginfo",
+          q: "people who yawn repeatedly just before an important event",
+          a: "E",
+          trap: "Paratroopers before a jump and athletes before a competition are in E. Stress is the clue - no other paragraph mentions events or competitions.",
+          anchor: { p: 4, quote: "Paratroopers have been observed yawning repeatedly just before a jump" }
+        },
+        {
+          n: 19,
+          type: "mcq",
+          q: "The writer says that yawning",
+          opts: [
+            "is performed only by humans.",
+            "is still not fully explained.",
+            "is a sign of serious illness."
+          ],
+          a: 1,
+          trap: "Paragraph A says animals yawn too, which kills the first option, and illness is never mentioned. The writer's point is that 'nobody fully understands why we do it'.",
+          anchor: { p: 0, quote: "nobody fully understands why we do it" }
+        },
+        {
+          n: 20,
+          type: "mcq",
+          q: "In Provine's experiments, the volunteers",
+          opts: [
+            "yawned less when given pure oxygen.",
+            "yawned just as often as usual.",
+            "refused to continue the experiment."
+          ],
+          a: 1,
+          trap: "If the oxygen theory had been right, pure oxygen should have reduced yawning. It did not - they yawned just as often, which is exactly why the theory was abandoned.",
+          anchor: { p: 1, quote: "yawned just as often whatever gas they breathed" }
+        },
+        {
+          n: 21,
+          type: "mcq",
+          q: "According to the cooling theory, the purpose of yawning is to",
+          opts: [
+            "take in extra oxygen.",
+            "cool the brain.",
+            "exercise the jaw muscles."
+          ],
+          a: 1,
+          trap: "Extra oxygen is the OLD theory from paragraph B - the theories are easy to mix up. The cooling theory is introduced at the start of C: 'yawning cools the brain'.",
+          anchor: { p: 2, quote: "yawning cools the brain" }
+        },
+        {
+          n: 22,
+          type: "mcq",
+          q: "Young children seldom catch yawns because",
+          opts: [
+            "they have cooler brains than adults.",
+            "they cannot see other people yawning.",
+            "their ability to respond develops slowly."
+          ],
+          a: 2,
+          trap: "Paragraph D says 'The response develops slowly' in children under four. Brain temperature belongs to paragraph C and is not linked to children at all.",
+          anchor: { p: 3, quote: "The response develops slowly" }
+        },
+        {
+          n: 23,
+          type: "ynng",
+          q: "Yawning works by supplying the brain with extra oxygen.",
+          a: "NO",
+          trap: "This was the standard explanation for centuries, but Provine's experiment forced scientists to abandon it. The writer reports the theory only to reject it - so the statement disagrees with the writer's view.",
+          anchor: { p: 1, quote: "the old theory had to be abandoned" }
+        },
+        {
+          n: 24,
+          type: "ynng",
+          q: "Yawning may help people become more alert.",
+          a: "YES",
+          trap: "Paragraph E ends by saying yawning may 'help the brain switch into a more alert state'. That is the writer's own conclusion, not just a reported opinion.",
+          anchor: { p: 4, quote: "help the brain switch into a more alert state" }
+        },
+        {
+          n: 25,
+          type: "ynng",
+          q: "Dogs catch yawns from humans more easily than adult humans do.",
+          a: "NOT GIVEN",
+          trap: "Paragraph D says dogs CAN catch yawns from their owners, and that adults with high empathy catch them easily - but it never compares dogs with humans. A comparison that is never made cannot be YES or NO.",
+          anchor: { p: 3 }
+        },
+        {
+          n: 26,
+          type: "ynng",
+          q: "People yawn more often when their brain temperature falls.",
+          a: "NO",
+          trap: "Paragraph C says the opposite: people yawn more when the brain temperature RISES slightly. Yawning is the response that brings the temperature down - the statement swaps cause and effect.",
+          anchor: { p: 2, quote: "people yawn more often when the temperature of the brain rises slightly" }
+        }
+      ]
+    },
+    {
+      no: 3,
+      range: [27, 40],
+      title: "Mountain Rescue Teams",
+      paras: [
+        {
+          tag: "A",
+          text: "Every year, millions of people head into the mountains to walk, climb and ski, and every year some of them fail to return on their own. In Britain, the job of finding them falls to mountain rescue teams, groups made up of volunteers who give their time for free. The teams are on call twenty-four hours a day, in all weathers, and a call-out can come at any moment."
+        },
+        {
+          tag: "B",
+          text: "A rescue usually begins with a telephone call to the police, who pass the details to the local team. The team leader's first task is to gather information: where the missing person was last seen, what they were wearing and whether they are injured. Only then do the searchers set out. A large search may involve up to 30 volunteers, and a difficult rescue can last twelve hours or more."
+        },
+        {
+          tag: "C",
+          text: "Volunteers train one evening a week, practising navigation, first aid and rope rescues on steep ground. Modern teams carry GPS devices, thermal cameras and even drones that can search a hillside in minutes. Yet the oldest rescue tool remains hard to beat: a trained search dog can pick up a human scent from a distance of 500 metres, far beyond the reach of any camera."
+        },
+        {
+          tag: "D",
+          text: "Where the terrain allows, helicopters transform a rescue. A helicopter can reach in twenty minutes a slope that would take walkers four hours, and it can lift an injured climber directly to hospital by winch. However, helicopters cannot fly in high winds or thick cloud, so most rescues are still completed on foot. In the Alps, by contrast, professional helicopter companies carry out most rescues and charge for the service."
+        },
+        {
+          tag: "E",
+          text: "Ask any team member, and they will say that most rescues could have been avoided. The majority of the people teams bring down are simply lost rather than injured: they set off without a map or a torch, in unsuitable shoes, with a phone battery almost empty. Teams therefore spend much of their free time visiting schools and walking clubs, teaching basic skills that prevent accidents before they happen."
+        },
+        {
+          tag: "F",
+          text: "None of this work is paid for by the state. British teams receive no regular government funding and survive on public donations, collecting boxes in mountain shops and gifts from grateful families they have rescued. New technology is arriving all the time: special software can now locate the phone of a missing person to within a few metres. But the heart of the service remains unchanged - ordinary people, ready to leave their warm beds at 3 a.m. to help a stranger."
+        }
+      ],
+      groups: [
+        {
+          range: [27, 30],
+          type: "text",
+          instr: "Complete the sentences below. Choose ONE WORD from the text for each answer."
+        },
+        {
+          range: [31, 35],
+          type: "mcq",
+          instr: "Choose the correct answer."
+        },
+        {
+          range: [36, 40],
+          type: "short",
+          instr: "Answer the questions below. Choose ONE WORD AND/OR A NUMBER from the text for each answer."
+        }
+      ],
+      questions: [
+        {
+          n: 27,
+          type: "text",
+          q: "In Britain, mountain rescue teams are groups made up of ______.",
+          a: ["volunteers"],
+          trap: "Paragraph A: 'groups made up of volunteers who give their time for free'. The sentence in the question copies the text exactly up to the missing word.",
+          anchor: { p: 0, quote: "groups made up of volunteers" }
+        },
+        {
+          n: 28,
+          type: "text",
+          q: "A large search may involve up to ______ volunteers.",
+          a: ["30"],
+          trap: "The number is in paragraph B. Other numbers in the text (500 metres, twenty minutes) belong to different facts - match the number to the volunteers.",
+          anchor: { p: 1, quote: "up to 30 volunteers" }
+        },
+        {
+          n: 29,
+          type: "text",
+          q: "A trained search dog can pick up a human scent from a distance of ______ metres.",
+          a: ["500"],
+          trap: "Paragraph C gives the dog's range as 500 metres. The 30 in paragraph B counts volunteers, not metres.",
+          anchor: { p: 2, quote: "distance of 500 metres" }
+        },
+        {
+          n: 30,
+          type: "text",
+          q: "The majority of the people teams bring down are simply ______ rather than injured.",
+          a: ["lost"],
+          trap: "Paragraph E: most rescued people are 'simply lost rather than injured'. The question copies the sentence structure, so scan paragraph E for 'rather than injured'.",
+          anchor: { p: 4, quote: "simply lost rather than injured" }
+        },
+        {
+          n: 31,
+          type: "mcq",
+          q: "When a rescue begins, the team leader's first task is to",
+          opts: [
+            "gather information about the missing person.",
+            "send a helicopter to the area.",
+            "telephone the missing person's family."
+          ],
+          a: 0,
+          trap: "Paragraph B states the first task directly: gather information. Helicopters appear in paragraph D, and the family is never telephoned - the first call comes FROM the police.",
+          anchor: { p: 1, quote: "first task is to gather information" }
+        },
+        {
+          n: 32,
+          type: "mcq",
+          q: "The writer suggests that modern search technology",
+          opts: [
+            "has completely replaced search dogs.",
+            "is useful, but a dog can still be better.",
+            "is too expensive for volunteer teams."
+          ],
+          a: 1,
+          trap: "Paragraph C lists GPS, cameras and drones, then says the oldest tool 'remains hard to beat'. Replacement is the trap - the text argues the opposite.",
+          anchor: { p: 2, quote: "the oldest rescue tool remains hard to beat" }
+        },
+        {
+          n: 33,
+          type: "mcq",
+          q: "Helicopters cannot always take part in rescues because",
+          opts: [
+            "there are not enough trained pilots.",
+            "they cannot fly in bad weather.",
+            "they are unable to carry injured people."
+          ],
+          a: 1,
+          trap: "Paragraph D says helicopters 'cannot fly in high winds or thick cloud'. The winch detail proves they CAN carry injured people, which rules out the third option.",
+          anchor: { p: 3, quote: "cannot fly in high winds or thick cloud" }
+        },
+        {
+          n: 34,
+          type: "mcq",
+          q: "Most rescues happen because walkers",
+          opts: [
+            "climb too high for their level of skill.",
+            "set off badly prepared.",
+            "refuse to follow team members' advice."
+          ],
+          a: 1,
+          trap: "Paragraph E lists the real causes: no map, no torch, unsuitable shoes, an almost empty phone battery - all failures of preparation. Height and refusing advice are never mentioned.",
+          anchor: { p: 4, quote: "they set off without a map or a torch" }
+        },
+        {
+          n: 35,
+          type: "mcq",
+          q: "British mountain rescue teams are mainly funded by",
+          opts: [
+            "regular payments from the government.",
+            "charges paid by the people they rescue.",
+            "donations from the public."
+          ],
+          a: 2,
+          trap: "Paragraph F says teams 'receive no regular government funding' and 'survive on public donations'. Charging rescued people is what happens in the Alps (paragraph D), not in Britain.",
+          anchor: { p: 5, quote: "survive on public donations" }
+        },
+        {
+          n: 36,
+          type: "short",
+          q: "How long can a difficult rescue last?",
+          a: ["twelve hours", "12 hours"],
+          trap: "Paragraph B: a difficult rescue 'can last twelve hours or more'. The twenty minutes and four hours in paragraph D describe helicopter and walking journeys, not the length of a rescue.",
+          anchor: { p: 1, quote: "last twelve hours or more" }
+        },
+        {
+          n: 37,
+          type: "short",
+          q: "How many evenings a week do volunteers spend training?",
+          a: ["one", "1"],
+          trap: "Paragraph C opens with 'train one evening a week'. Do not be distracted by the list of skills that follows - the question asks only for the number of evenings.",
+          anchor: { p: 2, quote: "train one evening a week" }
+        },
+        {
+          n: 38,
+          type: "short",
+          q: "In which mountain region do professional helicopter companies carry out most rescues?",
+          a: ["the alps", "alps"],
+          trap: "Paragraph D contrasts Britain with the Alps, where professional companies do most rescues and charge for them. Britain is the volunteer region - the question asks for the professional one.",
+          anchor: { p: 3, quote: "In the Alps, by contrast, professional helicopter companies" }
+        },
+        {
+          n: 39,
+          type: "short",
+          q: "Name one item that many lost walkers fail to take with them.",
+          a: ["map", "a map", "torch", "a torch"],
+          trap: "Paragraph E says walkers set off 'without a map or a torch' - either item is correct. Unsuitable shoes and an empty phone battery are also mentioned, but they are not items carried in the same way.",
+          anchor: { p: 4, quote: "without a map or a torch" }
+        },
+        {
+          n: 40,
+          type: "short",
+          q: "What can special software locate during a search?",
+          a: ["phone", "a phone", "the phone of a missing person"],
+          trap: "Paragraph F: the software can 'locate the phone of a missing person'. GPS devices in paragraph C are a different technology and are not described as locating anything specific.",
+          anchor: { p: 5, quote: "locate the phone of a missing person" }
+        }
+      ]
+    }
+  ]
+};
+
+const READING_16 = {
+  id: "reading-16",
+  title: "Reading Test 4",
+  passages: [
+    {
+      no: 1,
+      range: [1, 13],
+      title: "The Story of the Chess Game",
+      paras: [
+        { tag: "A", text: "The game we now call chess began in northern India in the sixth century. Its earliest known form, chaturanga, was not just a pastime: its pieces stood for the four parts of an army of the time, with foot soldiers, horsemen, elephants and chariots arranged around a king. Players moved them across an 8-by-8 board in a slow battle of position." },
+        { tag: "B", text: "From India the game travelled west along trade routes into Persia, where it was called shatranj, and Arab traders later carried it into Europe. Our phrase 'checkmate' survives from the Persian 'shah mat' - the king is helpless. The early European game was slow: the queen could move only one square at a time, and a single game could continue for several days." },
+        { tag: "C", text: "Everything changed in the late fifteenth century, probably in Spain or Italy. Under new rules, the queen could move any number of squares in a straight line or diagonally, and bishops gained the same freedom. Play became fast and dangerous, and this exciting version, nicknamed 'mad queen chess', spread quickly. The first printed books about chess appeared at the same time, spreading the new rules still further." },
+        { tag: "D", text: "By the nineteenth century, chess needed order. Players in different countries still used slightly different rules, and pieces came in confusing local designs. The Staunton pattern of 1849, elegant and instantly recognisable, became the standard set. The first international tournament, held in London in 1851, showed that players from many nations could compete under one set of rules, and chess clocks later put a limit on thinking time." },
+        { tag: "E", text: "In 1997, the computer Deep Blue defeated the world champion, Garry Kasparov, in a six-game match. Some commentators predicted that machines would kill human interest in chess. The opposite happened. Engines made preparation deeper and broadcasts easier to follow, and strong computers now sit in the pockets of ordinary players, who use them to analyse their own games and learn from their mistakes." },
+        { tag: "F", text: "Today chess has found a second life on screens. Millions of people now play chess on the internet every day, watching streamers play rapid games and solving puzzle battles against the clock. Schools in several countries teach chess as training for concentration and planning, though researchers still debate how far those skills transfer to other subjects." }
+      ],
+      headings: [
+        "i. How one piece transformed the game",
+        "ii. A game banned by kings",
+        "iii. An army in miniature",
+        "iv. Agreement on rules and pieces",
+        "v. A slow journey into Europe",
+        "vi. Machines win, but the game grows",
+        "vii. The first printed chess book",
+        "viii. Chess moves onto the screen",
+        "ix. A game invented by one king"
+      ],
+      groups: [
+        { range: [1, 6], type: "headings", instr: "Choose the correct heading for each paragraph from the list of headings." },
+        { range: [7, 10], type: "tfng", instr: "Do the following statements agree with the information given in the text? Write TRUE, FALSE or NOT GIVEN." },
+        { range: [11, 13], type: "text", instr: "Complete the summary below. Choose ONE WORD from the text for each answer." }
+      ],
+      questions: [
+        { n: 1, type: "headings", q: "Paragraph A", a: 2, trap: "The paragraph is about pieces representing the four parts of an army - heading iii. Heading ix ('invented by one king') is a trap: the king in the paragraph is a piece on the board, not an inventor.", anchor: { p: 0 } },
+        { n: 2, type: "headings", q: "Paragraph B", a: 4, trap: "The main idea is the game's journey from India through Persia into Europe - heading v. The origin of the word 'checkmate' is an interesting detail, but no heading is about word origins, and it is not the main idea.", anchor: { p: 1 } },
+        { n: 3, type: "headings", q: "Paragraph C", a: 0, trap: "One piece - the queen - gained huge new power and transformed the game: heading i. Heading vii (the first printed book) names only a side detail from the last sentence.", anchor: { p: 2 } },
+        { n: 4, type: "headings", q: "Paragraph D", a: 3, trap: "Standard pieces (Staunton) plus one set of rules for international play - heading iv covers both halves of the paragraph.", anchor: { p: 3 } },
+        { n: 5, type: "headings", q: "Paragraph E", a: 5, trap: "The machine won, yet interest in chess grew - heading vi. The paragraph argues the opposite of the idea that machines ended chess, so do not pick a heading about decline.", anchor: { p: 4 } },
+        { n: 6, type: "headings", q: "Paragraph F", a: 7, trap: "Internet play, streamers and online puzzles - chess on screens, heading viii. Schools are mentioned, but only as a final detail, not the main idea.", anchor: { p: 5 } },
+        { n: 7, type: "tfng", q: "Chess was invented in Persia.", a: "FALSE", trap: "Persia is where the game was renamed shatranj. The text says it began in northern India - a classic place-swap trap.", anchor: { p: 0, quote: "began in northern India" } },
+        { n: 8, type: "tfng", q: "In the early European game, the queen was a weak piece.", a: "TRUE", trap: "Moving only one square at a time made her weak. The powerful queen belongs to the fifteenth century, not the early game.", anchor: { p: 1, quote: "the queen could move only one square at a time" } },
+        { n: 9, type: "tfng", q: "The first international chess tournament took place in London.", a: "TRUE", trap: "Stated directly: London, 1851. Paris is the tempting guess for a European first, but the text names London.", anchor: { p: 3, quote: "The first international tournament, held in London in 1851" } },
+        { n: 10, type: "tfng", q: "The Staunton chess set was the most expensive set available in 1849.", a: "NOT GIVEN", trap: "The text praises the design - elegant and recognisable - but never mentions its price. Praise is not a price.", anchor: { p: 3 } },
+        { n: 11, type: "text", q: "Summary: In chaturanga, the pieces represented the four parts of an ______.", a: ["army"], trap: "Paragraph A: the pieces 'stood for the four parts of an army'. The four parts are then listed (foot soldiers, horsemen, elephants, chariots) - the missing word is the group name, army.", anchor: { p: 0, quote: "the four parts of an army" } },
+        { n: 12, type: "text", q: "Under the new rules of the fifteenth century, the queen could move any number of ______ in one turn.", a: ["squares"], trap: "Paragraph C gives the new power directly: 'any number of squares'. Do not write 'spaces' or 'steps' - summary answers copy the text word exactly.", anchor: { p: 2, quote: "could move any number of squares" } },
+        { n: 13, type: "text", q: "Nowadays, millions of people play chess on the ______ every day.", a: ["internet"], trap: "The final paragraph: 'play chess on the internet every day'. 'Screens' appears in the first sentence of F, but the sentence with 'every day' uses internet.", anchor: { p: 5, quote: "play chess on the internet every day" } }
+      ]
+    },
+    {
+      no: 2,
+      range: [14, 26],
+      title: "The Psychology of Luck",
+      paras: [
+        { tag: "A", text: "Almost everyone knows someone who seems born lucky, and someone else who appears to attract disaster. Psychologists who study luck argue that it is not a force that acts on us from outside. The difference lies in what they notice and how they explain events: two people can live through exactly the same day, yet one calls it lucky and the other calls it a disaster." },
+        { tag: "B", text: "In a famous experiment, volunteers who considered themselves lucky or unlucky were asked to count the photographs in a newspaper. Halfway through, a message in large letters announced that there were 43 photographs and that they could stop counting. Most of the unlucky volunteers missed it completely: they were too busy concentrating on the counting. Their anxiety narrowed their attention, while the relaxed, lucky volunteers spotted the message within seconds." },
+        { tag: "C", text: "Lucky people also manufacture their own chances. They smile more, make eye contact and start conversations with strangers, so they build wider networks of friends and contacts, and opportunities reach them through other people. Just as importantly, they expect to succeed, so they keep trying: unlucky people often give up at the first failure, while lucky people treat a failure as a pause, not an ending." },
+        { tag: "D", text: "The same habit of mind protects lucky people when things go wrong. Faced with a setback, they imagine how the situation could have been worse, and this downward comparison makes their own luck feel better by contrast. Unlucky people do the opposite: one bad event becomes proof that everything will go wrong, and that expectation quietly closes their eyes to the next opportunity." },
+        { tag: "E", text: "Can luck be learned? In training studies, volunteers kept a diary of their good fortune, deliberately varied their daily routines and practised looking for the positive side of bad events. After a month, most reported noticeably more good fortune in their lives. The writer's conclusion is that luck, as a personal quality, is a skill that can be practised and improved - though nobody can control the fall of a coin." }
+      ],
+      groups: [
+        { range: [14, 18], type: "matchinginfo", instr: "Which paragraph contains the following information? Choose the correct letter, A-E." },
+        { range: [19, 22], type: "mcq", instr: "Choose the correct answer." },
+        { range: [23, 26], type: "ynng", instr: "Do the following statements agree with the views of the writer? Write YES, NO or NOT GIVEN." }
+      ],
+      questions: [
+        { n: 14, type: "matchinginfo", q: "an experiment involving a newspaper", a: "B", trap: "Only paragraph B describes an experiment, and it uses a newspaper. Other paragraphs describe studies in general terms (E) or habits (C), but no newspaper.", anchor: { p: 1, quote: "count the photographs in a newspaper" } },
+        { n: 15, type: "matchinginfo", q: "a reason why lucky people receive more opportunities through other people", a: "C", trap: "Paragraph C: conversations build networks, and opportunities reach lucky people through those contacts. Paragraph B is about noticing, not about people passing on chances.", anchor: { p: 2, quote: "build wider networks of friends and contacts" } },
+        { n: 16, type: "matchinginfo", q: "a technique lucky people use to deal with bad events", a: "D", trap: "Imagining how things could have been worse is the technique in D. Paragraph E mentions looking for the positive side, but that is part of a training course, not the lucky person's natural technique.", anchor: { p: 3, quote: "imagine how the situation could have been worse" } },
+        { n: 17, type: "matchinginfo", q: "evidence that people can be trained to become luckier", a: "E", trap: "The training studies with diaries and varied routines are in E. Paragraph C describes what lucky people already do naturally - no training is mentioned there.", anchor: { p: 4, quote: "kept a diary of their good fortune" } },
+        { n: 18, type: "matchinginfo", q: "a claim that luck is a way of seeing events rather than a force", a: "A", trap: "The opening paragraph states the psychologists' claim directly: luck 'is not a force'. Later paragraphs give evidence for the claim, but the claim itself is made in A.", anchor: { p: 0, quote: "it is not a force that acts on us" } },
+        { n: 19, type: "mcq", q: "According to the writer, people who call themselves unlucky", opts: ["never experience good luck.", "may fail to notice good things around them.", "are usually less intelligent."], a: 1, trap: "The writer's whole argument is about noticing: the difference 'lies in what they notice'. Intelligence is never mentioned, and 'never' is far stronger than anything the text says.", anchor: { p: 0, quote: "The difference lies in what they notice" } },
+        { n: 20, type: "mcq", q: "In the newspaper experiment, unlucky people missed the message because they", opts: ["could not read the large letters.", "were concentrating hard on the counting task.", "finished counting before reaching it."], a: 1, trap: "They were 'too busy concentrating on the counting' - the message was in large letters, so eyesight is not the issue, and they never reached the end because they kept counting.", anchor: { p: 1, quote: "too busy concentrating on the counting" } },
+        { n: 21, type: "mcq", q: "Lucky people create more opportunities mainly because they", opts: ["take more physical risks.", "talk to more people.", "expect strangers to help them."], a: 1, trap: "Conversations with strangers build the networks that carry opportunities. Risk-taking is never mentioned, and the text says lucky people expect to succeed, not that they expect help.", anchor: { p: 2, quote: "start conversations with strangers" } },
+        { n: 22, type: "mcq", q: "The training studies described by the writer showed that", opts: ["luck cannot be changed at all.", "people reported more good fortune after training.", "only young people improved."], a: 1, trap: "After a month, 'most reported noticeably more good fortune'. Age is never mentioned, and the result contradicts the first option completely.", anchor: { p: 4, quote: "reported noticeably more good fortune" } },
+        { n: 23, type: "ynng", q: "Luck is a skill that can be improved with practice.", a: "YES", trap: "This is the writer's own conclusion in the final paragraph, stated almost word for word - YES.", anchor: { p: 4, quote: "a skill that can be practised and improved" } },
+        { n: 24, type: "ynng", q: "Unlucky people are generally less healthy than lucky people.", a: "NOT GIVEN", trap: "Health is never discussed anywhere in the passage. Anxiety and giving up are mentioned, but the writer makes no claim about health - NOT GIVEN.", anchor: { p: 2 } },
+        { n: 25, type: "ynng", q: "Positive thinking allows people to control chance events themselves.", a: "NO", trap: "The writer's final clause contradicts this directly: 'nobody can control the fall of a coin'. Skills can change; chance cannot - NO.", anchor: { p: 4, quote: "nobody can control the fall of a coin" } },
+        { n: 26, type: "ynng", q: "Anxious people notice fewer opportunities around them.", a: "YES", trap: "Paragraph B shows anxiety narrowing attention so a clear message is missed, and D says expectation 'closes their eyes to the next opportunity' - the writer clearly supports this view.", anchor: { p: 1, quote: "anxiety narrowed their attention" } }
+      ]
+    },
+    {
+      no: 3,
+      range: [27, 40],
+      title: "The Night Sky Watchers",
+      paras: [
+        { tag: "A", text: "For most of human history, the night sky belonged to everybody. Farmers planted their crops by the stars, and sailors used them to navigate across open water. Ancient watchers in Babylon and China kept careful records of eclipses and comets, and a bright new star could frighten a king. The sky was a calendar, a map and a clock, read nightly by ordinary people." },
+        { tag: "B", text: "The telescope changed all that. In 1609, Galileo Galilei pointed a small telescope at the Moon and saw mountains and seas that no eye had seen before. Over the following centuries astronomy became the work of professionals in large observatories, and ordinary watchers were pushed to the edge of the science they had helped to create." },
+        { tag: "C", text: "The amateurs returned in the twentieth century, when telescopes became cheap enough for ordinary families to buy. Patient watchers in gardens and on rooftops began to compete with the professionals in one field at least: several famous comets carry the names of the amateurs who first noticed them, spotted during long, cold nights that no observatory had scheduled." },
+        { tag: "D", text: "Today the partnership is formal. There are far too many stars for the professionals to follow alone, so organisations collect the observations of thousands of volunteers who monitor stars that brighten and fade. Amateur observers now send in more than a million star measurements every year, and professionals use this flood of data to plan their own precious hours on the great telescopes." },
+        { tag: "E", text: "One enemy threatens watchers of every kind. Four out of five people on Earth now live under skies spoiled by artificial light, and many city children have never seen the Milky Way. Dark-sky campaigners ask cities to shield their street lights and switch off empty office blocks, arguing that the stars are a part of nature that no one should lose." },
+        { tag: "F", text: "Yet the watchers keep gathering. At star parties, hundreds of amateurs share telescopes, food and knowledge under dark rural skies, while phone apps now tell beginners exactly where to point a telescope. The attraction is simple and ancient: on a clear night, the universe still opens above anyone patient enough to look up." }
+      ],
+      groups: [
+        { range: [27, 30], type: "text", instr: "Complete the sentences below. Choose ONE WORD from the text for each answer." },
+        { range: [31, 35], type: "mcq", instr: "Choose the correct answer." },
+        { range: [36, 40], type: "short", instr: "Answer the questions below. Choose ONE WORD AND/OR A NUMBER from the text for each answer." }
+      ],
+      questions: [
+        { n: 27, type: "text", q: "In the past, sailors used the stars to ______ across open water.", a: ["navigate"], trap: "Paragraph A: 'sailors used them to navigate across open water'. The sentence copies the text closely - find the matching line and take the verb.", anchor: { p: 0, quote: "used them to navigate across open water" } },
+        { n: 28, type: "text", q: "After the telescope arrived, astronomy became a job for ______ working in observatories.", a: ["professionals"], trap: "Paragraph B says astronomy became 'the work of professionals in large observatories'. 'Astronomers' is the obvious guess, but the text word is professionals - copy the text.", anchor: { p: 1, quote: "the work of professionals in large observatories" } },
+        { n: 29, type: "text", q: "Some famous comets are named after the ______ who first spotted them.", a: ["amateurs"], trap: "Paragraph C: comets 'carry the names of the amateurs who first noticed them'. The professionals are the tempting opposite answer - the paragraph is about amateurs winning this one field.", anchor: { p: 2, quote: "the amateurs who first noticed them" } },
+        { n: 30, type: "text", q: "Dark-sky campaigners argue that the ______ are a part of nature that no one should lose.", a: ["stars"], trap: "The last sentence of paragraph E gives the phrase almost unchanged: 'the stars are a part of nature'. 'Milky Way' appears just before, but it does not fit the grammar of this sentence.", anchor: { p: 4, quote: "the stars are a part of nature" } },
+        { n: 31, type: "mcq", q: "In ancient times, ordinary people watched the night sky mainly because", opts: ["it helped them to farm and to travel.", "they believed the stars controlled their luck.", "there was no other entertainment at night."], a: 0, trap: "Farming by the stars and navigating by them are the practical reasons in A. Luck and entertainment are never mentioned as reasons - the sky was a tool, not a hobby.", anchor: { p: 0, quote: "Farmers planted their crops by the stars" } },
+        { n: 32, type: "mcq", q: "The telescope changed astronomy by", opts: ["making the stars appear brighter.", "moving the work into professional observatories.", "ending amateur interest in comets."], a: 1, trap: "Paragraph B: astronomy became professional work and ordinary watchers were pushed aside. Amateurs later returned to comets (C), so the third option is false.", anchor: { p: 1, quote: "astronomy became the work of professionals" } },
+        { n: 33, type: "mcq", q: "Amateur observers became important again in the twentieth century because", opts: ["telescopes became cheap enough for families to buy.", "professional astronomers lost interest in the sky.", "universities closed their observatories."], a: 0, trap: "Price is the reason given in C. Nothing in the text says professionals lost interest - in D they are busier than ever - and no observatory closures are mentioned.", anchor: { p: 2, quote: "telescopes became cheap enough for ordinary families" } },
+        { n: 34, type: "mcq", q: "Professional astronomers value amateur data because", opts: ["amateurs own the largest telescopes.", "there are too many stars for professionals to follow alone.", "amateur measurements are always more accurate."], a: 1, trap: "The reason is numbers: 'far too many stars for the professionals to follow alone'. The great telescopes belong to the professionals, and accuracy is never claimed.", anchor: { p: 3, quote: "far too many stars for the professionals to follow alone" } },
+        { n: 35, type: "mcq", q: "Star parties are popular because they allow people to", opts: ["share equipment and knowledge with others.", "escape light pollution for ever.", "be taught only by professional astronomers."], a: 0, trap: "Paragraph F lists what is shared: 'telescopes, food and knowledge'. A party lasts a night - nobody escapes light pollution 'for ever' - and the teachers are fellow amateurs.", anchor: { p: 5, quote: "share telescopes, food and knowledge" } },
+        { n: 36, type: "short", q: "In which year did Galileo first point a telescope at the Moon?", a: ["1609"], trap: "1609 is in paragraph B. Other numbers in the passage (a million, four out of five) belong to completely different facts - match the person first.", anchor: { p: 1, quote: "In 1609, Galileo Galilei pointed" } },
+        { n: 37, type: "short", q: "How many star measurements do amateur observers send in every year?", a: ["more than a million", "a million", "over a million"], trap: "Paragraph D: 'more than a million star measurements every year'. Do not answer 'thousands' - that is the number of volunteers, not of measurements.", anchor: { p: 3, quote: "more than a million star measurements" } },
+        { n: 38, type: "short", q: "What fraction of people on Earth live under light-polluted skies?", a: ["four out of five"], trap: "Paragraph E gives the fraction as words: 'Four out of five people'. It is easy to miss because it is not written as a percentage.", anchor: { p: 4, quote: "Four out of five people on Earth" } },
+        { n: 39, type: "short", q: "What do beginners use to find out where to point a telescope?", a: ["phone apps", "apps"], trap: "Paragraph F: 'phone apps now tell beginners exactly where to point a telescope'. Star parties are where people gather; the apps are the tool that gives directions.", anchor: { p: 5, quote: "phone apps now tell beginners" } },
+        { n: 40, type: "short", q: "What do dark-sky campaigners want cities to shield?", a: ["street lights"], trap: "Paragraph E: campaigners 'ask cities to shield their street lights'. Switching off office blocks is the second request - the question asks only about shielding.", anchor: { p: 4, quote: "shield their street lights" } }
+      ]
+    }
+  ]
+};
+
+const READING_IDP_13 = {
+  id: "reading-idp-13",
+  title: "Reading Test 13",
+  passages: [
+    {
+      no: 1,
+      range: [1, 13],
+      title: "A History of the Hospital",
+      paras: [
+        { tag: "A", text: "In the ancient world, the sick were usually cared for at home by their families. Temples in Egypt and Greece offered rest, prayer and simple herbal remedies, but they were places of religion rather than medicine. Anyone who was seriously ill depended on relatives, neighbours and luck." },
+        { tag: "B", text: "The first true hospitals appeared in the Islamic world during the eighth and ninth centuries. In Baghdad and Cairo, large institutions treated patients free of charge, employed trained doctors and kept written records of illnesses. Some even had separate wards for different diseases, an idea that Europe would not copy for several hundred years." },
+        { tag: "C", text: "In medieval Europe, hospitals were run by churches and monasteries. Their main purpose was charity: to feed the poor, shelter travellers and comfort the dying. Medical treatment was basic, and monks and nuns, rather than doctors, did most of the nursing. Wealthy patients usually stayed away, preferring to be treated in their own homes." },
+        { tag: "D", text: "The nineteenth century brought a revolution in hospital design. The nurse Florence Nightingale, who had seen soldiers die in dirty military hospitals during the Crimean War, argued that fresh air, clean water and space between beds saved lives. Her ideas led to wide, bright wards with large windows, and death rates fell sharply in the hospitals that adopted them." },
+        { tag: "E", text: "The twentieth century turned hospitals into centres of science. X-rays, antibiotics and modern surgery meant that doctors could diagnose and cure diseases that had once been hopeless. Hospitals grew larger and more specialised, with separate departments for hearts, bones, children and emergencies. At the same time, treatment became far more expensive, and governments in many countries began to pay for care through national health services or insurance systems." },
+        { tag: "F", text: "Today, hospitals are changing again. Many operations that once required a week in bed now take a single day, and some patients are monitored at home by small electronic devices. Critics worry that hospitals have become too large and impersonal, but supporters reply that concentrating experts and equipment in one place gives patients the best chance of survival." }
+      ],
+      headings: [
+        "i. Charity first, medicine second",
+        "ii. Hospitals built by wealthy merchants",
+        "iii. Healing in temples and homes",
+        "iv. Smaller stays and care at home",
+        "v. Free treatment and careful records in the East",
+        "vi. Why hospitals will soon disappear",
+        "vii. Science makes treatment better and dearer",
+        "viii. Nightingale trains the first nurses",
+        "ix. How fresh air transformed ward design"
+      ],
+      groups: [
+        { range: [1, 6], type: "headings", instr: "Choose the correct heading for each paragraph from the list of headings." },
+        { range: [7, 10], type: "tfng", instr: "Do the following statements agree with the information given in the text? Write TRUE, FALSE or NOT GIVEN." },
+        { range: [11, 13], type: "text", instr: "Complete the summary below. Choose ONE WORD from the text for each answer." }
+      ],
+      questions: [
+        { n: 1, type: "headings", q: "Paragraph A", a: 2, trap: "Paragraph A describes temples and family care at home, so heading iii fits. Heading ii is a distractor: no merchants or builders are mentioned anywhere in the passage.", anchor: { p: 0 } },
+        { n: 2, type: "headings", q: "Paragraph B", a: 4, trap: "The paragraph stresses two things: treatment was free of charge and doctors kept written records. Heading v is the only one that covers both points.", anchor: { p: 1 } },
+        { n: 3, type: "headings", q: "Paragraph C", a: 0, trap: "The main purpose was charity - feeding the poor and sheltering travellers - while medical treatment stayed basic. That is heading i, not a heading about medicine.", anchor: { p: 2 } },
+        { n: 4, type: "headings", q: "Paragraph D", a: 8, trap: "Nightingale appears in this paragraph, which tempts you towards heading viii, but she is never said to train nurses. The paragraph is about her design ideas: fresh air and space, so heading ix is correct.", anchor: { p: 3 } },
+        { n: 5, type: "headings", q: "Paragraph E", a: 6, trap: "Science made hospitals better at curing disease but also far more expensive - heading vii covers both halves. A heading about state payment alone would miss the science point.", anchor: { p: 4 } },
+        { n: 6, type: "headings", q: "Paragraph F", a: 3, trap: "Heading vi claims hospitals will disappear, but the paragraph says they are changing, with shorter stays and monitoring at home. Heading iv matches that change.", anchor: { p: 5 } },
+        { n: 7, type: "tfng", q: "Hospitals in Baghdad and Cairo charged patients for their treatment.", a: "FALSE", trap: "The text says the opposite: patients were treated free of charge. The statement swaps in the modern assumption that hospitals charge money.", anchor: { p: 1, quote: "treated patients free of charge" } },
+        { n: 8, type: "tfng", q: "In medieval Europe, wealthy patients preferred to be treated at home.", a: "TRUE", trap: "Stated directly at the end of paragraph C. Do not confuse this with paragraph A, where everyone was cared for at home, rich or poor.", anchor: { p: 2, quote: "preferring to be treated in their own homes" } },
+        { n: 9, type: "tfng", q: "Florence Nightingale was born in Italy.", a: "NOT GIVEN", trap: "Her name may sound Italian, but the text says nothing about where she was born. It only describes what she saw during the Crimean War. If the text is silent, the answer is NOT GIVEN.", anchor: { p: 3 } },
+        { n: 10, type: "tfng", q: "Death rates rose in hospitals that followed Nightingale's ideas.", a: "FALSE", trap: "The text says death rates fell sharply in those hospitals. The statement reverses the result, a classic true-false trap.", anchor: { p: 3, quote: "death rates fell sharply in the hospitals that adopted them" } },
+        { n: 11, type: "text", q: "Summary: In medieval Europe, hospitals were run by churches and ______.", a: ["monasteries"], trap: "The summary copies the first sentence of paragraph C word for word up to the gap, so the missing word is monasteries.", anchor: { p: 2, quote: "run by churches and monasteries" } },
+        { n: 12, type: "text", q: "Nightingale argued that fresh air, clean water and ______ between beds saved lives.", a: ["space"], trap: "Three things are listed in paragraph D: fresh air, clean water and space. The summary already gives the first two, so the third is the answer.", anchor: { p: 3, quote: "fresh air, clean water and space between beds saved lives" } },
+        { n: 13, type: "text", q: "In the twentieth century, governments in many countries began to pay for care through national health services or ______ systems.", a: ["insurance"], trap: "Paragraph E names two payment systems: national health services and insurance systems. The summary uses the first, so insurance completes it.", anchor: { p: 4, quote: "national health services or insurance systems" } }
+      ]
+    },
+    {
+      no: 2,
+      range: [14, 26],
+      title: "The Science of Fireworks",
+      paras: [
+        { tag: "A", text: "Fireworks began in ancient China, where people threw bamboo stems into fires and enjoyed the loud bangs as the air inside the stems expanded and burst them. Later, Chinese inventors created gunpowder, a mixture of charcoal, sulphur and a chemical called saltpetre, and packed it into paper tubes to make the first true firecrackers." },
+        { tag: "B", text: "The knowledge of gunpowder travelled slowly westwards along trade routes, reaching Europe by the thirteenth century. At first, Europeans used it mainly in weapons, but Italian craftsmen soon turned it into entertainment, building elaborate displays for royal weddings and victories. By the 1600s, firework shows had become a popular art across Europe, with schools in Italy and Germany training specialists." },
+        { tag: "C", text: "The colours of fireworks come from metal salts added to the mixture. Strontium produces a deep red, barium gives green, and sodium creates a bright yellow or gold. Copper compounds can make blue, although blue is the hardest colour to produce because the chemical becomes unstable at the high temperatures needed. Getting the chemistry right is a matter of careful measurement: too much heat destroys the colour, too little leaves it dull." },
+        { tag: "D", text: "Modern fireworks are launched as shells: paper balls filled with gunpowder and small pellets of colour chemicals, called stars. A fuse delays the explosion until the shell reaches the correct height, and the arrangement of the stars inside decides the shape in the sky. If the stars are placed in a ring, the audience sees a circle; if they are packed on one side, the burst looks like a fan." },
+        { tag: "E", text: "Fireworks are not without problems. The smoke contains tiny metal particles that can harm health, and the noise frightens pets and wildlife. Some cities have therefore replaced traditional displays with drone shows, in which hundreds of small flying machines carry lights across the sky. Supporters of fireworks reply that drones cannot reproduce the smell, sound and excitement of real gunpowder. Fireworks will survive, but cleaner, quieter versions will become normal." }
+      ],
+      groups: [
+        { range: [14, 18], type: "matchinginfo", instr: "Which paragraph contains the following information? Choose the correct letter, A-E." },
+        { range: [19, 22], type: "mcq", instr: "Choose the correct answer." },
+        { range: [23, 26], type: "ynng", instr: "Do the following statements agree with the views of the writer? Write YES, NO or NOT GIVEN." }
+      ],
+      questions: [
+        { n: 14, type: "matchinginfo", q: "why the first Chinese fireworks made a loud noise", a: "A", trap: "Paragraph A explains that air inside the bamboo stems expanded and burst them. Other paragraphs mention noise too, but only A explains the original cause.", anchor: { p: 0, quote: "the air inside the stems expanded and burst them" } },
+        { n: 15, type: "matchinginfo", q: "a country whose craftsmen turned gunpowder into entertainment", a: "B", trap: "Paragraph B names Italian craftsmen. Germany is mentioned in the same paragraph, but only for its training schools, not for first turning gunpowder into entertainment.", anchor: { p: 1, quote: "Italian craftsmen soon turned it into entertainment" } },
+        { n: 16, type: "matchinginfo", q: "the colour that is most difficult to produce", a: "C", trap: "Paragraph C says blue is the hardest colour to produce. Red, green and yellow are listed in the same paragraph, but none is called difficult.", anchor: { p: 2, quote: "blue is the hardest colour to produce" } },
+        { n: 17, type: "matchinginfo", q: "how the shape of a firework burst is controlled", a: "D", trap: "Paragraph D explains that the arrangement of the stars decides the shape. The fuse in the same paragraph controls height, not shape, so read the whole paragraph before choosing.", anchor: { p: 3, quote: "the arrangement of the stars inside decides the shape in the sky" } },
+        { n: 18, type: "matchinginfo", q: "a modern replacement for traditional firework displays", a: "E", trap: "Paragraph E describes drone shows replacing traditional displays in some cities. Paragraph D describes modern fireworks themselves, which is not the same thing.", anchor: { p: 4, quote: "replaced traditional displays with drone shows" } },
+        { n: 19, type: "mcq", q: "According to paragraph A, gunpowder was a mixture of", opts: ["charcoal, sulphur and saltpetre.", "bamboo, paper and saltpetre.", "copper, barium and charcoal."], a: 0, trap: "Bamboo and paper appear in paragraph A but as containers, not ingredients. Copper and barium belong to paragraph C and are colour chemicals, not parts of gunpowder.", anchor: { p: 0, quote: "a mixture of charcoal, sulphur and a chemical called saltpetre" } },
+        { n: 20, type: "mcq", q: "Strontium is added to fireworks to produce the colour", opts: ["green.", "red.", "blue."], a: 1, trap: "Paragraph C lists several metals in one sentence. Barium gives green and copper gives blue; strontium is matched with deep red, so match each metal to its own colour carefully.", anchor: { p: 2, quote: "Strontium produces a deep red" } },
+        { n: 21, type: "mcq", q: "The stars inside a firework shell are", opts: ["small pellets of colour chemicals.", "tiny electric lights.", "pieces of coloured paper."], a: 0, trap: "Electric lights belong to the drone shows in paragraph E, and paper is the material of the shell itself. The stars are defined in paragraph D as pellets of colour chemicals.", anchor: { p: 3, quote: "small pellets of colour chemicals, called stars" } },
+        { n: 22, type: "mcq", q: "Some cities have replaced fireworks with drone shows mainly because fireworks", opts: ["are too expensive to produce.", "can damage health and frighten animals.", "are banned in most countries."], a: 1, trap: "Paragraph E gives two problems: smoke that can harm health and noise that frightens pets and wildlife. Cost and bans are never mentioned as reasons.", anchor: { p: 4, quote: "can harm health, and the noise frightens pets and wildlife" } },
+        { n: 23, type: "ynng", q: "Fireworks in Europe were first developed for entertainment.", a: "NO", trap: "The writer states that Europeans used gunpowder mainly in weapons at first; entertainment came later, with the Italian craftsmen. The statement reverses the order.", anchor: { p: 1, quote: "At first, Europeans used it mainly in weapons" } },
+        { n: 24, type: "ynng", q: "Blue is an easy colour to produce in fireworks.", a: "NO", trap: "The writer calls blue the hardest colour to produce, because the chemical becomes unstable at high temperatures. Easy is the opposite of the writer's view.", anchor: { p: 2, quote: "blue is the hardest colour to produce" } },
+        { n: 25, type: "ynng", q: "The writer believes cleaner fireworks will become common.", a: "YES", trap: "The final sentence gives the writer's prediction directly: fireworks will survive, but in cleaner, quieter versions. Do not confuse this with the supporters' opinions earlier in the paragraph.", anchor: { p: 4, quote: "Fireworks will survive, but cleaner, quieter versions will become normal" } },
+        { n: 26, type: "ynng", q: "Drone shows are cheaper than traditional firework displays.", a: "NOT GIVEN", trap: "The writer compares drones and fireworks on smell, sound and excitement, but never mentions the cost of either. A comparison that is never made must be NOT GIVEN.", anchor: { p: 4 } }
+      ]
+    },
+    {
+      no: 3,
+      range: [27, 40],
+      title: "The World of Street Markets",
+      paras: [
+        { tag: "A", text: "Street markets are among the oldest forms of shopping in the world. Thousands of years ago, farmers brought their extra vegetables, grain and animals to agreed meeting places, where they exchanged them for tools, cloth and salt. Many of today's great cities, from Marrakesh to Bangkok, grew up around such trading places, and the market square is still the centre of social life in countless towns." },
+        { tag: "B", text: "A street market works because it is flexible. A stall costs little to set up compared with a shop, so new sellers can test an idea without risking much money. Prices are rarely fixed: buyers expect to bargain, and a skilled seller judges each customer's mood and wallet before naming a figure. Regular customers often receive better prices, because trust between buyer and seller is the market's real currency." },
+        { tag: "C", text: "Markets are also famous for their food. In Mexico City, stalls sell tacos cooked on the spot; in Istanbul, sellers offer dried fruits, nuts and sweets piled in bright pyramids; in Taiwan, night markets serve snacks until well past midnight. For many tourists, eating at a market is the quickest way to taste a country's cooking, and for local families the market remains cheaper than a supermarket for fresh produce." },
+        { tag: "D", text: "However, street markets face serious challenges. City governments complain that stalls block pavements and leave rubbish behind, and some have tried to move traders into modern halls. Supermarkets and online shopping compete on price and convenience. In several European capitals, famous old markets have closed or become expensive attractions aimed mainly at tourists rather than local shoppers." },
+        { tag: "E", text: "Yet markets keep adapting. Many traders now accept card and phone payments alongside cash. Some markets open only in the evening, turning shopping into a social event with music and street performers. Others specialise: flower markets, book markets and farmers' markets selling food grown within a short distance of the city. In London, one former fruit market now hosts technology companies in the offices above the stalls, while the trading continues below." },
+        { tag: "F", text: "The future of street markets probably depends on what shoppers want. If people only wanted the lowest price, markets would already have vanished. They survive because they offer things a screen cannot: the smell of fresh bread, the chance to handle goods before buying, and a conversation with the person who grew or made them. As long as those pleasures matter, the street market will keep its place in city life." }
+      ],
+      groups: [
+        { range: [27, 30], type: "text", instr: "Complete the sentences below. Choose ONE WORD from the text for each answer." },
+        { range: [31, 35], type: "mcq", instr: "Choose the correct answer." },
+        { range: [36, 40], type: "short", instr: "Answer the questions below. Choose ONE WORD AND/OR A NUMBER from the text for each answer." }
+      ],
+      questions: [
+        { n: 27, type: "text", q: "Many of today's great cities grew up around ______ places.", a: ["trading"], trap: "Paragraph A says cities grew up around such trading places. The word meeting appears earlier in the paragraph, but it describes the places farmers chose, not what the cities grew around.", anchor: { p: 0, quote: "grew up around such trading places" } },
+        { n: 28, type: "text", q: "In a street market, prices are rarely ______: buyers expect to bargain.", a: ["fixed"], trap: "The sentence copies paragraph B exactly: prices are rarely fixed. Bargain is in the question already, so it cannot be the missing word.", anchor: { p: 1, quote: "Prices are rarely fixed" } },
+        { n: 29, type: "text", q: "For local families, the market remains ______ than a supermarket for fresh produce.", a: ["cheaper"], trap: "Paragraph C compares the market with a supermarket on price for fresh produce, and cheaper is the comparison word used. Quicker appears in the same paragraph but describes tourists tasting food.", anchor: { p: 2, quote: "the market remains cheaper than a supermarket for fresh produce" } },
+        { n: 30, type: "text", q: "Some markets open only in the ______, turning shopping into a social event.", a: ["evening"], trap: "Paragraph E says some markets open only in the evening. Midnight is mentioned in paragraph C for Taiwan, but that is about closing time, not opening.", anchor: { p: 4, quote: "Some markets open only in the evening" } },
+        { n: 31, type: "mcq", q: "In the earliest markets, farmers exchanged their produce for", opts: ["gold and silver coins.", "tools, cloth and salt.", "cooked food and drink."], a: 1, trap: "Paragraph A lists tools, cloth and salt. Coins are never mentioned, and cooked food belongs to the market food described in paragraph C, not to the earliest exchanges.", anchor: { p: 0, quote: "they exchanged them for tools, cloth and salt" } },
+        { n: 32, type: "mcq", q: "A market stall is attractive to new sellers because it", opts: ["costs little to set up.", "never needs a licence.", "guarantees regular customers."], a: 0, trap: "Paragraph B says a stall costs little to set up compared with a shop. Regular customers are mentioned, but as people who get better prices, not as a guarantee for new sellers, and licences are never discussed.", anchor: { p: 1, quote: "A stall costs little to set up compared with a shop" } },
+        { n: 33, type: "mcq", q: "The night markets in Taiwan", opts: ["sell mainly dried fruits and nuts.", "serve snacks until well past midnight.", "are aimed only at tourists."], a: 1, trap: "Dried fruits and nuts belong to Istanbul in the same paragraph. The Taiwan detail is the late serving of snacks, so match each detail to the right city.", anchor: { p: 2, quote: "night markets serve snacks until well past midnight" } },
+        { n: 34, type: "mcq", q: "City governments have complained that market stalls", opts: ["charge too much for fresh food.", "attract too many tourists.", "block pavements and leave rubbish."], a: 2, trap: "Paragraph D gives the governments' complaint directly: blocked pavements and rubbish. Tourists appear later in the paragraph, but as a change in some European markets, not as the governments' complaint.", anchor: { p: 3, quote: "stalls block pavements and leave rubbish behind" } },
+        { n: 35, type: "mcq", q: "The writer says street markets survive mainly because they offer", opts: ["the lowest prices in the city.", "experiences that online shopping cannot give.", "a wider range of goods than supermarkets."], a: 1, trap: "Paragraph F argues that if price were all that mattered, markets would have vanished. They survive because they offer things a screen cannot, which the second option paraphrases.", anchor: { p: 5, quote: "They survive because they offer things a screen cannot" } },
+        { n: 36, type: "short", q: "In which city do market stalls sell tacos?", a: ["Mexico City"], trap: "Three cities are named in paragraph C, each with a different food. Tacos belong to Mexico City; Istanbul has dried fruits and Taiwan has night snacks.", anchor: { p: 2, quote: "In Mexico City, stalls sell tacos" } },
+        { n: 37, type: "short", q: "What do regular customers often receive from market sellers?", a: ["better prices"], trap: "Paragraph B says regular customers often receive better prices because of trust. Do not answer trust itself: the question asks what they receive, and trust is the reason, not the reward.", anchor: { p: 1, quote: "Regular customers often receive better prices" } },
+        { n: 38, type: "short", q: "Besides cash, what do many market traders now accept?", a: ["card and phone payments"], trap: "Paragraph E says traders accept card and phone payments alongside cash. Music and performers appear in the same paragraph but are part of evening markets, not a payment method.", anchor: { p: 4, quote: "accept card and phone payments alongside cash" } },
+        { n: 39, type: "short", q: "In which city do technology companies have offices above a market?", a: ["London"], trap: "Paragraph E names London for the former fruit market with technology companies above it. Marrakesh and Bangkok appear in paragraph A but only as cities that grew around markets.", anchor: { p: 4, quote: "In London, one former fruit market now hosts technology companies" } },
+        { n: 40, type: "short", q: "What can shoppers do to goods in a market before they buy them?", a: ["handle"], trap: "Paragraph F lists what a screen cannot offer, including the chance to handle goods before buying. Smell is in the same list, but it is something shoppers do to bread, not to goods in general.", anchor: { p: 5, quote: "the chance to handle goods before buying" } }
+      ]
+    }
+  ]
+};
+
+const READING_IDP_14 = {
+  id: "reading-idp-14",
+  title: "Reading Test 14",
+  passages: [
+    {
+      no: 1,
+      range: [1, 13],
+      title: "The Story of the Dictionary",
+      paras: [
+        { tag: "A", text: "For centuries, anyone who met an unfamiliar English word simply had to guess its meaning or ask someone better educated. The first English dictionaries were not the complete works we know today but short lists of difficult words. In 1604, Robert Cawdrey, a schoolteacher, published the Table Alphabeticall, the first dictionary of English. It contained about 2,500 words, mostly borrowed from Latin and Greek, and explained each one in simple language for readers who had not been to university." },
+        { tag: "B", text: "The most famous early dictionary was the work of one man. Samuel Johnson, a writer who was often short of money, agreed to produce a dictionary in three years; in fact, after nine years of work, he finally published it in 1755. It contained over 42,000 words, each defined and illustrated with quotations from great writers. Johnson sometimes let his humour show: he defined oats as a grain which in England is given to horses, but in Scotland supports the people. For more than a hundred years, his book was the dictionary that everyone trusted." },
+        { tag: "C", text: "By the nineteenth century, scholars wanted something bigger: a dictionary that would record every English word and trace its history. Work began in 1879, and the editor, James Murray, built a special room to hold the millions of paper slips sent in by volunteers. Readers were asked to read old books and copy out example sentences on slips of paper. One of the most productive volunteers was Dr W. C. Minor, an American who sent thousands of quotations from the mental hospital where he was a patient. The first section appeared in 1884, but the complete work was not finished until 1928, almost fifty years after it started." },
+        { tag: "D", text: "England was not alone. In Germany, the brothers Jacob and Wilhelm Grimm, famous for their fairy tales, began a German dictionary that took over a century to complete. In France, the national academy had been producing its dictionary since the 1600s, arguing about every word. Meanwhile, missionaries and traders carried the idea further, writing the first dictionaries of languages in Africa, Asia and the Americas, some of which had never been written down before." },
+        { tag: "E", text: "The twentieth century brought dictionaries for a new kind of reader: the language learner. These books used a limited vocabulary to write their definitions and gave example sentences for every word. Dictionaries also became the final judges in arguments about spelling. In Britain they recorded colour with a u, while American dictionaries followed Noah Webster, who had deliberately removed letters he considered unnecessary, giving spellings such as color. Webster wanted the young United States to have a language of its own." },
+        { tag: "F", text: "Today, the dictionary lives in our pockets. Online dictionaries are updated constantly: new words are added within days of becoming popular, and editors can watch which words people look up. Some lovers of print fear that the paper dictionary will disappear completely. The editors themselves are calm. Whether on paper or on a screen, they say, the job has not changed: a dictionary records the language as people actually speak and write it, not as anyone wishes it to be." }
+      ],
+      headings: [
+        "i. A volunteer with a surprising address",
+        "ii. The dictionary one man wrote alone",
+        "iii. How dictionaries damaged the English language",
+        "iv. Short books for difficult words",
+        "v. A national project lasting nearly fifty years",
+        "vi. One language, two spellings",
+        "vii. Dictionaries written only for children",
+        "viii. The same job in a new form",
+        "ix. Word books in many lands"
+      ],
+      groups: [
+        { range: [1, 6], type: "headings", instr: "Choose the correct heading for each paragraph from the list of headings." },
+        { range: [7, 10], type: "tfng", instr: "Do the following statements agree with the information given in the text? Write TRUE, FALSE or NOT GIVEN." },
+        { range: [11, 13], type: "text", instr: "Complete the summary below. Choose ONE WORD AND/OR A NUMBER from the text for each answer." }
+      ],
+      questions: [
+        { n: 1, type: "headings", q: "Paragraph A", a: 3, trap: "Cawdrey's book was a short list of hard words explained simply - heading iv. It was not written for children (vii), and it did not damage the language (iii).", anchor: { p: 0 } },
+        { n: 2, type: "headings", q: "Paragraph B", a: 1, trap: "One man, nine years of work, 42,000 words - the paragraph is about Johnson writing alone, heading ii. Heading iii claims dictionaries damaged English, which the text never suggests.", anchor: { p: 1 } },
+        { n: 3, type: "headings", q: "Paragraph C", a: 4, trap: "The main subject is the huge national project and its fifty-year timetable (v). The volunteer with the surprising address (i) is a striking detail, but only one part of the story.", anchor: { p: 2 } },
+        { n: 4, type: "headings", q: "Paragraph D", a: 8, trap: "Germany, France, Africa, Asia and the Americas - the paragraph travels the world, so heading ix. The Grimm brothers' fairy tales are a side detail, not the main idea.", anchor: { p: 3 } },
+        { n: 5, type: "headings", q: "Paragraph E", a: 5, trap: "Colour versus color - one language with two spelling systems is heading vi. Learner dictionaries open the paragraph, but its weight falls on the spelling split.", anchor: { p: 4 } },
+        { n: 6, type: "headings", q: "Paragraph F", a: 7, trap: "Print may vanish, but the editors insist the job itself has not changed - heading viii. Heading iii is the opposite of the calm tone here.", anchor: { p: 5 } },
+        { n: 7, type: "tfng", q: "Cawdrey's Table Alphabeticall was the first dictionary of English.", a: "TRUE", trap: "Stated almost word for word in paragraph A. Easy - but confirm it is Cawdrey's book, not Johnson's, that holds the 'first' title.", anchor: { p: 0, quote: "the first dictionary of English" } },
+        { n: 8, type: "tfng", q: "Johnson took more than twenty years to finish his dictionary.", a: "FALSE", trap: "Johnson promised three years and actually took nine. Twenty years is invented; the real contrast in the text is three versus nine.", anchor: { p: 1, quote: "after nine years of work" } },
+        { n: 9, type: "tfng", q: "The Oxford English Dictionary was completed in the nineteenth century.", a: "FALSE", trap: "Work began in 1879, which tempts a TRUE, but the complete work was not finished until 1928 - well into the twentieth century.", anchor: { p: 2, quote: "not finished until 1928" } },
+        { n: 10, type: "tfng", q: "James Murray had worked as a schoolteacher before editing the dictionary.", a: "NOT GIVEN", trap: "Murray's earlier jobs are never mentioned - the text calls him the editor and nothing more. Cawdrey was the schoolteacher, in paragraph A. Silence means NOT GIVEN.", anchor: { p: 2 } },
+        { n: 11, type: "text", q: "Summary: Johnson's dictionary contained over ______ words, each with a definition and quotations.", a: ["42,000"], trap: "42,000 is Johnson's total in paragraph B. Cawdrey's 2,500 in paragraph A is the distractor - match the person first.", anchor: { p: 1, quote: "It contained over 42,000 words" } },
+        { n: 12, type: "text", q: "Work on the Oxford English Dictionary began in ______.", a: ["1879"], trap: "Three dates compete in paragraph C: 1879 (work began), 1884 (first section) and 1928 (finished). The question asks for the start.", anchor: { p: 2, quote: "Work began in 1879" } },
+        { n: 13, type: "text", q: "Volunteers copied example sentences onto slips of ______ and sent them to the editor.", a: ["paper"], trap: "The slips were paper - 'paper slips' and 'slips of paper' both appear in paragraph C. The material is the answer, not the number of slips.", anchor: { p: 2, quote: "on slips of paper" } }
+      ]
+    },
+    {
+      no: 2,
+      range: [14, 26],
+      title: "How the Heart Works",
+      paras: [
+        { tag: "A", text: "The heart is a muscle about the size of your own fist, yet it works harder than any other muscle in the body. Every day it beats about 100,000 times and pumps roughly 7,500 litres of blood around the body. It never takes a holiday: even during sleep it keeps working, slowing only slightly. The heart is often described as a pump, but it is really two pumps joined together, and understanding that simple fact explains most of how it works." },
+        { tag: "B", text: "The two sides of the heart do different jobs. The right side collects blood that has travelled around the body and is low in oxygen, and sends it to the lungs to pick up more. The left side receives this refreshed blood from the lungs and pumps it out to the rest of the body. Because the left side must push blood much further, the left wall is thicker and stronger than the right. Each side has two chambers: an upper atrium that receives blood and a lower ventricle that pushes it out." },
+        { tag: "C", text: "Each heartbeat begins with an electrical signal. A small group of cells in the right atrium, called the sinoatrial node, acts as a natural pacemaker, firing an electrical signal about 70 times a minute. The signal spreads across the atria, making them contract, then reaches the ventricles, which contract a fraction of a second later. Doctors can record these signals with a machine called an ECG, and the pattern tells them whether the heart's rhythm is healthy." },
+        { tag: "D", text: "Between the chambers sit four valves, flaps of tissue that open to let blood through and close to stop it flowing backwards. The familiar lub-dub sound of the heartbeat is the sound of valves closing, first one pair, then the other. By listening to these sounds, doctors can learn a great deal about the state of the valves. If a valve leaks, doctors may hear a murmur, an extra whooshing sound between the beats." },
+        { tag: "E", text: "Like any muscle, the heart grows stronger with exercise. Training makes each beat more powerful, so the heart pumps more blood with each beat and can beat more slowly at rest; this is why trained athletes often have a resting pulse of only 50 beats a minute. The heart muscle itself also needs oxygen, which it receives through the coronary arteries. If these arteries become blocked, the heart muscle itself is starved of oxygen, and the result is a heart attack." }
+      ],
+      groups: [
+        { range: [14, 18], type: "matchinginfo", instr: "Which paragraph contains the following information? Choose the correct letter, A-E." },
+        { range: [19, 22], type: "mcq", instr: "Choose the correct answer." },
+        { range: [23, 26], type: "ynng", instr: "Do the following statements agree with the views of the writer? Write YES, NO or NOT GIVEN." }
+      ],
+      questions: [
+        { n: 14, type: "matchinginfo", q: "the total amount of blood the heart pumps in a day", a: "A", trap: "Numbers appear in several paragraphs, but only A gives the daily total of blood pumped: roughly 7,500 litres.", anchor: { p: 0, quote: "pumps roughly 7,500 litres of blood" } },
+        { n: 15, type: "matchinginfo", q: "a reason why one side of the heart is stronger than the other", a: "B", trap: "Both sides are described in B, and the thickness reason is the detail to find. Paragraph C is about signals, not strength.", anchor: { p: 1, quote: "the left wall is thicker and stronger than the right" } },
+        { n: 16, type: "matchinginfo", q: "the group of cells that starts each heartbeat", a: "C", trap: "The pacemaker cells are in C. The ECG in the same paragraph only records the signals - it does not create them.", anchor: { p: 2, quote: "acts as a natural pacemaker" } },
+        { n: 17, type: "matchinginfo", q: "what produces the sound a heartbeat makes", a: "D", trap: "The sound is explained in D: it is the valves closing. Paragraph B mentions chambers, but not the noise the heart makes.", anchor: { p: 3, quote: "is the sound of valves closing" } },
+        { n: 18, type: "matchinginfo", q: "an effect of training on an athlete's resting pulse", a: "E", trap: "Athletes and resting pulse appear only in E. Paragraph A also mentions a rate (100,000 beats a day), but not athletes.", anchor: { p: 4, quote: "trained athletes often have a resting pulse of only 50" } },
+        { n: 19, type: "mcq", q: "The right side of the heart", opts: ["receives blood that is rich in oxygen.", "sends blood to the lungs.", "pumps blood to the whole body."], a: 1, trap: "Options 1 and 3 describe the LEFT side: it receives the refreshed blood and pumps it around the body. The right side sends blood to the lungs.", anchor: { p: 1, quote: "sends it to the lungs" } },
+        { n: 20, type: "mcq", q: "The sinoatrial node is", opts: ["a machine that records heart signals.", "a group of cells that fires an electrical signal.", "a valve between two chambers."], a: 1, trap: "The machine is the ECG, and the valves belong to paragraph D. The node is living tissue that fires the signal.", anchor: { p: 2, quote: "firing an electrical signal" } },
+        { n: 21, type: "mcq", q: "A doctor may suspect a leaking valve if he or she hears", opts: ["a murmur.", "a normal lub-dub sound.", "no sound at all."], a: 0, trap: "The lub-dub sound is normal - it is the valves closing properly. A leak adds an extra sound, the murmur.", anchor: { p: 3, quote: "If a valve leaks, doctors may hear a murmur" } },
+        { n: 22, type: "mcq", q: "Athletes often have slow resting pulses because", opts: ["their hearts are smaller than average.", "each beat pumps more blood.", "they sleep more than other people."], a: 1, trap: "A stronger heart moves more blood per beat, so it needs fewer beats. Heart size and sleep are never mentioned as causes.", anchor: { p: 4, quote: "pumps more blood with each beat" } },
+        { n: 23, type: "ynng", q: "The heart is best understood as a single pump.", a: "NO", trap: "The writer corrects the common description directly: the heart is really two pumps joined together. The statement disagrees with the writer, so NO.", anchor: { p: 0, quote: "it is really two pumps joined together" } },
+        { n: 24, type: "ynng", q: "Doctors can judge the condition of the heart's valves by listening to it.", a: "YES", trap: "Paragraph D says listening tells doctors a great deal about the state of the valves. That is exactly the statement - YES.", anchor: { p: 3, quote: "doctors can learn a great deal about the state of the valves" } },
+        { n: 25, type: "ynng", q: "All adults should take medicine to protect their hearts.", a: "NOT GIVEN", trap: "Medicine is never mentioned anywhere in the passage. Exercise is recommended; pills are not discussed at all, so NOT GIVEN.", anchor: { p: 4 } },
+        { n: 26, type: "ynng", q: "A heart attack happens when the heart's own muscle does not get enough oxygen.", a: "YES", trap: "The final lines of paragraph E say blocked coronary arteries starve the heart muscle itself of oxygen, causing a heart attack. The statement matches - YES.", anchor: { p: 4, quote: "the heart muscle itself is starved of oxygen" } }
+      ]
+    },
+    {
+      no: 3,
+      range: [27, 40],
+      title: "Working Night Shifts",
+      paras: [
+        { tag: "A", text: "While most of us sleep, an army of people keeps the modern world running. Nurses watch over hospital patients, bakers prepare the morning's bread, drivers cross empty motorways and factory machines never stop. In industrial countries, about one in five workers regularly works at night, and the number is slowly rising as shops, warehouses and call centres operate around the clock." },
+        { tag: "B", text: "The problem is that the human body is not designed for this timetable. Our bodies follow a roughly 24-hour cycle called the circadian rhythm, which is set mainly by daylight. The rhythm controls body temperature, hunger and the release of hormones. One of these, melatonin, rises in the evening and makes us feel sleepy. Alertness reaches its lowest point at around 4 a.m., which is exactly when the night worker still has hours to go." },
+        { tag: "C", text: "Staying awake against the body clock carries health risks. Research links many years of night work with heart disease, diabetes and stomach problems, and an international health agency has listed regular night work as a possible cause of cancer. Part of the problem is sleep itself. After a night shift, workers must sleep in the daytime. Daylight and noise interrupt this sleep, so it is usually shorter and lighter than night sleep, and workers wake up still feeling tired." },
+        { tag: "D", text: "Tiredness also makes night work dangerous. Investigators have found that serious industrial accidents are most likely to occur between 2 a.m. and 6 a.m., when concentration is at its weakest. Several of the world's worst industrial disasters, including Chernobyl, began in these early hours. The journey home can be just as risky: researchers have compared driving after a long night shift to driving after drinking alcohol, and some hospitals now offer tired staff a taxi or a bed instead of letting them drive." },
+        { tag: "E", text: "There are ways to make night work safer. Rotating shifts should move forwards - from days to evenings to nights - because they follow the direction in which the body clock adjusts most easily. Bright light during the shift, and dark glasses on the journey home, can also help the body accept the new pattern. A short nap of 20 minutes during a break restores alertness without the heavy feeling that follows deep sleep. Caffeine early in the shift improves concentration, but drinking it near the end can make it harder to sleep afterwards." },
+        { tag: "F", text: "Some people, it must be said, genuinely enjoy the night shift. The workplace is quieter, the roads are empty, and night workers are often paid a premium of about 10 per cent above the day rate. Yet only a small minority ever adapt completely to the pattern; most never fully adapt, and they manage by catching up on sleep whenever they can. Whatever technology brings, hospitals and emergency services will always need people who are awake while the rest of us sleep." }
+      ],
+      groups: [
+        { range: [27, 30], type: "text", instr: "Complete the sentences below. Choose ONE WORD AND/OR A NUMBER from the text for each answer." },
+        { range: [31, 35], type: "mcq", instr: "Choose the correct answer." },
+        { range: [36, 40], type: "short", instr: "Answer the questions below. Choose ONE WORD AND/OR A NUMBER from the text for each answer." }
+      ],
+      questions: [
+        { n: 27, type: "text", q: "The body's roughly 24-hour cycle is known as the ______ rhythm.", a: ["circadian"], trap: "The cycle is named in paragraph B: circadian. 'Melatonin' appears nearby, but that names a hormone, not the rhythm.", anchor: { p: 1, quote: "called the circadian rhythm" } },
+        { n: 28, type: "text", q: "In the evening the body releases ______, a hormone that makes people feel sleepy.", a: ["melatonin"], trap: "Several body processes are mentioned in paragraph B, but only melatonin is linked to feeling sleepy.", anchor: { p: 1, quote: "One of these, melatonin, rises in the evening and makes us feel sleepy" } },
+        { n: 29, type: "text", q: "Serious industrial accidents are most likely to happen between 2 a.m. and ______.", a: ["6 a.m."], trap: "Another time appears in paragraph B (4 a.m., the lowest alertness point), but the accident window in paragraph D ends at 6 a.m.", anchor: { p: 3, quote: "between 2 a.m. and 6 a.m." } },
+        { n: 30, type: "text", q: "A nap of ______ minutes during a break can restore a night worker's alertness.", a: ["20"], trap: "Twenty minutes is the recommended nap length in paragraph E. The 24-hour cycle in B is a different number belonging to a different fact.", anchor: { p: 4, quote: "A short nap of 20 minutes" } },
+        { n: 31, type: "mcq", q: "Why is sleep after a night shift often poor?", opts: ["Workers' homes are too warm.", "Daylight and noise interrupt it.", "Workers drink too much coffee."], a: 1, trap: "Coffee appears in paragraph E as a coping tool, not as the cause of poor daytime sleep. Warm homes are never mentioned; paragraph C blames daylight and noise.", anchor: { p: 2, quote: "Daylight and noise interrupt this sleep" } },
+        { n: 32, type: "mcq", q: "Driving home after a long night shift is compared to", opts: ["driving in heavy rain.", "driving a very long distance.", "driving after drinking alcohol."], a: 2, trap: "Rain and distance are invented comparisons. The comparison the researchers actually make is with alcohol.", anchor: { p: 3, quote: "driving after drinking alcohol" } },
+        { n: 33, type: "mcq", q: "Shifts should rotate forwards because this pattern", opts: ["follows the direction the body clock adjusts to most easily.", "gives workers longer holidays.", "allows workers to sleep during the shift."], a: 0, trap: "Naps during breaks are a separate tip in the same paragraph, and holidays are not mentioned. The rotation advice is about the body clock's direction.", anchor: { p: 4, quote: "follow the direction in which the body clock adjusts most easily" } },
+        { n: 34, type: "mcq", q: "Workers are advised not to drink caffeine near the end of a shift because it", opts: ["stops working after midnight.", "can make it harder to sleep afterwards.", "is banned in most workplaces."], a: 1, trap: "Caffeine works well early in the shift, and nothing bans it. The warning is about its effect on sleep after the shift ends.", anchor: { p: 4, quote: "can make it harder to sleep afterwards" } },
+        { n: 35, type: "mcq", q: "According to the final paragraph, most night workers", opts: ["adapt completely to night life.", "never fully adjust to working at night.", "receive no extra pay."], a: 1, trap: "Only a small minority adapt completely, and the extra pay is real - about 10 per cent. Most workers never fully adapt.", anchor: { p: 5, quote: "most never fully adapt" } },
+        { n: 36, type: "short", q: "About what fraction of workers in industrial countries regularly work at night?", a: ["one in five"], trap: "One in five is the fraction in paragraph A. Do not confuse it with the 10 per cent pay premium in paragraph F.", anchor: { p: 0, quote: "about one in five workers regularly works at night" } },
+        { n: 37, type: "short", q: "At what time does a night worker's alertness reach its lowest point?", a: ["4 a.m.", "around 4 a.m."], trap: "The lowest point is around 4 a.m. in paragraph B. The 2 a.m. to 6 a.m. window in paragraph D is about accidents, not the alertness low point itself.", anchor: { p: 1, quote: "lowest point at around 4 a.m." } },
+        { n: 38, type: "short", q: "What do some workers wear on the journey home to block the daylight?", a: ["dark glasses"], trap: "Dark glasses are worn on the journey home. Bright light is the opposite tool, used during the shift itself.", anchor: { p: 4, quote: "dark glasses on the journey home" } },
+        { n: 39, type: "short", q: "By about how much can night pay be higher than day pay?", a: ["10 per cent", "about 10 per cent"], trap: "The premium is about 10 per cent. The other figures in the text (one in five, 20 minutes) belong to completely different facts.", anchor: { p: 5, quote: "a premium of about 10 per cent" } },
+        { n: 40, type: "short", q: "Which two services are named in the final paragraph as always needing night staff?", a: ["hospitals", "emergency services"], trap: "The final sentence names hospitals and emergency services. Bakers and drivers appear in paragraph A, but the 'always need' claim is made about these two.", anchor: { p: 5, quote: "hospitals and emergency services will always need" } }
+      ]
+    }
+  ]
+};
+
+const READING_P14 = {
+  id: "reading-pers-14",
+  title: "Personalized Reading 14",
+  passages: [
+    {
+      no: 1,
+      range: [1, 13],
+      title: "The History of the Scarf",
+      paras: [
+        { tag: "A", text: "The scarf is one of the oldest pieces of clothing in the world. Long before it became a fashion item, it was a working cloth. In ancient Rome, men carried a cloth called a sudarium, which they used to wipe sweat from the face and neck in the summer heat. In hot countries around the Mediterranean, light cloths also protected the head and shoulders from the sun. From the very beginning, then, the scarf was a practical answer to weather, not a decoration." },
+        { tag: "B", text: "Scarves also became a sign of rank. More than two thousand years ago, the soldiers of the Chinese emperor Cheng wore cloths around their necks, and the quality of the cloth showed each man's rank, so commanders could recognise their troops at a glance. In later centuries, Roman officers adopted a similar cloth, and the colour of a man's scarf could tell others which army unit he belonged to." },
+        { tag: "C", text: "In the seventeenth century, soldiers from Croatia arrived in Paris wearing knotted neck cloths, and the French court quickly copied the style. The French word cravate, the origin of the English 'cravat', came from the French name for these Croatian soldiers. Within a few years, no fashionable man in Paris would appear in public without a carefully tied cloth at his throat." },
+        { tag: "D", text: "The nineteenth century turned the scarf into an everyday object. Steam-powered factories printed bright patterns onto cotton and wool in huge quantities, and prices fell sharply. What had once been made by hand for the rich could now be bought in ordinary shops, and women across Europe began to wear printed scarves over their shoulders on cold evenings." },
+        { tag: "E", text: "In the twentieth century, the scarf moved upmarket again. In 1937 the French company Hermes produced its first silk scarf, printed with a design of horse-drawn carriages, and silk squares soon became a symbol of luxury. Film stars wore them over their hair in open cars, and pilots had worn silk around their necks for years, because the soft material protected their skin as they turned their heads to look for enemy planes." },
+        { tag: "F", text: "Today the scarf carries many meanings at once. For some people it is an expression of religious or cultural identity; for others it is simply protection against the cold. Football supporters hold their scarves above their heads in their club's colours, turning a simple strip of cloth into a flag of loyalty. Designers now make scarves from recycled plastic and old fishing nets, so the world's oldest working cloth keeps finding new jobs." }
+      ],
+      headings: [
+        "i. A luxury name raises the scarf's status",
+        "ii. A cloth for sweat and sun",
+        "iii. How football fans use their scarves",
+        "iv. Neck cloths that showed a soldier's rank",
+        "v. Paris copies the soldiers' style",
+        "vi. Machines make scarves cheap",
+        "vii. Scarves return to the battlefield",
+        "viii. The most expensive scarf ever sold",
+        "ix. One cloth, many meanings"
+      ],
+      groups: [
+        { range: [1, 6], type: "headings", instr: "Choose the correct heading for each paragraph from the list of headings." },
+        { range: [7, 10], type: "tfng", instr: "Do the following statements agree with the information given in the text? Write TRUE, FALSE or NOT GIVEN." },
+        { range: [11, 13], type: "text", instr: "Complete the summary below. Choose ONE WORD from the text for each answer." }
+      ],
+      questions: [
+        { n: 1, type: "headings", q: "Paragraph A", a: 1, trap: "Paragraph A is about the scarf as a practical cloth for sweat and sun, not about soldiers or fashion. Heading ii is the only one about its working use.", anchor: { p: 0 } },
+        { n: 2, type: "headings", q: "Paragraph B", a: 3, trap: "The whole paragraph is about neck cloths showing rank in armies, in China and later Rome. That is heading iv, not the Paris fashion of heading v.", anchor: { p: 1 } },
+        { n: 3, type: "headings", q: "Paragraph C", a: 4, trap: "Croatian soldiers brought the style, but the paragraph is about Paris copying it. Heading v covers the copying; the soldiers alone are not the main idea.", anchor: { p: 2 } },
+        { n: 4, type: "headings", q: "Paragraph D", a: 5, trap: "Factories, huge quantities and falling prices: machines made scarves cheap (vi). The paragraph is not about luxury, which comes later.", anchor: { p: 3 } },
+        { n: 5, type: "headings", q: "Paragraph E", a: 0, trap: "Hermes and the silk square turned the scarf into a luxury symbol, so a luxury name raised its status (i). Pilots are only a side detail, so heading vii is a trap.", anchor: { p: 4 } },
+        { n: 6, type: "headings", q: "Paragraph F", a: 8, trap: "Football fans appear in this paragraph, but the main idea is wider: one cloth carrying many meanings (ix). Heading iii names only one of them.", anchor: { p: 5 } },
+        { n: 7, type: "tfng", q: "Roman men used the sudarium to keep warm in winter.", a: "FALSE", trap: "The sudarium was used to wipe away sweat in the summer heat, the opposite of keeping warm. The cloth is real; the purpose in the statement is wrong.", anchor: { p: 0, quote: "used to wipe sweat from the face and neck" } },
+        { n: 8, type: "tfng", q: "In ancient China, the quality of a soldier's neck cloth showed his rank.", a: "TRUE", trap: "Stated directly in paragraph B. Check the detail carefully: it was the quality of the cloth, not its length or colour, that showed rank in China.", anchor: { p: 1, quote: "the quality of the cloth showed each man's rank" } },
+        { n: 9, type: "tfng", q: "The word 'cravat' comes from a name for Croatian soldiers.", a: "TRUE", trap: "Paragraph C says the French word cravate came from the French name for the Croatian soldiers. The chain is French first, then English, but the origin is as stated.", anchor: { p: 2, quote: "came from the French name for these Croatian soldiers" } },
+        { n: 10, type: "tfng", q: "Hermes silk scarves were cheaper than those of other luxury brands.", a: "NOT GIVEN", trap: "The text calls the scarves a symbol of luxury but never compares their price with any other brand. If prices are not compared, the answer is NOT GIVEN.", anchor: { p: 4 } },
+        { n: 11, type: "text", q: "Summary: In the nineteenth century, ______ printed bright patterns onto cotton and wool, and scarf prices fell sharply.", a: ["factories"], trap: "Paragraph D begins with steam-powered factories printing the patterns. The summary follows the same sentence, so the missing word is 'factories'.", anchor: { p: 3, quote: "factories printed bright patterns" } },
+        { n: 12, type: "text", q: "In 1937, a French company produced its first ______ scarf, decorated with horse-drawn carriages.", a: ["silk"], trap: "The sentence in paragraph E is 'produced its first silk scarf'. The material is the missing word; 'printed' is a verb here, not the answer.", anchor: { p: 4, quote: "produced its first silk scarf" } },
+        { n: 13, type: "text", q: "Football supporters hold their scarves above their heads in their club's ______.", a: ["colours"], trap: "Paragraph F ends the fans' sentence with 'in their club's colours'. Other words in the paragraph, like 'loyalty', belong to a different phrase.", anchor: { p: 5, quote: "in their club's colours" } }
+      ]
+    },
+    {
+      no: 2,
+      range: [14, 26],
+      title: "Learning from Grandparents",
+      paras: [
+        { tag: "A", text: "In almost every culture, grandparents are the living memory of the family. They remember how the family arrived in a town, why a shop was opened, and what a grandfather's grandfather did for a living. Psychologists have found that children who hear these family stories, including the hard times as well as the happy ones, tend to feel more sure of themselves and cope better when life becomes difficult." },
+        { tag: "B", text: "Grandparents also pass on practical knowledge that schools rarely teach. A grandmother shows a child how to knead bread, mend a torn shirt or judge when tomatoes are ready to pick. These are slow skills, learned by watching and repeating over many afternoons, and grandparents are patient teachers because they are not watching the clock. In a fast world, such unhurried lessons are increasingly rare." },
+        { tag: "C", text: "In some communities, grandparents protect something even more fragile: language. Where a minority language is disappearing, old people are often the last fluent speakers, and by speaking to their grandchildren in the old language every day, they keep a language alive that might otherwise die with them. The same conversations carry values, as stories about honesty, courage and kindness quietly teach children how the family believes people should behave." },
+        { tag: "D", text: "The benefits flow in both directions. Older people who spend regular time with grandchildren report less loneliness and a stronger sense of purpose. In one long study, grandparents who looked after grandchildren every week kept sharper memories into old age than those who rarely saw children. Teaching, it seems, keeps the teacher's mind young as well." },
+        { tag: "E", text: "Modern life, however, pulls the generations apart. Young families move to distant cities for work, and many children now see their grandparents only on a screen. Video calls help, but they cannot fully replace an afternoon in the same kitchen. Some schools now invite older volunteers into classrooms to read with children and share their skills, and both sides gain from it. A society that keeps its generations apart loses a library that no building can hold." }
+      ],
+      groups: [
+        { range: [14, 18], type: "matchinginfo", instr: "Which paragraph contains the following information? Choose the correct letter, A-E." },
+        { range: [19, 22], type: "mcq", instr: "Choose the correct answer." },
+        { range: [23, 26], type: "ynng", instr: "Do the following statements agree with the views of the writer? Write YES, NO or NOT GIVEN." }
+      ],
+      questions: [
+        { n: 14, type: "matchinginfo", q: "an effect of family stories on children's confidence", a: "A", trap: "Stories appear again in paragraph C, but only paragraph A links hearing family stories to children feeling more sure of themselves.", anchor: { p: 0, quote: "children who hear these family stories" } },
+        { n: 15, type: "matchinginfo", q: "skills that can only be learned slowly", a: "B", trap: "Paragraph B calls bread-making, mending and gardening 'slow skills' learned over many afternoons. Other paragraphs mention skills too, but not the slowness.", anchor: { p: 1, quote: "These are slow skills" } },
+        { n: 16, type: "matchinginfo", q: "the survival of a language spoken by few people", a: "C", trap: "Only paragraph C deals with a minority language being kept alive by grandparents. Language is not discussed anywhere else in the text.", anchor: { p: 2, quote: "they keep a language alive" } },
+        { n: 17, type: "matchinginfo", q: "an effect of regular childcare on older people's memory", a: "D", trap: "Memory appears in paragraph A as family memory, but the study about grandparents keeping sharper memories is in D. Match the idea, not just the word.", anchor: { p: 3, quote: "kept sharper memories into old age" } },
+        { n: 18, type: "matchinginfo", q: "a programme that brings older people into schools", a: "E", trap: "Schools are mentioned in B (things schools rarely teach), but the programme inviting older volunteers into classrooms is described only in E.", anchor: { p: 4, quote: "Some schools now invite older volunteers into classrooms" } },
+        { n: 19, type: "mcq", q: "According to paragraph A, children who hear family stories tend to", opts: ["feel more sure of themselves.", "do better in history exams.", "prefer stories to modern books."], a: 0, trap: "The text says these children feel more sure of themselves and cope better. Exams and books are never mentioned in paragraph A.", anchor: { p: 0, quote: "tend to feel more sure of themselves" } },
+        { n: 20, type: "mcq", q: "The writer says grandparents teach practical skills well because they", opts: ["have modern tools and equipment.", "have plenty of time and patience.", "were trained as school teachers."], a: 1, trap: "Paragraph B says they are patient teachers because they are not watching the clock. Nothing is said about tools or teacher training.", anchor: { p: 1, quote: "grandparents are patient teachers because they are not watching the clock" } },
+        { n: 21, type: "mcq", q: "In some communities, grandparents help to", opts: ["keep a minority language alive.", "build schools for their grandchildren.", "translate old family documents."], a: 0, trap: "Paragraph C says speaking the old language every day keeps it alive. Schools and documents belong to other paragraphs or are not mentioned at all.", anchor: { p: 2, quote: "they keep a language alive" } },
+        { n: 22, type: "mcq", q: "What problem does the writer describe in the final paragraph?", opts: ["Grandparents refuse to use video calls.", "Young families move far away for work.", "Schools do not welcome older visitors."], a: 1, trap: "The problem is distance: young families move to distant cities. Video calls are presented as a help, and schools are shown welcoming volunteers, so both other options contradict the text.", anchor: { p: 4, quote: "Young families move to distant cities for work" } },
+        { n: 23, type: "ynng", q: "Spending time together is good for both grandparents and grandchildren.", a: "YES", trap: "The writer says the benefits flow in both directions and ends by noting that in school programmes 'both sides gain from it'. That is the writer's clear view: YES.", anchor: { p: 4, quote: "both sides gain from it" } },
+        { n: 24, type: "ynng", q: "Video calls are just as good as spending time together in person.", a: "NO", trap: "The writer says video calls help but 'cannot fully replace' being in the same kitchen. Helpful is not the same as equal, so the writer's answer is NO.", anchor: { p: 4, quote: "they cannot fully replace an afternoon in the same kitchen" } },
+        { n: 25, type: "ynng", q: "Grandchildren benefit more from the relationship than grandparents do.", a: "NOT GIVEN", trap: "The text says benefits flow in both directions but never weighs one side against the other. A comparison that is never made must be NOT GIVEN.", anchor: { p: 3 } },
+        { n: 26, type: "ynng", q: "Societies lose something valuable when generations live apart.", a: "YES", trap: "The final sentence calls a separated society one that 'loses a library that no building can hold'. The writer clearly agrees with the statement: YES.", anchor: { p: 4, quote: "A society that keeps its generations apart loses a library that no building can hold" } }
+      ]
+    },
+    {
+      no: 3,
+      range: [27, 40],
+      title: "Rivers in the City",
+      paras: [
+        { tag: "A", text: "The first cities grew beside rivers, and it is easy to see why. A river provided drinking water, fish for the table and a cheap way to move goods between towns. London grew on the banks of the Thames, and Paris grew on the banks of the Seine. For thousands of years, the river was the city's road, market and water tap at the same time." },
+        { tag: "B", text: "The industrial age changed the relationship completely. Factories poured their waste straight into the water, and human sewage followed it. Rivers that had fed cities for centuries became open drains, and the smell became so bad that many were covered over; some were shut inside brick tunnels beneath the streets and forgotten. A river that had been the centre of the city became its shame." },
+        { tag: "C", text: "Covering a river does not remove it, and the hidden water causes trouble of its own. When a river is forced into a straight concrete channel, the water flows faster and arrives all at once, so floods in the streets below become deeper and more sudden. Hard banks also leave rain nowhere to go: it cannot sink into soil, so it runs across roads and into cellars." },
+        { tag: "D", text: "In recent decades, cities have begun to undo the damage. The most famous example is Seoul, where workers demolished the motorway that covered a buried stream and rebuilt the waterway as a park. The Cheonggyecheon stream, nearly six kilometres long, now runs through the city centre, and millions of visitors walk beside it every year. Other cities, from Zurich to Los Angeles, have studied the project and started their own." },
+        { tag: "E", text: "Where rivers return, wildlife follows. Fish reappear first, then the birds that feed on them, and otters have returned to some city rivers that were lifeless forty years ago. The clearest sign of change is human: in several cities, families swim in water that their grandparents avoided, and children learn the names of river birds on their way to school." },
+        { tag: "F", text: "The work is unfinished. Much of the pollution in a city river arrives from farms and roads far upstream, outside the city's control, and cleaning it requires whole regions to cooperate. Even so, planners now speak of 'sponge cities', designed to soak up rain in parks, wetlands and riverbanks instead of pushing it into drains. The river, once hidden in shame, is becoming the city's best defence against a changing climate." }
+      ],
+      groups: [
+        { range: [27, 30], type: "text", instr: "Complete the sentences below. Choose ONE WORD from the text for each answer." },
+        { range: [31, 35], type: "mcq", instr: "Choose the correct answer." },
+        { range: [36, 40], type: "short", instr: "Answer the questions below. Choose ONE WORD AND/OR A NUMBER from the text for each answer." }
+      ],
+      questions: [
+        { n: 27, type: "text", q: "Early cities used rivers as a cheap way to move ______ between towns.", a: ["goods"], trap: "Paragraph A lists water, fish and 'a cheap way to move goods'. The sentence copies that phrase, so the missing word is 'goods', not 'fish'.", anchor: { p: 0, quote: "a cheap way to move goods between towns" } },
+        { n: 28, type: "text", q: "During the industrial age, factories poured their ______ straight into the water.", a: ["waste"], trap: "The sentence copies paragraph B word for word up to the gap. 'Sewage' follows in the text, but the word that belongs to factories is 'waste'.", anchor: { p: 1, quote: "Factories poured their waste straight into the water" } },
+        { n: 29, type: "text", q: "In a straight concrete channel, river water flows ______ and arrives all at once.", a: ["faster"], trap: "Paragraph C says the water 'flows faster and arrives all at once'. The summary keeps the second half of the phrase, so the answer is its first half.", anchor: { p: 2, quote: "the water flows faster" } },
+        { n: 30, type: "text", q: "In Seoul, workers demolished the ______ that covered a buried stream.", a: ["motorway"], trap: "Only one structure covered the stream in Seoul: the motorway. Bridges and tunnels appear elsewhere in the text but belong to other facts.", anchor: { p: 3, quote: "demolished the motorway that covered a buried stream" } },
+        { n: 31, type: "mcq", q: "Why were many city rivers covered over?", opts: ["They had dried up completely.", "They smelled extremely bad.", "Too many bridges crossed them."], a: 1, trap: "Paragraph B says 'the smell became so bad that many were covered over'. The rivers had not dried up; they were full of waste.", anchor: { p: 1, quote: "the smell became so bad that many were covered over" } },
+        { n: 32, type: "mcq", q: "According to paragraph C, city flooding has become worse partly because", opts: ["rainfall has doubled in recent years.", "rivers were forced into straight, hard channels.", "people have built houses in cellars."], a: 1, trap: "The cause given is the straight concrete channel speeding the water up. Rainfall amounts and houses are not blamed; cellars are where the water ends up, not the cause.", anchor: { p: 2, quote: "a river is forced into a straight concrete channel" } },
+        { n: 33, type: "mcq", q: "The example of Seoul is used to show that", opts: ["a buried river can be brought back.", "motorways harm city centres.", "river parks are cheap to create."], a: 0, trap: "Seoul illustrates restoration: a covered stream rebuilt as a park. The writer never discusses the cost, and the motorway is only the thing that was removed.", anchor: { p: 3, quote: "rebuilt the waterway as a park" } },
+        { n: 34, type: "mcq", q: "What sign of recovery is mentioned in paragraph E?", opts: ["Otters have returned to some rivers.", "Swimming is now allowed in every river.", "All the factories have closed down."], a: 0, trap: "Otters returning is stated plainly. Swimming is mentioned only for 'several cities', not every river, and factory closures are never claimed.", anchor: { p: 4, quote: "otters have returned to some city rivers" } },
+        { n: 35, type: "mcq", q: "In the writer's view, the main difficulty for the future is that", opts: ["the public has lost interest in rivers.", "much pollution arrives from outside the city.", "restoration work costs too much money."], a: 1, trap: "Paragraph F says pollution arrives from farms and roads far upstream, beyond the city's control. Interest and money are not named as the main difficulty.", anchor: { p: 5, quote: "pollution in a city river arrives from farms and roads far upstream" } },
+        { n: 36, type: "short", q: "Which river flows through Paris?", a: ["Seine"], trap: "Paragraph A names two rivers: the Thames for London and the Seine for Paris. Match the river to the right city.", anchor: { p: 0, quote: "Paris grew on the banks of the Seine" } },
+        { n: 37, type: "short", q: "What were some covered rivers shut inside beneath the streets?", a: ["tunnels"], trap: "Paragraph B says some rivers 'were shut inside brick tunnels'. The answer is the structure named there, not the drains the rivers became.", anchor: { p: 1, quote: "shut inside brick tunnels beneath the streets" } },
+        { n: 38, type: "short", q: "The restored stream in Seoul is nearly how many kilometres long?", a: ["six"], trap: "The Cheonggyecheon is 'nearly six kilometres long'. Do not be distracted by 'millions of visitors', which measures people, not length.", anchor: { p: 3, quote: "nearly six kilometres long" } },
+        { n: 39, type: "short", q: "What do some families now do in rivers that their grandparents avoided?", a: ["swim"], trap: "Paragraph E says 'families swim in water that their grandparents avoided'. Other activities in the paragraph, like learning bird names, happen on the way to school, not in the water.", anchor: { p: 4, quote: "families swim in water that their grandparents avoided" } },
+        { n: 40, type: "short", q: "What name is given to cities designed to soak up rain?", a: ["sponge cities"], trap: "The final paragraph introduces 'sponge cities' in quotation marks as the planners' term. Wetlands and parks are parts of the design, not its name.", anchor: { p: 5, quote: "planners now speak of 'sponge cities'" } }
+      ]
+    }
+  ]
+};
+
+const READING_P15 = {
+  id: "reading-pers-15",
+  title: "Personalized Reading 15",
+  passages: [
+    {
+      no: 1,
+      range: [1, 13],
+      title: "The Story of the Necklace",
+      paras: [
+        { tag: "A", text: "The earliest necklaces were not made to be beautiful. Tens of thousands of years ago, people threaded shells, animal bones and coloured stones onto string and wore them around the neck. Many believed these objects brought luck or kept away illness and danger. The necklace, in other words, began as a kind of protection, and only later became a fashion." },
+        { tag: "B", text: "In ancient Egypt, necklaces became a clear sign of rank. Pharaohs and nobles wore wide collars of gold and coloured glass, while ordinary workers might wear a single string of simple beads. Skilled craftsmen spent months on one royal collar, setting each stone by hand. To wear gold at your throat was to announce your place in society without saying a word." },
+        { tag: "C", text: "Trade carried the fashion across the ancient world. Pearls arrived in Rome from the east, amber came down from the cold north, and wealthy Roman women competed to own the rarest pieces. A fine necklace could cost as much as a house. Roman writers complained that fortunes were being wasted on strings of stones, but the fashion only grew." },
+        { tag: "D", text: "In the Middle Ages, fashion in much of Europe turned against the necklace. High collars and heavy cloth covered the neck, and the church taught that vanity was a sin. Yet necklaces did not disappear completely. Pilgrims and monks wore simple wooden crosses, and a few rich families kept jewels hidden away, waiting for tastes to change." },
+        { tag: "E", text: "The change came in the fifteenth and sixteenth centuries. Necklines grew lower, dresses opened at the throat, and jewels returned to view. Portraits from the period show queens and rich merchants' wives wearing ropes of pearls and heavy gold chains. Italian goldsmiths became famous across Europe, and the necklace was once again the first thing a portrait painter added to show wealth." },
+        { tag: "F", text: "Today the necklace belongs to everyone. Cheap versions are made from plastic, steel and recycled glass, and are sold in every market in the world. At the same time, the old meanings survive. People give necklaces as gifts of love, and many still wear lockets that hold tiny photographs of family members close to the heart. Fashions change every season, but the wish to carry something precious around the neck has never gone away." }
+      ],
+      headings: [
+        "i. Jewels come back into fashion",
+        "ii. How Egyptian craftsmen made gold chains",
+        "iii. Worn for luck and safety",
+        "iv. The most expensive necklace ever sold",
+        "v. Necklaces that showed a person's place",
+        "vi. Precious materials from distant lands",
+        "vii. Something for everyone to wear",
+        "viii. A period when necklaces lost favour",
+        "ix. Why pearls lost their value"
+      ],
+      groups: [
+        { range: [1, 6], type: "headings", instr: "Choose the correct heading for each paragraph from the list of headings." },
+        { range: [7, 10], type: "tfng", instr: "Do the following statements agree with the information given in the text? Write TRUE, FALSE or NOT GIVEN." },
+        { range: [11, 13], type: "text", instr: "Complete the summary below. Choose ONE WORD from the text for each answer." }
+      ],
+      questions: [
+        { n: 1, type: "headings", q: "Paragraph A", a: 2, trap: "Paragraph A is about early necklaces worn for luck and protection, not about beauty - heading iii is the only one about safety and luck.", anchor: { p: 0 } },
+        { n: 2, type: "headings", q: "Paragraph B", a: 4, trap: "Craftsmen are mentioned in paragraph B, but the main idea is rank: gold at the throat announced a person's place. Heading ii is only a detail, so heading v wins.", anchor: { p: 1 } },
+        { n: 3, type: "headings", q: "Paragraph C", a: 5, trap: "The paragraph is about pearls from the east and amber from the north - precious materials from distant lands (vi). Heading iv is wrong: no single necklace is called the most expensive ever sold.", anchor: { p: 2 } },
+        { n: 4, type: "headings", q: "Paragraph D", a: 7, trap: "Necklaces lost favour in the Middle Ages but did not vanish - heading viii says exactly that. Do not choose a heading claiming they disappeared completely.", anchor: { p: 3 } },
+        { n: 5, type: "headings", q: "Paragraph E", a: 0, trap: "Necklines grew lower and jewels returned to view - that is heading i, jewels coming back into fashion.", anchor: { p: 4 } },
+        { n: 6, type: "headings", q: "Paragraph F", a: 6, trap: "Cheap versions are sold in every market and the necklace belongs to everyone - heading vii. Heading ix is a trap: pearls are mentioned earlier, but their value is never discussed.", anchor: { p: 5 } },
+        { n: 7, type: "tfng", q: "The earliest necklaces were made of gold.", a: "FALSE", trap: "Paragraph A lists shells, animal bones and coloured stones. Gold appears later, in Egypt. The statement swaps the early materials for a later one.", anchor: { p: 0, quote: "threaded shells, animal bones and coloured stones" } },
+        { n: 8, type: "tfng", q: "In ancient Egypt, a necklace could show how important its owner was.", a: "TRUE", trap: "Stated almost directly in paragraph B: necklaces were a clear sign of rank. Do not be put off by the simpler wording in the statement.", anchor: { p: 1, quote: "necklaces became a clear sign of rank" } },
+        { n: 9, type: "tfng", q: "Most Roman necklaces were made by craftsmen in Rome itself.", a: "NOT GIVEN", trap: "Paragraph C tells us where the materials came from, but never says where the necklaces were made. Do not guess from the word Roman.", anchor: { p: 2 } },
+        { n: 10, type: "tfng", q: "Necklaces disappeared completely in the Middle Ages.", a: "FALSE", trap: "Paragraph D says the opposite: necklaces did not disappear completely, and pilgrims and monks still wore simple crosses.", anchor: { p: 3, quote: "necklaces did not disappear completely" } },
+        { n: 11, type: "text", q: "When necklines grew ____, jewels came back into view.", a: ["lower"], trap: "The word is in paragraph E: necklines grew lower. Other describing words in the paragraph, such as heavy, describe the chains, not the necklines.", anchor: { p: 4, quote: "Necklines grew lower" } },
+        { n: 12, type: "text", q: "Cheap modern necklaces are made from materials such as ____, steel and recycled glass.", a: ["plastic"], trap: "The three materials are listed together in paragraph F. Steel and glass are already given in the sentence, so the missing one is plastic.", anchor: { p: 5, quote: "made from plastic, steel and recycled glass" } },
+        { n: 13, type: "text", q: "Some people still wear ____ that hold tiny photographs of family members.", a: ["lockets"], trap: "Paragraph F uses the word lockets for the photograph holders. Necklaces is too general - the sentence needs the specific object named in the text.", anchor: { p: 5, quote: "lockets that hold tiny photographs" } }
+      ]
+    },
+    {
+      no: 2,
+      range: [14, 26],
+      title: "How Sounds Affect Mood",
+      paras: [
+        { tag: "A", text: "Sound reaches us before almost anything else, and it changes how we feel within seconds. A favourite song can lift our mood on a grey morning, while a dripping tap can ruin an evening. For years this seemed too ordinary to study. Now, however, psychologists and doctors are taking the sounds around us seriously, and their findings suggest that sound is a powerful force in daily life." },
+        { tag: "B", text: "Music shows the effect most clearly. When people hear music they enjoy, the brain releases a chemical linked to pleasure, and the heart begins to beat in time with the music. Fast, loud songs prepare the body for action, which is why gyms play them. Slow, quiet music does the opposite: heart rate falls, muscles relax, and listeners often report that their worries feel smaller." },
+        { tag: "C", text: "Natural sounds appear to heal as well as please. In one hospital study, patients who listened to recordings of birdsong and running water reported feeling less pain after operations than patients in quiet wards. Garden sounds are now played in some clinics and care homes, and staff say that anxious patients calm down faster when the sounds of a garden fill the room." },
+        { tag: "D", text: "Unwanted sound, however, can do real harm. Traffic noise keeps the body in a state of alert, raising levels of stress hormones even during sleep. In one well-known study, children at schools under airport flight paths scored lower in reading tests than children at quieter schools. Doctors now link years of heavy noise to heart problems and poor sleep." },
+        { tag: "E", text: "In my view, we should plan the sound of our buildings as carefully as we plan their light. Hospitals, schools and offices would all work better if designers thought about what people hear there. This does not mean that silence is always the answer: many people concentrate better with gentle background sound than in complete quiet. The goal is not silence, but the right sound in the right place." }
+      ],
+      groups: [
+        { range: [14, 18], type: "matchinginfo", instr: "Which paragraph contains the following information? Choose the correct letter, A-E." },
+        { range: [19, 22], type: "mcq", instr: "Choose the correct answer." },
+        { range: [23, 26], type: "ynng", instr: "Do the following statements agree with the views of the writer? Write YES, NO or NOT GIVEN." }
+      ],
+      questions: [
+        { n: 14, type: "matchinginfo", q: "a chemical released in the brain when people enjoy music", a: "B", trap: "Only paragraph B mentions the brain releasing a chemical linked to pleasure. Paragraph A talks about feelings in general, with no mention of the brain.", anchor: { p: 1, quote: "the brain releases a chemical linked to pleasure" } },
+        { n: 15, type: "matchinginfo", q: "patients who felt less pain after listening to recorded sounds", a: "C", trap: "The hospital study is in paragraph C. Paragraph D also mentions doctors, but it is about harm from noise, not patients feeling less pain.", anchor: { p: 2, quote: "reported feeling less pain after operations" } },
+        { n: 16, type: "matchinginfo", q: "children whose reading results were affected by aircraft noise", a: "D", trap: "The school study under flight paths is in paragraph D. Schools are also named in paragraph E, but only as places that should be designed better.", anchor: { p: 3, quote: "scored lower in reading tests" } },
+        { n: 17, type: "matchinginfo", q: "the writer's advice about designing buildings", a: "E", trap: "The advice to plan the sound of buildings appears in the final paragraph, where the writer gives a personal view. Earlier paragraphs report research instead.", anchor: { p: 4, quote: "we should plan the sound of our buildings" } },
+        { n: 18, type: "matchinginfo", q: "the idea that total quiet is not always the best condition for work", a: "E", trap: "Paragraph E says people often concentrate better with gentle background sound than in complete quiet. Paragraph C mentions quiet wards, but makes no claim about working.", anchor: { p: 4, quote: "many people concentrate better with gentle background sound than in complete quiet" } },
+        { n: 19, type: "mcq", q: "What is the writer's main point in paragraph A?", opts: ["Most people ignore the sounds around them", "Sound can change our feelings very quickly", "Doctors have always studied sound carefully"], a: 1, trap: "Paragraph A says sound changes how we feel within seconds. Option 3 is contradicted: the text says the topic seemed too ordinary to study for years.", anchor: { p: 0, quote: "it changes how we feel within seconds" } },
+        { n: 20, type: "mcq", q: "According to paragraph B, slow, quiet music", opts: ["makes listeners want to exercise", "makes the heart beat more slowly", "is rarely played in public places"], a: 1, trap: "The text says heart rate falls with slow music. Exercise belongs with the fast, loud songs played in gyms - the opposite kind of music.", anchor: { p: 1, quote: "heart rate falls, muscles relax" } },
+        { n: 21, type: "mcq", q: "In the hospital study described in paragraph C, patients who heard birdsong", opts: ["needed fewer operations", "reported feeling less pain", "left hospital earlier"], a: 1, trap: "The patients reported feeling less pain after their operations. Nothing is said about needing fewer operations or leaving hospital earlier.", anchor: { p: 2, quote: "reported feeling less pain after operations" } },
+        { n: 22, type: "mcq", q: "According to paragraph D, traffic noise is harmful because it", opts: ["stops people sleeping at all", "raises levels of stress hormones", "damages the ears of drivers"], a: 1, trap: "The text says noise raises stress hormones even during sleep - so it does not stop sleep completely, and drivers' ears are never mentioned.", anchor: { p: 3, quote: "raising levels of stress hormones even during sleep" } },
+        { n: 23, type: "ynng", q: "The writer believes the sound inside buildings like hospitals deserves serious attention.", a: "YES", trap: "Paragraph E says we should plan the sound of buildings as carefully as their light, and names hospitals first. That is a clear YES.", anchor: { p: 4, quote: "we should plan the sound of our buildings as carefully as we plan their light" } },
+        { n: 24, type: "ynng", q: "The writer thinks background music in shops should be banned.", a: "NOT GIVEN", trap: "Shops are never mentioned, and the writer actually supports gentle background sound in some places. A ban is neither stated nor implied.", anchor: { p: 4 } },
+        { n: 25, type: "ynng", q: "The writer argues that complete silence is the best environment for everyone.", a: "NO", trap: "The writer directly disagrees: silence is not always the answer, and many people work better with gentle background sound.", anchor: { p: 4, quote: "This does not mean that silence is always the answer" } },
+        { n: 26, type: "ynng", q: "The writer believes governments spend too little on controlling aircraft noise.", a: "NOT GIVEN", trap: "Aircraft noise appears in paragraph D as part of a study, but government spending is never discussed anywhere in the passage.", anchor: { p: 3 } }
+      ]
+    },
+    {
+      no: 3,
+      range: [27, 40],
+      title: "The Mountain Gorillas",
+      paras: [
+        { tag: "A", text: "High in the mountains of central Africa, in forests that are often wrapped in cloud, lives one of our closest relatives. The mountain gorilla is a huge animal - a grown male can weigh 180 kilograms - yet it is gentle and shy. Gorillas live in family groups led by one strong male, and they spend most of the day eating a diet of leaves, stems and fruit, resting, and playing with their young." },
+        { tag: "B", text: "Fifty years ago, the future of these animals looked hopeless. Hunters killed them for meat and for their hands and heads, disease spread from nearby villages, and farmers cleared the forest for fields. By the early 1980s, fewer than 300 mountain gorillas remained in the world. One researcher, Dian Fossey, lived in the forest for nearly twenty years and told the world what was happening; her work made the gorillas famous, but the killing continued." },
+        { tag: "C", text: "Governments and conservation groups finally acted. The forests became protected national parks, and armed rangers began to patrol them every day. Rangers remove wire snares set by hunters and watch each gorilla family closely, treating sick animals when they can. Some groups of gorillas have been slowly introduced to human visitors, so that tourists can watch them without frightening them." },
+        { tag: "D", text: "Tourism now pays for much of this work. A single permit to visit the gorillas can cost more than a thousand dollars, and the money pays the rangers and builds schools and clinics in local villages. The rules for visitors are strict. Groups are limited to no more than eight visitors, everyone must stay at least seven metres away from the animals, and a visit lasts just one hour." },
+        { tag: "E", text: "The effort has worked. Numbers have climbed steadily, and there are now more than 1,000 mountain gorillas in the wild. In 2018, their official status was improved from critically endangered to endangered - still serious, but a sign of real progress. Young gorillas are born every year, and some families have grown so large that they have split into two groups." },
+        { tag: "F", text: "Serious dangers remain. The gorillas live in a small area, surrounded by one of the most crowded farming regions in Africa, and the pressure on their forest grows every year. Human diseases are another threat: because gorillas are so close to us, even a common cold can kill a gorilla, which is why sick visitors are turned away. Their future, scientists agree, depends on local people continuing to gain from protecting them." }
+      ],
+      groups: [
+        { range: [27, 30], type: "text", instr: "Complete the sentences below. Choose ONE WORD AND/OR A NUMBER from the text for each answer." },
+        { range: [31, 35], type: "mcq", instr: "Choose the correct answer." },
+        { range: [36, 40], type: "short", instr: "Answer the questions below. Choose ONE WORD AND/OR A NUMBER from the text for each answer." }
+      ],
+      questions: [
+        { n: 27, type: "text", q: "Mountain gorillas spend most of the day eating ____, stems and fruit.", a: ["leaves"], trap: "The diet is listed in paragraph A: leaves, stems and fruit. Stems and fruit are already in the sentence, so the missing word is leaves.", anchor: { p: 0, quote: "a diet of leaves, stems and fruit" } },
+        { n: 28, type: "text", q: "By the early 1980s, fewer than ____ mountain gorillas were left in the world.", a: ["300"], trap: "Paragraph B gives the figure 300. Do not use 180 - that is the weight of a grown male in paragraph A, not a population number.", anchor: { p: 1, quote: "fewer than 300 mountain gorillas remained" } },
+        { n: 29, type: "text", q: "Rangers remove wire ____ that hunters have set in the forest.", a: ["snares"], trap: "The exact phrase in paragraph C is wire snares. Traps would make sense in English, but the answer must come from the text.", anchor: { p: 2, quote: "remove wire snares set by hunters" } },
+        { n: 30, type: "text", q: "Much of the money for protecting the gorillas comes from tourist ____.", a: ["permits", "permit"], trap: "Paragraph D says tourism pays for the work and describes the cost of a single permit. The money comes from selling these permits.", anchor: { p: 3, quote: "A single permit to visit the gorillas" } },
+        { n: 31, type: "mcq", q: "What does paragraph A say about mountain gorillas?", opts: ["They are dangerous to other animals", "They are large but gentle", "They live alone in the mountains"], a: 1, trap: "A grown male can weigh 180 kilograms, yet the text calls the gorilla gentle and shy. They live in family groups, not alone.", anchor: { p: 0, quote: "yet it is gentle and shy" } },
+        { n: 32, type: "mcq", q: "Why did gorilla numbers fall so low?", opts: ["Hunting, disease and forest clearance together", "A series of unusually cold winters", "Fighting between gorilla groups"], a: 0, trap: "Paragraph B gives three causes together: hunters, disease from villages, and farmers clearing forest. Cold winters and fighting are never mentioned.", anchor: { p: 1, quote: "Hunters killed them for meat and for their hands and heads" } },
+        { n: 33, type: "mcq", q: "What is one of the rules for tourist groups?", opts: ["Visitors may stay for a whole day", "Groups may contain up to twelve people", "Visitors must keep seven metres away"], a: 2, trap: "Paragraph D limits groups to eight visitors for just one hour, at least seven metres away. Both wrong options inflate the real numbers.", anchor: { p: 3, quote: "everyone must stay at least seven metres away from the animals" } },
+        { n: 34, type: "mcq", q: "What happened in 2018?", opts: ["The first gorillas were released into the wild", "The gorillas' official danger status was improved", "Tourist visits were stopped for a year"], a: 1, trap: "In 2018 the status improved from critically endangered to endangered. No release or tourist ban is mentioned for that year.", anchor: { p: 4, quote: "their official status was improved from critically endangered to endangered" } },
+        { n: 35, type: "mcq", q: "Why are sick visitors turned away?", opts: ["Gorillas are frightened by coughing", "Human illnesses can be deadly to gorillas", "The forest paths are too steep for ill people"], a: 1, trap: "Paragraph F explains that gorillas are close to us, so even a common cold can kill one. Fright and steep paths are invented reasons.", anchor: { p: 5, quote: "even a common cold can kill a gorilla" } },
+        { n: 36, type: "short", q: "In which year was the gorillas' official status improved?", a: ["2018"], trap: "The year is stated in paragraph E. Do not confuse it with the early 1980s figure in paragraph B, which is about population, not status.", anchor: { p: 4, quote: "In 2018, their official status was improved" } },
+        { n: 37, type: "short", q: "What is the maximum number of visitors allowed in one group?", a: ["eight"], trap: "Paragraph D says no more than eight visitors. Seven is the distance in metres, not the group size - a classic number swap.", anchor: { p: 3, quote: "no more than eight visitors" } },
+        { n: 38, type: "short", q: "How far away from the gorillas must visitors stay?", a: ["seven metres", "7 metres"], trap: "The distance is seven metres, in paragraph D. Eight is the maximum group size in the same paragraph, so read which number belongs to which rule.", anchor: { p: 3, quote: "seven metres away from the animals" } },
+        { n: 39, type: "short", q: "Which common human illness is mentioned as a danger to gorillas?", a: ["cold", "a cold", "common cold"], trap: "Paragraph F names the common cold. Disease in general is mentioned in paragraph B, but the specific illness asked for here is the cold.", anchor: { p: 5, quote: "even a common cold can kill a gorilla" } },
+        { n: 40, type: "short", q: "How many mountain gorillas are there in the wild now?", a: ["1,000", "1000"], trap: "Paragraph E says more than 1,000. The figure 300 is the low point in the early 1980s, not the present number.", anchor: { p: 4, quote: "more than 1,000 mountain gorillas" } }
       ]
     }
   ]
