@@ -122,6 +122,12 @@ const CATALOGUE = [
   { id: "reading-idp-14", module: "reading", tab: "other", provider: "IDP-style Practice", book: "", testNo: 14, title: "Reading Test 14", playable: true },
   { id: "reading-pers-14", module: "reading", tab: "personalized", provider: "Engnovate Original", book: "", testNo: 14, title: "Personalized Reading 14", playable: true },
   { id: "reading-pers-15", module: "reading", tab: "personalized", provider: "Engnovate Original", book: "", testNo: 15, title: "Personalized Reading 15", playable: true },
+  { id: "reading-17", module: "reading", tab: "cambridge", provider: "Cambridge-style Practice", book: "Book 26", testNo: 1, title: "Reading Test 1", playable: true },
+  { id: "reading-18", module: "reading", tab: "cambridge", provider: "Cambridge-style Practice", book: "Book 26", testNo: 2, title: "Reading Test 2", playable: true },
+  { id: "reading-idp-15", module: "reading", tab: "other", provider: "IDP-style Practice", book: "", testNo: 15, title: "Reading Test 15", playable: true },
+  { id: "reading-idp-16", module: "reading", tab: "other", provider: "IDP-style Practice", book: "", testNo: 16, title: "Reading Test 16", playable: true },
+  { id: "reading-pers-16", module: "reading", tab: "personalized", provider: "Engnovate Original", book: "", testNo: 16, title: "Personalized Reading 16", playable: true },
+  { id: "reading-pers-17", module: "reading", tab: "personalized", provider: "Engnovate Original", book: "", testNo: 17, title: "Personalized Reading 17", playable: true },
   { id: "listening-pers-4", module: "listening", tab: "personalized", provider: "Engnovate Original", book: "", testNo: 4, title: "Personalized Listening 4", playable: true },
   { id: "listening-pers-5", module: "listening", tab: "personalized", provider: "Engnovate Original", book: "", testNo: 5, title: "Personalized Listening 5", playable: true },
   { id: "listening-pers-2", module: "listening", tab: "personalized", provider: "Engnovate Original", book: "", testNo: 2, title: "Personalized Listening 2", playable: true },
@@ -18402,6 +18408,708 @@ const READING_P15 = {
         { n: 38, type: "short", q: "How far away from the gorillas must visitors stay?", a: ["seven metres", "7 metres"], trap: "The distance is seven metres, in paragraph D. Eight is the maximum group size in the same paragraph, so read which number belongs to which rule.", anchor: { p: 3, quote: "seven metres away from the animals" } },
         { n: 39, type: "short", q: "Which common human illness is mentioned as a danger to gorillas?", a: ["cold", "a cold", "common cold"], trap: "Paragraph F names the common cold. Disease in general is mentioned in paragraph B, but the specific illness asked for here is the cold.", anchor: { p: 5, quote: "even a common cold can kill a gorilla" } },
         { n: 40, type: "short", q: "How many mountain gorillas are there in the wild now?", a: ["1,000", "1000"], trap: "Paragraph E says more than 1,000. The figure 300 is the low point in the early 1980s, not the present number.", anchor: { p: 4, quote: "more than 1,000 mountain gorillas" } }
+      ]
+    }
+  ]
+};
+
+const READING_17 = {
+  id: "reading-17",
+  title: "Reading Test 1",
+  passages: [
+    {
+      no: 1,
+      range: [1, 13],
+      title: "The History of the Piano",
+      paras: [
+        { tag: "A", text: "Long before the piano existed, keyboard players relied on instruments such as the harpsichord and the clavichord. In the harpsichord, pressing a key made a small quill pluck a string, and this design had one serious weakness: the player had no control over loudness. Whether a key was pressed gently or firmly, the note came out at exactly the same volume. Music written for the harpsichord therefore depended on contrast between whole sections rather than on the rise and fall of a single phrase." },
+        { tag: "B", text: "The breakthrough came in Italy around 1700. Bartolomeo Cristofori, an instrument maker employed by the Medici court in Florence, built a keyboard in which the strings were struck by small hammers. Because the force of each hammer depended on the player's touch, the new instrument could produce both soft and loud sounds. Cristofori called it the 'gravicembalo col piano e forte', meaning the harpsichord with soft and loud, and from those Italian words came the shorter name 'piano'." },
+        { tag: "C", text: "The early piano spread slowly. It was expensive to build, and Cristofori's design was complicated, so for decades most musicians continued to play the older instruments. During the eighteenth century, makers in Germany, Austria and England gradually improved the design. The keyboard grew wider, giving players a greater range of notes, and the mechanism became faster and more reliable. By the 1780s, composers such as Mozart were writing concertos for the piano, and the young Beethoven soon demanded even stronger and louder instruments." },
+        { tag: "D", text: "The Industrial Revolution transformed the piano from a luxury into a household possession. A frame of cast iron, introduced in the 1820s, allowed strings to be stretched far tighter without bending the wooden case, producing a bigger and brighter sound. Large factories could now build pianos much more cheaply than small workshops, and railways carried the finished instruments across Europe and America. As prices fell, a piano became the proud centre of the middle class home, and piano lessons were considered an essential part of a daughter's education." },
+        { tag: "E", text: "For families without a large parlour, makers developed the upright piano, in which the strings run vertically instead of horizontally. The upright took up far less space and cost less than a grand piano, so it could fit into a modest terraced house or even a small flat. By the end of the nineteenth century, hundreds of thousands of pianos were being produced every year, and shops selling printed piano music had appeared in every large town." },
+        { tag: "F", text: "The twentieth century brought serious rivals. Radio, gramophone records and later television gave families music without years of practice, and piano sales fell sharply in many countries. From the 1980s, electronic keyboards and digital pianos offered a cheaper and quieter alternative. Yet the acoustic piano has survived all these challenges. It remains the instrument on which most composers learn their craft, and a good grand piano is still the centrepiece of the world's concert halls." }
+      ],
+      headings: [
+        "i. An instrument that could play both soft and loud",
+        "ii. Why the piano was banned from concert halls",
+        "iii. Factories bring the piano into ordinary homes",
+        "iv. Earlier keyboards that could not change their volume",
+        "v. A smaller design for smaller homes",
+        "vi. Survival in the age of radio and recordings",
+        "vii. Cristofori's career in Venice",
+        "viii. Gradual improvements during the eighteenth century",
+        "ix. The first piano lessons for children"
+      ],
+      groups: [
+        { range: [1, 6], type: "headings", instr: "Choose the correct heading for each paragraph from the list of headings." },
+        { range: [7, 10], type: "tfng", instr: "Do the following statements agree with the information given in the text? Write TRUE, FALSE or NOT GIVEN." },
+        { range: [11, 13], type: "text", instr: "Complete the summary below. Choose ONE WORD from the text for each answer." }
+      ],
+      questions: [
+        { n: 1, type: "headings", q: "Paragraph A", a: 3, trap: "Paragraph A is about the harpsichord's fixed volume, not about the piano itself. Heading i is tempting but belongs to paragraph B, where the soft-and-loud instrument appears.", anchor: { p: 0, quote: "the player had no control over loudness" } },
+        { n: 2, type: "headings", q: "Paragraph B", a: 0, trap: "Cristofori worked in Florence, so heading vii (Venice) is a place-name trap. The main idea is the new ability to play soft and loud.", anchor: { p: 1, quote: "could produce both soft and loud sounds" } },
+        { n: 3, type: "headings", q: "Paragraph C", a: 7, trap: "Mozart and Beethoven are only examples near the end. The paragraph as a whole describes slow, gradual improvements across the eighteenth century.", anchor: { p: 2, quote: "gradually improved the design" } },
+        { n: 4, type: "headings", q: "Paragraph D", a: 2, trap: "Piano lessons are mentioned, but only as a result of cheaper factory production. Heading ix focuses on one detail, not the main idea of factories bringing pianos into homes.", anchor: { p: 3, quote: "transformed the piano from a luxury into a household possession" } },
+        { n: 5, type: "headings", q: "Paragraph E", a: 4, trap: "The upright piano is smaller because its strings run vertically. Heading iii is about factories and price, which is paragraph D's main idea, not this one.", anchor: { p: 4, quote: "The upright took up far less space" } },
+        { n: 6, type: "headings", q: "Paragraph F", a: 5, trap: "Sales fell, but the piano was never banned, so heading ii goes too far. The paragraph ends by stressing that the piano survived the age of recordings.", anchor: { p: 5, quote: "the acoustic piano has survived all these challenges" } },
+        { n: 7, type: "tfng", q: "In the harpsichord, the strings were struck by small hammers.", a: "FALSE", trap: "Hammers belong to Cristofori's piano in paragraph B. In the harpsichord, a quill plucked the string - the two mechanisms are deliberately contrasted.", anchor: { p: 0, quote: "a small quill pluck a string" } },
+        { n: 8, type: "tfng", q: "Cristofori worked for the Medici court in Florence.", a: "TRUE", trap: "Stated directly in paragraph B. Check the city carefully: Florence, not Venice.", anchor: { p: 1, quote: "employed by the Medici court in Florence" } },
+        { n: 9, type: "tfng", q: "The early piano quickly replaced older keyboard instruments.", a: "FALSE", trap: "The text says the opposite: the piano spread slowly and most musicians kept playing older instruments for decades.", anchor: { p: 2, quote: "The early piano spread slowly" } },
+        { n: 10, type: "tfng", q: "Beethoven owned one of Cristofori's original pianos.", a: "NOT GIVEN", trap: "Beethoven is mentioned only as demanding stronger and louder instruments. The text never says he owned one of Cristofori's own pianos.", anchor: { p: 2, quote: "the young Beethoven soon demanded even stronger and louder instruments" } },
+        { n: 11, type: "text", q: "Summary: In the nineteenth century, a frame made of cast ______ allowed piano strings to be stretched much tighter.", a: ["iron"], trap: "The summary follows paragraph D closely. The frame material is named in the phrase 'a frame of cast iron'.", anchor: { p: 3, quote: "A frame of cast iron" } },
+        { n: 12, type: "text", q: "Summary: Because large ______ could build instruments cheaply, prices fell across Europe and America.", a: ["factories"], trap: "Paragraph D contrasts large factories with small workshops. The summary needs the word for the places that built pianos cheaply: factories.", anchor: { p: 3, quote: "Large factories could now build pianos" } },
+        { n: 13, type: "text", q: "Summary: As a result, the piano became the proud centre of the ______ class home.", a: ["middle"], trap: "The exact phrase in paragraph D is 'the middle class home'. Only one word is needed, and it must come from the text.", anchor: { p: 3, quote: "the middle class home" } }
+      ]
+    },
+    {
+      no: 2,
+      range: [14, 26],
+      title: "The Science of Balance",
+      paras: [
+        { tag: "A", text: "Standing upright without falling seems effortless, yet balance is one of the body's most complicated achievements. The brain keeps us steady by combining information from three separate systems. The eyes report the position of the body relative to its surroundings, the inner ear senses the movement of the head, and sensors in the muscles and joints, known as proprioceptors, report where the limbs are. No single system works alone: if one source of information is removed or becomes unreliable, the other two must quickly take over." },
+        { tag: "B", text: "Deep inside the inner ear lies the vestibular system, the body's own movement detector. Its three semicircular canals, each filled with fluid, detect the turning of the head in different directions, while two small organs containing tiny crystals sense gravity and straight-line movement. When the head moves, the fluid and crystals move too, bending fine hairs that send signals to the brain. In one experiment, volunteers were spun in a chair and then asked to walk in a straight line; most staggered badly until the fluid in their canals settled again." },
+        { tag: "C", text: "Vision is the third partner in balance, and its power can be shown in a famous experiment. Volunteers stood inside a small room whose walls could move silently backwards and forwards while the floor stayed still. Adults swayed noticeably as the walls moved, and young children often fell over completely, because their eyes told them, wrongly, that they were falling. In another test, people who stood on thick foam with their eyes closed found balancing far harder, since neither their feet nor their eyes could give the brain reliable information." },
+        { tag: "D", text: "Balance steadily worsens with age, partly because the vestibular system loses hair cells and partly because muscles weaken. The consequences are serious: falls are a leading cause of injury among people over sixty-five, and a broken hip can end an older person's independence. Training, however, can make a real difference. In a study of older adults who practised tai chi twice a week, the group suffered far fewer falls over the following year than a similar group who did no balance training." },
+        { tag: "E", text: "The encouraging message of modern research is that balance can be trained at any age, just like strength or fitness. A simple test - standing on one leg with the eyes open - reveals a surprising amount about general health, since people who cannot manage ten seconds are more likely to suffer illness later in life. In my view, balance deserves as much attention as strength in any exercise programme, and a few minutes of daily practice, such as standing on one leg while brushing your teeth, can protect you for decades." }
+      ],
+      groups: [
+        { range: [14, 18], type: "matchinginfo", instr: "Which paragraph contains the following information? Choose the correct letter, A-E." },
+        { range: [19, 22], type: "mcq", instr: "Choose the correct answer." },
+        { range: [23, 26], type: "ynng", instr: "Do the following statements agree with the views of the writer? Write YES, NO or NOT GIVEN." }
+      ],
+      questions: [
+        { n: 14, type: "matchinginfo", q: "the three sources of information the brain uses to keep us upright", a: "A", trap: "Paragraph A lists all three systems together: eyes, inner ear and proprioceptors. Other paragraphs discuss single systems in detail, but only A gives the full set.", anchor: { p: 0, quote: "combining information from three separate systems" } },
+        { n: 15, type: "matchinginfo", q: "an experiment in which volunteers were spun round in a chair", a: "B", trap: "Paragraph C also describes experiments, but the spinning-chair experiment belongs to B, where it illustrates how the canals work.", anchor: { p: 1, quote: "volunteers were spun in a chair" } },
+        { n: 16, type: "matchinginfo", q: "an experiment in which the walls of a room moved", a: "C", trap: "The moving walls are in paragraph C, the vision paragraph. Do not confuse it with the spinning experiment in B.", anchor: { p: 2, quote: "whose walls could move silently backwards and forwards" } },
+        { n: 17, type: "matchinginfo", q: "evidence that balance training reduces falls among older people", a: "D", trap: "Paragraph E recommends training in general, but the actual evidence - the tai chi study with fewer falls - is reported in paragraph D.", anchor: { p: 3, quote: "the group suffered far fewer falls" } },
+        { n: 18, type: "matchinginfo", q: "a simple test that can indicate a person's general health", a: "E", trap: "The one-leg test is described in paragraph E. Paragraph A mentions the systems of balance but no health test.", anchor: { p: 4, quote: "standing on one leg with the eyes open" } },
+        { n: 19, type: "mcq", q: "The vestibular system is located in", opts: ["the eyes.", "the inner ear.", "the muscles and joints."], a: 1, trap: "All three locations are named in paragraph A as parts of the balance system, but the vestibular system itself is deep inside the inner ear (paragraph B).", anchor: { p: 1, quote: "Deep inside the inner ear lies the vestibular system" } },
+        { n: 20, type: "mcq", q: "In the moving-room experiment, young children", opts: ["stood completely still.", "often fell over completely.", "refused to open their eyes."], a: 1, trap: "Adults only swayed; it was the young children who often fell over completely. The eyes-closed detail belongs to the separate foam test.", anchor: { p: 2, quote: "young children often fell over completely" } },
+        { n: 21, type: "mcq", q: "The tai chi study showed that older adults who trained", opts: ["recovered faster from broken hips.", "had fewer falls than a group that did not train.", "grew new hair cells in the inner ear."], a: 1, trap: "Broken hips and hair cells are both mentioned in paragraph D, but the study's actual result was fewer falls in the training group.", anchor: { p: 3, quote: "suffered far fewer falls over the following year" } },
+        { n: 22, type: "mcq", q: "The writer says the one-leg test can show", opts: ["how strong a person's legs are.", "something about a person's general health.", "whether a person practises tai chi."], a: 1, trap: "The test is about balance, not leg strength, and tai chi belongs to paragraph D. The writer links the test to general health and later illness.", anchor: { p: 4, quote: "reveals a surprising amount about general health" } },
+        { n: 23, type: "ynng", q: "Balance depends on one main system in the body.", a: "NO", trap: "The writer states the opposite in paragraph A: three systems combine, and no single system works alone.", anchor: { p: 0, quote: "No single system works alone" } },
+        { n: 24, type: "ynng", q: "Falls are the most common cause of death in people over sixty-five.", a: "NOT GIVEN", trap: "Paragraph D calls falls a leading cause of injury, not of death. Injury and death are different claims, so the statement is not given.", anchor: { p: 3, quote: "falls are a leading cause of injury among people over sixty-five" } },
+        { n: 25, type: "ynng", q: "Balance can be improved by training at any age.", a: "YES", trap: "This is the writer's central message in paragraph E, stated in almost the same words.", anchor: { p: 4, quote: "balance can be trained at any age" } },
+        { n: 26, type: "ynng", q: "The writer believes balance should receive as much attention as strength in exercise programmes.", a: "YES", trap: "The writer says this directly ('In my view...'). It is a stated opinion, not just a reported fact, so the answer is YES.", anchor: { p: 4, quote: "balance deserves as much attention as strength" } }
+      ]
+    },
+    {
+      no: 3,
+      range: [27, 40],
+      title: "Explorers of the Ocean Floor",
+      paras: [
+        { tag: "A", text: "For most of human history, the floor of the deep ocean was as unknown as the surface of the Moon. Sailors could measure the depth of shallow coastal water by lowering a weighted line over the side of the ship, but beyond the coasts their charts were simply blank. Many educated people assumed the deep sea floor was a smooth, featureless plain covered in mud." },
+        { tag: "B", text: "The first great survey of the oceans began in 1872, when the British ship HMS Challenger set out on a four-year voyage around the world. Her crew of scientists lowered lines at hundreds of stations to record the depth, and collected samples of water, rocks and sea creatures at every stop. The expedition discovered more than 4,000 species that were new to science, and its soundings gave the first hints of a huge underwater mountain range running down the middle of the Atlantic Ocean." },
+        { tag: "C", text: "In the twentieth century, echo sounding replaced the weighted line. A ship sends out pulses of sound and times how long they take to bounce back from the sea floor, building up a continuous picture of the depths below. Using thousands of such records in the 1950s, the American geologist Marie Tharp drew maps that revealed a deep rift valley running along the Atlantic mountain range, a discovery that helped to convince scientists that the continents are slowly moving." },
+        { tag: "D", text: "Machines soon allowed explorers to visit the floor itself. In 1960, the bathyscaphe Trieste carried Jacques Piccard and Don Walsh to the bottom of the Mariana Trench, at nearly 11,000 metres the deepest place in the oceans. Later, the small submersible Alvin explored the mid-ocean ridges, and in 1977 its crew discovered hot vents on the sea floor, surrounded by giant tube worms and other creatures that live without sunlight." },
+        { tag: "E", text: "Today, satellites help to map the ocean floor from space by measuring tiny bumps and dips in the height of the sea surface, which reflect mountains and trenches below. Fleets of autonomous robots now cruise the deep oceans, building detailed maps with sonar. Even so, only about a quarter of the ocean floor has been mapped in high resolution, a smaller share than the surface of Mars." },
+        { tag: "F", text: "The work matters far beyond science. Accurate maps are needed to lay the undersea cables that carry the internet, to route ships safely, and to give early warning of tsunamis caused by underwater earthquakes. The ocean floor also holds minerals and influences the currents that shape the world's climate. For these reasons, governments have set a goal of completing a full map of the ocean floor by 2030, and the explorers of the deep still have most of their world left to discover." }
+      ],
+      groups: [
+        { range: [27, 30], type: "text", instr: "Complete the sentences below. Choose ONE WORD from the text for each answer." },
+        { range: [31, 35], type: "mcq", instr: "Choose the correct answer." },
+        { range: [36, 40], type: "short", instr: "Answer the questions below. Choose ONE WORD AND/OR A NUMBER from the text for each answer." }
+      ],
+      questions: [
+        { n: 27, type: "text", q: "Early sailors measured the depth of shallow water by lowering a weighted ______ over the side of the ship.", a: ["line"], trap: "The sentence copies paragraph A almost exactly. The weighted object lowered over the side was a line.", anchor: { p: 0, quote: "lowering a weighted line over the side" } },
+        { n: 28, type: "text", q: "The Challenger expedition discovered more than 4,000 ______ that were new to science.", a: ["species"], trap: "The crew also collected water, rocks and creatures, but the 4,000 figure in paragraph B refers to new species.", anchor: { p: 1, quote: "more than 4,000 species that were new to science" } },
+        { n: 29, type: "text", q: "Echo sounding works by timing pulses of ______ sent out by a ship.", a: ["sound"], trap: "Paragraph C explains that the ship sends out pulses of sound and times their return. Sonar is mentioned later, in paragraph E, for the robots.", anchor: { p: 2, quote: "sends out pulses of sound" } },
+        { n: 30, type: "text", q: "In 1977, Alvin's crew discovered hot vents surrounded by giant tube ______.", a: ["worms"], trap: "The creatures around the vents are named in paragraph D as giant tube worms. One word only is required.", anchor: { p: 3, quote: "giant tube worms" } },
+        { n: 31, type: "mcq", q: "The Challenger expedition is important because it", opts: ["reached the deepest point in the ocean.", "carried out the first great survey of the oceans.", "drew the first detailed maps of the Atlantic floor."], a: 1, trap: "Reaching the deepest point was Trieste (1960), and detailed Atlantic maps were Marie Tharp's work. Challenger's achievement was the first great survey, beginning in 1872.", anchor: { p: 1, quote: "The first great survey of the oceans began in 1872" } },
+        { n: 32, type: "mcq", q: "Marie Tharp's maps were significant because they showed", opts: ["a deep rift valley along the Atlantic mountain range.", "the exact position of the Mariana Trench.", "where the hot vents could be found."], a: 0, trap: "The Mariana Trench belongs to paragraph D and the hot vents to Alvin. Tharp's maps revealed the rift valley, which supported the idea of moving continents.", anchor: { p: 2, quote: "revealed a deep rift valley running along the Atlantic mountain range" } },
+        { n: 33, type: "mcq", q: "The Trieste is famous for", opts: ["discovering hot vents in 1977.", "carrying two men to the deepest place in the oceans.", "mapping a quarter of the ocean floor."], a: 1, trap: "The 1977 vents were Alvin's discovery, and the quarter figure in paragraph E describes how much of the floor is mapped, not Trieste. Trieste carried Piccard and Walsh to the bottom of the trench.", anchor: { p: 3, quote: "to the bottom of the Mariana Trench, at nearly 11,000 metres the deepest place in the oceans" } },
+        { n: 34, type: "mcq", q: "Satellites help to map the ocean floor by", opts: ["photographing the floor directly from space.", "measuring small changes in the height of the sea surface.", "sending autonomous robots into the deep ocean."], a: 1, trap: "Satellites cannot see the floor itself; they measure bumps and dips in the sea surface. The robots are a separate method mentioned in the same paragraph.", anchor: { p: 4, quote: "measuring tiny bumps and dips in the height of the sea surface" } },
+        { n: 35, type: "mcq", q: "According to the final paragraph, accurate maps are needed to", opts: ["give early warning of tsunamis.", "discover new species of fish.", "build larger cargo ships."], a: 0, trap: "Cables and safe shipping are also listed, but of the three options only tsunami warnings appear in paragraph F. New species belong to the Challenger paragraph.", anchor: { p: 5, quote: "to give early warning of tsunamis" } },
+        { n: 36, type: "short", q: "In which year did the Challenger voyage begin?", a: ["1872"], trap: "1872 is the start of the Challenger voyage. Do not confuse it with 1960 (Trieste) or 1977 (Alvin).", anchor: { p: 1, quote: "began in 1872" } },
+        { n: 37, type: "short", q: "Approximately how many metres deep is the Mariana Trench?", a: ["11,000"], trap: "Paragraph D gives 'nearly 11,000 metres'. The word 'approximately' in the question matches 'nearly' in the text.", anchor: { p: 3, quote: "at nearly 11,000 metres" } },
+        { n: 38, type: "short", q: "Satellites measure bumps and dips in the height of what?", a: ["the sea surface"], trap: "The answer is the sea surface, not the ocean floor - satellites measure the surface to infer what lies below.", anchor: { p: 4, quote: "in the height of the sea surface" } },
+        { n: 39, type: "short", q: "What fraction of the ocean floor has been mapped in high resolution?", a: ["a quarter"], trap: "Paragraph E says only about a quarter has been mapped in high resolution - less than the surface of Mars, which is the comparison, not the answer.", anchor: { p: 4, quote: "only about a quarter of the ocean floor has been mapped in high resolution" } },
+        { n: 40, type: "short", q: "By which year do governments aim to complete a full map of the ocean floor?", a: ["2030"], trap: "The goal year is 2030, stated at the end of paragraph F. It is the only future date in the passage.", anchor: { p: 5, quote: "completing a full map of the ocean floor by 2030" } }
+      ]
+    }
+  ]
+};
+
+const READING_18 = {
+  id: "reading-18",
+  title: "Reading Test 2",
+  passages: [
+    {
+      no: 1,
+      range: [1, 13],
+      title: "The Story of the Window",
+      paras: [
+        { tag: "A", text: "The first windows were not made of glass at all. They were simply holes cut into the walls of houses, left open to let out smoke from indoor fires and to let in a little air. In bad weather, people covered the holes with animal skins, wooden shutters or cloth soaked in oil, which kept out the rain but also blocked almost all the light." },
+        { tag: "B", text: "The Romans were the first people to put glass into windows, nearly two thousand years ago. Roman glass was thick, uneven and far from clear, so a glazed window gave light but no real view. Because glass was costly to make, glazed windows appeared only in the homes of the wealthy and in public buildings such as bath houses." },
+        { tag: "C", text: "After the Roman Empire collapsed, the skill of glassmaking faded in much of Europe. Windows in ordinary homes went back to wooden shutters and oiled cloth. The great exception was the church: cathedrals were fitted with large windows of coloured glass, held together by strips of lead, which told Bible stories in pictures to people who could not read." },
+        { tag: "D", text: "From the seventeenth century onwards, new ways of blowing and flattening glass made larger panes possible, and by the nineteenth century factories were producing window glass cheaply enough for ordinary families. In Britain, however, a tax on windows, introduced in 1696, had the opposite effect for a time: many homeowners bricked up their windows to avoid paying, and some of those blocked windows can still be seen today." },
+        { tag: "E", text: "The biggest change came in the 1950s, when the float glass process was developed in England. Molten glass was poured onto a bath of liquid tin, producing a sheet that was flat and smooth on both sides. Float glass was so much cheaper and clearer than earlier glass that large windows became standard in homes, offices and schools. At about the same time, double glazing - two panes with a sealed gap between them - spread through colder countries because it kept heat in and noise out." },
+        { tag: "F", text: "Today the window is becoming a piece of technology. Smart glass can switch from clear to frosted at the touch of a button, special coatings allow rain to wash dirt away, and experimental windows contain invisible solar cells that generate electricity. The simple hole in the wall has travelled a long way." }
+      ],
+      headings: [
+        "i. A tax that made houses darker",
+        "ii. Glass that does much more than let in light",
+        "iii. Openings covered with skins and cloth",
+        "iv. A cheaper way to make perfectly flat glass",
+        "v. Coloured windows that taught stories",
+        "vi. Why glass was invented in Rome",
+        "vii. An expensive luxury for the few",
+        "viii. Windows that nobody wanted",
+        "ix. The end of the window"
+      ],
+      groups: [
+        { range: [1, 6], type: "headings", instr: "Choose the correct heading for each paragraph from the list of headings." },
+        { range: [7, 10], type: "tfng", instr: "Do the following statements agree with the information given in the text? Write TRUE, FALSE or NOT GIVEN." },
+        { range: [11, 13], type: "text", instr: "Complete the summary below. Choose ONE WORD from the text for each answer." }
+      ],
+      questions: [
+        { n: 1, type: "headings", q: "Paragraph A", a: 2, trap: "Paragraph A describes holes covered with skins, shutters and oiled cloth - heading iii. It is not about glass at all, which rules out every glass heading.", anchor: { p: 0 } },
+        { n: 2, type: "headings", q: "Paragraph B", a: 6, trap: "The paragraph stresses that glass was costly and found only in wealthy homes - an expensive luxury (vii). Heading vi asks WHY glass was invented, which the text never explains.", anchor: { p: 1 } },
+        { n: 3, type: "headings", q: "Paragraph C", a: 4, trap: "The cathedral windows told Bible stories in pictures to people who could not read - coloured windows that taught stories (v).", anchor: { p: 2 } },
+        { n: 4, type: "headings", q: "Paragraph D", a: 0, trap: "The memorable detail is homeowners bricking up windows to escape the tax - houses made darker by a tax (i). Cheaper glass is mentioned, but it is not the paragraph's main surprise.", anchor: { p: 3 } },
+        { n: 5, type: "headings", q: "Paragraph E", a: 3, trap: "The float process produced glass that was flat and smooth on both sides, and far cheaper - heading iv. Double glazing is a side detail, not the main idea.", anchor: { p: 4 } },
+        { n: 6, type: "headings", q: "Paragraph F", a: 1, trap: "Smart glass, self-cleaning coatings and solar cells all do jobs beyond letting in light - heading ii. Heading ix (the end of the window) is the opposite of the paragraph's message.", anchor: { p: 5 } },
+        { n: 7, type: "tfng", q: "The Romans were the first people to use glass in windows.", a: "TRUE", trap: "Stated directly at the start of paragraph B. Check the claim carefully: first to use glass in WINDOWS, not first to make glass.", anchor: { p: 1, quote: "the first people to put glass into windows" } },
+        { n: 8, type: "tfng", q: "Roman window glass was completely clear.", a: "FALSE", trap: "The text says the opposite: Roman glass was thick, uneven and far from clear, so it gave light but no view.", anchor: { p: 1, quote: "thick, uneven and far from clear" } },
+        { n: 9, type: "tfng", q: "The window tax in Britain was introduced in the nineteenth century.", a: "FALSE", trap: "The tax is dated 1696 - the seventeenth century. The nineteenth century in the same paragraph refers to cheap factory glass, a deliberate confusion.", anchor: { p: 3, quote: "a tax on windows, introduced in 1696" } },
+        { n: 10, type: "tfng", q: "Smart glass was developed in England.", a: "NOT GIVEN", trap: "England is mentioned as the home of the float glass process, not of smart glass. The text never says where smart glass was developed, so the answer is NOT GIVEN.", anchor: { p: 5 } },
+        { n: 11, type: "text", q: "Summary: Early window holes were covered with animal skins, wooden shutters or cloth soaked in ______.", a: ["oil"], trap: "The list in paragraph A ends with 'cloth soaked in oil'. The summary copies the same list, so the missing word is the last item.", anchor: { p: 0, quote: "cloth soaked in oil" } },
+        { n: 12, type: "text", q: "In cathedrals, pieces of coloured glass were held together by strips of ______.", a: ["lead"], trap: "Paragraph C says the coloured glass was held together by strips of lead. 'Glass' itself is the tempting wrong answer - the question asks what held it together.", anchor: { p: 2, quote: "held together by strips of lead" } },
+        { n: 13, type: "text", q: "Float glass was made by pouring molten glass onto a bath of liquid ______.", a: ["tin"], trap: "The bath was liquid tin, in paragraph E. Do not be distracted by 'molten glass' in the question - the missing word is the metal in the bath.", anchor: { p: 4, quote: "a bath of liquid tin" } }
+      ]
+    },
+    {
+      no: 2,
+      range: [14, 26],
+      title: "The Science of Touch",
+      paras: [
+        { tag: "A", text: "Touch is the first of our senses to develop - babies can respond to touch before they are born - and it remains one of the most important throughout life. The skin, the organ of touch, is the largest organ in the human body, and it contains millions of tiny receptors that detect pressure, vibration, temperature and pain." },
+        { tag: "B", text: "These receptors are not all the same. Some respond to the lightest contact, others to deep pressure or vibration, and others still to heat, cold and pain. They are not spread evenly, either: the fingertips and lips contain far more receptors than the back or the legs, which is why your fingers can feel details that your back cannot." },
+        { tag: "C", text: "Signals from the receptors travel along nerves to a strip of the brain called the somatosensory cortex. The amount of brain space given to each body part is not equal: the hands and lips occupy a huge area, while the back gets very little. This explains why a small cut on a fingertip feels so important, and why touch illusions can trick us - cross two fingers and roll a small ball between them, and it feels like two balls." },
+        { tag: "D", text: "Touch is also deeply emotional. Gentle touch has been shown to slow the heart and reduce levels of stress hormones in the blood. In hospitals, premature babies who are held regularly gain weight faster than those who are not, and doctors now believe that a serious lack of touch in early life can harm a child's development." },
+        { tag: "E", text: "Engineers are now trying to give machines a sense of touch. Touchscreens work because the skin conducts electricity, and researchers have built robotic hands covered in electronic skin that can judge the pressure needed to pick up a ripe strawberry without crushing it. Prosthetic hands with sensors can send simple touch signals to the wearer. Even so, no machine yet matches the speed and sensitivity of human skin." }
+      ],
+      groups: [
+        { range: [14, 18], type: "matchinginfo", instr: "Which paragraph contains the following information? Choose the correct letter, A-E." },
+        { range: [19, 22], type: "mcq", instr: "Choose the correct answer." },
+        { range: [23, 26], type: "ynng", instr: "Do the following statements agree with the views of the writer? Write YES, NO or NOT GIVEN." }
+      ],
+      questions: [
+        { n: 14, type: "matchinginfo", q: "a comparison between different parts of the body", a: "B", trap: "Paragraph B compares the fingertips and lips with the back and legs. Body parts are named in C as well, but the comparison of receptor numbers is in B.", anchor: { p: 1, quote: "the fingertips and lips contain far more receptors" } },
+        { n: 15, type: "matchinginfo", q: "a simple trick that makes one object feel like two", a: "C", trap: "The crossed-fingers illusion is in paragraph C, in the discussion of the brain. Only one ball is real - the second is the trick.", anchor: { p: 2, quote: "it feels like two balls" } },
+        { n: 16, type: "matchinginfo", q: "evidence that touch helps sick babies grow", a: "D", trap: "Premature babies who are held gain weight faster - paragraph D. Babies are also mentioned in A, but only as evidence that touch develops early.", anchor: { p: 3, quote: "premature babies who are held regularly gain weight faster" } },
+        { n: 17, type: "matchinginfo", q: "a machine that can pick soft fruit without damaging it", a: "E", trap: "The robotic hand picking a ripe strawberry is in paragraph E. No other paragraph describes a machine handling fruit.", anchor: { p: 4, quote: "pick up a ripe strawberry without crushing it" } },
+        { n: 18, type: "matchinginfo", q: "the fact that touch develops before birth", a: "A", trap: "Paragraph A says babies can respond to touch before they are born. Paragraph D also discusses babies, but after birth, in hospitals.", anchor: { p: 0, quote: "babies can respond to touch before they are born" } },
+        { n: 19, type: "mcq", q: "The receptors in the skin can detect", opts: ["pressure, vibration, temperature and pain.", "only pressure and pain.", "sounds and smells."], a: 0, trap: "Paragraph A lists four things: pressure, vibration, temperature and pain. Sounds and smells belong to other senses, and 'only' makes the second option too narrow.", anchor: { p: 0, quote: "receptors that detect pressure, vibration, temperature and pain" } },
+        { n: 20, type: "mcq", q: "The back has fewer touch receptors than", opts: ["the legs.", "the fingertips.", "the arms."], a: 1, trap: "The text groups the back WITH the legs as low-receptor areas, and contrasts both with the fingertips and lips. The arms are never compared.", anchor: { p: 1, quote: "far more receptors than the back or the legs" } },
+        { n: 21, type: "mcq", q: "In the brain's touch area, the hands and lips", opts: ["share one small area.", "are given very little space.", "are given a large area."], a: 2, trap: "It is the BACK that gets very little brain space. The hands and lips occupy a huge area - the second option swaps the body parts.", anchor: { p: 2, quote: "the hands and lips occupy a huge area" } },
+        { n: 22, type: "mcq", q: "Gentle touch can", opts: ["raise stress hormone levels.", "slow the heart.", "stop pain completely."], a: 1, trap: "Gentle touch slows the heart and REDUCES stress hormones - the first option reverses the effect, and nothing in the text claims pain stops completely.", anchor: { p: 3, quote: "slow the heart and reduce levels of stress hormones" } },
+        { n: 23, type: "ynng", q: "Touch is the first sense to develop in babies.", a: "YES", trap: "The writer states this directly in the opening sentence of paragraph A.", anchor: { p: 0, quote: "Touch is the first of our senses to develop" } },
+        { n: 24, type: "ynng", q: "Machines can now feel exactly as well as human skin.", a: "NO", trap: "The writer ends by saying no machine yet matches human skin for speed and sensitivity - the opposite of the statement.", anchor: { p: 4, quote: "no machine yet matches the speed and sensitivity of human skin" } },
+        { n: 25, type: "ynng", q: "The writer believes touchscreens will replace all keyboards in the future.", a: "NOT GIVEN", trap: "Touchscreens are mentioned only to explain that skin conducts electricity. The writer gives no opinion about keyboards or the future of typing.", anchor: { p: 4 } },
+        { n: 26, type: "ynng", q: "A lack of touch in childhood can damage development.", a: "YES", trap: "Paragraph D reports doctors' belief that a serious lack of touch in early life can harm a child's development - the writer presents this as accepted, so the answer is YES.", anchor: { p: 3, quote: "a serious lack of touch in early life can harm a child's development" } }
+      ]
+    },
+    {
+      no: 3,
+      range: [27, 40],
+      title: "Forests After Fire",
+      paras: [
+        { tag: "A", text: "A forest fire looks like pure destruction: blackened trunks, ash-covered ground and silence where birdsong used to be. Yet many of the world's forests have lived with fire for thousands of years, and some cannot survive without it. Within weeks of a burn, the first green shoots appear, and a recovery begins that can make the forest richer than it was before." },
+        { tag: "B", text: "Some trees are built to survive fire. The cork oak and several pines protect themselves with thick bark that shields the living wood from the heat. Others go further: the cones of the jack pine stay tightly closed for years and open only when fire melts the resin that seals them, scattering seeds onto the cleared ground below at exactly the moment when competition is lowest." },
+        { tag: "C", text: "Fire also feeds the forest. Ash returns minerals such as potassium and calcium to the soil, and for a short time the soil becomes richer than before. With the canopy opened, sunlight reaches the forest floor, and plants that had waited for years in the shade - wild lupins and fireweed among them - flower in huge numbers in the first summers after a burn." },
+        { tag: "D", text: "Animals return quickly. Beetles that lay their eggs in freshly burnt wood arrive within days, attracted by the smell of smoke, and black-backed woodpeckers follow to feed on these beetles. Deer and bears come for the tender new growth, which is more nutritious than the tough leaves of the old forest. A few species, such as the Kirtland's warbler, a small songbird, nest only in young jack pines that grow after fire - without regular burns, they would disappear." },
+        { tag: "E", text: "For much of the twentieth century, forest managers in North America treated every fire as an enemy and put them out as fast as possible. The result was the opposite of what they wanted: dead wood and young trees built up year after year, until fires that did start burned hotter and larger than natural ones. Today, managers in many countries deliberately set small, controlled fires, called prescribed burns, in cool weather to clear this fuel safely." },
+        { tag: "F", text: "Climate change is now shifting the balance. In regions such as western North America and Australia, hotter and drier summers mean fires burn more often and more fiercely, sometimes returning before young trees have produced seeds. When that happens, the forest may not recover at all, and grassland takes its place. Fire remains a natural tool of renewal - but only when it comes at natural intervals." }
+      ],
+      groups: [
+        { range: [27, 30], type: "text", instr: "Complete the sentences below. Choose ONE WORD from the text for each answer." },
+        { range: [31, 35], type: "mcq", instr: "Choose the correct answer." },
+        { range: [36, 40], type: "short", instr: "Answer the questions below. Choose ONE WORD AND/OR A NUMBER from the text for each answer." }
+      ],
+      questions: [
+        { n: 27, type: "text", q: "The cones of the jack pine open when fire melts the ______ that seals them.", a: ["resin"], trap: "Paragraph B: the cones open when fire melts the resin that seals them. 'Seeds' is the tempting word nearby, but the seeds are what is scattered, not what seals the cone.", anchor: { p: 1, quote: "fire melts the resin that seals them" } },
+        { n: 28, type: "text", q: "Ash returns minerals such as potassium and ______ to the soil.", a: ["calcium"], trap: "Two minerals are named in paragraph C: potassium and calcium. The sentence already gives potassium, so the answer is the second one.", anchor: { p: 2, quote: "potassium and calcium" } },
+        { n: 29, type: "text", q: "Black-backed woodpeckers come to burnt forests to feed on ______.", a: ["beetles"], trap: "The woodpeckers follow the beetles and feed on them - paragraph D. Deer and bears in the same paragraph eat new growth, not the woodpeckers' food.", anchor: { p: 3, quote: "black-backed woodpeckers follow to feed on these beetles" } },
+        { n: 30, type: "text", q: "Managers now set small controlled fires called prescribed ______.", a: ["burns"], trap: "The full term in paragraph E is 'prescribed burns'. The sentence already supplies 'prescribed', so only 'burns' is missing.", anchor: { p: 4, quote: "called prescribed burns" } },
+        { n: 31, type: "mcq", q: "According to the text, some forests", opts: ["never recover after a fire.", "need fire in order to survive.", "burn every single year."], a: 1, trap: "Paragraph A says some forests cannot survive without fire. Recovery is described as normal, and yearly burning is never claimed - it is in fact the modern problem in paragraph F.", anchor: { p: 0, quote: "some cannot survive without it" } },
+        { n: 32, type: "mcq", q: "Thick bark protects a tree by", opts: ["shielding the living wood from heat.", "attracting rain to the trunk.", "stopping seeds from falling."], a: 0, trap: "Paragraph B gives the mechanism directly: thick bark shields the living wood from the heat. Rain and seeds belong to other parts of the text.", anchor: { p: 1, quote: "shields the living wood from the heat" } },
+        { n: 33, type: "mcq", q: "After a fire, wildflowers grow in large numbers because", opts: ["ash kills all the insects.", "more sunlight reaches the ground.", "the soil becomes colder."], a: 1, trap: "The flowers had waited in the shade; with the canopy opened, sunlight reaches the forest floor. Insects are never said to be killed by ash.", anchor: { p: 2, quote: "sunlight reaches the forest floor" } },
+        { n: 34, type: "mcq", q: "Putting out every fire in the twentieth century led to", opts: ["healthier forests.", "a build-up of fuel for bigger fires.", "the end of forest management."], a: 1, trap: "The result was the opposite of the intention: dead wood built up until fires burned hotter and larger. Management continued - it changed its method instead.", anchor: { p: 4, quote: "dead wood and young trees built up year after year" } },
+        { n: 35, type: "mcq", q: "The Kirtland's warbler nests", opts: ["in old cork oaks.", "only in young jack pines.", "in open grassland."], a: 1, trap: "Paragraph D says the warbler nests only in young jack pines that grow after fire. Cork oaks belong to paragraph B, and grassland is what replaces a lost forest in paragraph F.", anchor: { p: 3, quote: "nest only in young jack pines" } },
+        { n: 36, type: "short", q: "Which birds follow beetles into burnt forests?", a: ["black-backed woodpeckers"], trap: "Paragraph D names them exactly: black-backed woodpeckers. The Kirtland's warbler in the same paragraph is a distractor - it nests there but does not follow beetles.", anchor: { p: 3, quote: "black-backed woodpeckers follow to feed on these beetles" } },
+        { n: 37, type: "short", q: "In which century did North American managers try to put out every fire?", a: ["twentieth century", "twentieth"], trap: "Paragraph E opens 'For much of the twentieth century'. Do not confuse it with the seventeenth and nineteenth centuries mentioned elsewhere in other passages.", anchor: { p: 4, quote: "For much of the twentieth century" } },
+        { n: 38, type: "short", q: "What kind of weather is chosen for prescribed burns?", a: ["cool weather", "cool"], trap: "Managers set prescribed burns in cool weather so the fires stay small and safe - paragraph E. Hot, dry weather is the dangerous condition described in paragraph F.", anchor: { p: 4, quote: "in cool weather to clear this fuel safely" } },
+        { n: 39, type: "short", q: "Name one mineral, apart from potassium, that ash returns to the soil.", a: ["calcium"], trap: "Only two minerals are named: potassium and calcium. The question excludes potassium, leaving calcium as the only possible answer.", anchor: { p: 2, quote: "potassium and calcium" } },
+        { n: 40, type: "short", q: "What may replace a forest that cannot recover after repeated fires?", a: ["grassland"], trap: "Paragraph F: when fires return too soon, the forest may not recover and grassland takes its place. 'Young trees' is the wrong direction - they are what fails to grow.", anchor: { p: 5, quote: "grassland takes its place" } }
+      ]
+    }
+  ]
+};
+
+const READING_IDP_15 = {
+  id: "reading-idp-15",
+  title: "Reading Test 15",
+  passages: [
+    {
+      no: 1,
+      range: [1, 13],
+      title: "A History of the Bakery",
+      paras: [
+        { tag: "A", text: "Bread is one of the oldest prepared foods in the world. The first loaves, baked thousands of years ago, were flat and hard, cooked on hot stones beside a fire. In ancient Egypt, baking was already a skilled job, and loaves were even placed in tombs, so that dead kings would have food in the next world. Bread was not a side dish; for most people, it was the meal itself." },
+        { tag: "B", text: "In Rome, baking became big business. By the second century AD there were more than 300 bakeries in the city, some with mills turned by donkeys, producing bread on a scale never seen before. Bread mattered so much that the government gave free grain to the poorest citizens, though most people still bought their loaves from bakeries in the market." },
+        { tag: "C", text: "In medieval Europe, bakers joined guilds that fixed the price of bread and checked its weight. Bread was sold by weight, and the law was strict: bakers caught selling underweight loaves could be fined heavily or dragged through the streets in disgrace. To stay safe, many bakers added an extra loaf to every dozen they sold - the origin of the expression 'a baker's dozen', meaning thirteen instead of twelve." },
+        { tag: "D", text: "Most ordinary families had no oven of their own. Instead, they made their dough at home and carried it to the village baker, who baked it in his large oven for a small fee. In towns, communal ovens were centres of gossip as much as cooking. A family's bread still formed the centre of its diet, and a failed harvest, which pushed up the price of grain, could quickly lead to hunger and anger." },
+        { tag: "E", text: "The nineteenth century transformed the bakery. Steam ovens and mechanical mixers allowed factories to produce bread far faster than any hand baker, and cheap white loaves flooded the cities. Then, in 1928, an American inventor sold the first sliced bread, and shoppers loved the convenience. Yet many people complained that factory bread had lost the flavour of the loaves their grandparents knew." },
+        { tag: "F", text: "In recent decades, the wheel has turned again. Small artisan bakeries have opened in many cities, selling slow-fermented sourdough at prices factory bakers would once have thought impossible. Home baking has also grown, with millions of people learning to bake during the lockdowns of 2020. The modern bakery, it seems, is returning to the skills of the past - but with better ovens." }
+      ],
+      headings: [
+        "i. Machines change the loaf",
+        "ii. Bread disappears from the modern diet",
+        "iii. One of the oldest foods in the world",
+        "iv. Strict rules and an extra loaf",
+        "v. The oven everyone shared",
+        "vi. Baking becomes big business in Rome",
+        "vii. An old craft returns",
+        "viii. The first loaves baked in Rome",
+        "ix. Bakers who refused to join guilds"
+      ],
+      groups: [
+        { range: [1, 6], type: "headings", instr: "Choose the correct heading for each paragraph from the list of headings." },
+        { range: [7, 10], type: "tfng", instr: "Do the following statements agree with the information given in the text? Write TRUE, FALSE or NOT GIVEN." },
+        { range: [11, 13], type: "text", instr: "Complete the summary below. Choose ONE WORD from the text for each answer." }
+      ],
+      questions: [
+        { n: 1, type: "headings", q: "Paragraph A", a: 2, trap: "Paragraph A is about bread's great age and its place in ancient Egypt - heading iii. Heading viii mentions first loaves too, but it wrongly places them in Rome.", anchor: { p: 0 } },
+        { n: 2, type: "headings", q: "Paragraph B", a: 5, trap: "Hundreds of bakeries and production on a new scale - this is baking as big business in Rome (vi). The paragraph is not about the very first loaves, which belong to paragraph A.", anchor: { p: 1 } },
+        { n: 3, type: "headings", q: "Paragraph C", a: 3, trap: "The paragraph combines strict weight laws AND the extra loaf of the baker's dozen - only heading iv covers both. Heading ix is false: bakers joined guilds willingly.", anchor: { p: 2 } },
+        { n: 4, type: "headings", q: "Paragraph D", a: 4, trap: "Families shared the village baker's oven because they had none of their own - the oven everyone shared (v).", anchor: { p: 3 } },
+        { n: 5, type: "headings", q: "Paragraph E", a: 0, trap: "Steam ovens, mechanical mixers and factories - machines change the loaf (i). Heading ii claims bread disappears, but the paragraph shows it becoming cheaper and more common.", anchor: { p: 4 } },
+        { n: 6, type: "headings", q: "Paragraph F", a: 6, trap: "Artisan bakeries and home baking bring back old skills - an old craft returns (vii). Prices are mentioned, but they are a detail, not the main idea.", anchor: { p: 5 } },
+        { n: 7, type: "tfng", q: "Bread was placed in Egyptian tombs for dead kings.", a: "TRUE", trap: "Stated directly in paragraph A: loaves were put in tombs so dead kings would have food in the next world.", anchor: { p: 0, quote: "loaves were even placed in tombs" } },
+        { n: 8, type: "tfng", q: "Most Romans received their bread free from the government.", a: "FALSE", trap: "Only the poorest citizens received free grain. The text says most people still bought their loaves - the statement turns 'the poorest' into 'most', which reverses the meaning.", anchor: { p: 1, quote: "most people still bought their loaves from bakeries" } },
+        { n: 9, type: "tfng", q: "The baker's dozen was a Roman invention.", a: "FALSE", trap: "The expression comes from medieval bakers adding an extra loaf to avoid punishment - paragraph C, not the Roman paragraph B. Watch which period each custom belongs to.", anchor: { p: 2, quote: "the origin of the expression 'a baker's dozen'" } },
+        { n: 10, type: "tfng", q: "Medieval guilds paid for young bakers to train in other towns.", a: "NOT GIVEN", trap: "The text says what guilds controlled - prices and weights - but never mentions paying for training or travel. If the text is silent, the answer is NOT GIVEN.", anchor: { p: 2 } },
+        { n: 11, type: "text", q: "Summary: In medieval times, bakers caught selling underweight loaves could be ______ heavily.", a: ["fined"], trap: "Paragraph C gives two punishments: being fined or dragged through the streets. The adverb 'heavily' in the summary points to 'fined'.", anchor: { p: 2, quote: "could be fined heavily" } },
+        { n: 12, type: "text", q: "Most families made their ______ at home and carried it to the village baker to be baked.", a: ["dough"], trap: "They did not carry finished bread to the baker - they carried the dough, and he baked it. The word comes straight from paragraph D.", anchor: { p: 3, quote: "made their dough at home" } },
+        { n: 13, type: "text", q: "The first sliced bread was sold in ______.", a: ["1928"], trap: "Other numbers appear in the passage (300 bakeries, 2020), but the sliced bread date in paragraph E is 1928.", anchor: { p: 4, quote: "sold the first sliced bread" } }
+      ]
+    },
+    {
+      no: 2,
+      range: [14, 26],
+      title: "How Rivers Freeze",
+      paras: [
+        { tag: "A", text: "A lake in winter is easy to understand: a sheet of ice forms on the surface and slowly thickens. A river is different, because its water never stays still. The current constantly mixes the water, bringing warmer water up from below, so the whole river must cool to freezing point before any ice can form. In the far north, however, rivers freeze every year, and local people use the frozen surface as a road for sledges and even trucks." },
+        { tag: "B", text: "The first ice to appear is not a sheet but a cloud of tiny crystals known as frazil ice. Unusually, these crystals form throughout the water, not only at the surface as lake ice does. Frazil ice sticks to anything it touches - rocks, bridge supports and even the river bed, where it can build up into a soft layer called anchor ice. Water intakes and machinery can be blocked by it, to the surprise of engineers new to cold regions." },
+        { tag: "C", text: "At the same time, ice grows outwards from the banks, where the water is slowest. This border ice widens day by day, while loose pans of ice float down the river and catch against it. Eventually the pans freeze together into a continuous cover. Because the water below is still flowing, the cover is rarely smooth: it buckles and cracks into rough ridges as it forms." },
+        { tag: "D", text: "Once the cover exists, it thickens from underneath whenever the air stays cold. But thickness varies from place to place: above a fast current the ice may be half as thick as in a quiet pool. The most dangerous spots are near bridges and where warm water enters the river from a factory or power station. Safety officials argue that the ice must be tested again and again through the winter, because thickness measured in one place says nothing about another spot fifty metres away." },
+        { tag: "E", text: "Spring brings the most dramatic stage: the break-up. Rising temperatures and rain crack the cover, and the current carries the pieces downstream. Where the river narrows, the broken ice piles up into an ice jam, and an ice jam can cause sudden flooding of nearby towns within hours. Northern communities have learned to live with this cycle, using the river as a winter road while respecting its power. River ice is, in short, both a winter road and a winter threat." }
+      ],
+      groups: [
+        { range: [14, 18], type: "matchinginfo", instr: "Which paragraph contains the following information? Choose the correct letter, A-E." },
+        { range: [19, 22], type: "mcq", instr: "Choose the correct answer." },
+        { range: [23, 26], type: "ynng", instr: "Do the following statements agree with the views of the writer? Write YES, NO or NOT GIVEN." }
+      ],
+      questions: [
+        { n: 14, type: "matchinginfo", q: "tiny crystals that appear in the moving water", a: "B", trap: "Frazil ice is described only in paragraph B. Crystals are not mentioned in the bank-ice paragraph C, even though C also describes ice forming.", anchor: { p: 1, quote: "tiny crystals known as frazil ice" } },
+        { n: 15, type: "matchinginfo", q: "a place where the ice may be especially thin", a: "D", trap: "Paragraph D names the dangerous spots - near bridges and warm-water entries. Bridges are also mentioned in B, but only as something frazil sticks to, not as thin ice.", anchor: { p: 3, quote: "where warm water enters the river" } },
+        { n: 16, type: "matchinginfo", q: "flooding that can happen within hours", a: "E", trap: "Only paragraph E describes ice jams flooding towns. Water damage is not mentioned anywhere else in the passage.", anchor: { p: 4, quote: "can cause sudden flooding of nearby towns within hours" } },
+        { n: 17, type: "matchinginfo", q: "ice that spreads from the edges of the river", a: "C", trap: "Border ice growing from the banks is in C. Paragraph B is about crystals in the water itself - a different starting point.", anchor: { p: 2, quote: "ice grows outwards from the banks" } },
+        { n: 18, type: "matchinginfo", q: "people using a frozen river for transport", a: "A", trap: "Sledges and trucks on the ice appear in the opening paragraph. Paragraph E also mentions a winter road, but the transport detail - sledges and trucks - is in A.", anchor: { p: 0, quote: "use the frozen surface as a road" } },
+        { n: 19, type: "mcq", q: "Why does a river freeze later than a lake?", opts: ["River water is usually saltier.", "The current constantly mixes the water.", "Rivers are always deeper than lakes."], a: 1, trap: "Salt is never mentioned, and depth is not the reason given. Paragraph A explains that the current mixes warm water up from below, so the whole river must cool first.", anchor: { p: 0, quote: "The current constantly mixes the water" } },
+        { n: 20, type: "mcq", q: "What is unusual about frazil ice?", opts: ["It forms throughout the water, not only at the surface.", "It forms only in the fastest currents.", "It appears before the water cools."], a: 0, trap: "The text stresses that frazil forms throughout the water - unlike lake ice at the surface. The other options invent restrictions the text never gives.", anchor: { p: 1, quote: "form throughout the water" } },
+        { n: 21, type: "mcq", q: "Why is the ice cover on a river often rough?", opts: ["Snow is blown across it.", "The water below is still flowing.", "Fish push against it from below."], a: 1, trap: "Paragraph C gives the cause directly: the flowing water makes the cover buckle into ridges. Snow and fish are not mentioned as causes.", anchor: { p: 2, quote: "the water below is still flowing" } },
+        { n: 22, type: "mcq", q: "Why are ice jams dangerous?", opts: ["They can cause sudden flooding of nearby towns.", "They permanently damage bridges.", "They stop the river flowing all summer."], a: 0, trap: "Bridges appear in the passage, but jam damage to bridges is never claimed. The stated danger is sudden flooding, in paragraph E.", anchor: { p: 4, quote: "can cause sudden flooding of nearby towns" } },
+        { n: 23, type: "ynng", q: "River ice should be tested many times during the winter.", a: "YES", trap: "Paragraph D reports safety officials arguing the ice 'must be tested again and again' - a view the writer presents as correct, so YES.", anchor: { p: 3, quote: "the ice must be tested again and again" } },
+        { n: 24, type: "ynng", q: "Once air temperatures fall below zero, all river ice is safe to cross.", a: "NO", trap: "The writer contradicts this: thickness varies from place to place and some spots are dangerous. One cold night does not make the whole river safe.", anchor: { p: 3, quote: "thickness varies from place to place" } },
+        { n: 25, type: "ynng", q: "Explosives are the best way to clear ice jams.", a: "NOT GIVEN", trap: "Explosives are never mentioned anywhere in the passage. The writer describes jams and flooding but offers no method for clearing them - NOT GIVEN.", anchor: { p: 4 } },
+        { n: 26, type: "ynng", q: "River ice is both useful and dangerous for northern communities.", a: "YES", trap: "The final sentence sums up the writer's view word for word: river ice is both a winter road (useful) and a winter threat (dangerous).", anchor: { p: 4, quote: "both a winter road and a winter threat" } }
+      ]
+    },
+    {
+      no: 3,
+      range: [27, 40],
+      title: "Learning a Trade",
+      paras: [
+        { tag: "A", text: "For most of history, there was only one way to learn a skilled trade such as carpentry or weaving: apprenticeship. A boy or girl, often just twelve years old, went to live in the house of a master craftsman and worked for him, often for seven years. Parents signed a legal agreement with the master, and in return for their work, apprentices received training, food and a bed - but no wages." },
+        { tag: "B", text: "Life as an apprentice was hard. The newest apprentices swept the workshop, carried water and cleaned the tools, and only slowly were they trusted with real work. After completing the apprenticeship, a worker became a journeyman, free to travel from town to town selling his labour. To become a master himself, he then had to produce a masterpiece - a piece of work good enough to convince the guild that his skills were complete." },
+        { tag: "C", text: "The guilds that controlled each trade limited how many apprentices a master could take, partly to keep standards high and partly to protect their members' earnings. The system guarded quality, but it also shut many people out: women, in particular, were rarely allowed to join. Then, in the nineteenth century, factories reduced the demand for handmade skills, work moved out of small workshops, and the old apprenticeship system slowly collapsed." },
+        { tag: "D", text: "Today, apprenticeship is returning in a modern form. In Germany's famous dual system, apprentices divide their week between a classroom and a company, learning theory at a vocational school while earning a wage at work. Employers support the system because it produces exactly the skilled workers they need, and governments across Europe have copied parts of the model." },
+        { tag: "E", text: "The results are impressive. In Germany, roughly half of all school leavers choose vocational training, and youth unemployment there is among the lowest in Europe. Nor are modern apprenticeships limited to the old crafts: they are now offered in fields such as software development and nursing, where employers struggle to recruit trained staff." },
+        { tag: "F", text: "The system is not perfect. Some employers treat apprentices as cheap labour and teach them almost nothing, and the quality of schemes varies widely between regions. But the writer's conclusion is hard to argue with: when the training is real and the pay is fair, apprenticeship remains one of the best ways to begin a working life - provided the standards of training are protected by law." }
+      ],
+      groups: [
+        { range: [27, 30], type: "text", instr: "Complete the sentences below. Choose ONE WORD from the text for each answer." },
+        { range: [31, 35], type: "mcq", instr: "Choose the correct answer." },
+        { range: [36, 40], type: "short", instr: "Answer the questions below. Choose ONE WORD AND/OR A NUMBER from the text for each answer." }
+      ],
+      questions: [
+        { n: 27, type: "text", q: "An apprenticeship in the past often lasted ______ years.", a: ["seven"], trap: "Paragraph A says 'often for seven years'. Other numbers in the text (twelve years old) describe the apprentice's age, not the length of training.", anchor: { p: 0, quote: "often for seven years" } },
+        { n: 28, type: "text", q: "In return for their work, apprentices received training, food and a ______.", a: ["bed"], trap: "Three things are listed: training, food and a bed. The sentence already gives the first two - and note they received no wages, so 'money' would be wrong.", anchor: { p: 0, quote: "training, food and a bed" } },
+        { n: 29, type: "text", q: "After completing the apprenticeship, a worker became a ______ and could travel for work.", a: ["journeyman"], trap: "The stages are apprentice, then journeyman, then master. The travelling stage in paragraph B is the journeyman.", anchor: { p: 1, quote: "became a journeyman" } },
+        { n: 30, type: "text", q: "To become a master, a craftsman had to produce a ______.", a: ["masterpiece"], trap: "The word in paragraph B is 'masterpiece' - a single piece of work proving his skill. Do not write 'master piece' as two words.", anchor: { p: 1, quote: "had to produce a masterpiece" } },
+        { n: 31, type: "mcq", q: "Why did guilds limit the number of apprentices?", opts: ["To punish masters who trained too many.", "To keep standards high and protect members' earnings.", "To send more workers to the factories."], a: 1, trap: "Paragraph C gives two reasons together: standards and earnings. Factories belong to the later collapse of the system, not to the guilds' motives.", anchor: { p: 2, quote: "to keep standards high and partly to protect" } },
+        { n: 32, type: "mcq", q: "Why did the old apprenticeship system collapse?", opts: ["Apprentices refused to live with masters.", "The guilds decided to ban it.", "Factories reduced the demand for handmade skills."], a: 2, trap: "The cause given in paragraph C is factories and the fall in demand for handmade work. No refusal by apprentices and no ban by guilds is mentioned.", anchor: { p: 2, quote: "factories reduced the demand for handmade skills" } },
+        { n: 33, type: "mcq", q: "In the German dual system, apprentices", opts: ["spend all their time in a classroom.", "divide their week between a classroom and a company.", "receive no wages until they qualify."], a: 1, trap: "The whole point of the dual system is the split between school and company - and unlike the old system, modern apprentices DO earn a wage.", anchor: { p: 3, quote: "divide their week between a classroom and a company" } },
+        { n: 34, type: "mcq", q: "Which of these is given as a modern apprenticeship field?", opts: ["Software development", "Professional football", "Airline piloting"], a: 0, trap: "Paragraph E names software development and nursing. Football and piloting sound plausible but are invented - only choose what the text states.", anchor: { p: 4, quote: "fields such as software development and nursing" } },
+        { n: 35, type: "mcq", q: "The writer believes apprenticeship works best when", opts: ["it replaces universities completely.", "training is real and pay is fair.", "it is limited to traditional crafts."], a: 1, trap: "The conclusion in paragraph F sets two conditions: real training and fair pay. The writer never proposes abolishing universities, and paragraph E shows modern fields beyond the old crafts.", anchor: { p: 5, quote: "when the training is real and the pay is fair" } },
+        { n: 36, type: "short", q: "What did parents sign with the master?", a: ["agreement"], trap: "Paragraph A: parents signed a legal agreement. The answer is the single word 'agreement'.", anchor: { p: 0, quote: "Parents signed a legal agreement" } },
+        { n: 37, type: "short", q: "What did the newest apprentices clean?", a: ["tools"], trap: "New apprentices swept the workshop, carried water and cleaned the tools - the question asks what they cleaned, so the answer is 'tools', not 'workshop'.", anchor: { p: 1, quote: "cleaned the tools" } },
+        { n: 38, type: "short", q: "Roughly how many German school leavers choose vocational training?", a: ["half"], trap: "Paragraph E says roughly half of all school leavers. Do not be distracted by the separate claim about low youth unemployment.", anchor: { p: 4, quote: "roughly half of all school leavers" } },
+        { n: 39, type: "short", q: "What do some bad employers teach their apprentices?", a: ["almost nothing"], trap: "Paragraph F: some employers 'teach them almost nothing'. The phrase must be copied exactly from the text.", anchor: { p: 5, quote: "teach them almost nothing" } },
+        { n: 40, type: "short", q: "What must be protected by law for apprenticeships to work well?", a: ["standards"], trap: "The final condition in paragraph F is that the standards of training are protected by law - the key word is 'standards'.", anchor: { p: 5, quote: "standards of training are protected by law" } }
+      ]
+    }
+  ]
+};
+
+const READING_IDP_16 = {
+  id: "reading-idp-16",
+  title: "Reading Test 16",
+  passages: [
+    {
+      no: 1,
+      range: [1, 13],
+      title: "The World's Oldest Trees",
+      paras: [
+        { tag: "A", text: "Some trees alive today were already growing when the pyramids of Egypt were built. The oldest known living trees are bristlecone pines in the White Mountains of California, and one of them, nicknamed Methuselah, is nearly 5,000 years old. These trees do not look impressive: they are short, twisted and half dead in appearance, yet they have outlived whole civilisations." },
+        { tag: "B", text: "Scientists date old trees by counting their rings. Each year a tree adds a new layer of wood, and the width of each ring records the weather of that year - a wide ring means a wet, easy year, while a narrow ring means drought. By matching ring patterns between living trees and old dead wood, researchers have built a calendar that stretches back more than 10,000 years." },
+        { tag: "C", text: "The secret of a long life is, surprisingly, hardship. Bristlecone pines grow high in cold, dry mountains where the soil is thin and poor. Because they grow so slowly, their wood is extremely dense, and this density protects them: insects and fungi find it almost impossible to eat. Trees in rich, warm valleys grow fast but usually die young." },
+        { tag: "D", text: "Not all old trees are single trunks. In Utah, a forest of aspen trees called Pando is actually one single organism: thousands of trunks share one root system and one set of genes. When one trunk dies, the roots send up a new one. Some scientists believe Pando may be 80,000 years old, although its exact age is impossible to prove." },
+        { tag: "E", text: "Old trees are now threatened. Warmer temperatures have allowed bark beetles to survive winters that once killed them, and the beetles are attacking ancient pines in large numbers. Drought is another danger: even the toughest tree needs some water, and several of the oldest trees in Europe died during the long dry summer of 2022." },
+        { tag: "F", text: "Why protect a tree that has stood for 5,000 years? Scientists say ancient trees are living libraries. Their rings hold records of past climates that help us understand how the planet is changing now. They also store huge amounts of carbon and shelter rare birds and insects that live nowhere else. To lose them would be to lose witnesses to almost all of human history." }
+      ],
+      headings: [
+        "i. A single tree that is really a forest",
+        "ii. How rings reveal the past",
+        "iii. Trees that witnessed ancient Egypt",
+        "iv. Why slow growth means a long life",
+        "v. Trees in rich soil live the longest",
+        "vi. Modern dangers for ancient trees",
+        "vii. Living records worth saving",
+        "viii. The tallest trees on Earth",
+        "ix. How beetles help trees to spread"
+      ],
+      groups: [
+        { range: [1, 6], type: "headings", instr: "Choose the correct heading for each paragraph from the list of headings." },
+        { range: [7, 10], type: "tfng", instr: "Do the following statements agree with the information given in the text? Write TRUE, FALSE or NOT GIVEN." },
+        { range: [11, 13], type: "text", instr: "Complete the summary below. Choose ONE WORD from the text for each answer." }
+      ],
+      questions: [
+        { n: 1, type: "headings", q: "Paragraph A", a: 2, trap: "Paragraph A says the oldest trees were already growing when the pyramids were built - heading iii. Heading viii (tallest trees) is a distractor: these trees are described as short and twisted.", anchor: { p: 0 } },
+        { n: 2, type: "headings", q: "Paragraph B", a: 1, trap: "Rings reveal both the tree's age and past weather, building a calendar of more than 10,000 years - heading ii. Dangers to trees belong to paragraph E, not this one.", anchor: { p: 1 } },
+        { n: 3, type: "headings", q: "Paragraph C", a: 3, trap: "The point is that hardship and slow growth create dense, protective wood - heading iv. Heading v says rich soil gives the longest life, which is the opposite of what the text says.", anchor: { p: 2 } },
+        { n: 4, type: "headings", q: "Paragraph D", a: 0, trap: "Pando looks like a forest but is one single organism sharing one root system - heading i. It is not a collection of different tree species.", anchor: { p: 3 } },
+        { n: 5, type: "headings", q: "Paragraph E", a: 5, trap: "Beetles surviving warmer winters and drought killing trees are modern dangers - heading vi. Heading ix claims beetles help trees, which reverses the text.", anchor: { p: 4 } },
+        { n: 6, type: "headings", q: "Paragraph F", a: 6, trap: "Ancient trees are called living libraries whose rings record past climates, so they are worth saving - heading vii.", anchor: { p: 5 } },
+        { n: 7, type: "tfng", q: "Methuselah is almost 5,000 years old.", a: "TRUE", trap: "Stated directly in paragraph A. Check the number carefully: nearly 5,000, not 500 or 50,000.", anchor: { p: 0, quote: "is nearly 5,000 years old" } },
+        { n: 8, type: "tfng", q: "A wide tree ring shows that the year was dry.", a: "FALSE", trap: "The text says a wide ring means a wet, easy year, while a narrow ring means drought. The statement swaps the two.", anchor: { p: 1, quote: "a wide ring means a wet, easy year" } },
+        { n: 9, type: "tfng", q: "The wood of bristlecone pines is used to build houses.", a: "NOT GIVEN", trap: "Paragraph C talks about the wood being dense and hard for insects and fungi to eat. Houses and building are never mentioned - NOT GIVEN.", anchor: { p: 2, quote: "their wood is extremely dense" } },
+        { n: 10, type: "tfng", q: "Scientists have proved that Pando is exactly 80,000 years old.", a: "FALSE", trap: "The text says some scientists BELIEVE Pando may be 80,000 years old, but its exact age is impossible to prove. 'Believe may be' is not proof.", anchor: { p: 3, quote: "its exact age is impossible to prove" } },
+        { n: 11, type: "text", q: "Ancient trees face serious threats today. Warmer winters allow bark ______ to survive and attack the pines.", a: ["beetles"], trap: "Paragraph E: warmer temperatures let bark beetles survive winters that once killed them. 'Temperatures' is in the same sentence but does not fit the summary.", anchor: { p: 4, quote: "bark beetles to survive winters that once killed them" } },
+        { n: 12, type: "text", q: "Scientists describe old trees as living ______, because their rings record past climates.", a: ["libraries"], trap: "Paragraph F calls ancient trees 'living libraries' - the writer's own metaphor. 'Records' appears nearby but is not the word used after 'living'.", anchor: { p: 5, quote: "ancient trees are living libraries" } },
+        { n: 13, type: "text", q: "They also store large amounts of ______ and provide homes for rare wildlife.", a: ["carbon"], trap: "Paragraph F: they 'store huge amounts of carbon'. Birds and insects are sheltered by the trees, not stored in them.", anchor: { p: 5, quote: "store huge amounts of carbon" } }
+      ]
+    },
+    {
+      no: 2,
+      range: [14, 26],
+      title: "The Science of Knots",
+      paras: [
+        { tag: "A", text: "Every sailor, climber and surgeon depends on knots, yet few people realise that knots are also a serious subject for scientists. A knot is not just a tangle: mathematicians define it as a closed loop in space, and they have spent more than a century trying to classify all the possible types. Over six billion different knots have now been described, and the list is still growing." },
+        { tag: "B", text: "The strength of a knot is surprisingly hard to predict. When engineers tested common knots, they found that the same knot tied by two different people could differ in strength by as much as 30 percent. Recent experiments using coloured fibres and cameras have shown why: the friction inside a knot depends on exactly how the fibres cross each other, and tiny changes in the crossing pattern can make a knot much weaker." },
+        { tag: "C", text: "Nature invented knots long before humans did. Deep-sea hagfish tie their own bodies into knots to escape from predators, sliding the knot down their body to push themselves free. Some birds build nests held together by knotted grass, and spiders use knot-like structures in their webs to absorb the shock when an insect flies into them." },
+        { tag: "D", text: "Knots are now helping medicine. Surgeons must tie knots inside the body through tiny holes, using long instruments, and a knot that slips can be dangerous. Researchers have designed new surgical knots that lock themselves as they tighten, and robots are being trained to tie them. In one recent trial, a robot tied knots more neatly than medical students, though still more slowly than experienced surgeons." },
+        { tag: "E", text: "The writer believes knots deserve more respect. A cheap piece of string, tied well, can hold a ship, save a climber or close a wound. Schools teach children to tie their shoes but never explain the clever geometry behind the knot. In the writer's view, this is a missed opportunity: the humble knot is one of humanity's oldest and most useful inventions, and it still has secrets to teach us." }
+      ],
+      groups: [
+        { range: [14, 18], type: "matchinginfo", instr: "Which paragraph contains the following information? Choose the correct letter, A-E." },
+        { range: [19, 22], type: "mcq", instr: "Choose the correct answer." },
+        { range: [23, 26], type: "ynng", instr: "Do the following statements agree with the views of the writer? Write YES, NO or NOT GIVEN." }
+      ],
+      questions: [
+        { n: 14, type: "matchinginfo", q: "a mention of how many knot types mathematicians have described", a: "A", trap: "Paragraph A gives the total: over six billion knots described. Other paragraphs discuss knots but give no overall number of types.", anchor: { p: 0, quote: "Over six billion different knots have now been described" } },
+        { n: 15, type: "matchinginfo", q: "a reason why the same knot can have different strengths", a: "B", trap: "Paragraph B explains that friction depends on exactly how the fibres cross each other. Paragraph A is about classifying knots, not about strength.", anchor: { p: 1, quote: "the friction inside a knot depends on exactly how the fibres cross each other" } },
+        { n: 16, type: "matchinginfo", q: "an animal that uses a knot to escape", a: "C", trap: "Only paragraph C describes the hagfish escaping by knotting its body. The birds and spiders in the same paragraph use knots for nests and webs, not escape.", anchor: { p: 2, quote: "tie their own bodies into knots to escape from predators" } },
+        { n: 17, type: "matchinginfo", q: "a machine that can tie knots", a: "D", trap: "The robot appears in paragraph D, in the section on medicine. Cameras are mentioned in paragraph B, but they only record experiments - they do not tie anything.", anchor: { p: 3, quote: "a robot tied knots more neatly than medical students" } },
+        { n: 18, type: "matchinginfo", q: "a criticism of what schools teach", a: "E", trap: "The criticism is in the final paragraph: schools teach children to tie their shoes but never explain the geometry behind the knot.", anchor: { p: 4, quote: "Schools teach children to tie their shoes but never explain" } },
+        { n: 19, type: "mcq", q: "According to paragraph B, tests showed that", opts: ["knots tied by machines are always stronger.", "the same knot can vary in strength by up to 30 percent.", "coloured fibres make knots weaker."], a: 1, trap: "The 30 percent figure is stated in paragraph B. Coloured fibres were used in the experiments to watch the fibres, but they did not weaken the knots.", anchor: { p: 1, quote: "could differ in strength by as much as 30 percent" } },
+        { n: 20, type: "mcq", q: "Hagfish use knots to", opts: ["catch food in deep water.", "escape from animals that attack them.", "build shelters on the sea floor."], a: 1, trap: "Paragraph C: hagfish knot their bodies 'to escape from predators'. Food and shelters are not mentioned for hagfish.", anchor: { p: 2, quote: "to escape from predators" } },
+        { n: 21, type: "mcq", q: "New surgical knots are designed to", opts: ["dissolve inside the body.", "lock themselves as they tighten.", "be tied without instruments."], a: 1, trap: "The text says the new knots 'lock themselves as they tighten'. Surgeons still use long instruments, and dissolving knots are not mentioned.", anchor: { p: 3, quote: "new surgical knots that lock themselves as they tighten" } },
+        { n: 22, type: "mcq", q: "In the trial mentioned in paragraph D, the robot", opts: ["worked faster than experienced surgeons.", "tied knots better than medical students.", "was unable to tie difficult knots."], a: 1, trap: "The robot tied knots 'more neatly than medical students' but was still slower than experienced surgeons - the first option reverses this.", anchor: { p: 3, quote: "a robot tied knots more neatly than medical students" } },
+        { n: 23, type: "ynng", q: "The writer believes the knot is one of humanity's most useful inventions.", a: "YES", trap: "Paragraph E calls the knot 'one of humanity's oldest and most useful inventions' - the writer's own stated view. YES.", anchor: { p: 4, quote: "one of humanity's oldest and most useful inventions" } },
+        { n: 24, type: "ynng", q: "The writer thinks schools should teach the science behind knots.", a: "YES", trap: "The writer calls it 'a missed opportunity' that schools never explain the geometry behind knots - so he believes they should teach it. YES.", anchor: { p: 4, quote: "this is a missed opportunity" } },
+        { n: 25, type: "ynng", q: "The writer believes robots will soon replace surgeons completely.", a: "NOT GIVEN", trap: "The text says robots tie knots neatly but still more slowly than experienced surgeons. It never claims robots will replace surgeons completely - NOT GIVEN.", anchor: { p: 3, quote: "still more slowly than experienced surgeons" } },
+        { n: 26, type: "ynng", q: "The writer thinks knots are only useful for sailors and climbers.", a: "NO", trap: "The writer says a tied string can hold a ship, save a climber OR close a wound - surgery is a third use, so 'only' makes the statement wrong. NO.", anchor: { p: 4, quote: "can hold a ship, save a climber or close a wound" } }
+      ]
+    },
+    {
+      no: 3,
+      range: [27, 40],
+      title: "Working on a Farm",
+      paras: [
+        { tag: "A", text: "When Daniel Reyes left his office job in the city at the age of 34, his friends thought he was making a mistake. He had found work on a dairy farm two hours from the city, milking cows and repairing fences. The pay was lower, the hours were longer, and the work began at five o'clock every morning, in all weathers. Yet within a year, Daniel said he would never go back." },
+        { tag: "B", text: "A dairy farm runs to the rhythm of the animals. Cows must be milked twice a day, every day, including weekends and holidays. On the farm where Daniel works, 240 cows are milked in a modern parlour, and each cow produces about 28 litres of milk a day. The milk is cooled in a large steel tank and collected by lorry every second day." },
+        { tag: "C", text: "Modern farming is not only physical work. The farm uses computers to record how much each cow eats and how much milk it gives, and a drone checks the fields for dry areas that need water. Daniel, who once worked with computers in an office, was surprised to find that his IT skills were among the most useful things he brought to the job." },
+        { tag: "D", text: "There are hard parts, of course. Winter is the hardest season: water pipes freeze, machines break down in the cold, and the farm track becomes thick mud. Money is another worry. The price farmers receive for milk changes from month to month, and in a bad year the farm may make no profit at all. Daniel earns less than he did in the city, and he admits that the financial risk worries him at times." },
+        { tag: "E", text: "But there are rewards that an office cannot offer. Daniel eats food that he has helped to produce, works outdoors under a wide sky, and finishes each day tired but satisfied. Studies suggest that farm workers, despite the long hours, often report better mental health than office workers, perhaps because the results of their work are so easy to see." },
+        { tag: "F", text: "Would Daniel advise others to make the same change? \"Only if you are honest with yourself,\" he says. \"You cannot switch off a farm on Friday evening. But if you love animals and you do not mind early mornings, it is the best decision I have ever made.\" His friends, he adds with a smile, now ask him for cheese instead of career advice." }
+      ],
+      groups: [
+        { range: [27, 30], type: "text", instr: "Complete the sentences below. Choose ONE WORD AND/OR A NUMBER from the text for each answer." },
+        { range: [31, 35], type: "mcq", instr: "Choose the correct answer." },
+        { range: [36, 40], type: "short", instr: "Answer the questions below. Choose NO MORE THAN THREE WORDS AND/OR A NUMBER from the text for each answer." }
+      ],
+      questions: [
+        { n: 27, type: "text", q: "Daniel started work on the farm when he was ______ years old.", a: ["34"], trap: "Paragraph A: he left his office job 'at the age of 34'. Five o'clock is his starting time each morning, not his age.", anchor: { p: 0, quote: "at the age of 34" } },
+        { n: 28, type: "text", q: "On Daniel's farm, the cows are milked ______ a day.", a: ["twice"], trap: "Paragraph B: cows 'must be milked twice a day'. 'Every second day' is how often the milk is collected - a different fact in the same paragraph.", anchor: { p: 1, quote: "must be milked twice a day" } },
+        { n: 29, type: "text", q: "A ______ is used to check the fields for dry areas.", a: ["drone"], trap: "Paragraph C: 'a drone checks the fields for dry areas'. Computers are also used on the farm, but they record feed and milk - they do not check the fields.", anchor: { p: 2, quote: "a drone checks the fields for dry areas" } },
+        { n: 30, type: "text", q: "Daniel says the hardest season on the farm is ______.", a: ["winter"], trap: "Paragraph D opens with 'Winter is the hardest season'. Frozen pipes and mud are details of winter, not the name of the season.", anchor: { p: 3, quote: "Winter is the hardest season" } },
+        { n: 31, type: "mcq", q: "How many cows are there on the farm where Daniel works?", opts: ["28", "240", "34"], a: 1, trap: "240 cows are milked in the parlour. 28 is the litres of milk per cow, and 34 is Daniel's age - match each number to the right fact.", anchor: { p: 1, quote: "240 cows are milked in a modern parlour" } },
+        { n: 32, type: "mcq", q: "What surprised Daniel about his new job?", opts: ["how little technology the farm used", "that his office computer skills were useful on the farm", "that the cows produced so little milk"], a: 1, trap: "He 'was surprised to find that his IT skills were among the most useful things he brought to the job'. The farm uses a great deal of technology, so the first option is wrong.", anchor: { p: 2, quote: "his IT skills were among the most useful things he brought to the job" } },
+        { n: 33, type: "mcq", q: "According to paragraph D, what worries Daniel?", opts: ["the frozen water pipes", "the changing price of milk", "the mud on the farm track"], a: 1, trap: "Frozen pipes and mud are listed as hardships, but the text says the financial risk worries him - and the risk comes from the milk price changing from month to month.", anchor: { p: 3, quote: "The price farmers receive for milk changes from month to month" } },
+        { n: 34, type: "mcq", q: "Studies mentioned in paragraph E suggest that farm workers", opts: ["earn more than office workers", "often have better mental health than office workers", "work shorter hours than office workers"], a: 1, trap: "Paragraph E says farm workers 'often report better mental health than office workers'. The text says Daniel earns less and the hours are long, so the other options are wrong.", anchor: { p: 4, quote: "often report better mental health than office workers" } },
+        { n: 35, type: "mcq", q: "Daniel advises people to change to farm work only if they", opts: ["already own some animals", "can earn more money than in the city", "are happy to start work early in the morning"], a: 2, trap: "His condition is: love animals and 'do not mind early mornings'. He earns less than in the city, so the money option is the opposite of the text.", anchor: { p: 5, quote: "if you love animals and you do not mind early mornings" } },
+        { n: 36, type: "short", q: "What vehicle collects the milk from the farm?", a: ["lorry"], trap: "The milk is 'collected by lorry every second day'. The steel tank only stores and cools the milk - it does not collect it.", anchor: { p: 1, quote: "collected by lorry every second day" } },
+        { n: 37, type: "short", q: "How many litres of milk does each cow produce each day?", a: ["28"], trap: "Each cow produces about 28 litres a day. 240 is the number of cows on the farm, not the litres per cow.", anchor: { p: 1, quote: "each cow produces about 28 litres of milk a day" } },
+        { n: 38, type: "short", q: "What skills from his office job did Daniel find useful on the farm?", a: ["IT skills"], trap: "Paragraph C uses the exact phrase 'IT skills'. He also brought enthusiasm, but the skills named in the text are his IT skills.", anchor: { p: 2, quote: "his IT skills were among the most useful things he brought to the job" } },
+        { n: 39, type: "short", q: "What may the farm make in a bad year?", a: ["no profit"], trap: "Paragraph D: 'in a bad year the farm may make no profit at all'. Copy the phrase exactly from the text.", anchor: { p: 3, quote: "the farm may make no profit at all" } },
+        { n: 40, type: "short", q: "What do Daniel's friends ask him for instead of career advice?", a: ["cheese"], trap: "The final paragraph: his friends 'now ask him for cheese instead of career advice'. The answer is the single word 'cheese'.", anchor: { p: 5, quote: "now ask him for cheese instead of career advice" } }
+      ]
+    }
+  ]
+};
+
+const READING_P16 = {
+  id: "reading-pers-16",
+  title: "Personalized Reading 16",
+  passages: [
+    {
+      no: 1,
+      range: [1, 13],
+      title: "The History of the Glove",
+      paras: [
+        { tag: "A", text: "The first gloves were not fashion but equipment. Thousands of years ago, early humans wrapped their hands in pieces of animal skin to protect them from cold, sharp stones and thorns. A glove let a hunter grip a weapon in winter and a farmer handle rough tools without cutting his hands. Warmth and protection, not appearance, were the reasons the glove was invented." },
+        { tag: "B", text: "By the time of the ancient Egyptians, gloves had also become a sign of rank. A pair of fine linen gloves was found in the tomb of the pharaoh Tutankhamun, placed there for his journey into the next world. Greek and Roman writers mention gloves worn at meals and by soldiers, and Roman officers wore them as part of their uniform." },
+        { tag: "C", text: "In the Middle Ages, the glove became a symbol of power. Kings and bishops were presented with gloves during important ceremonies, and a knight's metal gauntlet protected his hand in battle. To throw down a glove in front of another man was a formal challenge to fight - a custom that survives in the modern expression 'throw down the gauntlet'." },
+        { tag: "D", text: "From the sixteenth century, gloves turned into luxury fashion. In France and Italy, makers soaked leather in perfume, and scented gloves became popular gifts among the rich. The French town of Grenoble grew famous for its glove makers, and a fine pair, decorated with gold and silver thread, could take a skilled worker many days to finish." },
+        { tag: "E", text: "The Industrial Revolution changed gloves completely. Machines cut and stitched leather far faster than human hands, and factory-made gloves became cheap enough for ordinary workers. New jobs created new designs: drivers wanted gloves with open knuckles for grip, and by the end of the nineteenth century surgeons were operating in thin rubber gloves to keep wounds clean." },
+        { tag: "F", text: "Today the glove is a piece of technology. Astronauts wear gloves with heaters and layers of protection against extreme cold, and many winter gloves now have special fingertips that work on phone screens. Thin disposable gloves are used billions of times a year in hospitals. The materials have changed beyond recognition, but the glove's first job - protecting the hand - has not." }
+      ],
+      headings: [
+        "i. A scented gift for the rich",
+        "ii. Why the first gloves were made",
+        "iii. Why gloves were banned in churches",
+        "iv. Power and challenge in the Middle Ages",
+        "v. Found in an Egyptian tomb",
+        "vi. Factories change who wears gloves",
+        "vii. The end of the glove",
+        "viii. Touchscreens and space suits",
+        "ix. How to clean a leather glove"
+      ],
+      groups: [
+        { range: [1, 6], type: "headings", instr: "Choose the correct heading for each paragraph from the list of headings." },
+        { range: [7, 10], type: "tfng", instr: "Do the following statements agree with the information given in the text? Write TRUE, FALSE or NOT GIVEN." },
+        { range: [11, 13], type: "text", instr: "Complete the summary below. Choose ONE WORD from the text for each answer." }
+      ],
+      questions: [
+        { n: 1, type: "headings", q: "Paragraph A", a: 1, trap: "Paragraph A explains the practical reasons gloves were invented - protection from cold, stones and thorns. That is heading ii, about why the first gloves were made.", anchor: { p: 0 } },
+        { n: 2, type: "headings", q: "Paragraph B", a: 4, trap: "The paragraph also mentions rank and soldiers, but its most concrete detail is the gloves found in Tutankhamun's tomb - heading v. No other heading mentions a tomb.", anchor: { p: 1 } },
+        { n: 3, type: "headings", q: "Paragraph C", a: 3, trap: "Kings, bishops, ceremonies and the thrown glove are all about power and challenge in the Middle Ages - heading iv covers both halves of the paragraph.", anchor: { p: 2 } },
+        { n: 4, type: "headings", q: "Paragraph D", a: 0, trap: "Perfume-soaked leather, gifts and rich buyers: the paragraph is about scented gloves as luxury gifts - heading i. Heading iii (a church ban) is invented and never mentioned.", anchor: { p: 3 } },
+        { n: 5, type: "headings", q: "Paragraph E", a: 5, trap: "Machines made gloves cheap, so ordinary workers, drivers and surgeons could wear them. Heading vi is about factories changing WHO wears gloves.", anchor: { p: 4 } },
+        { n: 6, type: "headings", q: "Paragraph F", a: 7, trap: "Heading vii claims the glove ended - the paragraph argues the opposite. Astronauts and phone-screen fingertips point to heading viii.", anchor: { p: 5 } },
+        { n: 7, type: "tfng", q: "The first gloves were made to protect the hands.", a: "TRUE", trap: "Stated directly in paragraph A: early humans wrapped their hands in skin to protect them. Appearance is named as NOT the reason.", anchor: { p: 0, quote: "to protect them from cold, sharp stones and thorns" } },
+        { n: 8, type: "tfng", q: "The gloves found in Tutankhamun's tomb were made of leather.", a: "FALSE", trap: "The tomb gloves were linen, not leather. Leather appears later, in the perfumed gloves of paragraph D - the material has been swapped between paragraphs.", anchor: { p: 1, quote: "A pair of fine linen gloves was found in the tomb" } },
+        { n: 9, type: "tfng", q: "Roman soldiers never wore gloves.", a: "FALSE", trap: "Paragraph B says Greek and Roman writers mention gloves worn by soldiers, and Roman officers wore them as uniform. 'Never' is contradicted directly.", anchor: { p: 1, quote: "gloves worn at meals and by soldiers" } },
+        { n: 10, type: "tfng", q: "Grenoble exported most of its gloves to Egypt.", a: "NOT GIVEN", trap: "Grenoble is described as famous for glove makers, and Egypt appears in paragraph B - but no trade between them is ever mentioned. Two facts from different paragraphs do not combine into a new fact.", anchor: { p: 3 } },
+        { n: 11, type: "text", q: "Summary: In the Middle Ages, a knight's metal glove was called a ______.", a: ["gauntlet"], trap: "Paragraph C names the knight's metal glove directly: 'a knight's metal gauntlet'. The same word appears in the expression at the end of the paragraph.", anchor: { p: 2, quote: "a knight's metal gauntlet protected his hand" } },
+        { n: 12, type: "text", q: "In France and Italy, scented gloves became popular ______ among the rich.", a: ["gifts"], trap: "The sentence in paragraph D is 'scented gloves became popular gifts among the rich'. The summary drops one word - the missing word sits in the middle of the original sentence.", anchor: { p: 3, quote: "scented gloves became popular gifts among the rich" } },
+        { n: 13, type: "text", q: "By the end of the nineteenth century, surgeons were operating in thin ______ gloves.", a: ["rubber"], trap: "Paragraph E ends with surgeons in 'thin rubber gloves'. Other glove materials in the text (skin, linen, leather) belong to earlier centuries.", anchor: { p: 4, quote: "surgeons were operating in thin rubber gloves" } }
+      ]
+    },
+    {
+      no: 2,
+      range: [14, 26],
+      title: "Why We Tell Jokes",
+      paras: [
+        { tag: "A", text: "Humour is one of the oldest human habits. One of the oldest jokes ever written down comes from ancient Sumer, nearly four thousand years ago, and every known culture has its own tradition of jokes. Babies laugh months before they learn to speak, long before anyone can teach them what is funny. For scientists, this raises a simple question: why does the brain reward us so strongly for something that seems so useless?" },
+        { tag: "B", text: "One answer is that laughter is social glue. In one well-known study, researchers found that people laugh far more often in company than when alone - roughly thirty times as often. Laughing together signals that people belong to the same group, and sharing a joke is a quick way to build trust between strangers. A new employee who makes colleagues laugh is usually accepted into the team faster." },
+        { tag: "C", text: "Humour also changes the body. Brain scans show that hearing a joke activates the same reward areas as food and music, and laughter lowers levels of stress chemicals in the blood. In hospitals, professional clowns visit children's wards, and young patients who laughed with clowns reported less pain afterwards. In one experiment, volunteers who watched comedy could bear pain for longer than volunteers who watched a serious film." },
+        { tag: "D", text: "But why is one remark funny and another not? Many psychologists support the 'harmless surprise' theory: a joke works when something seems wrong but turns out to be harmless. The listener expects one ending, receives another, and the sudden switch produces laughter. This also explains why explaining the surprise before the ending destroys the joke - without the surprise, there is nothing to switch." },
+        { tag: "E", text: "Not everyone, however, sees humour as harmless fun. Jokes aimed at outsiders can deepen the divisions between groups, and a remark that bonds one team together may exclude the person it is about. In my view, this is a reason to choose our jokes with care, not to abandon them. Used well, humour remains one of the cheapest and oldest tools humans have for living together." }
+      ],
+      groups: [
+        { range: [14, 18], type: "matchinginfo", instr: "Which paragraph contains the following information? Choose the correct letter, A-E." },
+        { range: [19, 22], type: "mcq", instr: "Choose the correct answer." },
+        { range: [23, 26], type: "ynng", instr: "Do the following statements agree with the views of the writer? Write YES, NO or NOT GIVEN." }
+      ],
+      questions: [
+        { n: 14, type: "matchinginfo", q: "a joke that is thousands of years old", a: "A", trap: "Paragraph A mentions the ancient Sumerian joke. Old things also appear elsewhere (the glove-like 'oldest tools' idea is in E, about humour in general) - but only A has an actual ancient joke.", anchor: { p: 0, quote: "One of the oldest jokes ever written down" } },
+        { n: 15, type: "matchinginfo", q: "research showing that people laugh more with others than alone", a: "B", trap: "The thirty-times figure is in B. Experiments also appear in C, but that one is about pain, not about laughing in company.", anchor: { p: 1, quote: "people laugh far more often in company than when alone" } },
+        { n: 16, type: "matchinginfo", q: "an experiment about laughter and pain", a: "C", trap: "The comedy-versus-serious-film experiment is in C. Paragraph B has a study too, but it measured how often people laugh, not pain.", anchor: { p: 2, quote: "volunteers who watched comedy could bear pain for longer" } },
+        { n: 17, type: "matchinginfo", q: "an explanation of jokes based on a harmless surprise", a: "D", trap: "Only paragraph D presents a theory of why jokes work. Other paragraphs describe effects of humour, not the mechanism inside a joke.", anchor: { p: 3, quote: "something seems wrong but turns out to be harmless" } },
+        { n: 18, type: "matchinginfo", q: "a warning that humour can separate people", a: "E", trap: "The warning about outsiders and divisions is in the final paragraph. Paragraph B talks about groups too, but positively - bonding, not dividing.", anchor: { p: 4, quote: "Jokes aimed at outsiders can deepen the divisions between groups" } },
+        { n: 19, type: "mcq", q: "According to paragraph A, babies", opts: ["learn jokes from their parents.", "laugh before they can talk.", "only laugh at funny faces."], a: 1, trap: "The text says babies laugh 'months before they learn to speak' and before anyone can teach them - which rules out the first option. Faces are never mentioned.", anchor: { p: 0, quote: "Babies laugh months before they learn to speak" } },
+        { n: 20, type: "mcq", q: "Laughter, according to paragraph B, helps people to", opts: ["remember information better.", "show they belong to a group.", "avoid difficult conversations."], a: 1, trap: "Paragraph B: laughing together 'signals that people belong to the same group'. Memory is never mentioned anywhere in the passage, and conversations are not discussed either.", anchor: { p: 1, quote: "Laughing together signals that people belong to the same group" } },
+        { n: 21, type: "mcq", q: "Hospital clowns are mentioned to show that humour", opts: ["can help sick people feel better.", "is a cheap form of medicine.", "should replace doctors."], a: 0, trap: "The young patients 'reported less pain afterwards' - humour helped them feel better. 'Cheapest' appears in paragraph E about living together, not about medicine, and nobody suggests replacing doctors.", anchor: { p: 2, quote: "young patients who laughed with clowns reported less pain afterwards" } },
+        { n: 22, type: "mcq", q: "A joke fails, according to paragraph D, when", opts: ["it is told too slowly.", "the surprise is explained in advance.", "it is about everyday life."], a: 1, trap: "Paragraph D: 'explaining the surprise before the ending destroys the joke'. Speed of telling and everyday topics are never mentioned.", anchor: { p: 3, quote: "explaining the surprise before the ending destroys the joke" } },
+        { n: 23, type: "ynng", q: "Humour is found in every human culture.", a: "YES", trap: "Paragraph A states that 'every known culture has its own tradition of jokes' - the writer presents this as fact and builds the article on it. YES.", anchor: { p: 0, quote: "every known culture has its own tradition of jokes" } },
+        { n: 24, type: "ynng", q: "Professional comedians are happier than other people.", a: "NOT GIVEN", trap: "Comedians are never mentioned at all. Clowns in hospitals appear, but nothing is said about their happiness or anyone else's. If the text is silent, the answer is NOT GIVEN.", anchor: { p: 4 } },
+        { n: 25, type: "ynng", q: "People laugh most when they are on their own.", a: "NO", trap: "Paragraph B says the exact opposite: people laugh roughly thirty times more often in company than alone. The statement contradicts the writer's evidence - NO.", anchor: { p: 1, quote: "people laugh far more often in company than when alone" } },
+        { n: 26, type: "ynng", q: "Jokes can sometimes damage relations between groups.", a: "YES", trap: "Paragraph E: jokes aimed at outsiders 'can deepen the divisions between groups'. The writer clearly accepts this - it is why he advises choosing jokes with care.", anchor: { p: 4, quote: "Jokes aimed at outsiders can deepen the divisions between groups" } }
+      ]
+    },
+    {
+      no: 3,
+      range: [27, 40],
+      title: "The Return of the Beaver",
+      paras: [
+        { tag: "A", text: "For thousands of years, the beaver was one of the most common animals in the rivers of Europe, Asia and North America. Then hunting changed everything. Beavers were hunted almost to extinction for their fur and for castoreum, a substance from their bodies used in perfume and medicine. By 1900, only about 1,200 were left in the whole of Europe." },
+        { tag: "B", text: "The return began in Scandinavia. The first reintroductions began in Sweden in the 1920s, using animals brought from Norway, and the population grew steadily. Other countries followed. Scotland ran an official trial in 2009, and a few years later a wild population was discovered on the River Otter in England, where beavers had been absent for centuries." },
+        { tag: "C", text: "The reason for the welcome is the beaver's building work. A beaver family cuts trees and builds dams of sticks and mud, turning a fast stream into a chain of still ponds. The ponds hold water back during heavy rain, reducing the risk of flooding downstream, and release it slowly in dry weeks, when other streams run low." },
+        { tag: "D", text: "The new ponds quickly fill with life, because they create homes for frogs, birds and insects, and young fish shelter among the flooded branches. Water quality improves too: sediment settles in the still pond water instead of being carried down to the sea, so the stream below a beaver dam often runs clearer than the stream above it." },
+        { tag: "E", text: "Not everyone is pleased. Farmers complain that beavers flood their fields and cut down valuable fruit trees, and their dams can block drainage ditches. Most countries now run compensation schemes for damaged crops, and where damage is serious, officials trap and move problem animals to emptier rivers rather than killing them." },
+        { tag: "F", text: "The recovery is now remarkable. Europe now has more than a million beavers, and the animals are protected by law in most European countries. Scientists increasingly argue that beavers may become partners in managing water, fighting both floods and droughts at almost no cost. The animal we nearly destroyed has returned as an engineer." }
+      ],
+      groups: [
+        { range: [27, 30], type: "text", instr: "Complete the sentences below. Choose ONE WORD from the text for each answer." },
+        { range: [31, 35], type: "mcq", instr: "Choose the correct answer." },
+        { range: [36, 40], type: "short", instr: "Answer the questions below. Choose ONE WORD AND/OR A NUMBER from the text for each answer." }
+      ],
+      questions: [
+        { n: 27, type: "text", q: "Beavers were hunted for their fur and for a substance used in perfume and ______.", a: ["medicine"], trap: "Paragraph A lists two uses for castoreum: 'used in perfume and medicine'. The sentence already gives perfume - the second use is the answer.", anchor: { p: 0, quote: "used in perfume and medicine" } },
+        { n: 28, type: "text", q: "By 1900, only about ______ beavers were left in the whole of Europe.", a: ["1,200", "1200"], trap: "The figure is in paragraph A: 'only about 1,200 were left'. The million in paragraph F is today's population - the opposite end of the story.", anchor: { p: 0, quote: "only about 1,200 were left" } },
+        { n: 29, type: "text", q: "Beaver ponds hold water back during heavy rain, reducing the risk of ______ downstream.", a: ["flooding"], trap: "Paragraph C: 'reducing the risk of flooding downstream'. Droughts appear in the same paragraph but as the opposite problem, solved by releasing water slowly.", anchor: { p: 2, quote: "reducing the risk of flooding downstream" } },
+        { n: 30, type: "text", q: "Farmers complain that beavers flood their ______ and cut down valuable fruit trees.", a: ["fields"], trap: "Paragraph E: 'beavers flood their fields'. Rivers and ditches are mentioned in the same paragraph, but fields are what gets flooded.", anchor: { p: 4, quote: "beavers flood their fields" } },
+        { n: 31, type: "mcq", q: "Why did beaver numbers fall so low?", opts: ["Their wetlands dried up.", "They were hunted for fur and castoreum.", "Other animals ate their young."], a: 1, trap: "Paragraph A gives the cause directly: hunting for fur and castoreum. Wetlands drying up and predators are never mentioned as causes.", anchor: { p: 0, quote: "hunted almost to extinction for their fur" } },
+        { n: 32, type: "mcq", q: "The first modern reintroductions in Europe began in", opts: ["Scotland.", "Sweden.", "England."], a: 1, trap: "Scotland (2009 trial) and England (River Otter) came much later. Paragraph B is clear: 'The first reintroductions began in Sweden in the 1920s.' Norway supplied the animals but is not an option - and supplying is not reintroducing.", anchor: { p: 1, quote: "The first reintroductions began in Sweden in the 1920s" } },
+        { n: 33, type: "mcq", q: "Beaver ponds help other species mainly by", opts: ["providing new habitats.", "removing farm chemicals.", "feeding young birds."], a: 0, trap: "Paragraph D: the ponds 'create homes for frogs, birds and insects' - new habitats. Sediment settling is about water quality, not farm chemicals, and nothing is fed to birds.", anchor: { p: 3, quote: "create homes for frogs, birds and insects" } },
+        { n: 34, type: "mcq", q: "What do officials do about beavers that cause serious damage?", opts: ["They shoot them.", "They move them to other rivers.", "They build fences around farms."], a: 1, trap: "Paragraph E says officials 'trap and move problem animals to emptier rivers rather than killing them' - shooting is the rejected option, and fences are never mentioned.", anchor: { p: 4, quote: "officials trap and move problem animals to emptier rivers" } },
+        { n: 35, type: "mcq", q: "The writer's main point in the final paragraph is that beavers", opts: ["should be kept in zoos.", "may help humans manage water.", "are no longer protected by law."], a: 1, trap: "The final paragraph says beavers 'may become partners in managing water' - and that they ARE protected by law, the opposite of the third option. Zoos are never mentioned.", anchor: { p: 5, quote: "beavers may become partners in managing water" } },
+        { n: 36, type: "short", q: "On which river in England was a wild beaver population discovered?", a: ["otter", "river otter"], trap: "Paragraph B: 'a wild population was discovered on the River Otter in England'. Scotland's trial is a distractor - the question asks about the English river.", anchor: { p: 1, quote: "a wild population was discovered on the River Otter in England" } },
+        { n: 37, type: "short", q: "More than how many beavers are there in Europe today?", a: ["a million", "one million"], trap: "Final paragraph: 'Europe now has more than a million beavers'. Do not confuse it with the 1,200 survivors of 1900 in paragraph A.", anchor: { p: 5, quote: "Europe now has more than a million beavers" } },
+        { n: 38, type: "short", q: "What settles in beaver pond water and makes the stream clearer?", a: ["sediment"], trap: "One word from paragraph D: 'sediment settles in the still pond water'. Mud appears in paragraph C, but that is dam-building material, not what settles.", anchor: { p: 3, quote: "sediment settles in the still pond water" } },
+        { n: 39, type: "short", q: "What kind of trees do farmers complain that beavers cut down?", a: ["fruit trees", "fruit"], trap: "Paragraph E: beavers 'cut down valuable fruit trees'. Beavers cut many trees (paragraph C), but the farmers' complaint is specifically about fruit trees.", anchor: { p: 4, quote: "cut down valuable fruit trees" } },
+        { n: 40, type: "short", q: "What are beavers protected by in many European countries?", a: ["law"], trap: "Final paragraph: 'protected by law in most European countries'. Compensation schemes (paragraph E) protect farmers' incomes, not the beavers themselves.", anchor: { p: 5, quote: "protected by law in most European countries" } }
+      ]
+    }
+  ]
+};
+
+const READING_P17 = {
+  id: "reading-pers-17",
+  title: "Personalized Reading 17",
+  passages: [
+    {
+      no: 1,
+      range: [1, 13],
+      title: "The Story of the Ring",
+      paras: [
+        { tag: "A", text: "The ring is one of the oldest pieces of jewellery in the world. Thousands of years ago, people in ancient Egypt were already wearing rings made from reeds, bone and leather, materials that could be shaped easily but did not last long. Richer Egyptians chose rings of gold and silver, sometimes set with small carved stones. From the very beginning, then, a ring was more than decoration: what it was made of said something about the person who wore it." },
+        { tag: "B", text: "In ancient Rome, rings became a clear sign of rank. Ordinary citizens were allowed to wear rings of iron, while gold rings were reserved for senators and other men of high position. A Roman also gave a ring when he asked a woman to marry him, although at that time the ring was usually made of iron, as a symbol of strength and permanence rather than romance." },
+        { tag: "C", text: "The custom of wearing a wedding ring on the fourth finger of the left hand comes from an old belief. People once thought that a special vein ran from this finger directly to the heart, and they gave it a Latin name meaning 'the vein of love'. Modern science has shown that no such single vein exists, but the tradition has survived the science, and millions of couples still place the ring on the same finger." },
+        { tag: "D", text: "For centuries, some rings had a practical job to do. A signet ring carried a personal design, often the owner's initials or family symbol, cut into metal or stone. The owner pressed the ring into hot wax to seal letters and official documents, and the mark it left worked exactly like a signature. A sealed document could not be opened without breaking the wax, so the ring also protected private information." },
+        { tag: "E", text: "Diamonds are now strongly linked with engagement rings, but this is a surprisingly recent idea. Before the twentieth century, engagement rings held many different stones, or none at all. Then, in 1948, a famous advertising campaign told the world that 'a diamond is forever'. The slogan was repeated for decades, and diamond sales rose sharply. Within a generation, a diamond ring had become the normal way to announce an engagement in many countries." },
+        { tag: "F", text: "Today the ring is changing again. Smart rings, worn like ordinary jewellery, can track heart rate, sleep and daily steps, sending the information to the owner's phone. Wedding rings, meanwhile, are exchanged in ceremonies from Tokyo to Toronto, sometimes made of wood, silicone or even tattooed ink. The materials and the technology keep changing, but the circle itself - unbroken, with no beginning and no end - still carries the same message it carried in ancient Egypt." }
+      ],
+      headings: [
+        "i. A metal that showed your rank",
+        "ii. Rings that worked as signatures",
+        "iii. The first rings were made of gold",
+        "iv. A finger believed to be linked to the heart",
+        "v. Humble materials of the earliest rings",
+        "vi. An advertising slogan changes buying habits",
+        "vii. Why wedding rings are banned in some countries",
+        "viii. Old symbol, new technology",
+        "ix. How rings became cheaper than necklaces"
+      ],
+      groups: [
+        { range: [1, 6], type: "headings", instr: "Choose the correct heading for each paragraph from the list of headings." },
+        { range: [7, 10], type: "tfng", instr: "Do the following statements agree with the information given in the text? Write TRUE, FALSE or NOT GIVEN." },
+        { range: [11, 13], type: "text", instr: "Complete the summary below. Choose ONE WORD from the text for each answer." }
+      ],
+      questions: [
+        { n: 1, type: "headings", q: "Paragraph A", a: 4, trap: "Paragraph A is about the simple materials of the first rings - reeds, bone and leather. Heading iii is the trap: gold came later and was only for richer people.", anchor: { p: 0 } },
+        { n: 2, type: "headings", q: "Paragraph B", a: 0, trap: "Iron for ordinary citizens, gold for senators - the metal showed the wearer's rank. That is heading i.", anchor: { p: 1 } },
+        { n: 3, type: "headings", q: "Paragraph C", a: 3, trap: "The paragraph explains the old belief about a vein running from the fourth finger to the heart - heading iv, even though science later disproved it.", anchor: { p: 2 } },
+        { n: 4, type: "headings", q: "Paragraph D", a: 1, trap: "The signet ring's mark 'worked exactly like a signature' - heading ii. It is about a working tool, not about jewellery or rank.", anchor: { p: 3 } },
+        { n: 5, type: "headings", q: "Paragraph E", a: 5, trap: "The main idea is the 1948 advertising slogan that changed what people bought - heading vi. Diamonds are the product, but advertising is the subject.", anchor: { p: 4 } },
+        { n: 6, type: "headings", q: "Paragraph F", a: 7, trap: "Smart rings and new materials show an old symbol with new technology - heading viii. Heading vii (banned rings) is invented; nothing is banned in the paragraph.", anchor: { p: 5 } },
+        { n: 7, type: "tfng", q: "Ordinary Egyptians wore rings made of gold.", a: "FALSE", trap: "Ordinary Egyptians used reeds, bone and leather. Gold and silver were for richer Egyptians only - the statement gives the rich people's material to everyone.", anchor: { p: 0, quote: "rings made from reeds, bone and leather" } },
+        { n: 8, type: "tfng", q: "In Rome, a man's ring showed his position in society.", a: "TRUE", trap: "Stated directly: rings were 'a clear sign of rank', with iron and gold marking different positions.", anchor: { p: 1, quote: "rings became a clear sign of rank" } },
+        { n: 9, type: "tfng", q: "Scientists have proved that a vein runs from the fourth finger straight to the heart.", a: "FALSE", trap: "The text says the opposite: modern science has shown that no such single vein exists. The belief was real, but it was never proved - it was disproved.", anchor: { p: 2, quote: "Modern science has shown that no such single vein exists" } },
+        { n: 10, type: "tfng", q: "Signet rings were first used in ancient Egypt.", a: "NOT GIVEN", trap: "Egypt is discussed for early rings in paragraph A, and signet rings appear in paragraph D, but the text never says where signet rings were first used. Two facts from different paragraphs do not combine into a given fact.", anchor: { p: 3 } },
+        { n: 11, type: "text", q: "Summary: The first Egyptian rings were made from reeds, ______ and leather, materials that were easy to shape but did not last.", a: ["bone"], trap: "Three materials are listed in paragraph A: reeds, bone and leather. The summary already gives the first and third - the middle one is the answer.", anchor: { p: 0, quote: "reeds, bone and leather" } },
+        { n: 12, type: "text", q: "A signet ring was pressed into hot ______ to seal letters and official documents.", a: ["wax"], trap: "Paragraph D describes the process step by step - the ring was pressed into hot wax. Metal and stone are what the ring was made of, not what it was pressed into.", anchor: { p: 3, quote: "pressed the ring into hot wax" } },
+        { n: 13, type: "text", q: "Smart rings can track heart rate, ______ and daily steps, and send the information to a phone.", a: ["sleep"], trap: "Three things are tracked: heart rate, sleep and daily steps. The summary gives the first and third, so the missing word is the middle one.", anchor: { p: 5, quote: "track heart rate, sleep and daily steps" } }
+      ]
+    },
+    {
+      no: 2,
+      range: [14, 26],
+      title: "The Science of Handwriting",
+      paras: [
+        { tag: "A", text: "No two people write in exactly the same way. The size of the letters, the spaces between words, the pressure on the page and a hundred smaller habits combine to make every person's handwriting unique, rather like a fingerprint. This is why a handwritten note feels personal in a way that a printed page never does, and why experts can often tell who wrote a document just by looking at it." },
+        { tag: "B", text: "For more than a century, a practice called graphology has claimed that handwriting can reveal a person's character. Graphologists say that large writing shows confidence, that a strong slant shows emotion, and so on. The idea is popular with some employers, but scientists who have tested these claims in controlled studies have found little reliable evidence for them, and most scientists today reject graphology as a true science." },
+        { tag: "C", text: "Whatever graphology gets wrong, real science does show that handwriting matters to the brain. Forming letters by hand activates more areas of the brain than pressing keys on a keyboard. Children who practise writing letters by hand learn to recognise them faster than children who only type, and students who take notes by hand often remember more of a lecture afterwards, because writing forces them to choose the important points instead of copying every word." },
+        { tag: "D", text: "Handwriting also plays a serious role in the law. Forensic document examiners compare the letter shapes, spacing and pen pressure in a questioned document with samples of a suspect's writing. Their evidence has helped courts to expose forged wills, threatening letters and false signatures. The method is powerful, but it is not perfect: studies show that even trained experts do not always agree, and handwriting evidence alone rarely decides a case." },
+        { tag: "E", text: "Despite all this, handwriting is disappearing from daily life. Many schools now spend far less time teaching joined-up writing, because children are expected to type most of their work. Some teachers protest that something valuable is being lost. In my view, handwriting will not die out completely: it will survive as a personal and artistic skill, like calligraphy, even if keyboards do most of our everyday writing." }
+      ],
+      groups: [
+        { range: [14, 18], type: "matchinginfo", instr: "Which paragraph contains the following information? Choose the correct letter, A-E." },
+        { range: [19, 22], type: "mcq", instr: "Choose the correct answer." },
+        { range: [23, 26], type: "ynng", instr: "Do the following statements agree with the views of the writer? Write YES, NO or NOT GIVEN." }
+      ],
+      questions: [
+        { n: 14, type: "matchinginfo", q: "a claim that handwriting shows a person's character", a: "B", trap: "This is the central claim of graphology, described in paragraph B. Other paragraphs discuss handwriting too, but only B talks about character.", anchor: { p: 1, quote: "handwriting can reveal a person's character" } },
+        { n: 15, type: "matchinginfo", q: "a benefit of taking notes by hand for students", a: "C", trap: "Paragraph C says students who write notes by hand remember more of a lecture. Students appear in no other paragraph, but the memory benefit is the key detail.", anchor: { p: 2, quote: "take notes by hand often remember more" } },
+        { n: 16, type: "matchinginfo", q: "a comparison between handwriting and a fingerprint", a: "A", trap: "Only paragraph A makes the fingerprint comparison, when explaining why handwriting is unique to each person.", anchor: { p: 0, quote: "rather like a fingerprint" } },
+        { n: 17, type: "matchinginfo", q: "a way in which handwriting evidence has helped in legal cases", a: "D", trap: "Paragraph D describes forensic examiners whose evidence exposed forged wills and false signatures. The law is mentioned nowhere else.", anchor: { p: 3, quote: "helped courts to expose forged wills" } },
+        { n: 18, type: "matchinginfo", q: "a reason why schools teach less handwriting than before", a: "E", trap: "Paragraph E gives the reason: children are now expected to type most of their work. Paragraph C mentions children learning letters, but not schools reducing lessons.", anchor: { p: 4, quote: "children are expected to type most of their work" } },
+        { n: 19, type: "mcq", q: "According to the writer, graphology", opts: ["has been proved correct by controlled studies.", "is not supported by strong scientific evidence.", "is used by most employers when hiring."], a: 1, trap: "Controlled studies found 'little reliable evidence' - the first option says the exact opposite. The text says graphology is popular with SOME employers, not most.", anchor: { p: 1, quote: "little reliable evidence" } },
+        { n: 20, type: "mcq", q: "Writing letters by hand, compared with typing,", opts: ["uses fewer areas of the brain.", "involves more areas of the brain.", "is easier for children to learn."], a: 1, trap: "Paragraph C states that forming letters by hand 'activates more areas of the brain than pressing keys'. Children learning faster is about recognising letters, not about ease of learning to write.", anchor: { p: 2, quote: "activates more areas of the brain" } },
+        { n: 21, type: "mcq", q: "Forensic examiners identify forged documents by", opts: ["checking the age of the paper.", "comparing letter shapes, spacing and pen pressure.", "asking the suspect to write a letter."], a: 1, trap: "The examiners compare features of the questioned document with samples of the suspect's writing. The age of the paper is never mentioned.", anchor: { p: 3, quote: "compare the letter shapes, spacing and pen pressure" } },
+        { n: 22, type: "mcq", q: "The writer believes that in the future handwriting will", opts: ["disappear completely within a generation.", "be taught in schools more than typing.", "continue, mainly as a personal and artistic skill."], a: 2, trap: "The writer says handwriting 'will not die out completely' and will survive like calligraphy. Schools teaching it more is the opposite of the trend described.", anchor: { p: 4, quote: "it will survive as a personal and artistic skill" } },
+        { n: 23, type: "ynng", q: "Most employers use graphology when choosing new staff.", a: "NOT GIVEN", trap: "The text says the idea is 'popular with some employers'. 'Some' tells us nothing about whether it is most - the writer gives no proportion, so this is NOT GIVEN.", anchor: { p: 1 } },
+        { n: 24, type: "ynng", q: "Most scientists accept graphology as a true science.", a: "NO", trap: "The writer states that most scientists today REJECT graphology as a true science - the statement directly contradicts the text, so the answer is NO, not NOT GIVEN.", anchor: { p: 1, quote: "most scientists today reject graphology" } },
+        { n: 25, type: "ynng", q: "Taking notes by hand can help students remember a lecture better.", a: "YES", trap: "Paragraph C says students who take notes by hand 'often remember more of a lecture afterwards' - this matches the writer's reported view.", anchor: { p: 2, quote: "remember more of a lecture afterwards" } },
+        { n: 26, type: "ynng", q: "Handwriting evidence is enough on its own to decide a court case.", a: "NO", trap: "The text says handwriting evidence 'alone rarely decides a case' and that even experts disagree - the writer clearly does not support the statement.", anchor: { p: 3, quote: "handwriting evidence alone rarely decides a case" } }
+      ]
+    },
+    {
+      no: 3,
+      range: [27, 40],
+      title: "Saving the Sea Turtles",
+      paras: [
+        { tag: "A", text: "Sea turtles are among the oldest creatures on Earth. They were already swimming in the oceans when dinosaurs walked on land, more than 100 million years ago, and their basic design has hardly changed since. There are seven species of sea turtle, and some of them travel astonishing distances, crossing whole oceans between the beaches where they feed and the beaches where they were born." },
+        { tag: "B", text: "Today, however, every species is in trouble. One of the greatest dangers is plastic waste. Turtles mistake floating plastic bags for jellyfish, one of their favourite foods, and swallow them, with deadly results. Fishing is another threat: thousands of turtles are caught accidentally in nets and on hooks each year, and many drown before they can be released." },
+        { tag: "C", text: "The beaches where turtles lay their eggs are also under pressure. Hotels and houses built close to nesting beaches fill the night with bright lights, and baby turtles, which naturally crawl towards the light of the moon reflecting on the sea, walk towards the buildings instead and die on roads. In some places, people still dig up the eggs to eat or sell them." },
+        { tag: "D", text: "Conservation groups are fighting back. On important nesting beaches, volunteers patrol at night to guard the nests against thieves and wild dogs. Where a nest is in danger, workers carefully move eggs to protected hatcheries, where they can develop in safety. When the babies hatch, volunteers make sure they reach the sea, and local children are often invited to watch, so that the next generation learns to value the turtles." },
+        { tag: "E", text: "Science is helping too. Researchers attach small satellite transmitters to the turtles' shells and follow their journeys on a computer screen. The results have changed what we know: one female leatherback was tracked across almost 20,000 kilometres of ocean, far further than scientists had believed possible. Knowing the exact routes turtles use helps governments to protect the right areas of sea." },
+        { tag: "F", text: "There are signs of hope. Where beaches have been protected for many years, numbers of green turtles have risen steadily, proof that conservation works when it is given time. Yet a new danger is growing: the temperature of the sand around the eggs decides whether each hatchling is male or female, and as the climate warms, far more females than males are being born. Saving the sea turtles, it is clear, will take many more years of patient work." }
+      ],
+      groups: [
+        { range: [27, 30], type: "text", instr: "Complete the sentences below. Choose ONE WORD from the text for each answer." },
+        { range: [31, 35], type: "mcq", instr: "Choose the correct answer." },
+        { range: [36, 40], type: "short", instr: "Answer the questions below. Choose ONE WORD AND/OR A NUMBER from the text for each answer." }
+      ],
+      questions: [
+        { n: 27, type: "text", q: "Sea turtles often mistake plastic bags for ______, one of their favourite foods.", a: ["jellyfish"], trap: "Paragraph B gives the reason turtles eat plastic: they mistake bags for jellyfish. Plastic is the danger, not the food - do not copy the wrong noun.", anchor: { p: 1, quote: "mistake floating plastic bags for jellyfish" } },
+        { n: 28, type: "text", q: "Bright lights from ______ near nesting beaches can confuse baby turtles.", a: ["hotels"], trap: "Paragraph C names hotels and houses as the source of the lights. The sentence asks for one word - 'hotels' is the first source named.", anchor: { p: 2, quote: "fill the night with bright lights" } },
+        { n: 29, type: "text", q: "When a nest is in danger, workers move the eggs to protected ______.", a: ["hatcheries"], trap: "The eggs are moved to protected hatcheries (paragraph D). 'Beaches' is the tempting word, but the eggs are moved AWAY from the beach to a hatchery.", anchor: { p: 3, quote: "move eggs to protected hatcheries" } },
+        { n: 30, type: "text", q: "Scientists attach small satellite ______ to turtles' shells to follow their journeys.", a: ["transmitters"], trap: "Paragraph E: researchers 'attach small satellite transmitters'. The word 'satellite' is already given in the sentence, so the missing word follows it in the text.", anchor: { p: 4, quote: "attach small satellite transmitters" } },
+        { n: 31, type: "mcq", q: "Sea turtles first appeared", opts: ["about one million years ago.", "at the time of the dinosaurs.", "after the first fishing boats were built."], a: 1, trap: "Paragraph A says turtles were swimming 'when dinosaurs walked on land', more than 100 million years ago - not one million.", anchor: { p: 0, quote: "when dinosaurs walked on land" } },
+        { n: 32, type: "mcq", q: "Plastic bags are dangerous to turtles because", opts: ["they cover the nesting beaches.", "turtles eat them, thinking they are food.", "they hide the light of the moon."], a: 1, trap: "Turtles swallow the bags because they mistake them for jellyfish. The moonlight problem in paragraph C is caused by hotel lights, not by plastic.", anchor: { p: 1, quote: "mistake floating plastic bags for jellyfish" } },
+        { n: 33, type: "mcq", q: "Volunteers patrol nesting beaches at night in order to", opts: ["count the adult turtles.", "protect the nests from thieves and animals.", "move every nest to a hatchery."], a: 1, trap: "They patrol to 'guard the nests against thieves and wild dogs'. Only nests IN DANGER are moved - the third option wrongly says every nest.", anchor: { p: 3, quote: "guard the nests against thieves and wild dogs" } },
+        { n: 34, type: "mcq", q: "Satellite tracking has shown that", opts: ["turtles always return to the same beach.", "female turtles swim further than males.", "turtles can travel enormous distances."], a: 2, trap: "One turtle was tracked across almost 20,000 kilometres, 'far further than scientists had believed possible'. The tracked turtle happened to be female, but no male-female comparison is made.", anchor: { p: 4, quote: "almost 20,000 kilometres of ocean" } },
+        { n: 35, type: "mcq", q: "Climate change threatens sea turtles because", opts: ["warmer sand produces too many females.", "the oceans are becoming too cold.", "hotel lights are becoming brighter."], a: 0, trap: "Paragraph F explains that sand temperature decides the sex of hatchlings, and warming means far more females are born. Brighter lights are a separate, older problem from paragraph C.", anchor: { p: 5, quote: "far more females than males are being born" } },
+        { n: 36, type: "short", q: "How many species of sea turtle exist today?", a: ["seven", "7"], trap: "Paragraph A states the number directly: seven species. Other numbers in the text (100 million years, 20,000 kilometres) answer different questions.", anchor: { p: 0, quote: "There are seven species of sea turtle" } },
+        { n: 37, type: "short", q: "Across how many kilometres of ocean was one leatherback turtle tracked?", a: ["20,000 kilometres", "20000 kilometres"], trap: "The tracked distance is almost 20,000 kilometres (paragraph E). Read the question carefully: it asks for the distance, not the age of the species.", anchor: { p: 4, quote: "almost 20,000 kilometres of ocean" } },
+        { n: 38, type: "short", q: "Towards what do baby turtles naturally crawl when they hatch?", a: ["the light of the moon", "the moon"], trap: "Naturally they crawl towards the light of the moon reflecting on the sea (paragraph C). Buildings are where they wrongly go because of artificial light.", anchor: { p: 2, quote: "crawl towards the light of the moon" } },
+        { n: 39, type: "short", q: "What has happened to green turtle numbers on beaches protected for many years?", a: ["risen", "increased"], trap: "Paragraph F says numbers 'have risen steadily' where beaches were protected. The answer is the direction of change, not a number - none is given.", anchor: { p: 5, quote: "numbers of green turtles have risen steadily" } },
+        { n: 40, type: "short", q: "What decides whether a hatchling is male or female?", a: ["the temperature of the sand", "temperature"], trap: "Paragraph F: it is the temperature of the sand around the eggs that decides the sex. The climate is the background cause, but the direct answer is the sand temperature.", anchor: { p: 5, quote: "the temperature of the sand around the eggs decides" } }
       ]
     }
   ]
