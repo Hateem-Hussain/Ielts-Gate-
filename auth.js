@@ -1,4 +1,4 @@
-// Engnovate auth - sliding panel login / registration card.
+// Hateem IELTS Learning auth - sliding panel login / registration card.
 // Supabase Auth (REST) when the publishable key is set in config.js;
 // otherwise a clearly-labelled demo mode using this browser only.
 "use strict";

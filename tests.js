@@ -21,7 +21,7 @@ const CONTENT = { "listening-1": LISTENING_1, "reading-1": READING_1, "listening
 const SECTIONS = [
   { tab: "cambridge", title: "Cambridge Tests", sub: "Cambridge-style practice tests, book by book." },
   { tab: "other", title: "IDP Tests", sub: "Other test providers - IDP-style practice tests." },
-  { tab: "personalized", title: "Tests for More Personalized Practice", sub: "Original Engnovate tests made for extra learning practice." }
+  { tab: "personalized", title: "Tests for More Personalized Practice", sub: "Original Hateem IELTS Learning tests made for extra learning practice." }
 ];
 const params = new URLSearchParams(location.search);
 let module_ = params.get("module") || "listening";

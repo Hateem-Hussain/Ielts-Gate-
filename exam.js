@@ -1,4 +1,4 @@
-// Engnovate exam engine - status screen, Listening (Section 19 segment
+// Hateem IELTS Learning exam engine - status screen, Listening (Section 19 segment
 // sequence), Reading, results, detailed review with highlight + traps.
 "use strict";
 const $ = s => document.querySelector(s);

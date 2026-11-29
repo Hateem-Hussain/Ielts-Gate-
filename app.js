@@ -1,7 +1,7 @@
 // IELTS Gate - V1 app. Original sample content only.
 const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
 
-// ---------- Test library data (Engnovate-style catalogue) ----------
+// ---------- Test library data (Hateem IELTS Learning-style catalogue) ----------
 const LIBRARY=[
  {skill:'reading',title:'Reading Test 1 - The History of Glass',source:'Cambridge style',level:'Medium',mins:60,desc:'3-part style passage set in one working sample: MCQ, True/False/Not Given and sentence completion.'},
  {skill:'reading',title:'Reading Test 2 - Urban Green Spaces',source:'Collins style',level:'Easy',mins:60,desc:'Practice set (uses Test 1 simulation engine with the sample passage in V1).'},

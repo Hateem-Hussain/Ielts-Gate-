@@ -1,4 +1,4 @@
-// Engnovate landing page behaviour
+// Hateem IELTS Learning landing page behaviour
 "use strict";
 // Swap in the owner's supplied images (assets-data.js) where provided.
 if (window.ASSET_DATA) {
