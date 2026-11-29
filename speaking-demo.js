@@ -91,15 +91,31 @@ function stopPlayback() {
 }
 
 /* ---------- audio in ---------- */
+function downsampleTo16k(float32, fromRate) {
+  if (fromRate === 16000) return float32;
+  const ratio = fromRate / 16000;
+  const outLen = Math.floor(float32.length / ratio);
+  const out = new Float32Array(outLen);
+  for (let i = 0; i < outLen; i++) out[i] = float32[Math.floor(i * ratio)];
+  return out;
+}
+
 function startMic() {
   micCtx = new (window.AudioContext || window.webkitAudioContext)({ sampleRate: 16000 });
   micNode = micCtx.createScriptProcessor(4096, 1, 1);
   const source = micCtx.createMediaStreamSource(micStream);
   source.connect(micNode);
   micNode.connect(micCtx.destination);
+  const meterFill = document.getElementById("micfill");
   micNode.onaudioprocess = (e) => {
+    const raw = e.inputBuffer.getChannelData(0);
+    // Mic level meter - if this bar moves when you speak, your mic is working.
+    let sum = 0;
+    for (let i = 0; i < raw.length; i++) sum += raw[i] * raw[i];
+    const level = Math.min(100, Math.sqrt(sum / raw.length) * 320);
+    if (meterFill) meterFill.style.width = level + "%";
     if (!ws || ws.readyState !== WebSocket.OPEN) return;
-    const input = e.inputBuffer.getChannelData(0);
+    const input = downsampleTo16k(raw, micCtx.sampleRate);
     const pcm = new Int16Array(input.length);
     for (let i = 0; i < input.length; i++) {
       const s = Math.max(-1, Math.min(1, input[i]));
@@ -110,8 +126,11 @@ function startMic() {
     for (let i = 0; i < bytes.length; i += 8192) {
       bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 8192));
     }
+    // Current Live API format: realtimeInput.audio (the old mediaChunks
+    // format was removed by Google for the newer models - with it, the
+    // examiner receives silence and hears nothing at all).
     ws.send(JSON.stringify({
-      realtimeInput: { mediaChunks: [{ mimeType: "audio/pcm;rate=16000", data: btoa(bin) }] }
+      realtimeInput: { audio: { mimeType: "audio/pcm;rate=16000", data: btoa(bin) } }
     }));
   };
 }
@@ -206,13 +225,17 @@ async function startTest() {
   };
 
   ws.onerror = () => setStatus("", "Connection problem - check the key and your internet, then try again");
-  ws.onclose = () => {
+  ws.onclose = (ev) => {
     stopMic();
     stopPlayback();
     if (playCtx) { playCtx.close(); playCtx = null; }
     startBtn.disabled = false;
     finishBtn.disabled = true;
-    setStatus("", "Disconnected");
+    if (ev && ev.code && ev.code !== 1000) {
+      setStatus("", "Disconnected (code " + ev.code + (ev.reason ? ": " + ev.reason : "") + ") - press Start to try again");
+    } else {
+      setStatus("", "Disconnected");
+    }
   };
 }
 
