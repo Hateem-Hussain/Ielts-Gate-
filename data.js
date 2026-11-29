@@ -86,6 +86,12 @@ const CATALOGUE = [
   { id: "reading-idp-2", module: "reading", tab: "other", provider: "IDP-style Practice", book: "", testNo: 2, title: "Reading Test 2", playable: true },
   { id: "reading-pers-2", module: "reading", tab: "personalized", provider: "Engnovate Original", book: "", testNo: 2, title: "Personalized Reading 2", playable: true },
   { id: "reading-pers-3", module: "reading", tab: "personalized", provider: "Engnovate Original", book: "", testNo: 3, title: "Personalized Reading 3", playable: true },
+  { id: "reading-5", module: "reading", tab: "cambridge", provider: "Cambridge-style Practice", book: "Book 23", testNo: 1, title: "Reading Test 1", playable: true },
+  { id: "reading-6", module: "reading", tab: "cambridge", provider: "Cambridge-style Practice", book: "Book 23", testNo: 2, title: "Reading Test 2", playable: true },
+  { id: "reading-idp-3", module: "reading", tab: "other", provider: "IDP-style Practice", book: "", testNo: 3, title: "Reading Test 3", playable: true },
+  { id: "reading-idp-4", module: "reading", tab: "other", provider: "IDP-style Practice", book: "", testNo: 4, title: "Reading Test 4", playable: true },
+  { id: "reading-pers-4", module: "reading", tab: "personalized", provider: "Engnovate Original", book: "", testNo: 4, title: "Personalized Reading 4", playable: true },
+  { id: "reading-pers-5", module: "reading", tab: "personalized", provider: "Engnovate Original", book: "", testNo: 5, title: "Personalized Reading 5", playable: true },
   { id: "listening-pers-4", module: "listening", tab: "personalized", provider: "Engnovate Original", book: "", testNo: 4, title: "Personalized Listening 4", playable: true },
   { id: "listening-pers-5", module: "listening", tab: "personalized", provider: "Engnovate Original", book: "", testNo: 5, title: "Personalized Listening 5", playable: true },
   { id: "listening-pers-2", module: "listening", tab: "personalized", provider: "Engnovate Original", book: "", testNo: 2, title: "Personalized Listening 2", playable: true },
@@ -12534,6 +12540,738 @@ const READING_P3 = {
         { n: 38, type: "short", q: "Which fish carries a glowing lure above its mouth?", a: ["anglerfish", "the anglerfish"], trap: "The anglerfish is the named example in paragraph D. The orange roughy belongs to paragraph E and has no lure.", anchor: { p: 3, quote: "such as the anglerfish, carry a glowing lure" } },
         { n: 39, type: "short", q: "How long can an orange roughy live?", a: ["150 years", "150"], trap: "Paragraph E: the orange roughy 'can live for 150 years'. Do not confuse its lifespan with its breeding age of about 30.", anchor: { p: 4, quote: "can live for 150 years" } },
         { n: 40, type: "short", q: "What fraction of the ocean floor has been mapped in detail?", a: ["less than a fifth", "a fifth"], trap: "The final paragraph says 'Less than a fifth of the ocean floor has been mapped in detail'. The thousands of species in the same paragraph are a different fact.", anchor: { p: 5, quote: "Less than a fifth of the ocean floor has been mapped" } }
+      ]
+    }
+  ]
+};
+
+const READING_5 = {
+  id: "reading-5",
+  title: "Reading Test 1",
+  passages: [
+    {
+      no: 1, range: [1, 13], title: "The History of the Umbrella",
+      paras: [
+        { tag: "A", text: "More than three thousand years ago, people in China were already holding simple covers above their heads to keep off the sun. These early umbrellas were made from leaves or feathers fixed to a wooden stick, and they were heavy, awkward objects. From the beginning, the umbrella was less a tool for the rain than a sign of rank: servants carried them over kings and priests, and ordinary people were not allowed to use them at all." },
+        { tag: "B", text: "The Chinese also made the first umbrella that could fold. Craftsmen built light frames from bamboo, covered them with paper, and painted the paper with oil so that rain ran off it. This was a clever and cheap design, and for centuries it changed very little. Traders carried the idea west along the Silk Road, but in Europe the umbrella remained a rare and expensive curiosity for hundreds of years." },
+        { tag: "C", text: "In Europe, attitudes were the real problem. A man who carried an umbrella in the street was laughed at, because a cover against the weather was thought suitable only for women. The turning point came in London in the middle of the eighteenth century, when a traveller named Jonas Hanway began to carry one every day, in all weathers, for thirty years. Crowds mocked him at first, but slowly other men copied him, and the umbrella lost its shameful image." },
+        { tag: "D", text: "The nineteenth century turned the umbrella into an industry. In 1852, an English inventor, Samuel Fox, patented a frame made of steel ribs, which was far stronger and lighter than the old whalebone frames. Factories could now produce umbrellas cheaply and in huge numbers. What had once been a luxury for the few became an everyday object that almost anyone in a rainy city could afford to buy - and to lose." },
+        { tag: "E", text: "Modern umbrellas are the result of endless small improvements. Fabrics are treated so that water shakes off in seconds, and frames are tested in wind tunnels so that they bend instead of breaking. Some designs fold down to the size of a paperback book. Yet for all this technology, the basic shape - a cloth roof on a stick - is the same one that shaded a Chinese emperor three thousand years ago." }
+      ],
+      headings: [
+        "i. A Londoner who refused to be embarrassed",
+        "ii. Steel makes the umbrella cheap",
+        "iii. A cover begins as a symbol of power",
+        "iv. The first umbrellas built for rain",
+        "v. An invention that folded",
+        "vi. Small improvements, ancient design",
+        "vii. Umbrellas become popular in European palaces",
+        "viii. Why umbrellas were banned in China"
+      ],
+      groups: [
+        { range: [1, 5], type: "headings", instr: "Choose the correct heading for each paragraph from the list of headings." },
+        { range: [6, 9], type: "tfng", instr: "Do the following statements agree with the information given in the text? Write TRUE, FALSE or NOT GIVEN." },
+        { range: [10, 13], type: "text", instr: "Complete the summary below. Choose ONE WORD from the text for each answer." }
+      ],
+      questions: [
+        { n: 1, type: "headings", q: "Paragraph A", a: 2, trap: "Servants carried umbrellas over kings and priests and ordinary people could not use them - the paragraph is about status and power (iii), not about rain protection.", anchor: { p: 0 } },
+        { n: 2, type: "headings", q: "Paragraph B", a: 4, trap: "The key new idea in this paragraph is that the umbrella could FOLD (v). The oiled paper also sheds rain, but folding is the invention the paragraph leads with.", anchor: { p: 1 } },
+        { n: 3, type: "headings", q: "Paragraph C", a: 0, trap: "Jonas Hanway carried an umbrella in London for thirty years despite being mocked - heading i. Heading vii is wrong: palaces are never mentioned.", anchor: { p: 2 } },
+        { n: 4, type: "headings", q: "Paragraph D", a: 1, trap: "Steel ribs made umbrellas stronger, lighter and cheap to produce in factories - heading ii. The whalebone frames belong to the period BEFORE steel.", anchor: { p: 3 } },
+        { n: 5, type: "headings", q: "Paragraph E", a: 5, trap: "The paragraph lists modern improvements but ends by saying the basic design is ancient - heading vi covers both halves. It is not about China banning anything (viii).", anchor: { p: 4 } },
+        { n: 6, type: "tfng", q: "Early umbrellas in China were mainly used to protect people from rain.", a: "FALSE", trap: "The text says they were used to keep off the SUN, and were mainly a sign of rank. Rain is the distractor.", anchor: { p: 0, quote: "to keep off the sun" } },
+        { n: 7, type: "tfng", q: "The folding umbrella was invented in Europe.", a: "FALSE", trap: "Paragraph B says the CHINESE made the first folding umbrella; traders only carried the idea west later. Place swap is the trap.", anchor: { p: 1, quote: "The Chinese also made the first umbrella that could fold" } },
+        { n: 8, type: "tfng", q: "Jonas Hanway carried an umbrella in London for thirty years.", a: "TRUE", trap: "Stated directly in paragraph C. Check the number: thirty years, and the city is London.", anchor: { p: 2, quote: "for thirty years" } },
+        { n: 9, type: "tfng", q: "Samuel Fox sold his steel umbrellas in many countries.", a: "NOT GIVEN", trap: "The text says Fox patented the steel frame and factories produced umbrellas in huge numbers - but it never says where Fox himself sold them. Plausible is not the same as stated.", anchor: { p: 3 } },
+        { n: 10, type: "text", q: "Summary: The first umbrellas were carried by ______ over kings and priests.", a: ["servants"], trap: "Paragraph A says servants carried them over kings and priests. The summary copies that sentence pattern - the missing word is 'servants'.", anchor: { p: 0, quote: "servants carried them over kings and priests" } },
+        { n: 11, type: "text", q: "Chinese craftsmen built light frames from ______ and covered them with oiled paper.", a: ["bamboo"], trap: "Two materials appear in paragraph B: bamboo for the frames and paper for the cover. The question asks about the frames - bamboo.", anchor: { p: 1, quote: "built light frames from bamboo" } },
+        { n: 12, type: "text", q: "In London, crowds at first ______ Hanway for carrying an umbrella.", a: ["mocked"], trap: "Paragraph C uses the verb 'mocked' - people laughed at him. 'Laughed' fits the meaning but the text word is 'mocked', and summary answers must come from the text.", anchor: { p: 2, quote: "Crowds mocked him at first" } },
+        { n: 13, type: "text", q: "Fox's frame of steel ribs was stronger and lighter than the old ______ frames.", a: ["whalebone"], trap: "Paragraph D contrasts steel ribs with 'the old whalebone frames'. Bamboo belongs to the Chinese design in paragraph B - a different paragraph, a different answer.", anchor: { p: 3, quote: "the old whalebone frames" } }
+      ]
+    },
+    {
+      no: 2, range: [14, 26], title: "Why Do We Yawn?",
+      paras: [
+        { tag: "A", text: "Everyone yawns. We yawn when we are tired and when we are bored, and sometimes for no reason we can name. A yawn lasts about six seconds: the mouth opens wide, air rushes in, and the muscles of the face and neck stretch tight. What nobody can fully explain is why the body bothers. For such a common action, the yawn has kept its secrets surprisingly well, and scientists still argue about its purpose." },
+        { tag: "B", text: "The oldest explanation is that yawning brings in extra oxygen when the blood needs it. It sounds sensible, but experiments have not supported it. Volunteers who breathed air with extra oxygen yawned just as often as everyone else, and so did volunteers breathing air with extra carbon dioxide. If oxygen were the trigger, those results should have been very different. Most researchers now regard the oxygen theory as a myth that refuses to die." },
+        { tag: "C", text: "A newer idea is that yawning cools the brain. The rush of cool air, together with increased blood flow around the head, may lower the brain's temperature by a small but useful amount. The theory fits some odd facts: people yawn more when the air is cool than when it is very hot, and in one study, volunteers who held a cold pack against their forehead yawned far less while watching films of other people yawning." },
+        { tag: "D", text: "The strangest fact about yawning is that it is catching. Seeing, hearing, or even reading about a yawn can set off your own - as it may have done just now. This response appears to be linked to empathy, the ability to feel what others feel. Children under about five rarely catch yawns from strangers, and people who score highly on empathy tests tend to catch them most easily. Even some animals, including dogs, can catch yawns from humans." },
+        { tag: "E", text: "So is the yawn a cooling system, a social signal, or simply a stretch for tired muscles? The honest answer is that nobody knows yet, and it may do several jobs at once. What is clear is that such a small, ordinary act can still defeat science. The next time you yawn in a meeting, you can comfort yourself with one thought: the experts are just as puzzled as you are." }
+      ],
+      groups: [
+        { range: [14, 18], type: "matchinginfo", instr: "Which paragraph contains the following information? Choose the correct letter, A-E." },
+        { range: [19, 22], type: "mcq", instr: "Choose the correct answer." },
+        { range: [23, 26], type: "ynng", instr: "Do the following statements agree with the views of the writer? Write YES, NO or NOT GIVEN." }
+      ],
+      questions: [
+        { n: 14, type: "matchinginfo", q: "an experiment in which changing the air people breathed did not change how often they yawned", a: "B", trap: "Paragraph B describes the oxygen and carbon dioxide experiments. Paragraph C also describes an experiment, but that one used a cold pack, not changed air.", anchor: { p: 1, quote: "Volunteers who breathed air with extra oxygen yawned just as often" } },
+        { n: 15, type: "matchinginfo", q: "a possible connection between catching yawns and understanding other people's feelings", a: "D", trap: "The empathy link is in paragraph D. The word 'feelings' might pull you towards paragraph A, but A only lists when we yawn - it says nothing about empathy.", anchor: { p: 3, quote: "linked to empathy" } },
+        { n: 16, type: "matchinginfo", q: "the suggestion that yawning may help to control the temperature of the brain", a: "C", trap: "Brain cooling is paragraph C. Paragraph B is also about a theory, but that theory concerns oxygen, not temperature.", anchor: { p: 2, quote: "yawning cools the brain" } },
+        { n: 17, type: "matchinginfo", q: "the approximate length of a typical yawn", a: "A", trap: "The six-second figure is in paragraph A. Numbers appear nowhere else in the passage, so this is a scanning question - find the number first.", anchor: { p: 0, quote: "A yawn lasts about six seconds" } },
+        { n: 18, type: "matchinginfo", q: "the possibility that yawning has more than one function", a: "E", trap: "Paragraph E says the yawn 'may do several jobs at once'. Paragraph C argues for one function (cooling) - the multi-function view is only in E.", anchor: { p: 4, quote: "it may do several jobs at once" } },
+        { n: 19, type: "mcq", q: "Why does the writer mention the breathing experiments in paragraph B?", opts: ["to show that the oxygen explanation is probably wrong", "to prove that carbon dioxide causes yawning", "to explain why volunteers enjoy yawning"], a: 0, trap: "The experiments are used AGAINST the oxygen theory - yawning did not change when the air changed. Option B reverses the logic: carbon dioxide made no difference either.", anchor: { p: 1, quote: "experiments have not supported it" } },
+        { n: 20, type: "mcq", q: "What did the cold-pack study show?", opts: ["People held cold packs because their foreheads were warm.", "Volunteers with cold packs yawned less than others.", "Watching films of yawning made volunteers sleepy."], a: 1, trap: "The result was fewer yawns among the cold-pack group. The films were the trigger used in the study, not the finding - do not swap method and result.", anchor: { p: 2, quote: "volunteers who held a cold pack against their forehead yawned far less" } },
+        { n: 21, type: "mcq", q: "According to paragraph D, who catches yawns most easily?", opts: ["children under five", "people with high empathy scores", "people who are very tired"], a: 1, trap: "Children under five are mentioned as rarely catching yawns - the opposite group. High empathy scorers catch them 'most easily'.", anchor: { p: 3, quote: "people who score highly on empathy tests tend to catch them most easily" } },
+        { n: 22, type: "mcq", q: "What is the writer's conclusion about why we yawn?", opts: ["Cooling the brain is definitely the only reason.", "The true reason is still unknown.", "Yawning is simply a stretch for tired muscles."], a: 1, trap: "Paragraph E says 'nobody knows yet'. Cooling and stretching are listed as possibilities, but the writer refuses to pick one - options A and C are both too certain.", anchor: { p: 4, quote: "nobody knows yet" } },
+        { n: 23, type: "ynng", q: "The oxygen theory of yawning is now accepted by most scientists.", a: "NO", trap: "The writer says most researchers regard the oxygen theory as 'a myth that refuses to die' - the opposite of accepted. That is a clear NO.", anchor: { p: 1, quote: "Most researchers now regard the oxygen theory as a myth" } },
+        { n: 24, type: "ynng", q: "Yawning is more common in cool air than in very hot weather.", a: "YES", trap: "Paragraph C states this directly as a fact that fits the cooling theory: people yawn more when the air is cool than when it is very hot.", anchor: { p: 2, quote: "people yawn more when the air is cool than when it is very hot" } },
+        { n: 25, type: "ynng", q: "Dogs are the only animals that can catch yawns from humans.", a: "NOT GIVEN", trap: "The text says 'even some animals, including dogs' can catch human yawns. It never says dogs are the ONLY ones - 'only' is the word that makes this NOT GIVEN rather than NO.", anchor: { p: 3, quote: "Even some animals, including dogs, can catch yawns from humans" } },
+        { n: 26, type: "ynng", q: "Scientists will probably explain yawning fully within the next few years.", a: "NOT GIVEN", trap: "The writer says the yawn 'can still defeat science' but makes no prediction about the next few years. A forecast is invented here - the text is silent, so NOT GIVEN.", anchor: { p: 4 } }
+      ]
+    },
+    {
+      no: 3, range: [27, 40], title: "The Future of Libraries",
+      paras: [
+        { tag: "A", text: "Twenty years ago, many experts predicted that the internet would kill the public library. Why borrow a book, they asked, when any fact can be found in seconds from a phone? Some councils agreed, and closed branches to save money. Yet the story did not end there. In many towns, the libraries that survived are busier than ever - but they are busy in new ways, and the book, while still central, is no longer the whole story." },
+        { tag: "B", text: "The biggest change is who uses the building, and for what. A modern library lends far more than books: tools, board games, musical instruments and even seeds for the garden change hands at the desk. Parents bring toddlers to singing sessions, teenagers do homework on the free computers, and job seekers get help writing applications. On a cold day, some visitors simply come in for the warmth and a chair. The library has become the last indoor public space where nobody is expected to buy anything." },
+        { tag: "C", text: "Technology, the supposed killer, has become a reason to visit. Libraries run coding clubs for children and patient one-to-one lessons that teach older people to use tablets and stay safe online. Many now offer 3D printers, recording studios and rooms that community groups can book free of charge. Members can also borrow e-books and audiobooks through an app at any hour, so the library is open even when its doors are shut." },
+        { tag: "D", text: "None of this removes the money problem. Library budgets have fallen for years, and some towns have replaced paid librarians with volunteers, or cut opening hours to a few days a week. Critics warn that a library run by well-meaning amateurs cannot offer the same quality, and that once a branch closes, it almost never reopens. The buildings that thrive tend to be those that can prove their value to the whole community, not just to readers." },
+        { tag: "E", text: "What, then, does the future hold? Librarians themselves are hopeful. They point out that libraries have survived every new invention so far - radio, television and now the internet - by changing what they offer. The need they serve, free access to information and a shared public space, has not gone away. If anything, in a world of paid subscriptions and false information, that need is growing. The library of the future may hold fewer books, but its doors will be open wider than ever." }
+      ],
+      groups: [
+        { range: [27, 30], type: "text", instr: "Complete the sentences below. Choose ONE WORD from the text for each answer." },
+        { range: [31, 35], type: "mcq", instr: "Choose the correct answer." },
+        { range: [36, 40], type: "short", instr: "Answer the questions below. Choose ONE WORD AND/OR A NUMBER from the text for each answer." }
+      ],
+      questions: [
+        { n: 27, type: "text", q: "Some councils closed library branches in order to save ______.", a: ["money"], trap: "Paragraph A: councils 'closed branches to save money'. 'Time' and 'space' are plausible reasons in real life, but the text word is money.", anchor: { p: 0, quote: "closed branches to save money" } },
+        { n: 28, type: "text", q: "As well as books, libraries now lend tools, board games and musical ______.", a: ["instruments"], trap: "The list in paragraph B is tools, board games, musical instruments and seeds. The sentence already names tools and games - the next item is instruments.", anchor: { p: 1, quote: "tools, board games, musical instruments" } },
+        { n: 29, type: "text", q: "Members can borrow e-books and audiobooks through an ______ at any hour.", a: ["app"], trap: "Paragraph C says 'through an app'. Do not write 'phone' - phones appear in paragraph A, a different context.", anchor: { p: 2, quote: "borrow e-books and audiobooks through an app" } },
+        { n: 30, type: "text", q: "In some towns, paid librarians have been replaced by ______.", a: ["volunteers"], trap: "Paragraph D: towns 'replaced paid librarians with volunteers'. The word 'amateurs' appears later in the same paragraph but describes quality, not the replacement.", anchor: { p: 3, quote: "replaced paid librarians with volunteers" } },
+        { n: 31, type: "mcq", q: "What prediction did many experts make twenty years ago?", opts: ["Libraries would become busier than ever.", "The internet would destroy public libraries.", "Councils would close libraries to save money."], a: 1, trap: "The prediction was that the internet would KILL the library. Option C is something councils later did, not the experts' prediction - match the idea to the right people.", anchor: { p: 0, quote: "many experts predicted that the internet would kill the public library" } },
+        { n: 32, type: "mcq", q: "Why do some people visit the library on a cold day?", opts: ["to borrow seeds for the garden", "to attend singing sessions with toddlers", "simply for warmth and a place to sit"], a: 2, trap: "Seeds and singing sessions are real library activities, but the cold-day visitors 'simply come in for the warmth and a chair'. Match the reason to the weather clue.", anchor: { p: 1, quote: "some visitors simply come in for the warmth and a chair" } },
+        { n: 33, type: "mcq", q: "What do libraries teach older people in one-to-one lessons?", opts: ["how to write job applications", "how to use tablets and stay safe online", "how to run a coding club"], a: 1, trap: "Coding clubs are for CHILDREN and job application help is a different service. The lessons for older people cover tablets and online safety.", anchor: { p: 2, quote: "teach older people to use tablets and stay safe online" } },
+        { n: 34, type: "mcq", q: "What do critics say about libraries run by volunteers?", opts: ["They cannot match the quality of libraries with paid staff.", "They are more popular with the community.", "They cost more to run than other libraries."], a: 0, trap: "Critics warn that amateur-run libraries 'cannot offer the same quality'. Nothing is said about their popularity or higher cost.", anchor: { p: 3, quote: "cannot offer the same quality" } },
+        { n: 35, type: "mcq", q: "According to the final paragraph, why have libraries survived new inventions?", opts: ["because they stopped lending books", "because they changed what they offer", "because subscriptions became expensive"], a: 1, trap: "Libraries survived 'by changing what they offer'. They still lend books (option A is false), and subscriptions are mentioned as a modern pressure, not the survival reason.", anchor: { p: 4, quote: "by changing what they offer" } },
+        { n: 36, type: "short", q: "How many years ago did experts predict the end of libraries?", a: ["twenty", "20"], trap: "Paragraph A opens with 'Twenty years ago'. Paragraph D mentions budgets falling 'for years' - no number there. The counted answer is twenty.", anchor: { p: 0, quote: "Twenty years ago" } },
+        { n: 37, type: "short", q: "What can library members borrow for their garden?", a: ["seeds"], trap: "Paragraph B lists 'seeds for the garden' among the things lent. Tools are also lent, but the question asks about the garden - seeds.", anchor: { p: 1, quote: "even seeds for the garden" } },
+        { n: 38, type: "short", q: "What kind of printers do many libraries now offer?", a: ["3d"], trap: "Paragraph C: 'Many now offer 3D printers'. The answer must be written as it appears - 3D (the checker accepts it in lower case).", anchor: { p: 2, quote: "Many now offer 3D printers" } },
+        { n: 39, type: "short", q: "In some towns, what has been cut to a few days a week?", a: ["opening hours"], trap: "Paragraph D says towns 'cut opening hours to a few days a week'. Budgets were also cut, but budgets are not measured in days - the phrase 'a few days a week' belongs to opening hours.", anchor: { p: 3, quote: "cut opening hours to a few days a week" } },
+        { n: 40, type: "short", q: "Which two inventions, apart from the internet, does the writer say libraries have survived?", a: ["radio and television", "radio, television", "television and radio"], trap: "Paragraph E lists 'radio, television and now the internet'. The question excludes the internet, so the answer is radio and television - both words are needed.", anchor: { p: 4, quote: "radio, television and now the internet" } }
+      ]
+    }
+  ]
+};
+
+const READING_6 = {
+  id: "reading-6",
+  title: "Reading Test 2",
+  passages: [
+    {
+      no: 1, range: [1, 13], title: "The Story of Chocolate",
+      paras: [
+        { tag: "A", text: "Chocolate began in the forests of Central and South America, where the cacao tree grows wild. The Maya and the Aztecs made a bitter drink from its beans, mixing them with water and spices. The drink contained no sugar at all, and the beans were so valuable that people also used them as money." },
+        { tag: "B", text: "Spanish explorers carried cacao beans back to Spain in the sixteenth century. There, cooks improved the bitter American recipe by adding sugar and cinnamon, and the new sweet drink became fashionable at the Spanish court. For almost a hundred years Spain kept its chocolate recipe secret from the rest of Europe." },
+        { tag: "C", text: "When chocolate finally reached other European cities, special chocolate houses opened where rich men met to talk and drink. The real change, however, came with the factory. New steam presses could squeeze the fat from cacao beans, and in 1847 the English firm Fry's used the results to sell the first solid chocolate bar in Bristol. Chocolate was no longer only a drink." },
+        { tag: "D", text: "The next step took place in Switzerland. In 1875 the Swiss maker Daniel Peter, after years of failed experiments, managed to mix condensed milk into chocolate. The result was the world's first milk chocolate: it tasted sweeter and smoother than the dark chocolate people knew, and it could be made cheaply in large amounts." },
+        { tag: "E", text: "Today the geography of chocolate has turned around completely. Most of the world's cocoa now grows in West Africa, in countries such as Ghana and the Ivory Coast, where millions of small farmers pick the pods by hand. Few of these farmers earn enough to live comfortably, and many have never tasted the finished product." },
+        { tag: "F", text: "The future of chocolate is uncertain. Demand keeps rising, especially in Asia, but the cacao tree is a delicate plant that suffers when temperatures climb. Scientists are therefore breeding new varieties that can survive hotter, drier weather. Without them, some experts warn, good chocolate may once again become a luxury for the rich." }
+      ],
+      headings: [
+        "i. A luxury once again",
+        "ii. How the Spanish invented chocolate",
+        "iii. Money that grew on trees",
+        "iv. Sweetening the bitter brew",
+        "v. The bar replaces the drink",
+        "vi. A Swiss improvement",
+        "vii. Where today's cocoa is grown",
+        "viii. Why chocolate damages your health",
+        "ix. A secret recipe shared with Europe"
+      ],
+      groups: [
+        { range: [1, 6], type: "headings", instr: "Choose the correct heading for each paragraph from the list of headings." },
+        { range: [7, 10], type: "tfng", instr: "Do the following statements agree with the information given in the text? Write TRUE, FALSE or NOT GIVEN." },
+        { range: [11, 13], type: "text", instr: "Complete the summary below. Choose ONE WORD from the text for each answer." }
+      ],
+      questions: [
+        { n: 1, type: "headings", q: "Paragraph A", a: 2, trap: "The paragraph mentions a drink, but its most surprising point is that the beans worked as money - heading iii. Spain (heading ii) is not mentioned here at all.", anchor: { p: 0, quote: "used them as money" } },
+        { n: 2, type: "headings", q: "Paragraph B", a: 3, trap: "Spain did not invent chocolate - it sweetened the bitter Aztec drink with sugar and cinnamon, which is heading iv. The secrecy is only a side detail, and heading ix says the opposite of what happened.", anchor: { p: 1, quote: "adding sugar and cinnamon" } },
+        { n: 3, type: "headings", q: "Paragraph C", a: 4, trap: "Factories and the first solid bar turn chocolate from a drink into a solid food - heading v. The chocolate houses are mentioned, but they are not the main change.", anchor: { p: 2, quote: "the first solid chocolate bar in Bristol" } },
+        { n: 4, type: "headings", q: "Paragraph D", a: 5, trap: "Daniel Peter's milk chocolate was created in Switzerland - heading vi. His failed experiments are a detail, not a separate heading.", anchor: { p: 3, quote: "In 1875 the Swiss maker Daniel Peter" } },
+        { n: 5, type: "headings", q: "Paragraph E", a: 6, trap: "The paragraph is about where cocoa comes from today - West Africa - which is heading vii, not about the Americas where the story began.", anchor: { p: 4, quote: "Most of the world's cocoa now grows in West Africa" } },
+        { n: 6, type: "headings", q: "Paragraph F", a: 0, trap: "Rising demand and a warming climate may make good chocolate a luxury again - heading i. The paragraph never claims chocolate will disappear completely.", anchor: { p: 5, quote: "become a luxury for the rich" } },
+        { n: 7, type: "tfng", q: "The Aztecs added sugar to their chocolate drink.", a: "FALSE", trap: "The text says the drink contained no sugar at all. Sugar was only added later, in Spain - do not carry the Spanish detail back to the Aztecs.", anchor: { p: 0, quote: "contained no sugar at all" } },
+        { n: 8, type: "tfng", q: "Cacao beans could be used to buy things in Aztec society.", a: "TRUE", trap: "Stated directly: the beans were so valuable that people used them as money.", anchor: { p: 0, quote: "used them as money" } },
+        { n: 9, type: "tfng", q: "The first solid chocolate bar was produced in Switzerland.", a: "FALSE", trap: "Switzerland is where MILK chocolate began (paragraph D). The first solid bar was sold by the English firm Fry's in Bristol.", anchor: { p: 2, quote: "the first solid chocolate bar in Bristol" } },
+        { n: 10, type: "tfng", q: "Farmers in Ghana earn more than farmers in the Ivory Coast.", a: "NOT GIVEN", trap: "Both countries are named as cocoa producers, and we are told farmers earn little - but the text never compares one country's farmers with the other's.", anchor: { p: 4, quote: "Ghana and the Ivory Coast" } },
+        { n: 11, type: "text", q: "For most of its history, chocolate was consumed as a ______.", a: ["drink"], trap: "Paragraph C says that after 1847 chocolate was 'no longer only a drink' - before the bar arrived, a drink is all it ever was.", anchor: { p: 2, quote: "no longer only a drink" } },
+        { n: 12, type: "text", q: "Daniel Peter improved chocolate by adding condensed ______.", a: ["milk"], trap: "The missing word follows 'condensed' in the text: condensed milk.", anchor: { p: 3, quote: "condensed milk" } },
+        { n: 13, type: "text", q: "Milk chocolate had a ______ taste than dark chocolate.", a: ["sweeter"], trap: "Two adjectives are given - sweeter and smoother. The sentence compares TASTE, so 'sweeter' fits; 'smoother' describes texture, not taste.", anchor: { p: 3, quote: "sweeter and smoother" } }
+      ]
+    },
+    {
+      no: 2, range: [14, 26], title: "The Science of Memory",
+      paras: [
+        { tag: "A", text: "Many people imagine memory as a video camera, recording events exactly as they happen. Psychologists say this picture is wrong. Memory is not one single system but several, and it does not store the past unchanged: instead, the brain rebuilds each memory every time we bring it back, filling gaps with what seems likely. This is why two honest witnesses can describe the same accident in completely different ways." },
+        { tag: "B", text: "Memories are made when the brain encodes new information, but encoding alone is not enough: the memory must also be fixed, or consolidated. Much of this fixing happens during sleep. In one experiment, students learned a list of words and were tested twelve hours later. Those who slept during those hours remembered far more than students who stayed awake, and even a ninety-minute nap improved their scores." },
+        { tag: "C", text: "If remembering is imperfect, forgetting is not a simple failure either. Every day our senses take in far more detail than we could ever use, and the brain discards most of it within hours. Psychologists argue that this forgetting is protective: it clears away useless information and protects us from drowning in detail, so that the important things stand out more clearly." },
+        { tag: "D", text: "The good news is that memory can be trained, and the best method is surprisingly simple. In study after study, students who tested themselves on material - trying to recall it without looking - did far better in later exams than students who simply re-read their notes. Recalling something strengthens the memory itself, while re-reading only creates a feeling of knowing." },
+        { tag: "E", text: "The most worrying discovery concerns false memories. In a famous experiment, researchers persuaded ordinary adults that, as children, they had once been lost in a shopping centre - an event that had never happened. Within weeks, many volunteers described the invented event in rich detail and were certain it was real. The lesson for courts is serious: a witness's confidence is no guarantee of accuracy." }
+      ],
+      groups: [
+        { range: [14, 18], type: "matchinginfo", instr: "Which paragraph contains the following information? Choose the correct letter, A-E." },
+        { range: [19, 22], type: "mcq", instr: "Choose the correct answer." },
+        { range: [23, 26], type: "ynng", instr: "Do the following statements agree with the views of the writer? Write YES, NO or NOT GIVEN." }
+      ],
+      questions: [
+        { n: 14, type: "matchinginfo", q: "why honest witnesses may give different accounts of the same event", a: "A", trap: "Paragraph A explains that memory is rebuilt each time, so two honest witnesses can describe the same accident differently. The witnesses in E are a different point - about false memories.", anchor: { p: 0, quote: "two honest witnesses can describe the same accident" } },
+        { n: 15, type: "matchinginfo", q: "evidence that sleep plays a part in fixing memories in the brain", a: "B", trap: "Paragraph B is where consolidation during sleep is described, with the word-list experiment as evidence.", anchor: { p: 1, quote: "Much of this fixing happens during sleep" } },
+        { n: 16, type: "matchinginfo", q: "an experiment in which people became sure about something that never happened", a: "E", trap: "The shopping-centre experiment in E persuaded adults to 'remember' an invented event. The experiment in B is about sleep, not false memory.", anchor: { p: 4, quote: "an event that had never happened" } },
+        { n: 17, type: "matchinginfo", q: "a study technique that works better than reading notes again", a: "D", trap: "Paragraph D compares testing yourself with simply re-reading notes - self-testing wins. Sleep (B) helps memory too, but it is not a study technique compared with re-reading.", anchor: { p: 3, quote: "students who tested themselves" } },
+        { n: 18, type: "matchinginfo", q: "a reason why forgetting most experiences is actually helpful", a: "C", trap: "Paragraph C argues forgetting is protective - it stops the brain drowning in detail. Other paragraphs treat forgetting as a problem, not a benefit.", anchor: { p: 2, quote: "protects us from drowning in detail" } },
+        { n: 19, type: "mcq", q: "According to paragraph A, human memory", opts: ["works like a video camera.", "is rebuilt each time we use it.", "stores events exactly as they happened."], a: 1, trap: "The video camera is the popular picture the writer rejects in the first two sentences. The writer's own view is that the brain rebuilds each memory.", anchor: { p: 0, quote: "rebuilds each memory every time we bring it back" } },
+        { n: 20, type: "mcq", q: "What did the experiment in paragraph B show?", opts: ["Students who slept remembered more words than students who stayed awake.", "Students remembered the words better after drinking coffee.", "Twelve hours is too long to remember a list of words."], a: 0, trap: "Coffee is never mentioned. The result was clear: the sleeping group remembered far more than the group that stayed awake.", anchor: { p: 1, quote: "remembered far more than students who stayed awake" } },
+        { n: 21, type: "mcq", q: "According to paragraph C, why do we forget so much?", opts: ["Because the brain is too small to hold everything.", "Because forgetting protects the brain from too much useless detail.", "Because most experiences are not interesting."], a: 1, trap: "The writer calls forgetting 'protective' - it clears useless information. Brain size is never given as the reason.", anchor: { p: 2, quote: "this forgetting is protective" } },
+        { n: 22, type: "mcq", q: "What should courts learn from the research in paragraph E?", opts: ["Witnesses who are confident are not always accurate.", "Witnesses usually intend to lie.", "False memories only occur in children."], a: 0, trap: "The volunteers were adults, and they were not lying - they truly believed the invented event. The lesson is that confidence is no guarantee of accuracy.", anchor: { p: 4, quote: "a witness's confidence is no guarantee of accuracy" } },
+        { n: 23, type: "ynng", q: "Scientists can now explain exactly how the brain stores long-term memories.", a: "NOT GIVEN", trap: "The passage describes what memory does - rebuilding, consolidating, discarding - but never claims scientists have a complete explanation of storage. Do not invent a YES from general knowledge.", anchor: { p: 0, quote: "Memory is not one single system but several" } },
+        { n: 24, type: "ynng", q: "Re-reading is the most effective way to prepare for an exam.", a: "NO", trap: "Paragraph D says the opposite: students who tested themselves did far better than students who simply re-read their notes.", anchor: { p: 3, quote: "did far better in later exams than students who simply re-read their notes" } },
+        { n: 25, type: "ynng", q: "False memories were created in adults during the experiment.", a: "YES", trap: "The researchers persuaded ordinary adults - not children - to remember an event that never happened.", anchor: { p: 4, quote: "researchers persuaded ordinary adults" } },
+        { n: 26, type: "ynng", q: "Sleep only benefits memory if it lasts for a whole night.", a: "NO", trap: "Paragraph B says even a ninety-minute nap improved students' scores - so a whole night is not necessary.", anchor: { p: 1, quote: "even a ninety-minute nap improved their scores" } }
+      ]
+    },
+    {
+      no: 3, range: [27, 40], title: "The Return of the Wolves",
+      paras: [
+        { tag: "A", text: "Two hundred years ago, wolves lived across most of Europe and North America. But farmers hated them because they attacked livestock, and governments paid hunters to kill them. By the 1920s the work was almost complete: in Yellowstone National Park, in the United States, the last wolves were shot, and the species vanished from the region." },
+        { tag: "B", text: "The story changed in 1995, when scientists released a group of 14 wolves brought from Canada into Yellowstone. Many local people opposed the plan, predicting disaster for the park's elk herds. The wolves, however, settled quickly, formed packs and began to hunt - and within a few years their effects reached far beyond the animals they killed." },
+        { tag: "C", text: "The wolves' favourite prey was the elk. With hunters back in the park, the elk became warier: they grazed less in open valleys and along river banks, where they could be trapped. As a result, the young willow and aspen trees in those places, once eaten to the ground, finally had a chance to grow tall again." },
+        { tag: "D", text: "The returning trees changed the rivers themselves. Their roots held the river banks together, so the water ran clearer and deeper. Beavers, which need deep pools, returned to build dams for the first time in decades, and their ponds created homes for fish, frogs and birds. Even bears benefited, eating berries from bushes the elk no longer destroyed." },
+        { tag: "E", text: "While America reintroduced its wolves, Europe's simply walked back. From surviving populations in Poland, Italy and Spain, wolves have been spreading naturally into new countries for thirty years. They have now reached Germany, France and even the Netherlands, where a wolf was seen in 2015 for the first time in 140 years. Europe today may have around 19,000 wolves." },
+        { tag: "F", text: "Not everyone celebrates. Each year wolves kill sheep and calves, and farmers demand action. Several governments now pay compensation for animals lost to wolves, and they advise farmers to use guard dogs and electric fences. The wolves, it seems, are staying - so the real task is learning how people and wolves can live alongside them." }
+      ],
+      groups: [
+        { range: [27, 30], type: "text", instr: "Complete the sentences below. Choose ONE WORD from the text for each answer." },
+        { range: [31, 35], type: "mcq", instr: "Choose the correct answer." },
+        { range: [36, 40], type: "short", instr: "Answer the questions below. Choose ONE WORD AND/OR A NUMBER from the text for each answer." }
+      ],
+      questions: [
+        { n: 27, type: "text", q: "Wolves were hunted because they attacked farmers' ______.", a: ["livestock"], trap: "Paragraph A gives the reason directly: the wolves attacked livestock. 'Sheep and calves' appear only in the final paragraph, about the modern conflict.", anchor: { p: 0, quote: "they attacked livestock" } },
+        { n: 28, type: "text", q: "In 1995, wolves were brought to Yellowstone from ______.", a: ["Canada"], trap: "The wolves came from Canada. The United States is where Yellowstone is, not where the wolves came from.", anchor: { p: 1, quote: "brought from Canada into Yellowstone" } },
+        { n: 29, type: "text", q: "After the wolves returned, elk grazed less in open ______.", a: ["valleys"], trap: "Two places are named - open valleys and river banks. The sentence asks for what follows 'open', and in the text 'open' goes with valleys.", anchor: { p: 2, quote: "grazed less in open valleys" } },
+        { n: 30, type: "text", q: "Tree roots held the river ______ together, making the water clearer and deeper.", a: ["banks"], trap: "The text says the roots 'held the river banks together'. One word only: banks.", anchor: { p: 3, quote: "held the river banks together" } },
+        { n: 31, type: "mcq", q: "Why were wolves killed in such large numbers?", opts: ["They were a danger to farm animals.", "They carried diseases to villages.", "They destroyed crops in the fields."], a: 0, trap: "Disease and crops are never mentioned. Wolves were killed because they attacked livestock - and governments even paid hunters to do it.", anchor: { p: 0, quote: "they attacked livestock" } },
+        { n: 32, type: "mcq", q: "What change in elk behaviour followed the wolves' return?", opts: ["The elk left Yellowstone completely.", "The elk became more careful about where they grazed.", "The elk stopped eating trees altogether."], a: 1, trap: "The elk stayed in the park and still ate trees - but they became warier and grazed less in open, dangerous places.", anchor: { p: 2, quote: "the elk became warier" } },
+        { n: 33, type: "mcq", q: "According to paragraph D, beavers were able to return because", opts: ["the rivers became deeper as tree roots held the banks together.", "the wolves stopped hunting them.", "people built dams for the beavers."], a: 0, trap: "Beavers need deep pools; the deeper water came from tree roots holding the banks. Nobody built dams for them - the beavers built their own.", anchor: { p: 3, quote: "Beavers, which need deep pools, returned" } },
+        { n: 34, type: "mcq", q: "How are wolves returning to western Europe?", opts: ["Governments are releasing them in new areas.", "They are spreading naturally from populations that survived.", "They have escaped from wildlife parks."], a: 1, trap: "Releasing wolves was the American method (Yellowstone). In Europe the wolves simply walked back, spreading naturally from Poland, Italy and Spain.", anchor: { p: 4, quote: "wolves have been spreading naturally" } },
+        { n: 35, type: "mcq", q: "What is the writer's main point in the final paragraph?", opts: ["Wolves should be removed from farming areas.", "People must find practical ways to live alongside wolves.", "Farmers should stop keeping sheep and calves."], a: 1, trap: "The paragraph accepts that wolves are staying. Compensation, guard dogs and fences are all ways of living alongside them - not reasons to remove them or end farming.", anchor: { p: 5, quote: "live alongside them" } },
+        { n: 36, type: "short", q: "In which year were wolves returned to Yellowstone?", a: ["1995"], trap: "1995 is the reintroduction year. The 1920s in paragraph A are when the last original wolves were shot - the opposite event.", anchor: { p: 1, quote: "changed in 1995" } },
+        { n: 37, type: "short", q: "How many wolves were in the first group released in the park?", a: ["14"], trap: "The first group numbered 14. Do not use 19,000 - that is the estimated number of wolves in the whole of Europe today.", anchor: { p: 1, quote: "a group of 14 wolves" } },
+        { n: 38, type: "short", q: "Which animal was the wolves' main prey in Yellowstone?", a: ["elk"], trap: "The text calls the elk the wolves' favourite prey. Sheep and calves are killed on farms, but inside the park the main prey is elk.", anchor: { p: 2, quote: "favourite prey was the elk" } },
+        { n: 39, type: "short", q: "A wolf was seen in the Netherlands in 2015 for the first time in how many years?", a: ["140"], trap: "The figure is 140 years. The year 2015 is in the question itself, and thirty years is how long wolves have been spreading - neither is the answer.", anchor: { p: 4, quote: "for the first time in 140 years" } },
+        { n: 40, type: "short", q: "What do governments pay to farmers whose animals are killed by wolves?", a: ["compensation"], trap: "The word is compensation. Guard dogs and electric fences are advice, not payments.", anchor: { p: 5, quote: "pay compensation for animals lost to wolves" } }
+      ]
+    }
+  ]
+};
+
+const READING_IDP_3 = {
+  id: "reading-idp-3",
+  title: "Reading Test 3",
+  passages: [
+    {
+      no: 1,
+      range: [1, 13],
+      title: "The History of the Railway Station",
+      paras: [
+        { tag: "A", text: "When the first railways opened in the 1830s, there were almost no stations at all. Trains simply stopped beside wooden platforms in fields, and passengers bought their tickets from the guard on the train or from a nearby inn. Nobody had yet imagined that a railway would need a special building of its own." },
+        { tag: "B", text: "The first purpose-built station is usually said to be Liverpool Road in Manchester, which opened in 1830 on the Liverpool and Manchester Railway. Despite its importance, it was a modest building that looked more like a Georgian house than a temple of transport, with a simple booking office and a small waiting room." },
+        { tag: "C", text: "By the middle of the nineteenth century, stations had become the proudest buildings in many towns. Cities competed to build the grandest terminus, treating the station as a symbol of their wealth and ambition. The finest example is St Pancras in London, completed in 1868, where the engineer William Barlow covered the platforms with a single-span iron and glass roof. At 74 metres wide, it was the largest station roof in the world at the time. Next door stood a luxury hotel, the Midland Grand, with marble staircases and painted ceilings." },
+        { tag: "D", text: "Inside these grand buildings, Victorian society was carefully divided. Waiting rooms were divided by class: first-class passengers rested on cushioned seats beside a coal fire, while third-class passengers sat on wooden benches in a bare room. There were separate waiting rooms for ladies, refreshment rooms serving hot meals, and bookstalls where travellers could buy newspapers. Above the platforms hung the station clock, and because every train ran by it, towns began to set their own clocks by railway time." },
+        { tag: "E", text: "The twentieth century was far less kind. As cars and lorries took passengers and goods away from the railways, many lines lost money. In the 1960s, a government report by Dr Richard Beeching recommended sweeping closures, and more than 2,000 stations were shut across Britain. Some fine buildings were demolished, most famously the Euston Arch in London, which was pulled down in 1961 despite public protests. Surviving stations were often neglected and shabby." },
+        { tag: "F", text: "In recent decades, however, the great stations have found new life. St Pancras was beautifully restored and reopened in 2007 as the London terminal for Eurostar trains to Paris and Brussels. Other stations now contain shops, restaurants and offices, and some small stations have been adopted by local volunteers who plant flowers and run cafés. The station, it seems, has become a community centre once again." }
+      ],
+      headings: [
+        "i. Built to impress rival cities",
+        "ii. The first station is closed by protesters",
+        "iii. When a train stop was just a field",
+        "iv. Separate rooms for separate classes",
+        "v. A modest building for a famous first",
+        "vi. Stations find new jobs in a new century",
+        "vii. Demolition and decline",
+        "viii. Why every station clock showed a different time",
+        "ix. Hotels built inside railway stations"
+      ],
+      groups: [
+        { range: [1, 6], type: "headings", instr: "Choose the correct heading for each paragraph from the list of headings." },
+        { range: [7, 10], type: "tfng", instr: "Do the following statements agree with the information given in the text? Write TRUE, FALSE or NOT GIVEN." },
+        { range: [11, 13], type: "text", instr: "Complete the summary below. Choose ONE WORD from the text for each answer." }
+      ],
+      questions: [
+        { n: 1, type: "headings", q: "Paragraph A", a: 2, trap: "The paragraph describes trains stopping beside platforms in fields, before real stations existed. Do not choose a heading about grand buildings - those come later in the passage.", anchor: { p: 0, quote: "Trains simply stopped beside wooden platforms in fields" } },
+        { n: 2, type: "headings", q: "Paragraph B", a: 4, trap: "Liverpool Road was the FIRST purpose-built station, but the text stresses how modest it looked - more like a house. The trap is choosing a grand heading for a deliberately ungrand building.", anchor: { p: 1, quote: "looked more like a Georgian house" } },
+        { n: 3, type: "headings", q: "Paragraph C", a: 0, trap: "Cities competed to build the grandest terminus - civic pride is the main idea. The hotel (heading ix) is only a detail in the last sentence, and it stood next door, not inside the station.", anchor: { p: 2, quote: "Cities competed to build the grandest terminus" } },
+        { n: 4, type: "headings", q: "Paragraph D", a: 3, trap: "The paragraph is about division inside the station - classes in separate rooms, and separate rooms for ladies. The station clock (heading viii) appears only in the final sentence, and towns copied railway time rather than all showing different times.", anchor: { p: 3, quote: "Waiting rooms were divided by class" } },
+        { n: 5, type: "headings", q: "Paragraph E", a: 6, trap: "Closures, demolition and neglect fill the whole paragraph. Protesters appear (heading ii) but they were protesting about the Euston Arch, not closing the first station - a detail, not the theme.", anchor: { p: 4, quote: "more than 2,000 stations were shut" } },
+        { n: 6, type: "headings", q: "Paragraph F", a: 5, trap: "Restoration, shops, offices and volunteer-run cafés - stations doing new jobs today. Eurostar trains are mentioned, but travel is not the theme; new uses are.", anchor: { p: 5, quote: "reopened in 2007 as the London terminal" } },
+        { n: 7, type: "tfng", q: "Liverpool Road station in Manchester opened in 1830.", a: "TRUE", trap: "Stated directly in paragraph B. The same year appears in paragraph A for the first railways generally - check which fact the date belongs to.", anchor: { p: 1, quote: "which opened in 1830" } },
+        { n: 8, type: "tfng", q: "When it was completed, St Pancras had the largest station roof in the world.", a: "TRUE", trap: "Paragraph C says the roof, at 74 metres wide, was the largest station roof in the world at the time. The words 'single-span' describe its design, not a different claim.", anchor: { p: 2, quote: "it was the largest station roof in the world at the time" } },
+        { n: 9, type: "tfng", q: "Passengers from all classes shared the same waiting rooms.", a: "FALSE", trap: "The text states the opposite: waiting rooms were divided by class. Because the text is explicit, this is FALSE, not NOT GIVEN.", anchor: { p: 3, quote: "Waiting rooms were divided by class" } },
+        { n: 10, type: "tfng", q: "Station hotels were more profitable than the railway companies themselves.", a: "NOT GIVEN", trap: "A luxury hotel (the Midland Grand) is mentioned in paragraph C, but its profits are never discussed. A grand hotel sounds profitable - but the text is silent, so NOT GIVEN.", anchor: { p: 2 } },
+        { n: 11, type: "text", q: "Summary: Inside Victorian stations, waiting rooms were divided by ______, and there were separate rooms for ladies.", a: ["class"], trap: "The summary follows paragraph D closely - 'divided by class'. Write the word exactly as it appears in the text: class, not classes.", anchor: { p: 3, quote: "Waiting rooms were divided by class" } },
+        { n: 12, type: "text", q: "In the 1960s, more than ______ stations were shut across Britain following the Beeching report.", a: ["2,000"], trap: "The figure is in paragraph E. Other numbers in the passage (74 metres, 1961) belong to completely different facts.", anchor: { p: 4, quote: "more than 2,000 stations were shut" } },
+        { n: 13, type: "text", q: "St Pancras was restored and reopened in ______ as the London terminal for Eurostar trains.", a: ["2007"], trap: "The reopening year is in paragraph F. The distractors are 1868 (when St Pancras was completed) and 1961 (when the Euston Arch was demolished).", anchor: { p: 5, quote: "reopened in 2007 as the London terminal" } }
+      ]
+    },
+    {
+      no: 2,
+      range: [14, 26],
+      title: "How Birds Navigate",
+      paras: [
+        { tag: "A", text: "Every autumn, millions of birds fly thousands of kilometres to warmer lands, and every spring they return to the very same nesting sites. The most puzzling part is that young birds make the journey alone, without ever being shown the way by their parents. How they find their way remains one of nature's great questions, and scientists now believe there is no single answer." },
+        { tag: "B", text: "Many birds use the sun as a compass, correcting for its movement across the sky with the help of an internal clock. Birds that travel by night rely on the stars instead. In the 1960s, the scientist Stephen Emlen placed young indigo buntings in a planetarium, where he could control the artificial sky. He found that the birds learned to find direction by watching the night sky appear to rotate around one still point, close to the Pole Star." },
+        { tag: "C", text: "A second system involves the Earth's magnetic field, which birds appear able to detect. Experiments by Wolfgang and Roswitha Wiltschko showed that robins kept in cages could still choose the correct direction, unless the magnetic field around them was changed, in which case they became confused. Scientists believe the secret may lie in the eye: special proteins called cryptochromes react to light, and may allow birds to 'see' the magnetic field as a pattern." },
+        { tag: "D", text: "Closer to home, birds use more familiar methods. Racing pigeons appear to build a map of smells, learning which odours are carried on winds from different directions, and shearwaters can cross whole oceans by following scents across the water. Experienced birds also recognise landmarks such as rivers, coastlines and mountain ranges, and use them during the final stages of a journey." },
+        { tag: "E", text: "The truth, most researchers now think, is that birds carry a whole toolkit of navigation systems, and if one system fails, another can take its place. On a cloudy night, for example, the magnetic sense can replace the stars. To my mind, the magnetic sense is the most remarkable of all these tools, because it gives birds access to a world of information that humans simply cannot perceive. Yet scientists still disagree about exactly how it works, and the details may keep them busy for decades." }
+      ],
+      groups: [
+        { range: [14, 18], type: "matchinginfo", instr: "Which paragraph contains the following information? Choose the correct letter, A-E." },
+        { range: [19, 22], type: "mcq", instr: "Choose the correct answer." },
+        { range: [23, 26], type: "ynng", instr: "Do the following statements agree with the views of the writer? Write YES, NO or NOT GIVEN." }
+      ],
+      questions: [
+        { n: 14, type: "matchinginfo", q: "an experiment carried out under an artificial sky", a: "B", trap: "Emlen's planetarium experiment is in paragraph B. Experiments also appear in C (robins in cages) - but only B involves an artificial sky.", anchor: { p: 1, quote: "placed young indigo buntings in a planetarium" } },
+        { n: 15, type: "matchinginfo", q: "a substance in the eye that may react to light", a: "C", trap: "Cryptochromes, the proteins in the eye, are described in paragraph C. Light is also mentioned in B (the sun and stars) - but no substance is named there.", anchor: { p: 2, quote: "special proteins called cryptochromes react to light" } },
+        { n: 16, type: "matchinginfo", q: "birds that cross oceans by following scents", a: "D", trap: "Shearwaters crossing whole oceans by scent are in paragraph D. Smell belongs to D - the magnetic field in C is a completely different sense.", anchor: { p: 3, quote: "shearwaters can cross whole oceans by following scents" } },
+        { n: 17, type: "matchinginfo", q: "young birds travelling without ever being shown the route", a: "A", trap: "The solo journey of young birds is the puzzle set up in paragraph A. The later paragraphs describe senses and experiments, not the untaught first journey.", anchor: { p: 0, quote: "young birds make the journey alone" } },
+        { n: 18, type: "matchinginfo", q: "what happens when one navigation system fails", a: "E", trap: "The backup idea - if one system fails, another takes its place - is the conclusion in paragraph E, not part of any single experiment.", anchor: { p: 4, quote: "if one system fails, another can take its place" } },
+        { n: 19, type: "mcq", q: "In Emlen's planetarium experiments, young indigo buntings learned", opts: ["to recognise the brightest star in the sky.", "to find direction from the point the sky seems to turn around.", "to follow the movement of the Pole Star."], a: 1, trap: "The birds used the still point the sky rotates around. The Pole Star is only NEAR that point, and it does not move - option 3 reverses the finding.", anchor: { p: 1, quote: "watching the night sky appear to rotate around one still point" } },
+        { n: 20, type: "mcq", q: "The Wiltschkos' experiments with robins showed that the birds", opts: ["became confused when the magnetic field around them was changed.", "could only navigate on clear, sunny days.", "needed to see the stars to find direction."], a: 0, trap: "Straight from paragraph C: change the field and the robins became confused. Clear skies and stars belong to the systems in paragraph B, not to this experiment.", anchor: { p: 2, quote: "unless the magnetic field around them was changed, in which case they became confused" } },
+        { n: 21, type: "mcq", q: "According to the writer, racing pigeons navigate mainly by", opts: ["copying the routes of older pigeons.", "remembering the shapes of coastlines.", "using a map built from smells."], a: 2, trap: "Pigeons build a map of smells (paragraph D). Coastlines are landmarks used by experienced birds in general - the question asks specifically about pigeons.", anchor: { p: 3, quote: "Racing pigeons appear to build a map of smells" } },
+        { n: 22, type: "mcq", q: "The writer's main conclusion is that bird navigation", opts: ["has recently been fully explained.", "involves several systems that can replace each other.", "depends mainly on the Earth's magnetic field."], a: 1, trap: "The conclusion is the toolkit idea in paragraph E. The magnetic sense is called the most remarkable tool, but the writer rejects the idea of one single system - and paragraph A says the question is still open.", anchor: { p: 4, quote: "birds carry a whole toolkit of navigation systems" } },
+        { n: 23, type: "ynng", q: "The writer considers the magnetic sense to be the most remarkable navigation tool.", a: "YES", trap: "Paragraph E states the writer's own view directly: 'the magnetic sense is the most remarkable of all these tools'. That is a clear YES.", anchor: { p: 4, quote: "the magnetic sense is the most remarkable of all these tools" } },
+        { n: 24, type: "ynng", q: "Scientists now agree about exactly how the magnetic sense works.", a: "NO", trap: "The writer says scientists still disagree about exactly how it works. That directly contradicts the statement, so the answer is NO, not NOT GIVEN.", anchor: { p: 4, quote: "scientists still disagree about exactly how it works" } },
+        { n: 25, type: "ynng", q: "Migrating birds should receive greater legal protection.", a: "NOT GIVEN", trap: "Protection is never mentioned anywhere in the passage. It may sound like a worthy idea, but the writer does not express this view - NOT GIVEN.", anchor: { p: 4 } },
+        { n: 26, type: "ynng", q: "Young birds learn their migration routes from their parents.", a: "NO", trap: "Paragraph A says young birds travel alone, without ever being shown the way by their parents. That contradicts the statement directly, so NO.", anchor: { p: 0, quote: "without ever being shown the way by their parents" } }
+      ]
+    },
+    {
+      no: 3,
+      range: [27, 40],
+      title: "The Growth of Online Learning",
+      paras: [
+        { tag: "A", text: "Distance learning is much older than the internet. In the 1840s, the English teacher Isaac Pitman taught shorthand by post, sending exercises to students who mailed back their work for correction. A century and a half later, in the 1990s, the first internet courses appeared, but they were little more than text on a screen, and slow connections made them frustrating to use. Few students enrolled, and fewer finished." },
+        { tag: "B", text: "Everything changed in 2012, a year often called 'the year of the MOOC'. When the Stanford professor Sebastian Thrun put his artificial intelligence course online for free, it attracted 160,000 students from 190 countries. Suddenly every major university wanted to offer massive open online courses, and new platforms such as Coursera and edX were founded to carry them." },
+        { tag: "C", text: "Who takes these courses? The typical online learner is not a teenager but a working adult in their thirties, and most already hold a university degree. Flexibility is the attraction: lectures can be watched at midnight, after work or on a train. When researchers asked learners why they enrolled, the majority said they wanted to improve their careers, either by gaining a promotion or by changing jobs completely." },
+        { tag: "D", text: "Yet the new courses had a serious weakness: almost nobody finished them. Studies of MOOCs found that fewer than ten per cent of those who enrol ever complete the course. There are no fixed deadlines to meet and no teacher expecting your work, so it is easy to fall behind. Loneliness is another problem - studying alone at a screen, many learners simply lose interest." },
+        { tag: "E", text: "Providers responded by redesigning their courses. Lessons were broken into shorter pieces, regular quizzes and deadlines were added, and while the courses themselves stayed free, students paid for certificates to prove what they had learned. Employers gradually began to accept these certificates, and some universities now offer complete degrees online, studied entirely from home." },
+        { tag: "F", text: "Then, in 2020, the pandemic closed schools and universities around the world, and classes moved online almost overnight. Teachers who had never used a video call suddenly taught every lesson through a screen. The emergency is over, but the change has lasted: most universities now mix classroom teaching with online study, a pattern known as hybrid learning. Online learning will not replace the university, but it has earned a permanent place beside it." }
+      ],
+      groups: [
+        { range: [27, 30], type: "text", instr: "Complete the sentences below. Choose ONE WORD AND/OR A NUMBER from the text for each answer." },
+        { range: [31, 35], type: "mcq", instr: "Choose the correct answer." },
+        { range: [36, 40], type: "short", instr: "Answer the questions below. Choose ONE WORD AND/OR A NUMBER from the text for each answer." }
+      ],
+      questions: [
+        { n: 27, type: "text", q: "Pitman taught his students by sending lessons through the ______.", a: ["post"], trap: "Pitman 'taught shorthand by post' in the 1840s. The internet belongs to the modern courses later in the paragraph - the question asks about the earliest ones.", anchor: { p: 0, quote: "taught shorthand by post" } },
+        { n: 28, type: "text", q: "Thrun's online course attracted ______ students.", a: ["160,000"], trap: "The figure is in paragraph B. Be careful: 190 in the same sentence is the number of COUNTRIES - match each number to what the question asks for.", anchor: { p: 1, quote: "it attracted 160,000 students from 190 countries" } },
+        { n: 29, type: "text", q: "Most learners told researchers that they studied in order to improve their ______.", a: ["careers"], trap: "Paragraph C says the majority 'wanted to improve their careers'. A promotion is one way of doing that, but the word the text uses is careers.", anchor: { p: 2, quote: "the majority said they wanted to improve their careers" } },
+        { n: 30, type: "text", q: "Fewer than ______ per cent of students who enrol on a MOOC complete it.", a: ["ten"], trap: "Paragraph D gives the figure as words: 'fewer than ten per cent'. Copy the word exactly as it appears in the text.", anchor: { p: 3, quote: "fewer than ten per cent of those who enrol" } },
+        { n: 31, type: "mcq", q: "Why did the first internet courses attract few students?", opts: ["They cost more than university courses.", "They were basic and connections were slow.", "Employers refused to accept their certificates."], a: 1, trap: "Paragraph A gives two reasons: the courses were little more than text on a screen, and slow connections made them frustrating. Cost is never mentioned for these early courses.", anchor: { p: 0, quote: "slow connections made them frustrating to use" } },
+        { n: 32, type: "mcq", q: "The year 2012 is remembered in online learning because", opts: ["the first online course was created.", "the internet reached most of the world.", "huge free courses reached students in many countries."], a: 2, trap: "2012 matters because of the scale - one free course attracted 160,000 students from 190 countries. The FIRST courses appeared in the 1990s (paragraph A), which rules out option 1.", anchor: { p: 1, quote: "attracted 160,000 students from 190 countries" } },
+        { n: 33, type: "mcq", q: "According to the text, most people who take online courses", opts: ["are still at school.", "already hold a university degree.", "have never studied before."], a: 1, trap: "Paragraph C says the typical learner is a working adult in their thirties and most already hold a university degree - the opposite of what many people assume.", anchor: { p: 2, quote: "most already hold a university degree" } },
+        { n: 34, type: "mcq", q: "One reason for the low completion rates is that learners", opts: ["find the material too difficult.", "must pay before they can finish.", "have no teacher expecting their work."], a: 2, trap: "Paragraph D lists missing deadlines and 'no teacher expecting your work'. Difficulty is never blamed, and payment (paragraph E) is about certificates, not finishing.", anchor: { p: 3, quote: "no teacher expecting your work" } },
+        { n: 35, type: "mcq", q: "The writer suggests that in the future, online learning will", opts: ["exist alongside traditional universities.", "replace traditional universities completely.", "be used only during emergencies."], a: 0, trap: "The final sentence says online learning 'will not replace the university' but has a permanent place beside it. Option 2 states the exact opposite of the writer's conclusion.", anchor: { p: 5, quote: "Online learning will not replace the university" } },
+        { n: 36, type: "short", q: "In which decade did the first internet courses appear?", a: ["1990s"], trap: "Paragraph A: the first internet courses appeared 'in the 1990s'. Do not confuse this with 2012, which was the year of the MOOC, not the first courses.", anchor: { p: 0, quote: "in the 1990s, the first internet courses appeared" } },
+        { n: 37, type: "short", q: "From how many countries did Thrun's students come?", a: ["190"], trap: "The answer is 190 countries - from the same sentence as the 160,000 students. The two numbers sit side by side precisely so they can be swapped.", anchor: { p: 1, quote: "students from 190 countries" } },
+        { n: 38, type: "short", q: "What do students now pay for, although the courses themselves are free?", a: ["certificates"], trap: "Paragraph E: the courses stayed free, but 'students paid for certificates'. Degrees are mentioned in the same paragraph, but the payment is attached to certificates.", anchor: { p: 4, quote: "students paid for certificates" } },
+        { n: 39, type: "short", q: "In which year did classes move online almost overnight?", a: ["2020"], trap: "Paragraph F dates the overnight move to 2020, when the pandemic closed schools and universities. Do not confuse it with 2012, the year of the MOOC.", anchor: { p: 5, quote: "classes moved online almost overnight" } },
+        { n: 40, type: "short", q: "What name is given to the pattern that mixes classroom teaching with online study?", a: ["hybrid", "hybrid learning"], trap: "The text names the pattern directly: 'a pattern known as hybrid learning'. One word - hybrid - is enough, and it must come from the text.", anchor: { p: 5, quote: "a pattern known as hybrid learning" } }
+      ]
+    }
+  ]
+};
+
+const READING_IDP_4 = {
+  id: "reading-idp-4",
+  title: "Reading Test 4",
+  passages: [
+    {
+      no: 1, range: [1, 13], title: "The World's Oldest Trees",
+      paras: [
+        { tag: "A", text: "Most trees live for a few hundred years at most, but a small number of individuals are almost unimaginably old. In the dry mountains of California, bristlecone pines grow so slowly that some were already mature when the Egyptian pyramids were built. One bristlecone pine, known as Methuselah, is nearly 5,000 years old, and it is still growing today. When this tree was a seedling, humans had only just begun to write." },
+        { tag: "B", text: "Scientists usually work out a tree's age by counting its rings, because a tree adds exactly one ring of new wood each year. For living trees, a thin core of wood can be removed without killing the tree. Dead trees can be dated too, by matching the ring patterns of dead wood against the patterns of living trees whose age is known. For the very oldest wood, scientists check the ring count with radiocarbon dating." },
+        { tag: "C", text: "Some record-breaking trees are not single trees at all, but colonies. In Sweden, a spruce known as Old Tjikko grows from a root system that is about 9,500 years old, yet the trunk above ground is only a few hundred years old: when an old trunk dies, a new one grows from the same roots. A famous aspen colony in Utah works the same way, with thousands of trunks sharing one ancient root system." },
+        { tag: "D", text: "The oldest trees tend to survive in harsh places: high mountains, poor soil and dry air, where few competitors or insects can trouble them. Slow growth produces dense wood that resists insects and disease, and a tree that grows an inch in a century is in no hurry to die. In comfortable lowland forests, by contrast, trees grow fast and usually fall within a few centuries." },
+        { tag: "E", text: "Ancient trees now face new threats, including hotter droughts, larger wildfires and diseases carried to new regions by a warming climate. One famous bristlecone was lost by accident: in 1964, a researcher cut down a very old tree in order to study its rings, not realising it was the oldest known tree on Earth. The event shocked the public and led to stricter protection for ancient trees." },
+        { tag: "F", text: "Why do these trees matter? Their rings preserve a record of past droughts and wet years, so scientists can read the climate of centuries before written records began. Ancient trees also carry genes that have survived thousands of years of change. Protecting them, researchers say, is like protecting a library: each tree holds information that exists nowhere else." }
+      ],
+      headings: [
+        "i. Reading the climate of the past",
+        "ii. A forest with a single root system",
+        "iii. Older than the pyramids",
+        "iv. Why harsh homes help trees survive",
+        "v. Counting years in rings of wood",
+        "vi. New dangers for ancient trees",
+        "vii. The tallest trees in the world",
+        "viii. How trees are planted in cities",
+        "ix. Seeds that travel across oceans"
+      ],
+      groups: [
+        { range: [1, 6], type: "headings", instr: "Choose the correct heading for each paragraph from the list of headings." },
+        { range: [7, 10], type: "tfng", instr: "Do the following statements agree with the information given in the text? Write TRUE, FALSE or NOT GIVEN." },
+        { range: [11, 13], type: "text", instr: "Complete the summary below. Choose ONE WORD from the text for each answer." }
+      ],
+      questions: [
+        { n: 1, type: "headings", q: "Paragraph A", a: 2, trap: "The paragraph's point is extreme age - the trees were mature when the pyramids were built. That is heading iii.", anchor: { p: 0 } },
+        { n: 2, type: "headings", q: "Paragraph B", a: 4, trap: "Rings, cores and radiocarbon are all methods of counting age in wood - heading v. The paragraph is not about the climate record (that comes in F).", anchor: { p: 1 } },
+        { n: 3, type: "headings", q: "Paragraph C", a: 1, trap: "Old Tjikko and the aspen colony are many trunks on one root system - heading ii. The 9,500 years tempt you towards iii, but that heading is already used by A and the main idea here is the shared roots.", anchor: { p: 2 } },
+        { n: 4, type: "headings", q: "Paragraph D", a: 3, trap: "Harsh homes, slow growth and dense wood explain survival - heading iv.", anchor: { p: 3 } },
+        { n: 5, type: "headings", q: "Paragraph E", a: 5, trap: "Droughts, wildfires, disease and one accidental cutting are all dangers - heading vi covers the whole paragraph, not just the 1964 accident.", anchor: { p: 4 } },
+        { n: 6, type: "headings", q: "Paragraph F", a: 0, trap: "Rings as a record of past droughts and wet years = reading the climate of the past (i).", anchor: { p: 5 } },
+        { n: 7, type: "tfng", q: "Methuselah is nearly 5,000 years old.", a: "TRUE", trap: "Stated directly in paragraph A. Check the number carefully: nearly 5,000, not 500.", anchor: { p: 0, quote: "is nearly 5,000 years old" } },
+        { n: 8, type: "tfng", q: "Old Tjikko's trunk is as old as its root system.", a: "FALSE", trap: "The roots are about 9,500 years old, but the trunk is only a few hundred years old. The statement swaps the two ages.", anchor: { p: 2, quote: "the trunk above ground is only a few hundred years old" } },
+        { n: 9, type: "tfng", q: "Slow growth produces wood that resists insects and disease.", a: "TRUE", trap: "Paragraph D says exactly this. Do not be put off by 'harsh places' - the wood claim itself is stated plainly.", anchor: { p: 3, quote: "Slow growth produces dense wood that resists insects and disease" } },
+        { n: 10, type: "tfng", q: "Ancient trees are often used as locations for weddings.", a: "NOT GIVEN", trap: "Weddings are never mentioned anywhere in the passage. If the text is silent, the answer is NOT GIVEN.", anchor: { p: 4 } },
+        { n: 11, type: "text", q: "Summary: Dead trees can be dated by matching the ______ patterns of their wood against those of living trees.", a: ["ring"], trap: "Paragraph B: 'matching the ring patterns of dead wood'. The summary copies the sentence pattern - the missing word is 'ring'.", anchor: { p: 1, quote: "matching the ring patterns of dead wood" } },
+        { n: 12, type: "text", q: "The accidental cutting of a bristlecone in 1964 led to stricter ______ for ancient trees.", a: ["protection"], trap: "The text says the event 'led to stricter protection for ancient trees' - the answer is the last content word of that phrase.", anchor: { p: 4, quote: "stricter protection for ancient trees" } },
+        { n: 13, type: "text", q: "Tree rings preserve a record of past ______, which helps scientists study earlier climates.", a: ["droughts"], trap: "Two things are recorded: droughts and wet years. The summary needs the first one, 'droughts', to match 'earlier climates'.", anchor: { p: 5, quote: "a record of past droughts and wet years" } }
+      ]
+    },
+    {
+      no: 2, range: [14, 26], title: "The Psychology of Music",
+      paras: [
+        { tag: "A", text: "Music follows us everywhere: in shops, in cars, in the background of our lives. Psychologists want to know why it has such power over us. Listening is a physical experience: a slow song can lower the heart rate and steady a listener's breathing, while fast rhythms push the body towards movement. Strangely, sad music rarely makes people sadder; listeners often report that sad songs leave them feeling understood and calmer." },
+        { tag: "B", text: "Music is bound tightly to memory. Songs learned in our teenage years stay with us for life, perhaps because those are the years when identity is formed and emotions run strongest. This link is now used in care: familiar songs can unlock memories in people with dementia, reaching patients who no longer respond to conversation. A song from a wedding day, sixty years earlier, can bring back names and faces in seconds." },
+        { tag: "C", text: "Whether music helps us work depends on the task. For simple, repetitive tasks, background music can fight boredom and even improve speed. But for work that involves language, music can be a problem: lyrics compete directly with the words on the page, so reading and writing suffer. Silence, it turns out, is often the best background for hard thinking." },
+        { tag: "D", text: "Music is also social glue. People who sing or play together report a powerful bond: singing together creates a powerful sense of belonging, and choir members frequently describe fellow singers as close friends. Experiments show that groups that move or sing in time with each other cooperate more readily afterwards, even with strangers." },
+        { tag: "E", text: "For these reasons, the writer believes music is not a luxury in education. When schools cut music from the timetable, they remove something essential: a training ground for memory, feeling and cooperation. That said, some popular claims go too far. The famous claim that listening to Mozart makes babies smarter has never been properly supported by research, however often it is repeated in advertisements." }
+      ],
+      groups: [
+        { range: [14, 18], type: "matchinginfo", instr: "Which paragraph contains the following information? Choose the correct letter, A-E." },
+        { range: [19, 22], type: "mcq", instr: "Choose the correct answer." },
+        { range: [23, 26], type: "ynng", instr: "Do the following statements agree with the views of the writer? Write YES, NO or NOT GIVEN." }
+      ],
+      questions: [
+        { n: 14, type: "matchinginfo", q: "a popular claim about music that research does not support", a: "E", trap: "The unsupported Mozart claim is in E. Paragraph B also mentions research, but it supports the memory link - it is not a claim that failed.", anchor: { p: 4, quote: "makes babies smarter has never been properly supported" } },
+        { n: 15, type: "matchinginfo", q: "evidence that music can reach people whose memory is failing", a: "B", trap: "Dementia patients responding to familiar songs is in B. Memory is also mentioned in E, but only as a general benefit, not as evidence about failing memory.", anchor: { p: 1, quote: "familiar songs can unlock memories" } },
+        { n: 16, type: "matchinginfo", q: "a reason why songs with words can make study harder", a: "C", trap: "Lyrics competing with the words on the page is in C. Paragraph A also discusses listening, but not study problems.", anchor: { p: 2, quote: "lyrics compete directly with the words on the page" } },
+        { n: 17, type: "matchinginfo", q: "an effect of making music together with other people", a: "D", trap: "Belonging and friendship from singing together are in D. Cooperation also appears in E's list of benefits, but the effect of making music TOGETHER is described in D.", anchor: { p: 3, quote: "singing together creates a powerful sense of belonging" } },
+        { n: 18, type: "matchinginfo", q: "physical changes in the body caused by listening to music", a: "A", trap: "Heart rate and breathing changes are in A. Movement in groups (D) is behaviour, not a physical change caused by listening alone.", anchor: { p: 0, quote: "can lower the heart rate" } },
+        { n: 19, type: "mcq", q: "According to paragraph A, sad songs often leave listeners feeling", opts: ["worse than before.", "understood and calmer.", "unable to sleep."], a: 1, trap: "The obvious guess is 'worse' - the paragraph says the opposite: sad songs leave people feeling understood and calmer.", anchor: { p: 0, quote: "sad songs leave them feeling understood and calmer" } },
+        { n: 20, type: "mcq", q: "Why do teenage songs stay in the memory so well?", opts: ["Teenagers listen to more music than adults.", "Schools play the same songs repeatedly.", "Those are the years when identity is formed and emotions run strongest."], a: 2, trap: "The explanation given is identity and emotion in the teenage years - not the amount of listening or school repetition.", anchor: { p: 1, quote: "identity is formed and emotions run strongest" } },
+        { n: 21, type: "mcq", q: "Background music is most likely to help when the task is", opts: ["simple and repetitive.", "a difficult piece of writing.", "learning a foreign language."], a: 0, trap: "Writing and language work are exactly the tasks that lyrics disturb. The helpful case is simple, repetitive tasks.", anchor: { p: 2, quote: "For simple, repetitive tasks" } },
+        { n: 22, type: "mcq", q: "Choir members frequently describe their fellow singers as", opts: ["their teachers.", "close friends.", "professional musicians."], a: 1, trap: "Stated directly in D. 'Teachers' and 'professionals' are invented - the text says close friends.", anchor: { p: 3, quote: "describe fellow singers as close friends" } },
+        { n: 23, type: "ynng", q: "Cutting music from the school timetable removes something essential.", a: "YES", trap: "The writer states this view directly in E: schools 'remove something essential'. That is the writer's own position - YES.", anchor: { p: 4, quote: "they remove something essential" } },
+        { n: 24, type: "ynng", q: "Listening to Mozart raises babies' intelligence.", a: "NO", trap: "The writer says this famous claim has never been properly supported - he rejects it, so the answer is NO, not NOT GIVEN.", anchor: { p: 4, quote: "has never been properly supported by research" } },
+        { n: 25, type: "ynng", q: "Music therapy should be offered in every hospital.", a: "NOT GIVEN", trap: "Music is mentioned in care for dementia patients, but the writer never discusses hospitals or what every hospital should offer. No view is given.", anchor: { p: 1 } },
+        { n: 26, type: "ynng", q: "Making music in a group can make people cooperate more readily.", a: "YES", trap: "Paragraph D reports experiments showing exactly this, and the writer presents it as a real benefit - YES.", anchor: { p: 3, quote: "cooperate more readily afterwards" } }
+      ]
+    },
+    {
+      no: 3, range: [27, 40], title: "The Night Sky and Astronomy",
+      paras: [
+        { tag: "A", text: "For most of human history, the night sky was a nightly spectacle. Sailors used the stars to navigate across open oceans, and farmers watched the sky for signs of the seasons: the rising of certain stars marked the seasons for planting and harvest. Today, the glow of cities hides all but the brightest stars, and many children grow up without ever seeing the Milky Way." },
+        { tag: "B", text: "Astronomy began as careful record-keeping. Babylonian astronomers kept careful records of the planets for centuries, noting their movements night after night, and Greek thinkers later built the first models to explain those movements. The science changed forever in 1609. In 1609, Galileo pointed a small telescope at the sky and saw four moons moving around Jupiter - proof that not everything circles the Earth." },
+        { tag: "C", text: "Bigger telescopes revealed a far larger universe than anyone had imagined. For centuries, people assumed our galaxy was the whole of space. Then, in the 1920s, the American astronomer Edwin Hubble showed that faint patches of light in the sky were separate galaxies far beyond our own. His measurements also suggested something stranger: the universe itself is expanding, carrying the galaxies apart." },
+        { tag: "D", text: "Modern astronomy rarely involves looking through a telescope at all. Giant instruments collect light automatically, and computers do most of the analysis. Space agencies place telescopes above the atmosphere, whose movement blurs starlight, to get perfectly sharp images. Other instruments never record light at all: radio telescopes collect signals that our eyes cannot see, revealing cold gas and distant objects hidden from ordinary telescopes." },
+        { tag: "E", text: "Back on Earth, the night itself is under threat. Light pollution wastes energy and harms wildlife: artificial light confuses migrating birds and newly hatched turtles, which crawl towards street lamps instead of the sea. In response, some regions have become dark-sky reserves, where outdoor lighting is strictly controlled so that the stars remain visible." },
+        { tag: "F", text: "Astronomy is unusual in welcoming amateurs. With modest equipment, ordinary people still contribute real science: amateurs have discovered comets that professionals missed, and thousands of volunteers monitor the changing brightness of stars. Local astronomy clubs lend telescopes to beginners and run public star parties. The oldest science, it seems, still belongs to everyone." }
+      ],
+      groups: [
+        { range: [27, 30], type: "text", instr: "Complete the sentences below. Choose ONE WORD from the text for each answer." },
+        { range: [31, 35], type: "mcq", instr: "Choose the correct answer." },
+        { range: [36, 40], type: "short", instr: "Answer the questions below. Choose ONE WORD AND/OR A NUMBER from the text for each answer." }
+      ],
+      questions: [
+        { n: 27, type: "text", q: "Sailors once used the stars to ______ across open oceans.", a: ["navigate"], trap: "Paragraph A uses the exact verb: sailors 'used the stars to navigate'. Copy it exactly.", anchor: { p: 0, quote: "used the stars to navigate" } },
+        { n: 28, type: "text", q: "Through his telescope, Galileo saw four ______ moving around Jupiter.", a: ["moons"], trap: "The sentence in B is 'four moons moving around Jupiter' - the missing word is 'moons', not 'planets'.", anchor: { p: 1, quote: "four moons moving around Jupiter" } },
+        { n: 29, type: "text", q: "Hubble's measurements suggested that the universe itself is ______.", a: ["expanding"], trap: "One word only, copied from C: 'the universe itself is expanding'. 'Growing' is a paraphrase and would be marked wrong.", anchor: { p: 2, quote: "the universe itself is expanding" } },
+        { n: 30, type: "text", q: "Space telescopes are placed above the ______, whose movement blurs starlight.", a: ["atmosphere"], trap: "Paragraph D: telescopes are placed 'above the atmosphere'. The blurring detail confirms you have the right sentence.", anchor: { p: 3, quote: "telescopes above the atmosphere" } },
+        { n: 31, type: "mcq", q: "Why were the stars useful to early farmers?", opts: ["They predicted the weather exactly.", "Certain stars marked the seasons for planting.", "Farmers used starlight to work at night."], a: 1, trap: "The text says the rising of certain stars marked the seasons for planting and harvest. Weather prediction and night work are not mentioned.", anchor: { p: 0, quote: "marked the seasons for planting and harvest" } },
+        { n: 32, type: "mcq", q: "What was the Babylonians' main contribution to astronomy?", opts: ["They built the first telescope.", "They kept careful records of the planets.", "They discovered the moons of Jupiter."], a: 1, trap: "The telescope and Jupiter's moons belong to Galileo, centuries later. The Babylonians contributed records.", anchor: { p: 1, quote: "kept careful records of the planets" } },
+        { n: 33, type: "mcq", q: "Radio telescopes are valuable because they", opts: ["take the sharpest photographs.", "collect signals that our eyes cannot see.", "work only in space."], a: 1, trap: "Sharp images are the job of space telescopes in the same paragraph - a classic same-paragraph swap. Radio telescopes collect invisible signals.", anchor: { p: 3, quote: "signals that our eyes cannot see" } },
+        { n: 34, type: "mcq", q: "According to paragraph E, light pollution harms", opts: ["migrating birds and newly hatched turtles.", "the brightness of the Moon.", "telescopes in space."], a: 0, trap: "The two victims named are migrating birds and newly hatched turtles. The Moon and space telescopes are not mentioned as victims.", anchor: { p: 4, quote: "confuses migrating birds and newly hatched turtles" } },
+        { n: 35, type: "mcq", q: "What have amateur astronomers done?", opts: ["They have discovered comets that professionals missed.", "They have built the largest telescopes.", "They rarely find anything new."], a: 0, trap: "Paragraph F says amateurs discovered comets professionals missed - the opposite of 'rarely find anything new'.", anchor: { p: 5, quote: "amateurs have discovered comets that professionals missed" } },
+        { n: 36, type: "short", q: "In which year did Galileo point a telescope at the sky?", a: ["1609"], trap: "1609 = Galileo; the 1920s = Hubble. Match the person to the date.", anchor: { p: 1, quote: "In 1609, Galileo" } },
+        { n: 37, type: "short", q: "How many moons did Galileo see moving around Jupiter?", a: ["four"], trap: "The text says 'four moons'. Write the word or the number - both come from the same phrase.", anchor: { p: 1, quote: "saw four moons moving around Jupiter" } },
+        { n: 38, type: "short", q: "Which astronomer showed that separate galaxies exist beyond our own?", a: ["Hubble"], trap: "Edwin Hubble, in the 1920s. Galileo is the tempting wrong name - he belongs to paragraph B.", anchor: { p: 2, quote: "Edwin Hubble showed" } },
+        { n: 39, type: "short", q: "What kind of reserves have been created to protect dark skies?", a: ["dark-sky"], trap: "Copy the compound word exactly as written, hyphen included: 'dark-sky reserves'.", anchor: { p: 4, quote: "dark-sky reserves" } },
+        { n: 40, type: "short", q: "What do local astronomy clubs lend to beginners?", a: ["telescopes"], trap: "The final paragraph: clubs 'lend telescopes to beginners'. Not lessons or books - telescopes.", anchor: { p: 5, quote: "clubs lend telescopes to beginners" } }
+      ]
+    }
+  ]
+};
+
+const READING_P4 = {
+  id: "reading-pers-4",
+  title: "Personalized Reading 4",
+  passages: [
+    {
+      no: 1,
+      range: [1, 13],
+      title: "The History of the Postcard",
+      paras: [
+        { tag: "A", text: "In the middle of the nineteenth century, sending news to family or friends usually meant writing a letter, sealing it in an envelope and paying a fee that many working people found expensive. For a short message, this seemed wasteful. The answer came in 1869, when Austria introduced the first official postcard: a plain card with a printed stamp, costing half the price of a letter. It carried no envelope and no privacy, but it was cheap and quick." },
+        { tag: "B", text: "The idea spread quickly. Britain issued its first postcards in 1870, and within ten years they were being used across Europe and North America. Because a postcard cost so little, ordinary people could write often, and post offices handled millions of cards every week. What had begun as an Austrian experiment soon became an international habit." },
+        { tag: "C", text: "The first cards carried no pictures, and strict rules limited the writing. At first, one side of the card was reserved for the address, so messages had to be squeezed onto the front, around the edges. In 1902, Britain became the first country to allow the divided back, with the address and message sharing one side, which left the whole front free for a picture." },
+        { tag: "D", text: "The years from 1900 to 1914 are often called the golden age of the postcard. Publishers produced cards showing seaside towns, famous buildings, comic scenes and local events, and keen collectors kept them in albums. Sending a card became a normal part of any holiday or day trip. During the First World War, soldiers sent embroidered cards home to their families from the front." },
+        { tag: "E", text: "In the later twentieth century, the postcard began to lose its place. Telephones made it easier to speak directly, and later, email and social media allowed photographs to be shared instantly at no cost. Sales of postcards fell sharply, and many publishers closed. Yet the cards never vanished completely, surviving in seaside shops and station kiosks." },
+        { tag: "F", text: "Today the postcard is enjoying a modest revival. Phone apps allow travellers to turn their own photographs into real printed cards, posted for them anywhere in the world. At the same time, collectors pay high prices for rare early cards at auction. In an age of instant messages, the slow arrival of a handwritten card feels surprisingly personal." }
+      ],
+      headings: [
+        "i. A military use for picture cards",
+        "ii. A cheaper way to send a short message",
+        "iii. Rules that limited the space for writing",
+        "iv. The postcard disappears completely",
+        "v. New technology pushes the card aside",
+        "vi. Holidays and the picture-card boom",
+        "vii. Austria copies the British idea",
+        "viii. An idea adopted by many countries",
+        "ix. Collectors and a modern revival"
+      ],
+      groups: [
+        { range: [1, 6], type: "headings", instr: "Choose the correct heading for each paragraph from the list of headings." },
+        { range: [7, 10], type: "tfng", instr: "Do the following statements agree with the information given in the text? Write TRUE, FALSE or NOT GIVEN." },
+        { range: [11, 13], type: "text", instr: "Complete the summary below. Choose ONE WORD from the text for each answer." }
+      ],
+      questions: [
+        { n: 1, type: "headings", q: "Paragraph A", a: 1, trap: "Paragraph A is about a cheap, quick alternative to letters - heading ii. Heading vii reverses the facts: Britain copied Austria, not the other way round.", anchor: { p: 0, quote: "Austria introduced the first official postcard" } },
+        { n: 2, type: "headings", q: "Paragraph B", a: 7, trap: "The paragraph describes the idea spreading to many countries - heading viii. It is not about holidays (vi), which belong to paragraph D.", anchor: { p: 1, quote: "being used across Europe and North America" } },
+        { n: 3, type: "headings", q: "Paragraph C", a: 2, trap: "Reserved sides and squeezed messages are rules limiting writing space - heading iii. The divided back is the solution mentioned, not the main problem.", anchor: { p: 2, quote: "strict rules limited the writing" } },
+        { n: 4, type: "headings", q: "Paragraph D", a: 5, trap: "The golden age, holidays and collecting make heading vi correct. Heading i (military use) is a distractor - soldiers appear in only one sentence at the end.", anchor: { p: 3, quote: "the golden age of the postcard" } },
+        { n: 5, type: "headings", q: "Paragraph E", a: 4, trap: "Telephones, email and social media push the card aside - heading v. Heading iv says the postcard disappears COMPLETELY, but the text says it never vanished completely.", anchor: { p: 4, quote: "the postcard began to lose its place" } },
+        { n: 6, type: "headings", q: "Paragraph F", a: 8, trap: "Apps and collectors give the card a revival - heading ix. It is the modern return of the postcard, not its disappearance (iv).", anchor: { p: 5, quote: "the postcard is enjoying a modest revival" } },
+        { n: 7, type: "tfng", q: "The first official postcard was introduced in Britain.", a: "FALSE", trap: "Paragraph A says Austria introduced it in 1869. Britain only followed in 1870 - the two countries are swapped in the statement.", anchor: { p: 0, quote: "Austria introduced the first official postcard" } },
+        { n: 8, type: "tfng", q: "A postcard cost half the price of a letter.", a: "TRUE", trap: "Stated directly in paragraph A: the card was 'costing half the price of a letter'.", anchor: { p: 0, quote: "costing half the price of a letter" } },
+        { n: 9, type: "tfng", q: "Britain was the first country to allow the divided back.", a: "TRUE", trap: "Paragraph C confirms Britain was first, in 1902. Do not confuse this with Britain's first postcards in 1870, a different date in paragraph B.", anchor: { p: 2, quote: "Britain became the first country to allow the divided back" } },
+        { n: 10, type: "tfng", q: "Soldiers' postcards were checked by officers before they were posted.", a: "NOT GIVEN", trap: "Paragraph D says soldiers sent embroidered cards home, but it never mentions officers checking them. A believable detail is still NOT GIVEN if the text is silent.", anchor: { p: 3 } },
+        { n: 11, type: "text", q: "Summary: Under the early rules, one side of every card was reserved for the ______.", a: ["address"], trap: "The summary copies paragraph C word for word up to the gap - the missing word is 'address'.", anchor: { p: 2, quote: "one side of the card was reserved for the address" } },
+        { n: 12, type: "text", q: "During the golden age, keen collectors kept their postcards in ______.", a: ["albums"], trap: "Paragraph D: collectors 'kept them in albums'. Other containers are not mentioned.", anchor: { p: 3, quote: "collectors kept them in albums" } },
+        { n: 13, type: "text", q: "Nowadays, collectors sometimes pay high ______ for rare early postcards.", a: ["prices"], trap: "The final paragraph says collectors 'pay high prices for rare early cards' - the answer is 'prices', copied exactly.", anchor: { p: 5, quote: "collectors pay high prices for rare early cards" } }
+      ]
+    },
+    {
+      no: 2,
+      range: [14, 26],
+      title: "Why Children Play",
+      paras: [
+        { tag: "A", text: "To adults, children's play can look like the opposite of learning: noisy, messy and pointless. Psychologists disagree. They argue that play is the way children practise being adults, testing ideas and learning the rules of the world around them. Nearly every young mammal plays - puppies chase, kittens pounce and young monkeys wrestle - which suggests that play is built into healthy development, not an accident." },
+        { tag: "B", text: "Physical play, such as running, climbing and rough-and-tumble games, strengthens muscles and improves balance and coordination. It also teaches children about risk. A child who climbs trees learns to judge which branches will hold her weight and which will not. Some researchers worry that modern safety rules may be removing the healthy risks that children need in order to learn this judgement." },
+        { tag: "C", text: "Pretend play works differently. When children dress up, run an imaginary shop or invent stories, they are practising language and, just as importantly, empathy. Acting out another person's role forces them to imagine the world from a different point of view. Studies of four- and five-year-olds have found that children who engage in frequent pretend play do better on tests of how well they understand other people's feelings." },
+        { tag: "D", text: "Play also shapes the developing brain. In experiments, young rats that were prevented from playing grew up to be anxious and had difficulty with normal social behaviour, even though they received plenty of food and exercise. In human schools, the evidence points the same way: several schools that cut playtime to make room for extra lessons found that test scores did not improve as their leaders had expected." },
+        { tag: "E", text: "Despite the evidence, children's play is shrinking. Homework, organised activities and, above all, screens have eaten into free time, and surveys show that children today spend far less time playing outside than their parents did. The writer's view is that play should be protected in the same way as sleep: schools and governments should guarantee time for unstructured play every day. This does not mean all screens are harmful - some screen activities can be creative too - but they should not replace play with real people in real places." }
+      ],
+      groups: [
+        { range: [14, 18], type: "matchinginfo", instr: "Which paragraph contains the following information? Choose the correct letter, A-E." },
+        { range: [19, 22], type: "mcq", instr: "Choose the correct answer." },
+        { range: [23, 26], type: "ynng", instr: "Do the following statements agree with the views of the writer? Write YES, NO or NOT GIVEN." }
+      ],
+      questions: [
+        { n: 14, type: "matchinginfo", q: "a similarity between the play of children and that of young animals", a: "A", trap: "Paragraph A says nearly every young mammal plays, just as children do. Animals appear again in D, but there they are experimental rats, not a comparison with children.", anchor: { p: 0, quote: "Nearly every young mammal plays" } },
+        { n: 15, type: "matchinginfo", q: "a worry that children are no longer allowed enough danger", a: "B", trap: "Only paragraph B mentions safety rules removing healthy risks. Paragraph E is about shrinking play time, a different worry.", anchor: { p: 1, quote: "modern safety rules may be removing the healthy risks" } },
+        { n: 16, type: "matchinginfo", q: "a link between pretend play and understanding other people's feelings", a: "C", trap: "The studies on feelings are in paragraph C. Empathy is also implied by role play there - do not be pulled to A, where feelings are never tested.", anchor: { p: 2, quote: "tests of how well they understand other people's feelings" } },
+        { n: 17, type: "matchinginfo", q: "schools that reduced playtime without the expected benefit", a: "D", trap: "The schools that cut playtime are in paragraph D, inside the brain-evidence discussion. Paragraph E mentions schools too, but only as places that should guarantee play.", anchor: { p: 3, quote: "cut playtime to make room for extra lessons" } },
+        { n: 18, type: "matchinginfo", q: "the suggestion that play should be protected in the same way as sleep", a: "E", trap: "The sleep comparison is the writer's proposal in the final paragraph. Sleep is not mentioned anywhere else in the passage.", anchor: { p: 4, quote: "play should be protected in the same way as sleep" } },
+        { n: 19, type: "mcq", q: "The writer's main point in paragraph A is that play", opts: ["is a waste of children's time.", "is a natural and necessary part of development.", "is more common in animals than in children."], a: 1, trap: "The first option is the ADULTS' mistaken view, presented to be rejected. The writer's own view is that play is built into healthy development.", anchor: { p: 0, quote: "play is built into healthy development" } },
+        { n: 20, type: "mcq", q: "According to paragraph B, climbing trees helps children to", opts: ["become physically stronger than their friends.", "learn how to judge risk.", "avoid dangerous situations completely."], a: 1, trap: "Strength and balance are benefits of physical play in general, but the tree example is specifically about judging which branches are safe - that is risk judgement, not avoiding danger altogether.", anchor: { p: 1, quote: "learns to judge which branches will hold her weight" } },
+        { n: 21, type: "mcq", q: "The rat experiments described in paragraph D showed that animals prevented from playing", opts: ["ate less food as adults.", "had difficulty with normal social behaviour as adults.", "slept more than other rats."], a: 1, trap: "The rats received plenty of food and exercise, so eating is a distractor. The damage was social: anxiety and difficulty with normal social behaviour.", anchor: { p: 3, quote: "prevented from playing grew up to be anxious" } },
+        { n: 22, type: "mcq", q: "In paragraph E, the writer says that screen activities", opts: ["should be banned in schools.", "are always harmful to children.", "can sometimes be creative."], a: 2, trap: "The writer criticises screens for eating into play time, but explicitly adds that some screen activities can be creative too - the extreme options are both wrong.", anchor: { p: 4, quote: "some screen activities can be creative too" } },
+        { n: 23, type: "ynng", q: "Play is more valuable than formal education for young children.", a: "NOT GIVEN", trap: "The writer calls play necessary, but never compares its value with formal education or ranks one above the other. A strong claim needs a direct statement.", anchor: { p: 0 } },
+        { n: 24, type: "ynng", q: "Children should be guaranteed daily time for unstructured play.", a: "YES", trap: "Paragraph E states this as the writer's own view: schools and governments 'should guarantee time for unstructured play every day'.", anchor: { p: 4, quote: "should guarantee time for unstructured play every day" } },
+        { n: 25, type: "ynng", q: "Children now spend less time playing outdoors than the previous generation.", a: "YES", trap: "Surveys in paragraph E show children today play outside far less than their parents did - the previous generation. That matches the statement.", anchor: { p: 4, quote: "children today spend far less time playing outside than their parents did" } },
+        { n: 26, type: "ynng", q: "Pretend play is the most important type of play.", a: "NOT GIVEN", trap: "Paragraph C praises pretend play, and paragraph B praises physical play, but the writer never ranks the types. Praise is not the same as 'most important'.", anchor: { p: 2 } }
+      ]
+    },
+    {
+      no: 3,
+      range: [27, 40],
+      title: "Artificial Intelligence in Education",
+      paras: [
+        { tag: "A", text: "Artificial intelligence has entered the classroom with remarkable speed. Programs now mark essays, language apps adjust their questions to each learner, and chatbots stand ready to answer homework questions at midnight. Supporters claim this is the most important change in teaching since the printed textbook, and few schools expect to remain untouched by it." },
+        { tag: "B", text: "The strongest claim made for the technology is personalised learning. A good AI tutor tracks every mistake a student makes and then offers questions at exactly the right level: not so easy as to bore, not so hard as to discourage. In one large trial, pupils who used an AI maths tutor for one hour a week improved their scores by 18 percent more than classmates who followed normal lessons." },
+        { tag: "C", text: "Teachers, meanwhile, hope AI will rescue them from paperwork. Marking is the obvious target: in a recent survey, teachers who used AI marking tools reported that they saved an average of five hours a week. However, automated marking is not always fair. Programs may reward neat, standard answers and penalise unusual ones, even when the unusual answer is original and correct." },
+        { tag: "D", text: "There are also fears about honesty. Chatbots can produce a complete essay in seconds, and schools disagree about how to respond: some have banned the tools, while others teach pupils to use them openly but to check every answer. Checking matters, because AI systems sometimes invent facts - a problem teachers call hallucinations - and present them in a confident, polished style." },
+        { tag: "E", text: "A further concern is inequality. Wealthy private schools can buy the newest systems, while many state schools, and rural areas in particular, often lack computers and a reliable internet connection. If the benefits of AI flow mainly to the already advantaged, the gap between rich and poor pupils could grow wider rather than narrower." },
+        { tag: "F", text: "Even so, few experts expect AI to replace teachers. Motivation, care and judgement cannot be automated, and children learn from people they trust. The likely future is a partnership, in which machines handle practice and marking while humans provide encouragement, explanation and support. Used wisely, the technology may give teachers more time for the human parts of their job." }
+      ],
+      groups: [
+        { range: [27, 30], type: "text", instr: "Complete the sentences below. Choose ONE WORD AND/OR A NUMBER from the text for each answer." },
+        { range: [31, 35], type: "mcq", instr: "Choose the correct answer." },
+        { range: [36, 40], type: "short", instr: "Answer the questions below. Choose ONE WORD AND/OR A NUMBER from the text for each answer." }
+      ],
+      questions: [
+        { n: 27, type: "text", q: "Supporters say AI is the biggest change in teaching since the printed ______.", a: ["textbook"], trap: "Paragraph A: 'the most important change in teaching since the printed textbook'. The summary changes 'most important' to 'biggest' - scan for 'since the printed'.", anchor: { p: 0, quote: "since the printed textbook" } },
+        { n: 28, type: "text", q: "In the trial, pupils using the AI maths tutor improved their scores by ______ percent more than their classmates.", a: ["18"], trap: "The figure is 18 percent in paragraph B. Other numbers in the passage (five hours, one hour) belong to different facts.", anchor: { p: 1, quote: "improved their scores by 18 percent" } },
+        { n: 29, type: "text", q: "AI marking programs may penalise answers that are ______.", a: ["unusual"], trap: "Paragraph C contrasts 'neat, standard answers' with 'unusual ones' - the penalised ones are the unusual answers, even when correct.", anchor: { p: 2, quote: "penalise unusual ones" } },
+        { n: 30, type: "text", q: "Invented facts produced by AI systems are known to teachers as ______.", a: ["hallucinations"], trap: "The term is in paragraph D: 'a problem teachers call hallucinations'. It is a technical word used in an unusual sense - copy it exactly, with the final s.", anchor: { p: 3, quote: "a problem teachers call hallucinations" } },
+        { n: 31, type: "mcq", q: "What is the main advantage of an AI tutor, according to paragraph B?", opts: ["It gives every student identical questions.", "It matches the difficulty of questions to the student.", "It is cheaper than employing teachers."], a: 1, trap: "Identical questions are the opposite of personalised learning, and cost is never mentioned in paragraph B. The advantage is questions at exactly the right level for each student.", anchor: { p: 1, quote: "offers questions at exactly the right level" } },
+        { n: 32, type: "mcq", q: "The survey reported in paragraph C found that AI marking", opts: ["saved teachers about five hours a week.", "was fairer than human marking.", "increased teachers' paperwork."], a: 0, trap: "The paragraph actually questions the fairness of AI marking, so option 2 reverses the text. The survey's finding is the five hours saved.", anchor: { p: 2, quote: "saved an average of five hours a week" } },
+        { n: 33, type: "mcq", q: "Why do some schools teach pupils to check AI answers?", opts: ["Because chatbots often refuse to answer questions.", "Because AI may present invented facts as true.", "Because essays written by AI are always too short."], a: 1, trap: "Checking matters 'because AI systems sometimes invent facts' and present them confidently. Refusals and essay length are never mentioned.", anchor: { p: 3, quote: "AI systems sometimes invent facts" } },
+        { n: 34, type: "mcq", q: "Paragraph E warns that AI in education may", opts: ["reduce the number of state schools.", "increase the gap between rich and poor pupils.", "make rural internet connections slower."], a: 1, trap: "Rural internet is mentioned as already lacking, not as something AI makes slower. The warning is that benefits flow to the advantaged and the gap grows wider.", anchor: { p: 4, quote: "the gap between rich and poor pupils could grow wider" } },
+        { n: 35, type: "mcq", q: "In the final paragraph, the writer predicts that", opts: ["teachers will soon be replaced by machines.", "machines will take over practice and marking tasks.", "children will stop trusting their teachers."], a: 1, trap: "Replacement is explicitly rejected ('few experts expect AI to replace teachers'). The prediction is a partnership, with machines handling practice and marking.", anchor: { p: 5, quote: "machines handle practice and marking" } },
+        { n: 36, type: "short", q: "For how long did pupils in the trial use the AI tutor each week?", a: ["one hour", "1 hour", "one hour a week"], trap: "Paragraph B: 'for one hour a week'. Do not confuse this with the five hours saved by teachers in paragraph C.", anchor: { p: 1, quote: "for one hour a week" } },
+        { n: 37, type: "short", q: "How many hours a week did teachers save by using AI marking tools?", a: ["five", "5", "five hours"], trap: "The survey figure is five hours a week (paragraph C). The 18 percent in paragraph B is about pupils' scores, not teachers' time.", anchor: { p: 2, quote: "five hours a week" } },
+        { n: 38, type: "short", q: "Which type of area is singled out as lacking computers and a reliable internet connection?", a: ["rural", "rural areas"], trap: "Paragraph E singles out 'rural areas in particular'. State schools are mentioned too, but the question asks for the type of area.", anchor: { p: 4, quote: "rural areas in particular, often lack computers" } },
+        { n: 39, type: "short", q: "Name one quality in the final paragraph that cannot be automated.", a: ["motivation", "care", "judgement"], trap: "Three qualities are listed - motivation, care and judgement - and any one of them is correct. Encouragement and support are things humans provide, not the qualities named as unautomatable.", anchor: { p: 5, quote: "Motivation, care and judgement cannot be automated" } },
+        { n: 40, type: "short", q: "At what time of day does the passage say chatbots can answer homework questions?", a: ["midnight"], trap: "Paragraph A says chatbots 'answer homework questions at midnight' - a detail easy to skim past in the opening paragraph.", anchor: { p: 0, quote: "answer homework questions at midnight" } }
+      ]
+    }
+  ]
+};
+
+const READING_P5 = {
+  id: "reading-pers-5",
+  title: "Personalized Reading 5",
+  passages: [
+    {
+      no: 1,
+      range: [1, 13],
+      title: "The Story of the Violin",
+      paras: [
+        {
+          tag: "A",
+          text: "The violin was born in northern Italy in the early 1500s. Earlier instruments with strings and bows, such as the rebec, had existed for centuries, but the violin had a new shape and a brighter, stronger sound. At first, however, nobody important took it seriously. It was an instrument for village dances and street musicians, and players of the older, softer viol were considered far more respectable."
+        },
+        {
+          tag: "B",
+          text: "The violin found its perfect form in the town of Cremona. There, the Amati family began making violins in the mid-1500s and taught their craft to the two greatest makers of all: Antonio Stradivari and Giuseppe Guarneri. Stradivari worked until he was over ninety and produced more than a thousand instruments, each one finished by hand."
+        },
+        {
+          tag: "C",
+          text: "For three hundred years the basic design hardly changed, but small improvements continued. The neck was made slightly longer and tilted back, giving the strings greater tension and a more powerful sound. In the 1820s the chin rest was added, allowing players to hold the instrument more securely. Later, steel strings replaced the older strings made from gut, because they were louder and lasted longer."
+        },
+        {
+          tag: "D",
+          text: "As the design improved, so did the violin's reputation. Composers such as Vivaldi wrote concertos that showed off its speed and sweetness, and by the eighteenth century the violin had become the largest and most important section of the orchestra. Great soloists travelled from city to city, and audiences were amazed by what a single violin could do."
+        },
+        {
+          tag: "E",
+          text: "Today, the finest old violins are among the most expensive objects in the world. A Stradivari has been sold for more than fifteen million dollars, and nobody is fully sure why they sound so good. Scientists have studied the wood, the glue and the varnish, and in listening tests even experts sometimes cannot tell a Stradivari from a good modern violin - yet the prices keep rising."
+        },
+        {
+          tag: "F",
+          text: "The violin is now played on every continent. It belongs not only to classical concerts but also to folk bands, jazz groups and film soundtracks. Makers experiment with carbon fibre and even 3D printing, and electric violins are common in pop music. Five hundred years after its birth, the Italian dance instrument has become a truly global voice."
+        }
+      ],
+      headings: [
+        "i. A fortune for a sound nobody can explain",
+        "ii. The birthplace of the violin is finally discovered",
+        "iii. An instrument that nobody respected",
+        "iv. Composers give the violin a leading role",
+        "v. The master violin makers of Cremona",
+        "vi. Why steel strings failed to please players",
+        "vii. Three centuries of small improvements",
+        "viii. The violin in the modern world",
+        "ix. How the violin bow is made"
+      ],
+      groups: [
+        { range: [1, 6], type: "headings", instr: "Choose the correct heading for each paragraph from the list of headings." },
+        { range: [7, 10], type: "tfng", instr: "Do the following statements agree with the information given in the text? Write TRUE, FALSE or NOT GIVEN." },
+        { range: [11, 13], type: "text", instr: "Complete the summary below. Choose ONE WORD from the text for each answer." }
+      ],
+      questions: [
+        { n: 1, type: "headings", q: "Paragraph A", a: 2, trap: "Paragraph A describes the violin's low status at birth - dance music and street players, while viol players were 'far more respectable'. Heading ii is a distractor: the birthplace was never lost, so it could not be 'finally discovered'.", anchor: { p: 0 } },
+        { n: 2, type: "headings", q: "Paragraph B", a: 4, trap: "The paragraph is about the Cremona makers, above all Stradivari and Guarneri. Heading ix mentions the bow, which this paragraph never discusses.", anchor: { p: 1 } },
+        { n: 3, type: "headings", q: "Paragraph C", a: 6, trap: "The longer neck, the chin rest and steel strings are all small changes spread over 300 years. Heading vi claims steel strings failed - the text says the opposite: they were louder and lasted longer.", anchor: { p: 2 } },
+        { n: 4, type: "headings", q: "Paragraph D", a: 3, trap: "Vivaldi's concertos and the violin's place as the most important section of the orchestra show composers giving it the leading role. The fortune in heading i belongs to paragraph E, not here.", anchor: { p: 3 } },
+        { n: 5, type: "headings", q: "Paragraph E", a: 0, trap: "Fifteen-million-dollar prices plus a sound that science cannot fully explain - that is heading i. Heading viii (the modern world) fits paragraph F, with its carbon fibre and electric violins.", anchor: { p: 4 } },
+        { n: 6, type: "headings", q: "Paragraph F", a: 7, trap: "Carbon fibre, 3D printing, electric violins and folk bands on every continent - the violin in the modern world. Heading ii is about a 'discovery' that never happens anywhere in the text.", anchor: { p: 5 } },
+        { n: 7, type: "tfng", q: "Stradivari made more than a thousand instruments.", a: "TRUE", trap: "Stated directly in paragraph B: he 'produced more than a thousand instruments'. Check the number carefully - a thousand, not a hundred.", anchor: { p: 1, quote: "produced more than a thousand instruments" } },
+        { n: 8, type: "tfng", q: "The chin rest was added in the sixteenth century.", a: "FALSE", trap: "The chin rest arrived in the 1820s, not the 1500s. The sixteenth century is when the violin itself appeared - the two dates are easy to swap.", anchor: { p: 2, quote: "In the 1820s the chin rest was added" } },
+        { n: 9, type: "tfng", q: "Experts can always tell a Stradivari from a modern violin in listening tests.", a: "FALSE", trap: "Paragraph E says even experts SOMETIMES cannot tell a Stradivari from a modern violin. The statement says 'always' - that one word makes it false.", anchor: { p: 4, quote: "even experts sometimes cannot tell a Stradivari from a good modern violin" } },
+        { n: 10, type: "tfng", q: "Stradivari's violins were made from a special type of wood found only near Cremona.", a: "NOT GIVEN", trap: "Paragraph E says scientists studied the wood, but it never claims the wood was a special type or that it grew only near Cremona. If the text is silent, the answer is NOT GIVEN.", anchor: { p: 4 } },
+        { n: 11, type: "text", q: "Summary: The violin first appeared in northern ______ in the early 1500s.", a: ["Italy"], trap: "The summary copies the opening sentence of paragraph A - 'born in northern Italy'. The missing word is the country, not the town: Cremona appears later, in paragraph B.", anchor: { p: 0, quote: "born in northern Italy in the early 1500s" } },
+        { n: 12, type: "text", q: "Steel strings replaced older strings made from ______.", a: ["gut"], trap: "Paragraph C states the change directly: steel strings replaced strings 'made from gut'. 'Louder' and 'longer' describe the new steel strings, not the old material.", anchor: { p: 2, quote: "steel strings replaced the older strings made from gut" } },
+        { n: 13, type: "text", q: "A Stradivari violin has been sold for more than fifteen million ______.", a: ["dollars"], trap: "Paragraph E gives exactly one price: 'more than fifteen million dollars'. The missing word is the currency - no other money word appears in the paragraph.", anchor: { p: 4, quote: "sold for more than fifteen million dollars" } }
+      ]
+    },
+    {
+      no: 2,
+      range: [14, 26],
+      title: "The Science of Taste",
+      paras: [
+        {
+          tag: "A",
+          text: "The average adult has about 10,000 taste buds. Most sit on the tongue, but they are also found on the roof of the mouth and in the throat, and each one contains up to a hundred receptor cells that are replaced roughly every two weeks. For many years, school textbooks showed a map of the tongue, with sweet at the tip and bitter at the back. That map was a myth, the result of a mistranslated paper: in reality, every part of the tongue can detect every taste."
+        },
+        {
+          tag: "B",
+          text: "Scientists recognise five basic tastes. Sweet, salty and sour are easy to identify, while bitter acts as a warning system, since many poisons taste bitter. The fifth taste, umami, is the savoury flavour of meat and cheese. It was identified by the Japanese chemist Kikunae Ikeda in 1908, and it matters because umami signals the presence of protein in food. Researchers are still debating whether fat should count as a sixth taste."
+        },
+        {
+          tag: "C",
+          text: "What we call flavour is not created by the tongue alone. As we chew, chemicals from food travel up the back of the throat to the nose, and smell contributes more to what we call flavour than the tongue does. This is why, when a cold blocks the nose, food loses most of its flavour. Appearance matters too: in one experiment, volunteers described an identical drink as sweeter when it was coloured red."
+        },
+        {
+          tag: "D",
+          text: "Not everyone tastes the world in the same way. Around a quarter of the population are known as supertasters: they are born with far more taste buds than average, so flavours hit them harder. Supertasters often find the bitter taste of vegetables such as Brussels sprouts almost unbearable, and women are more likely to be supertasters than men. At the other extreme, taste grows weaker with age, which is one reason older people often add extra salt to their meals."
+        },
+        {
+          tag: "E",
+          text: "Taste, however, is not fixed for life. Chefs and wine tasters train their palates for years, learning to separate flavours that the rest of us miss. Children can learn too: studies show that a child may need to taste a new food ten times or more before accepting it, so parents should not give up after the first refusal. The food industry uses the same science in reverse, paying companies to reduce the sugar in their products gradually, so that regular customers never notice the change."
+        }
+      ],
+      groups: [
+        { range: [14, 18], type: "matchinginfo", instr: "Which paragraph contains the following information? Choose the correct letter, A-E." },
+        { range: [19, 22], type: "mcq", instr: "Choose the correct answer." },
+        { range: [23, 26], type: "ynng", instr: "Do the following statements agree with the views of the writer? Write YES, NO or NOT GIVEN." }
+      ],
+      questions: [
+        { n: 14, type: "matchinginfo", q: "a mistake that appeared in textbooks for many years", a: "A", trap: "Only paragraph A mentions the textbook tongue map and calls it a myth. No other paragraph mentions textbooks or maps at all.", anchor: { p: 0, quote: "For many years, school textbooks showed a map of the tongue" } },
+        { n: 15, type: "matchinginfo", q: "a taste that was identified by a Japanese scientist", a: "B", trap: "Ikeda and umami are in paragraph B. Paragraph A also deals with old scientific ideas, but no taste is identified by anyone there.", anchor: { p: 1, quote: "identified by the Japanese chemist Kikunae Ikeda" } },
+        { n: 16, type: "matchinginfo", q: "a reason why food seems tasteless when you have a cold", a: "C", trap: "The blocked nose is explained in paragraph C, the smell paragraph. Paragraph A mentions the throat as well, but the cold explanation belongs to C.", anchor: { p: 2, quote: "when a cold blocks the nose, food loses most of its flavour" } },
+        { n: 17, type: "matchinginfo", q: "a group of people who experience bitter tastes more strongly than others", a: "D", trap: "Supertasters are defined in paragraph D. Children in paragraph E also taste food, but the group born to experience bitter tastes more strongly is the supertasters.", anchor: { p: 3, quote: "Around a quarter of the population are known as supertasters" } },
+        { n: 18, type: "matchinginfo", q: "a way in which food companies reduce sugar without customers noticing", a: "E", trap: "Gradual sugar reduction is in the final paragraph. Paragraph B is about the natural tastes, not about industry tricks.", anchor: { p: 4, quote: "reduce the sugar in their products gradually" } },
+        { n: 19, type: "mcq", q: "According to paragraph A, taste buds", opts: ["are found only on the tongue.", "are replaced about every two weeks.", "stop working completely in old age."], a: 1, trap: "The 'only on the tongue' option is wrong - buds are also found on the roof of the mouth and in the throat. Taste weakening with age is paragraph D's point, and even there it weakens rather than stops.", anchor: { p: 0, quote: "are replaced roughly every two weeks" } },
+        { n: 20, type: "mcq", q: "Umami is useful because it", opts: ["warns us about poison.", "tells us that a food contains protein.", "makes sweet foods taste sweeter."], a: 1, trap: "Umami signals protein. The poison warning is BITTER's job - the first option swaps the roles of two different tastes.", anchor: { p: 1, quote: "umami signals the presence of protein" } },
+        { n: 21, type: "mcq", q: "The experiment with the red drink shows that", opts: ["colour can change how sweet a drink seems.", "people generally prefer red drinks.", "sweet drinks are usually coloured red."], a: 0, trap: "The identical drink only SEEMED sweeter when red - colour changed the judgement. The text never says people prefer red drinks, or that sweet drinks are usually red.", anchor: { p: 2, quote: "volunteers described an identical drink as sweeter when it was coloured red" } },
+        { n: 22, type: "mcq", q: "Supertasters often avoid Brussels sprouts because", opts: ["they have fewer taste buds than other people.", "the bitter taste is too strong for them.", "they dislike all vegetables."], a: 1, trap: "Supertasters have MORE taste buds, not fewer, and the text says the bitter taste is almost unbearable for them. It names Brussels sprouts as an example - not all vegetables.", anchor: { p: 3, quote: "find the bitter taste of vegetables such as Brussels sprouts almost unbearable" } },
+        { n: 23, type: "ynng", q: "Smell contributes more to flavour than the tongue does.", a: "YES", trap: "Paragraph C states this directly: smell 'contributes more to what we call flavour than the tongue does'. That is the writer's own claim - YES.", anchor: { p: 2, quote: "smell contributes more to what we call flavour than the tongue does" } },
+        { n: 24, type: "ynng", q: "Giving a child a new food once is enough for the child to accept it.", a: "NO", trap: "The text says a child may need to taste a new food ten times or more before accepting it. 'Once is enough' directly contradicts that - NO.", anchor: { p: 4, quote: "may need to taste a new food ten times or more before accepting it" } },
+        { n: 25, type: "ynng", q: "Scientists have proved that fat is a sixth basic taste.", a: "NO", trap: "The writer says researchers are STILL DEBATING whether fat counts as a sixth taste. 'Have proved' claims the debate is finished - the text says the opposite.", anchor: { p: 1, quote: "still debating whether fat should count as a sixth taste" } },
+        { n: 26, type: "ynng", q: "Chefs are born with better taste buds than other people.", a: "NOT GIVEN", trap: "Paragraph E says chefs TRAIN their palates for years; it never says they were born with better buds. Being born different is the supertasters' story in paragraph D - do not borrow it for the chefs.", anchor: { p: 4 } }
+      ]
+    },
+    {
+      no: 3,
+      range: [27, 40],
+      title: "Cities at Night",
+      paras: [
+        {
+          tag: "A",
+          text: "When darkness falls, a second city wakes up. Offices empty, but hospitals, bakeries, warehouses and transport systems work through the night, and in Britain alone about 1.6 million people work mainly at night. Restaurants, theatres and gyms that once closed at dusk now stay open until the early hours, and city governments have begun to treat the night as an economic resource rather than a problem."
+        },
+        {
+          tag: "B",
+          text: "Managing this new night-time world has created a new job. In 2012, Amsterdam appointed the world's first night mayor, an official whose task is to balance the interests of residents who want to sleep and businesses that want to stay open late. Night mayors settle arguments between clubs and neighbours, argue for safer late-night transport, and remind politicians that a city does not stop at midnight. London, New York and dozens of other cities have since copied the idea."
+        },
+        {
+          tag: "C",
+          text: "All this activity comes at a price: light. Artificial light at night confuses wildlife - many birds navigate by the stars and are drawn off course by glowing cities, insects circle lamps until they die of exhaustion, and sea turtle hatchlings crawl towards streetlights instead of the sea. Cities are replacing old lamps with LEDs to save energy, but their blue-white light can be worse for both wildlife and human sleep than the orange glow it replaces."
+        },
+        {
+          tag: "D",
+          text: "Lighting also shapes how safe a city feels. Well-lit streets encourage people, especially women, to walk home at night, but light that is too bright creates glare and deep black shadows where the eye cannot adjust. Designers now prefer warmer lights, placed lower and aimed at the ground. One Dutch town even uses red streetlights near a nature reserve, because red light disturbs bats far less than white light."
+        },
+        {
+          tag: "E",
+          text: "Not everyone celebrates the 24-hour city. Doctors point out that people who regularly work at night suffer more health problems, including heart disease, and residents in busy districts complain that noise keeps them awake. Even so, demand for night services keeps growing: London's Night Tube began in 2016 and now runs through the night on Friday and Saturday, carrying partygoers, cleaners and nurses across the capital."
+        },
+        {
+          tag: "F",
+          text: "The night, it seems, is being taken seriously at last. More than forty cities now have a night mayor or a similar official, and planners talk about darkness itself as something to protect: a few places have even won 'dark sky' status for keeping their nights truly dark. The next step may be intelligent lighting - streetlights that stay dim while a street is empty and brighten as a pedestrian approaches, giving people light exactly when and where they need it."
+        }
+      ],
+      groups: [
+        { range: [27, 30], type: "text", instr: "Complete the sentences below. Choose ONE WORD from the text for each answer." },
+        { range: [31, 35], type: "mcq", instr: "Choose the correct answer." },
+        { range: [36, 40], type: "short", instr: "Answer the questions below. Choose ONE WORD AND/OR A NUMBER from the text for each answer." }
+      ],
+      questions: [
+        { n: 27, type: "text", q: "About 1.6 million people in Britain work mainly at ______.", a: ["night"], trap: "The figure 1.6 million belongs to people who 'work mainly at night' in paragraph A. Scan for the number, then read the words that follow it.", anchor: { p: 0, quote: "work mainly at night" } },
+        { n: 28, type: "text", q: "In 2012, Amsterdam appointed the world's first night ______.", a: ["mayor"], trap: "Paragraph B gives the job title: 'night mayor'. The word 'official' appears in the same sentence, but it describes the mayor - it is not the title itself.", anchor: { p: 1, quote: "Amsterdam appointed the world's first night mayor" } },
+        { n: 29, type: "text", q: "Sea turtle hatchlings may crawl towards streetlights instead of the ______.", a: ["sea"], trap: "Paragraph C lists three victims of artificial light. The hatchlings 'crawl towards streetlights instead of the sea' - the stars in the same paragraph belong to the birds.", anchor: { p: 2, quote: "crawl towards streetlights instead of the sea" } },
+        { n: 30, type: "text", q: "London's Night Tube began running in ______.", a: ["2016"], trap: "The Night Tube 'began in 2016' - paragraph E. The other year in the text, 2012, belongs to Amsterdam's night mayor in paragraph B.", anchor: { p: 4, quote: "Night Tube began in 2016" } },
+        { n: 31, type: "mcq", q: "The main task of a night mayor is to", opts: ["close clubs and bars earlier.", "balance the needs of residents and nightlife businesses.", "design new streetlights for the city."], a: 1, trap: "The night mayor balances sleep against late opening. Closing clubs is the opposite of helping nightlife, and streetlight design is paragraph D's topic, not the mayor's.", anchor: { p: 1, quote: "balance the interests of residents who want to sleep and businesses that want to stay open" } },
+        { n: 32, type: "mcq", q: "LED streetlights can be a problem because", opts: ["they cost more than the old lamps.", "their blue-white light may disturb wildlife and sleep.", "they are not bright enough for drivers."], a: 1, trap: "LEDs are chosen to SAVE energy, so cost is not the problem, and brightness is never criticised. The problem named in the text is their blue-white light.", anchor: { p: 2, quote: "their blue-white light can be worse for both wildlife and human sleep" } },
+        { n: 33, type: "mcq", q: "The Dutch town in paragraph D uses red streetlights in order to", opts: ["save energy.", "protect bats.", "help drivers see the road better."], a: 1, trap: "The red lights are there because red light disturbs bats less. Saving energy is the LED argument in paragraph C - do not move reasons from one paragraph to another.", anchor: { p: 3, quote: "red light disturbs bats far less than white light" } },
+        { n: 34, type: "mcq", q: "The writer mentions doctors in paragraph E in order to show that", opts: ["working at night can damage people's health.", "night workers are well paid.", "most people enjoy working at night."], a: 0, trap: "The doctors point to health problems, including heart disease. Pay is never mentioned anywhere in the passage, and 'enjoy' contradicts the doctors' warning.", anchor: { p: 4, quote: "people who regularly work at night suffer more health problems" } },
+        { n: 35, type: "mcq", q: "The intelligent streetlights of the future will", opts: ["stay bright all night long.", "become brighter when someone approaches.", "change colour during festivals."], a: 1, trap: "The future lights stay dim on empty streets and 'brighten as a pedestrian approaches'. Staying bright all night is exactly the wasteful system they are meant to replace.", anchor: { p: 5, quote: "brighten as a pedestrian approaches" } },
+        { n: 36, type: "short", q: "In which year did Amsterdam appoint its first night mayor?", a: ["2012"], trap: "2012 is Amsterdam's year, from paragraph B. 2016 is the planted second date - it belongs to London's Night Tube, so match the city before choosing the year.", anchor: { p: 1, quote: "In 2012, Amsterdam appointed" } },
+        { n: 37, type: "short", q: "Which animals navigate by the stars?", a: ["birds"], trap: "Paragraph C: 'many birds navigate by the stars'. Insects and sea turtles are harmed by light in the same paragraph, but only the birds navigate by the stars.", anchor: { p: 2, quote: "many birds navigate by the stars" } },
+        { n: 38, type: "short", q: "What colour are the streetlights used near the nature reserve in the Dutch town?", a: ["red"], trap: "The town 'uses red streetlights near a nature reserve'. White is the colour that red is compared with - the question asks which colour is actually used.", anchor: { p: 3, quote: "uses red streetlights near a nature reserve" } },
+        { n: 39, type: "short", q: "On which two days of the week does the Night Tube run through the night?", a: ["Friday and Saturday"], trap: "Paragraph E says the Night Tube 'runs through the night on Friday and Saturday'. Copy both days exactly as written - one day alone is only half an answer.", anchor: { p: 4, quote: "runs through the night on Friday and Saturday" } },
+        { n: 40, type: "short", q: "More than how many cities now have a night mayor or a similar official?", a: ["forty"], trap: "The final paragraph: 'More than forty cities now have a night mayor'. The 1.6 million in paragraph A and the years 2012 and 2016 are the other numbers - each belongs to a different fact.", anchor: { p: 5, quote: "More than forty cities now have a night mayor" } }
       ]
     }
   ]
