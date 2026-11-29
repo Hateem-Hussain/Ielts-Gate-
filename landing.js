@@ -7,33 +7,7 @@ if (window.ASSET_DATA) {
     if (src) img.src = src;
   });
 }
-// If the student is logged in, turn the auth buttons into a profile menu.
-(function () {
-  let s = null;
-  try { s = JSON.parse(localStorage.getItem("engnovate_session")); } catch (e) {}
-  if (s && s.user) {
-    const box = document.querySelector(".navauth");
-    if (box) {
-      box.innerHTML = "";
-      const wrap = document.createElement("div");
-      wrap.className = "profilewrap";
-      const btn = document.createElement("button");
-      btn.className = "profilebtn";
-      btn.textContent = (s.user.name || s.user.email) + " ▾";
-      const menu = document.createElement("div");
-      menu.className = "profilemenu"; menu.hidden = true;
-      menu.innerHTML = `<a href="tests.html">Mock Tests</a><a href="progress.html">My Progress</a>`;
-      const out = document.createElement("button");
-      out.textContent = "Logout";
-      out.addEventListener("click", () => { localStorage.removeItem("engnovate_session"); location.reload(); });
-      menu.appendChild(out);
-      btn.addEventListener("click", e => { e.stopPropagation(); menu.hidden = !menu.hidden; });
-      document.addEventListener("click", () => { menu.hidden = true; });
-      wrap.append(btn, menu);
-      box.appendChild(wrap);
-    }
-  }
-})();
+// The navbar profile icon and dropdown are handled by nav-auth.js.
 // WhatsApp buttons - number comes from config.js only (never hardcoded here).
 function openWhatsApp() {
   const cfg = window.ENGNOVATE_CONFIG || {};

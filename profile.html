@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Profile - Hateem IELTS Learning</title>
+<link rel="stylesheet" href="landing.css">
+<link rel="stylesheet" href="tests.css">
+<script src="guard.js"></script>
+<style>
+.profcard { background:#fff; border:1px solid var(--line); border-radius:16px; padding:30px; max-width:560px; box-shadow:0 10px 30px rgba(27,27,35,.06); }
+.profava { width:74px; height:74px; border-radius:50%; background:var(--green); color:#fff; display:grid; place-items:center; font-size:27px; font-weight:800; margin-bottom:16px; }
+.profcard h2 { margin:0 0 4px; font-size:24px; }
+.profmail { color:#6d6d78; margin:0 0 20px; font-size:15px; }
+.prow { display:flex; justify-content:space-between; gap:16px; padding:11px 0; border-top:1px solid #f0e9e9; font-size:15px; }
+.prow b { color:var(--ink); }
+.prow span { color:#6d6d78; }
+.pbtns { display:flex; gap:10px; flex-wrap:wrap; margin-top:22px; }
+.pbtns a, .pbtns button { padding:11px 20px; border-radius:999px; font:inherit; font-weight:700; font-size:14.5px; cursor:pointer; text-decoration:none; }
+.pbtns .go { background:var(--green); color:#fff; border:0; }
+.pbtns .plain { background:#fff; color:var(--green); border:1.5px solid rgba(227,30,36,.35); }
+</style>
+</head>
+<body>
+<header class="nav">
+  <a class="brandmark" href="index.html"><span class="cap"><svg viewBox="0.5 2.5 23 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 2 9l10 5 10-5-10-5Z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/><path d="M22 9v5"/></svg></span><span class="brandtext"><b>HATEEM IELTS</b><small>LEARNING</small></span></a>
+  <form class="navsearch" action="tests.html" method="get" role="search">
+    <input type="search" name="q" placeholder="Search mock tests..." aria-label="Search mock tests">
+    <button type="submit">Search</button>
+  </form>
+  <nav class="links">
+    <a href="index.html">Home</a>
+    <a href="tests.html">Mock Tests</a>
+    <a href="blog.html">Blog</a>
+    <a href="index.html#contact">Contact Us</a>
+  </nav>
+  <div class="navauth"><a class="btn ghost" href="auth.html">Login</a><a class="btn solid" href="auth.html">Sign Up Free</a></div>
+</header>
+
+<main class="testwrap">
+  <h1>My Profile</h1>
+  <p class="sub2">Your account details and a quick summary of your practice.</p>
+  <div class="profcard">
+    <div class="profava" id="p-ava">S</div>
+    <h2 id="p-name">Student</h2>
+    <p class="profmail" id="p-email"></p>
+    <div class="prow"><span>Account type</span><b id="p-type">-</b></div>
+    <div class="prow"><span>Total attempts saved</span><b id="p-attempts">0</b></div>
+    <div class="prow"><span>Different tests completed</span><b id="p-tests">0</b></div>
+    <div class="prow"><span>Best band so far</span><b id="p-band">-</b></div>
+    <div class="pbtns">
+      <a class="go" href="progress.html">Open Dashboard</a>
+      <a class="plain" href="tests.html">Mock Tests</a>
+      <button class="plain" id="p-logout" type="button">Logout</button>
+    </div>
+  </div>
+</main>
+
+<footer class="footer"><div class="fbar" style="border:0;margin:0">© 2026 Engnovate. All rights reserved.</div></footer>
+<script src="nav-auth.js"></script>
+<script>
+(function () {
+  var s = null;
+  try { s = JSON.parse(localStorage.getItem("engnovate_session")); } catch (e) {}
+  if (!s || !s.user) return;
+  var name = s.user.name || s.user.email || "Student";
+  document.getElementById("p-name").textContent = name;
+  document.getElementById("p-email").textContent = s.user.email || "";
+  document.getElementById("p-ava").textContent = name.trim().split(/\s+/).map(function (w) { return w[0]; }).slice(0, 2).join("").toUpperCase();
+  document.getElementById("p-type").textContent = s.demo ? "Demo account (this browser only)" : "Registered account";
+  var atts = [];
+  try { atts = JSON.parse(localStorage.getItem("engnovate_attempts") || "[]").filter(function (a) { return a.user_email === (s.user.email || ""); }); } catch (e) {}
+  document.getElementById("p-attempts").textContent = atts.length;
+  document.getElementById("p-tests").textContent = new Set(atts.filter(function (a) { return !a.part_id; }).map(function (a) { return a.test_id; })).size;
+  var best = atts.filter(function (a) { return a.band; }).reduce(function (m, a) { return Math.max(m, a.band); }, 0);
+  document.getElementById("p-band").textContent = best ? best.toFixed(1) : "-";
+  document.getElementById("p-logout").addEventListener("click", function () { localStorage.removeItem("engnovate_session"); location.href = "index.html"; });
+})();
+</script>
+</body>
+</html>
