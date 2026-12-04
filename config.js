@@ -7,5 +7,5 @@ window.ENGNOVATE_CONFIG = {
   // Supabase (public values, safe in the browser). Paste the publishable key
   // here when it is added - the same value as Vercel's SUPABASE_ANON_KEY.
   SUPABASE_URL: "https://mvvgwevokfjlvqluycds.supabase.co",
-  SUPABASE_ANON_KEY: ""
+  SUPABASE_ANON_KEY: "sb_publishable_uWLH0BLZcXWXs2unGTeB1A_mdbN1bbj"
 };

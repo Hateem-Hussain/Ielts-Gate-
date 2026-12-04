@@ -19,6 +19,7 @@
 .pbtns a, .pbtns button { padding:11px 20px; border-radius:999px; font:inherit; font-weight:700; font-size:14.5px; cursor:pointer; text-decoration:none; }
 .pbtns .go { background:var(--green); color:#fff; border:0; }
 .pbtns .plain { background:#fff; color:var(--green); border:1.5px solid rgba(227,30,36,.35); }
+@media (max-width: 560px) { .profcard { padding:20px; } .prow { font-size:14px; } }
 </style>
 </head>
 <body>
@@ -59,8 +60,10 @@
 
 <footer class="footer"><div class="fbar" style="border:0;margin:0">© 2026 Hateem IELTS Learning. All rights reserved.</div></footer>
 <script src="nav-auth.js"></script>
+<script src="config.js"></script>
+<script src="sync.js"></script>
 <script>
-(function () {
+function fillProfile() {
   var s = null;
   try { s = JSON.parse(localStorage.getItem("engnovate_session")); } catch (e) {}
   if (!s || !s.user) return;
@@ -75,7 +78,9 @@
   var best = atts.filter(function (a) { return a.band; }).reduce(function (m, a) { return Math.max(m, a.band); }, 0);
   document.getElementById("p-band").textContent = best ? best.toFixed(1) : "-";
   document.getElementById("p-logout").addEventListener("click", function () { localStorage.removeItem("engnovate_session"); location.href = "index.html"; });
-})();
+}
+fillProfile();
+if (window.__syncPromise) window.__syncPromise.then(function (changed) { if (changed) fillProfile(); });
 </script>
 </body>
 </html>

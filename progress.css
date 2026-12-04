@@ -19,3 +19,11 @@
 .recentrow .rmeta { color: var(--muted); font-size: 13px; }
 .recentrow a { color: var(--green); font-weight: 700; text-decoration: none; }
 @media (max-width: 900px) { .sumgrid { grid-template-columns: 1fr 1fr; } .statrow { grid-template-columns: 130px 1fr 46px; } }
+
+/* ---------- Mobile responsive pass (2026-12-04) ---------- */
+@media (max-width: 560px) {
+  .pcard { padding: 16px; }
+  .statrow { grid-template-columns: 92px 1fr 42px; gap: 8px; font-size: 13px; }
+  .sumcard { padding: 14px; }
+  .sumcard .num { font-size: 24px; }
+}

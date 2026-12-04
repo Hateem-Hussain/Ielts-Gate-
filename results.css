@@ -20,3 +20,13 @@
 .wbox { white-space: pre-wrap; background: #fafafa; border: 1px solid #e3e5e8; border-radius: 8px; padding: 12px 14px; font-size: 14.5px; line-height: 1.65; margin: 8px 0; }
 .wbox.model { background: #f4f8f4; }
 .modelbox summary { cursor: pointer; font-weight: 700; color: #E31E24; margin-top: 8px; }
+
+/* ---------- Mobile responsive pass (2026-12-04) ---------- */
+@media (max-width: 820px) {
+  .review-split.inpage { height: auto; display: flex; flex-direction: column; }
+  .review-split.inpage .rv-left, .review-split.inpage .rv-right { max-height: 430px; }
+}
+@media (max-width: 640px) {
+  .resh2 { font-size: 19px; }
+  .res-meta { grid-template-columns: 1fr; }
+}

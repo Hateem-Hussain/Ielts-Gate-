@@ -69,3 +69,15 @@
 .sc-row span { color: #6d6d78; }
 .sc-row b { color: var(--ink); }
 .sc-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+
+/* ---------- Mobile responsive pass (2026-12-04) ---------- */
+@media (max-width: 620px) {
+  .testwrap { padding: 24px 16px 54px; }
+  .testwrap h1 { font-size: 26px; }
+  .controls input, .controls select { flex: 1 1 100%; min-width: 0; }
+  .mtab { padding: 9px 15px; font-size: 14px; }
+  .ptab { padding: 9px 10px; font-size: 14px; }
+  .modalcard { padding: 20px; }
+  .pp-row { font-size: 15px; padding: 13px 14px; }
+  .prov-head h2 { font-size: 21px; }
+}

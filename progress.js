@@ -8,13 +8,20 @@ function myAttempts() {
   try { email = (JSON.parse(localStorage.getItem("engnovate_session")) || {}).user.email || ""; } catch {}
   return JSON.parse(localStorage.getItem("engnovate_attempts") || "[]").filter(a => a.user_email === email);
 }
-const attempts = myAttempts();
-if (!attempts.length) {
-  $("#empty-state").hidden = false;
-} else {
-  $("#dash").hidden = false;
-  render();
+let attempts = myAttempts();
+function showAttempts() {
+  attempts = myAttempts();
+  if (!attempts.length) {
+    $("#empty-state").hidden = false;
+    $("#dash").hidden = true;
+  } else {
+    $("#empty-state").hidden = true;
+    $("#dash").hidden = false;
+    render();
+  }
 }
+showAttempts();
+if (window.__syncPromise) window.__syncPromise.then(changed => { if (changed) showAttempts(); });
 function pct(c, t) { return t ? Math.round((c / t) * 100) : 0; }
 function barClass(p) { return p < 50 ? "weak" : p < 70 ? "mid" : ""; }
 function barRow(name, c, t) {

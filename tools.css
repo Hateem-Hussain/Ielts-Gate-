@@ -50,3 +50,12 @@
 .badge.avail { background: #E31E24; color: #fff; }
 .badge.days { background: #ffb400; color: #1b1b23; }
 .badge.soon { background: #f0eeee; color: #6d6d78; }
+
+/* ---------- Mobile responsive pass (2026-12-04) ---------- */
+@media (max-width: 520px) {
+  .toolswrap { padding: 30px 16px 54px; }
+  .toolcard { padding: 20px 16px; }
+  .feathead { font-size: 24px; }
+  .convtable { font-size: 13px; }
+  .convtable th, .convtable td { padding: 6px 8px; }
+}

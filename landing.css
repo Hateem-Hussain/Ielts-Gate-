@@ -180,3 +180,32 @@ img { max-width: 100%; display: block; }
 .profilemenu a:hover, .profilemenu button:hover { background: rgba(227,30,36,.07); }
 .profilemenu[hidden] { display: none !important; }
 
+
+/* ---------- Mobile responsive pass (2026-12-04): nothing removed, layout adapts ---------- */
+@media (max-width: 1080px) {
+  .links { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+}
+@media (max-width: 720px) {
+  .nav { padding: 10px 16px 0; gap: 10px 14px; }
+  .navsearch { order: 2; flex-basis: 100%; padding: 4px 0 2px; }
+  .links a, .dropbtn { font-size: 15px; }
+  .brandtext b { font-size: 20px; }
+  .cap, .cap svg { width: 48px; height: 38px; }
+  .hero { padding: 36px 20px 48px; gap: 26px; }
+  .about { padding: 20px 20px 48px; gap: 30px; }
+  .section { padding: 44px 20px; }
+  .section.white { padding-left: 20px; padding-right: 20px; }
+  .band { padding: 44px 20px; }
+  .footer { padding: 40px 20px 0; }
+  .hero-img img { height: 330px; }
+  .about-img img { height: 300px; }
+  .about-text h2, .band h2, .section h2 { font-size: 27px; }
+  .newsletter h2 { font-size: 25px; }
+  .post { padding: 20px; }
+}
+@media (max-width: 600px) {
+  .cards4 { grid-template-columns: 1fr; }
+  .fcols { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 31px; }
+  .member { flex-wrap: wrap; }
+}
