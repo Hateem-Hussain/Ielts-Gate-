@@ -40,3 +40,13 @@
 @media (max-width: 520px) {
   .fields { grid-template-columns: 1fr; }
 }
+
+.feathead { font-size: 30px; margin: 6px 0 8px; }
+.featgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; margin-top: 26px; }
+.featcard { background: #fff; border: 1px solid #e8e2e2; border-radius: 16px; padding: 20px; box-shadow: 0 10px 30px rgba(27,27,35,.05); display: flex; flex-direction: column; gap: 8px; }
+.featcard h3 { margin: 0; font-size: 16.5px; line-height: 1.3; }
+.featcard p { margin: 0; color: #55555f; font-size: 14px; line-height: 1.5; flex: 1; }
+.badge { display: inline-block; align-self: flex-start; padding: 6px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 700; text-decoration: none; }
+.badge.avail { background: #E31E24; color: #fff; }
+.badge.days { background: #ffb400; color: #1b1b23; }
+.badge.soon { background: #f0eeee; color: #6d6d78; }
